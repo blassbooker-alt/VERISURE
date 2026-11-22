@@ -27,7 +27,7 @@ import {
   updateComment, updatePost, uploadProfileImage,
 } from "./socialService.js";
 import {
-  createAccount, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifySignupOtp,
+  createAccount, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifyRecoveryOtp, verifySignupOtp,
   validateOnboarding, validateSignup,
 } from "./authService.js";
 import {
@@ -195,6 +195,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
   const [mode, setMode] = useState(recovery ? "update" : professionalKind ? "signup" : initialMode);
   const [busy, setBusy] = useState(false);
   const [otpToken, setOtpToken] = useState("");
+  const [recoveryVerified, setRecoveryVerified] = useState(Boolean(recovery));
   const [resendSeconds, setResendSeconds] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
   const [signupStep, setSignupStep] = useState(1);
@@ -229,6 +230,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
   useEffect(() => {
     if (recovery) {
       setMode("update");
+      setRecoveryVerified(true);
       setMessage("");
     }
   }, [recovery]);
@@ -310,9 +312,17 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         } else {
           setMode("login");
         }
+      } else if (mode === "recovery-code") {
+        if (!configured || !client) throw new Error("Supabase não configurado.");
+        const data = await verifyRecoveryOtp(client, fields.email, otpToken);
+        if (!data?.session) throw new Error("Não foi possível validar o código de recuperação. Solicite outro código.");
+        setRecoveryVerified(true);
+        setMode("update");
+        setMessage("Código validado. Agora escolha sua nova senha.");
+        setMessageType("success");
       } else if (mode === "update") {
         if (!configured || !client) throw new Error("Supabase não configurado.");
-        if (!recovery) throw new Error("Abra o link de recuperação mais recente para continuar.");
+        if (!recoveryVerified) throw new Error("Valide o código de recuperação antes de continuar.");
         const { data: sessionData, error: sessionError } = await client.auth.getSession();
         if (sessionError || !sessionData?.session) throw new Error("O link de recuperação expirou ou já foi usado. Solicite outro.");
         const { error } = await client.auth.updateUser({ password: fields.password });
@@ -385,7 +395,10 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         const redirectTo = `${window.location.origin}${window.location.pathname}`;
         const { error } = await client.auth.resetPasswordForEmail(fields.email.trim(), { redirectTo });
         if (error) throw error;
-        setMessage("Se o e-mail estiver cadastrado, você receberá um link seguro para redefinir sua senha.");
+        setOtpToken("");
+        setResendSeconds(60);
+        setMode("recovery-code");
+        setMessage("Se o e-mail estiver cadastrado, enviaremos um código para recuperar o acesso.");
         setMessageType("success");
       } else {
         // mode === "login"
@@ -423,7 +436,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         setMessage("Esse nome de usuário já está em uso. Escolha outro.");
       } else if (userExists) {
         setMessage("Se este endereço puder ser usado, enviaremos instruções. Tente entrar ou solicitar a recuperação da senha.");
-      } else if (errText.includes("rate limit") && mode === "reset") {
+      } else if (errText.includes("rate limit") && ["reset", "recovery-code"].includes(mode)) {
         setMessage("O limite de envio foi atingido. Aguarde um minuto antes de pedir outro link de recupera\u00e7\u00e3o.");
       } else if (errText.includes("rate limit")) {
         setMessage("Limite temporário de requisições de e-mail atingido. Se já tem conta, utilize o login.");
@@ -431,6 +444,8 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         setMessage(getAuthEmailFailureMessage(error, "N\u00e3o foi poss\u00edvel enviar o link agora. Confira o e-mail e tente novamente mais tarde."));
       } else if (mode === "confirm") {
         setMessage("O código não foi aceito ou expirou. Confira o e-mail e solicite outro código se necessário.");
+      } else if (mode === "recovery-code") {
+        setMessage("O código não foi aceito ou expirou. Confira o e-mail e solicite outro código.");
       } else if (mode === "update") {
         setMessage("O link de recuperação expirou ou já foi usado. Solicite um novo link para continuar.");
       } else {
@@ -458,6 +473,26 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
       setMessage(code === "over_email_send_rate_limit" || /rate limit/i.test(error?.message || "")
         ? "Aguarde antes de pedir outro código. O limite de envio do serviço foi atingido."
         : getAuthEmailFailureMessage(error, "Não foi possível reenviar agora. Confira o endereço e tente novamente mais tarde."));
+      setMessageType("error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const resendRecoveryCode = async () => {
+    if (busy || resendSeconds > 0) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      if (!configured || !client) throw new Error("A conexão com o servidor de autenticação ainda não foi configurada.");
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await client.auth.resetPasswordForEmail(fields.email.trim(), { redirectTo });
+      if (error) throw error;
+      setResendSeconds(60);
+      setMessage("Se este e-mail estiver cadastrado, enviaremos um novo código de recuperação.");
+      setMessageType("success");
+    } catch (error) {
+      setMessage(getAuthEmailFailureMessage(error, "Não foi possível reenviar agora. Tente novamente mais tarde."));
       setMessageType("error");
     } finally {
       setBusy(false);
@@ -555,7 +590,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         {/* Right Column: Interactive Auth Hub */}
         <section className={`social-auth-form-card${mode === "confirm" ? " auth-confirm-mode" : ""}`}>
           {/* Segmented Mode Selector */}
-          {!['confirm', 'update'].includes(mode) && <div className="auth-tab-switch" role="tablist">
+          {!['confirm', 'recovery-code', 'update'].includes(mode) && <div className="auth-tab-switch" role="tablist">
             <button
               type="button"
               role="tab"
@@ -576,7 +611,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
             </button>
           </div>}
 
-          {!['confirm', 'update'].includes(mode) && <div className="auth-card-header">
+          {!['confirm', 'recovery-code', 'update'].includes(mode) && <div className="auth-card-header">
             <span className="auth-badge-pill">
               <Sparkles size={13} />
               {mode === "signup" ? "Novo por aqui?" : mode === "reset" ? "Recuperação segura" : mode === "update" ? "Nova senha" : "Bem-vindo(a) de volta"}
@@ -604,6 +639,13 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
               <span className="auth-badge-pill"><ShieldCheck size={13} /> CONFIRMAÇÃO DE CONTA</span>
               <h3>Confirme seu e-mail</h3>
               <p>Digite o código enviado para ativar sua conta. Você pode colar o código completo no campo.</p>
+            </div>
+          )}
+          {mode === "recovery-code" && (
+            <div className="auth-confirm-intro">
+              <span className="auth-badge-pill"><ShieldCheck size={13} /> RECUPERAÇÃO DE CONTA</span>
+              <h3>Confira seu e-mail</h3>
+              <p>Digite o código enviado para redefinir sua senha. Você pode colar o código completo no campo.</p>
             </div>
           )}
 
@@ -766,7 +808,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
               </div>
             )}
 
-            {(['login', 'reset'].includes(mode) || (mode === 'signup' && signupStep === 1)) && (
+            {(['login', 'reset', 'recovery-code'].includes(mode) || (mode === 'signup' && signupStep === 1)) && (
               <div className="auth-field">
                 <label htmlFor="auth-field-email">E-mail</label>
                 <div className="auth-input-box">
@@ -822,9 +864,9 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
               </div>
             )}
 
-            {mode === "confirm" && (
+            {['confirm', 'recovery-code'].includes(mode) && (
               <div className="auth-field">
-                <label htmlFor="auth-field-otp">Código de confirmação</label>
+                <label htmlFor="auth-field-otp">{mode === "confirm" ? "Código de confirmação" : "Código de recuperação"}</label>
                 <div className="auth-input-box">
                   <ShieldCheck size={16} className="auth-box-icon" />
                   <input
@@ -839,7 +881,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
                     aria-describedby="auth-otp-help"
                   />
                 </div>
-                <small id="auth-otp-help" className="auth-hint-text">O Supabase valida o código e a validade antes de ativar sua conta.</small>
+                <small id="auth-otp-help" className="auth-hint-text">{mode === "confirm" ? "O código ativa sua conta após validação." : "O código autoriza a troca da senha após validação."}</small>
               </div>
             )}
 
@@ -970,10 +1012,10 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
               ) : (
                 <>
                   <span>
-                    {mode === "confirm" ? "Confirmar meu e-mail" : mode === "signup"
+                    {mode === "confirm" ? "Confirmar meu e-mail" : mode === "recovery-code" ? "Validar código" : mode === "signup"
                       ? signupStep < 4 ? "Continuar" : "Criar conta"
                       : mode === "reset"
-                      ? "Enviar Link de Recuperação"
+                      ? "Enviar código de recuperação"
                       : mode === "update"
                       ? "Atualizar Senha"
                       : busy ? "Entrando..." : "Entrar na Minha Conta"}
@@ -989,6 +1031,11 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
             {mode === "confirm" && (
               <button type="button" className="auth-link-btn" onClick={resendConfirmation} disabled={busy || resendSeconds > 0}>
                 {resendSeconds > 0 ? `Solicite outro código em ${resendSeconds}s` : "Reenviar código de confirmação"}
+              </button>
+            )}
+            {mode === "recovery-code" && (
+              <button type="button" className="auth-link-btn" onClick={resendRecoveryCode} disabled={busy || resendSeconds > 0}>
+                {resendSeconds > 0 ? `Solicite outro código em ${resendSeconds}s` : "Reenviar código de recuperação"}
               </button>
             )}
             {mode === "confirm" && (

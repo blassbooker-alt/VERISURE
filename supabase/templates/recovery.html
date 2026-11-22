@@ -4,37 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>Redefina sua senha | Fortalfy</title>
+    <title>Código de recuperação | Fortalfy</title>
   </head>
-  <body style="margin:0;padding:0;background:#f1f5f1;color:#183b2c;font-family:Arial,Helvetica,sans-serif;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Use o link seguro para criar uma nova senha da sua conta Fortalfy.</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f1f5f1;padding:32px 14px;">
-      <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#ffffff;border:1px solid #dfe8df;border-radius:18px;overflow:hidden;">
-          <tr><td style="padding:0;"><a href="{{ .ConfirmationURL }}" style="display:block;"><img src="https://fortalfy.com.br/assets/fortalfy/campaign/fortalfy-email-recuperacao-senha.png" width="560" alt="Fortalfy: recupere sua senha. Clique para redefinir sua senha com seguran&ccedil;a." style="display:block;width:100%;max-width:560px;height:auto;border:0;" /></a></td></tr>
-          <tr><td style="padding:25px 32px;background:#0b3528;">
-            <div style="font-size:25px;font-weight:800;letter-spacing:-.7px;color:#ffffff;">fortalfy<span style="color:#c7e842;">.</span></div>
-            <div style="margin-top:6px;color:#dce9de;font-size:11px;font-weight:700;letter-spacing:1.2px;">SEGURAN&Ccedil;A DA SUA CONTA</div>
-          </td></tr>
-          <tr><td style="padding:34px 32px 30px;">
-            <div style="display:inline-block;padding:7px 10px;border-radius:20px;background:#f0f6df;color:#45621e;font-size:10px;font-weight:800;letter-spacing:.6px;">RECUPERA&Ccedil;&Atilde;O DE ACESSO</div>
-            <h1 style="margin:18px 0 10px;color:#183b2c;font-size:25px;line-height:1.25;letter-spacing:-.4px;">Vamos ajudar voc&ecirc; a recuperar seu acesso</h1>
-            <p style="margin:0;color:#53665a;font-size:15px;line-height:1.65;">Recebemos uma solicita&ccedil;&atilde;o para redefinir a senha da sua conta Fortalfy. Use o bot&atilde;o abaixo para criar uma nova senha.</p>
-            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:26px 0 21px;">
-              <tr><td align="center" style="border-radius:10px;background:#c7e842;">
-                <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 22px;color:#183b2c;text-decoration:none;font-size:14px;font-weight:800;">REDEFINIR MINHA SENHA</a>
-              </td></tr>
-            </table>
-            <p style="margin:0;color:#6b796f;font-size:12px;line-height:1.65;">Se o bot&atilde;o n&atilde;o funcionar, copie e cole este endere&ccedil;o no navegador:</p>
-            <p style="margin:7px 0 0;overflow-wrap:anywhere;word-break:break-word;font-size:12px;line-height:1.65;"><a href="{{ .ConfirmationURL }}" style="color:#176548;">{{ .ConfirmationURL }}</a></p>
-            <div style="height:1px;margin:24px 0;background:#e8eee8;"></div>
-            <p style="margin:0;color:#6b796f;font-size:12px;line-height:1.65;">Se voc&ecirc; n&atilde;o solicitou a redefini&ccedil;&atilde;o, ignore esta mensagem. Sua senha n&atilde;o ser&aacute; alterada apenas pelo recebimento do e-mail. N&atilde;o compartilhe este link.</p>
-          </td></tr>
-          <tr><td style="padding:18px 32px;background:#f7f9f6;border-top:1px solid #e7ede6;">
-            <p style="margin:0;color:#748077;font-size:11px;line-height:1.6;">Mensagem autom&aacute;tica de seguran&ccedil;a da Fortalfy. N&atilde;o responda a este e-mail.</p>
-            <p style="margin:6px 0 0;color:#748077;font-size:11px;line-height:1.6;">Fortalfy &middot; <a href="https://fortalfy.com.br/" style="color:#176548;text-decoration:none;">fortalfy.com.br</a></p>
-          </td></tr>
-        </table>
+  <body style="margin:0;padding:24px;background:#f1f5f1;color:#183b2c;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #dfe8df;border-radius:16px;overflow:hidden;">
+      <tr><td style="padding:24px 28px;background:#0b3528;color:#ffffff;">
+        <div style="font-size:24px;font-weight:800;letter-spacing:-.5px;">fortalfy<span style="color:#c7e842;">.</span></div>
+        <div style="margin-top:6px;color:#dce9de;font-size:12px;font-weight:700;letter-spacing:.8px;">SEGURANÇA DA SUA CONTA</div>
+      </td></tr>
+      <tr><td style="padding:32px 28px;">
+        <div style="display:inline-block;padding:7px 10px;border-radius:20px;background:#f0f6df;color:#45621e;font-size:11px;font-weight:700;">RECUPERAÇÃO DE ACESSO</div>
+        <h1 style="margin:18px 0 10px;color:#183b2c;font-size:24px;line-height:1.3;">Seu código para redefinir a senha</h1>
+        <p style="margin:0;color:#53665a;font-size:15px;line-height:1.65;">Use o código abaixo no aplicativo Fortalfy para confirmar sua identidade e escolher uma nova senha.</p>
+        <div style="margin:24px 0;padding:18px;text-align:center;border-radius:12px;background:#f3f7f1;color:#183b2c;font-size:32px;font-weight:800;letter-spacing:8px;">{{ .Token }}</div>
+        <p style="margin:0;color:#6b796f;font-size:13px;line-height:1.65;">Se você não solicitou a recuperação, ignore esta mensagem. Sua senha não será alterada apenas pelo recebimento do código. Não compartilhe este código.</p>
+      </td></tr>
+      <tr><td style="padding:18px 28px;background:#f7f9f6;border-top:1px solid #e7ede6;">
+        <p style="margin:0;color:#748077;font-size:12px;line-height:1.6;">Mensagem automática de segurança da Fortalfy. Não responda a este e-mail.</p>
+        <p style="margin:6px 0 0;color:#748077;font-size:12px;line-height:1.6;">Fortalfy · <a href="https://fortalfy.com.br/" style="color:#176548;text-decoration:none;">fortalfy.com.br</a></p>
       </td></tr>
     </table>
   </body>

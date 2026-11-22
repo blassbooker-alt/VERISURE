@@ -191,6 +191,15 @@ export async function verifySignupOtp(client, email, token) {
   return data;
 }
 
+export async function verifyRecoveryOtp(client, email, token) {
+  const normalizedEmail = String(email || "").trim();
+  const normalizedToken = String(token || "").trim().replace(/\s+/g, "");
+  if (!normalizedEmail || !normalizedToken) throw new Error("Informe o e-mail e o código recebido.");
+  const { data, error } = await client.auth.verifyOtp({ email: normalizedEmail, token: normalizedToken, type: "recovery" });
+  if (error) throw error;
+  return data;
+}
+
 export async function resendSignupOtp(client, email) {
   const normalizedEmail = String(email || "").trim();
   if (!normalizedEmail) throw new Error("Informe o e-mail usado no cadastro.");

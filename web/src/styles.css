@@ -16818,3 +16818,18 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .nutr
 html[data-theme="dark"]:not([data-high-contrast="true"]) .mobile-app :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
   border-color: #526d5a !important;
 }
+
+/* Keep the mobile auth artwork compact even when older layered auth rules are present. */
+/* Auth routes suppress app navigation, so they must also leave the app's empty sidebar grid. */
+.app-screen:has(.social-auth-hero-container) {
+  display: block !important;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-height: 240px !important;
+    height: clamp(240px, 32dvh, 300px) !important;
+  }
+}
