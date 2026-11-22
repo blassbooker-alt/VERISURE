@@ -16790,3 +16790,31 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .nutr
   html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .nutrition-date-picker input[type="date"]:focus-visible { outline: none !important; }
   html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .nutrition-meal-photo { height: 104px; }
 }
+/* Responsive audit fixes: keep authentication and nutrition inside narrow viewports. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .social-auth-split { width: 100%; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .social-auth-showcase, .social-auth-form-card { min-width: 0; }
+  .social-auth-form-card { width: 100%; padding-inline: clamp(20px, 3.5vw, 44px); }
+}
+@media (min-width: 700px) and (max-width: 860px) {
+  .social-auth-split { display: flex; flex-direction: column; }
+  .social-auth-showcase { width: 100%; min-height: 270px; height: 30vh; padding: 28px clamp(24px, 5vw, 44px); }
+  .social-auth-form-card { width: 100%; min-height: auto; padding: 32px clamp(24px, 8vw, 72px) 48px; }
+}
+@media (max-width: 380px) {
+  .nutrition-screen, .nutrition-dashboard-grid, .nutrition-primary-column,
+  .nutrition-overview-card, .nutrition-macro-cards, .nutrition-macro-card { min-width: 0; }
+  .nutrition-macro-cards { grid-template-columns: minmax(0, 1fr); }
+  .nutrition-macro-card { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 6px 8px; }
+  .nutrition-macro-card > small { grid-column: 2 / -1; min-width: 0; max-width: 100%; margin: 0; overflow-wrap: anywhere; text-align: left; white-space: normal; }
+}
+@media (max-width: 699px) {
+  .food-screen .food-filter-row { width: calc(100% + 32px); margin-left: -16px; padding-inline: 16px; }
+  .social-messages-page { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .social-messages-page > :is(.social-community-tabs, .social-auth-hero-container) { width: 100%; min-width: 0; max-width: 100%; }
+  .social-messages-page .social-community-tabs { gap: 3px; }
+  .social-messages-page .social-community-tabs a { min-width: 0; gap: 4px; font-size: .7rem; }
+}
+html[data-theme="dark"]:not([data-high-contrast="true"]) .mobile-app :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  border-color: #526d5a !important;
+}
