@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { initializeThemePreference } from "./themeService.js";
 import { initializeAccessibilityPreferences } from "./accessibilityService.js";
 import "./styles.css";
+import "./design-system.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();

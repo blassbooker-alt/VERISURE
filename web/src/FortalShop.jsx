@@ -134,11 +134,13 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
     }).finally(() => { if (active) setCatalogLoading(false); });
     return () => { active = false; };
   }, [client, catalogRevision]);
-  const categories = useMemo(() => ["Todas", ...new Set(demoShopProducts.map(getShopDepartment))], []);
+  const searchableProducts = useMemo(() => [...marketplaceProducts, ...demoShopProducts], [marketplaceProducts]);
+  const categories = useMemo(() => ["Todas", ...new Set(searchableProducts.map(getShopDepartment))], [searchableProducts]);
   const visibleProducts = useMemo(() => filterShopProducts(demoShopProducts, { search, category, sort }), [category, search, sort]);
+  const visibleMarketplaceProducts = useMemo(() => filterShopProducts(marketplaceProducts, { search, category, sort }), [category, marketplaceProducts, search, sort]);
   const searchSuggestions = useMemo(() => search.trim()
-    ? filterShopProducts(demoShopProducts, { search }).slice(0, 5)
-    : [], [search]);
+    ? filterShopProducts(searchableProducts, { search }).slice(0, 5)
+    : [], [search, searchableProducts]);
   const { itemCount, subtotal } = getShopCartSummary(cart);
   const selectCategory = nextCategory => {
     setCategory(nextCategory);
@@ -206,32 +208,39 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
           if (!event.currentTarget.contains(event.relatedTarget)) setSearchFocused(false);
         }}>
           <label className="shop-search" htmlFor="shop-search-input"><Search size={19} aria-hidden="true" /><input id="shop-search-input" type="search" value={search} onFocus={() => setSearchFocused(true)} onChange={event => { setSearch(event.target.value); setActiveSuggestion(0); }} onKeyDown={handleSearchKeyDown} placeholder="Busque por produto, categoria ou código" autoComplete="off" aria-label="Buscar produtos por nome, categoria ou código" aria-controls={searchSuggestions.length ? "shop-search-suggestions" : undefined} aria-activedescendant={searchFocused && searchSuggestions.length ? `shop-suggestion-${searchSuggestions[activeSuggestion]?.id}` : undefined} aria-expanded={searchFocused && searchSuggestions.length > 0} role="combobox" aria-autocomplete="list" />{search && <button className="shop-search-clear" type="button" onClick={() => { setSearch(""); setActiveSuggestion(0); }} aria-label="Limpar busca"><X size={17} /></button>}</label>
-          {searchFocused && searchSuggestions.length > 0 && <div className="shop-search-suggestions" id="shop-search-suggestions" role="listbox" aria-label="Sugestões de produtos">{searchSuggestions.map((product, index) => <button key={product.id} id={`shop-suggestion-${product.id}`} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={event => event.preventDefault()} onClick={() => selectSearchSuggestion(product)}><img src={product.image} alt="" /><span><strong>{product.name}</strong><small>FortalShop · {getShopDepartment(product)}</small></span><ChevronRight size={16} /></button>)}</div>}
+          {searchFocused && searchSuggestions.length > 0 && <div className="shop-search-suggestions" id="shop-search-suggestions" role="listbox" aria-label="Sugestões de produtos">{searchSuggestions.map((product, index) => <button key={product.id} id={`shop-suggestion-${product.id}`} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={event => event.preventDefault()} onClick={() => selectSearchSuggestion(product)}><img src={product.image} alt="" /><span><strong>{product.name}</strong><small>{product.isDemo ? "Demonstração" : "Loja parceira"} · {getShopDepartment(product)}</small></span><ChevronRight size={16} /></button>)}</div>}
         </div>
       </section>
       <section className="shop-departments" aria-label="Explore por departamento">
         <div className="shop-section-heading"><div><span className="eyebrow">FORTALSHOP</span><h2>Categorias</h2></div><span>{categories.length - 1} departamentos</span></div>
         <div className="shop-department-grid">{categories.slice(1).map(department => {
-          const product = demoShopProducts.find(item => getShopDepartment(item) === department);
-          const count = demoShopProducts.filter(item => getShopDepartment(item) === department).length;
+          const departmentProducts = searchableProducts.filter(item => getShopDepartment(item) === department);
+          const product = departmentProducts[0];
+          const count = departmentProducts.length;
           return <button key={department} type="button" className={`shop-department-card${category === department ? " is-active" : ""}`} onClick={() => selectCategory(department)} aria-pressed={category === department}><img src={product.image} alt="" /><span><strong>{department}</strong><small>{count} produtos</small></span><ChevronRight size={17} /></button>;
         })}</div>
       </section>
-      <section className="shop-catalog" id="shop-products" aria-label="Catálogo FortalShop">
-        <div className="shop-catalog-heading"><div><h2>Explore nossos produtos</h2><p>Encontre os itens certos para o seu treino.</p></div><span className="shop-catalog-count">{visibleProducts.length} {visibleProducts.length === 1 ? "produto" : "produtos"}</span></div>
+      <section className="shop-live-marketplace" aria-label="Produtos publicados por lojas parceiras">
+        <div className="shop-catalog-heading"><div><span className="eyebrow">MARKETPLACE</span><h2>Lojas parceiras</h2><p>Produtos ativos publicados por vendedores aprovados.</p></div><span className="shop-catalog-count">{catalogLoading ? "Carregando" : `${visibleMarketplaceProducts.length} ${visibleMarketplaceProducts.length === 1 ? "produto" : "produtos"}`}</span></div>
+        {catalogError ? <div className="shop-marketplace-status is-error" role="alert"><span>{catalogError}</span><button type="button" className="button subtle" onClick={() => setCatalogRevision(value => value + 1)}>Tentar novamente</button></div>
+          : catalogLoading ? <p className="shop-marketplace-status" role="status">Buscando produtos publicados por lojas parceiras…</p>
+            : visibleMarketplaceProducts.length ? <div className="shop-product-grid">{visibleMarketplaceProducts.map(product => <article className="shop-product-card" key={`partner-${product.id}`}><button className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={`Ver detalhes de ${product.name}`}><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="shop-product-tag">{getShopDepartment(product)}</span></button><div className="shop-product-info"><span className="shop-product-category">Loja parceira · {getShopDepartment(product)}</span><button className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><span className="shop-demo-price">Preço publicado pela loja</span><div className="shop-price-line"><strong>{formatPrice(product.price)}</strong></div><button className="button subtle shop-add-button" onClick={() => setSelectedProduct(product)}>Ver produto <ChevronRight size={15} /></button></div></article>)}</div>
+            : <div className="empty-state shop-marketplace-empty"><ShoppingBag size={23} /><h3>{search || category !== "Todas" ? "Nenhum produto corresponde à busca" : "Nenhum produto parceiro disponível agora"}</h3><p>{search || category !== "Todas" ? "A vitrine demonstrativa abaixo não representa uma oferta ativa." : "Produtos publicados por lojas parceiras aparecerão aqui quando estiverem ativos."}</p>{(search || category !== "Todas") && <button className="button subtle" type="button" onClick={() => { setSearch(""); setCategory("Todas"); }}>Limpar filtros</button>}</div>}
+      </section>
+      <section className="shop-catalog" id="shop-products" aria-label="Vitrine demonstrativa FortalShop">
+        <div className="shop-catalog-heading"><div><span className="eyebrow">AMBIENTE DE DEMONSTRAÇÃO</span><h2>Explore uma vitrine de exemplo</h2><p>Produtos, imagens e valores abaixo são ilustrativos; não são ofertas ativas.</p></div><span className="shop-catalog-count">{visibleProducts.length} {visibleProducts.length === 1 ? "item" : "itens"}</span></div>
         <div className="shop-catalog-toolbar">
           <div className="shop-categories" role="group" aria-label="Filtrar produtos por categoria">{categories.map(item => <button type="button" key={item} className={`shop-category-chip${category === item ? " is-active" : ""}`} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
           <label className="shop-sort"><ArrowDownUp size={16} aria-hidden="true" /><span>Ordenar:</span><select aria-label="Ordenar produtos" value={sort} onChange={event => setSort(event.target.value)}><option value="recommended">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome (A–Z)</option></select></label>
         </div>
         <div className="shop-product-grid">
-          {visibleProducts.map(product => <article className="shop-product-card" key={product.id}>
-            <button className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={`Ver detalhes de ${product.name}`}><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="shop-product-tag">{getShopDepartment(product)}</span></button>
-            <div className="shop-product-info"><button className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><div className="shop-price-line"><strong>{formatPrice(product.price)}</strong></div><button className="button subtle shop-add-button" onClick={() => addOrChooseProduct(product)}><ShoppingCart size={15} /> {product.variation ? "Escolher" : "Adicionar"}</button></div>
+          {visibleProducts.map(product => <article className="shop-product-card is-demo" key={product.id}>
+            <button className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={`Ver demonstração de ${product.name}`}><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="shop-product-tag">DEMONSTRAÇÃO</span></button>
+            <div className="shop-product-info"><button className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><span className="shop-demo-price">Preço ilustrativo</span><div className="shop-price-line"><strong>{formatPrice(product.price)}</strong></div><button className="button subtle shop-add-button" aria-label={product.variation ? `Ver opções demonstrativas de ${product.name}` : `Adicionar ${product.name} à sacola de demonstração`} onClick={() => addOrChooseProduct(product)}><ShoppingCart size={15} /> {product.variation ? "Opções de teste" : "Adicionar · teste"}</button></div>
           </article>)}
           {!visibleProducts.length && <div className="empty-state shop-empty"><Search size={24} /><h2>Nenhum produto encontrado</h2><p>Tente buscar outro nome ou selecione outra categoria.</p><button className="button subtle" onClick={() => { setSearch(""); setCategory("Todas"); }}>Limpar filtros</button></div>}
         </div>
       </section>
-      {marketplaceProducts.length > 0 && <section className="shop-live-marketplace" aria-label="Produtos publicados por lojas parceiras"><div className="shop-catalog-heading"><div><span className="eyebrow">MARKETPLACE</span><h2>Lojas parceiras</h2><p>Produtos reais publicados por vendedores na plataforma.</p></div><span className="shop-catalog-count">{marketplaceProducts.length} publicados</span></div><div className="shop-product-grid">{marketplaceProducts.map(product => <article className="shop-product-card" key={`partner-${product.id}`}><button className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={`Ver detalhes de ${product.name}`}><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="shop-product-tag">{getShopDepartment(product)}</span></button><div className="shop-product-info"><span className="shop-product-category">Loja parceira · {getShopDepartment(product)}</span><button className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><span className="shop-demo-price">Preço publicado pela loja</span><div className="shop-price-line"><strong>{formatPrice(product.price)}</strong></div><button className="button subtle shop-add-button" onClick={() => setSelectedProduct(product)}>Ver produto <ChevronRight size={15} /></button></div></article>)}</div></section>}
       <section className="shop-studio-cta"><div className="shop-studio-icon"><Sparkles size={20} /></div><div><span className="eyebrow">FORTALFY STUDIO</span><h2>Suas ideias merecem virar arte.</h2><p>Crie imagens originais para sua rotina e compartilhe no Feed.</p></div><Link to="/studio" className="button lime-button">Abrir Studio <ArrowRight size={16} /></Link></section>
     </main>
     <BottomNav />

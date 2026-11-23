@@ -1,0 +1,128 @@
+/* Shared design tokens and trust states for the Fortalfy app. */
+:root {
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-radius-control: 10px;
+  --ds-radius-surface: 16px;
+  --ds-radius-feature: 20px;
+  --ds-content-width: 1180px;
+  --color-text-tertiary: #a9b7ac;
+  --color-control-border: #526d5a;
+  --color-focus-ring: #b5ff47;
+  --color-warning: #f0c36a;
+  --color-warning-surface: #302817;
+  --color-error-surface: #321f1d;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen {
+  --shop-bg: var(--color-background, #07110c);
+  --shop-surface: var(--color-surface, #0e1b14);
+  --shop-raised: var(--color-surface-secondary, #14251a);
+  --shop-border: var(--color-border, #304638);
+  --shop-text: var(--color-text-primary, #f3f7f4);
+  --shop-muted: var(--color-text-secondary, #b3c0b6);
+  --shop-emerald: var(--color-surface-elevated, #183824);
+  --shop-lime: var(--color-primary, #9bff00);
+  color: var(--shop-text);
+  background: var(--shop-bg);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen :is(.shop-search, .shop-sort, .shop-product-card, .shop-marketplace-status, .shop-marketplace-empty) {
+  border-color: var(--color-border, #304638);
+  border-radius: var(--ds-radius-surface);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-product-tag {
+  color: var(--color-text-primary, #f3f7f4);
+  background: #14251aeF;
+  border: 1px solid #526d5a;
+  border-radius: 8px;
+  font-size: .68rem;
+  font-weight: 700;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-product-card.is-demo .shop-product-tag {
+  color: var(--color-primary-foreground, #10170b);
+  background: var(--color-primary, #9bff00);
+  border-color: transparent;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-demo-price {
+  display: block;
+  color: var(--color-text-secondary, #b3c0b6);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-add-button {
+  min-height: 44px;
+  color: var(--color-text-primary, #f3f7f4) !important;
+  background: var(--color-surface-secondary, #14251a) !important;
+  border: 1px solid var(--color-control-border, #526d5a) !important;
+  border-radius: var(--ds-radius-control);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-add-button:hover:not(:disabled) {
+  color: var(--color-text-primary, #f3f7f4) !important;
+  background: var(--color-surface-elevated, #183824) !important;
+  border-color: #83a78c !important;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  color: var(--color-text-secondary, #b3c0b6);
+  background: var(--color-surface, #0e1b14);
+  border: 1px solid var(--color-border, #304638);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-status.is-error {
+  color: #ffd8d3;
+  background: var(--color-error-surface, #321f1d);
+  border-color: #89554e;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-empty {
+  padding: clamp(20px, 4vw, 36px);
+  color: var(--color-text-primary, #f3f7f4);
+  background: var(--color-surface, #0e1b14);
+  border: 1px solid var(--color-border, #304638);
+  text-align: center;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-empty p {
+  color: var(--color-text-secondary, #b3c0b6);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-catalog[aria-label="Vitrine demonstrativa FortalShop"] .shop-catalog-heading {
+  padding: var(--ds-space-4);
+  background: var(--color-background-secondary, #0b1710);
+  border: 1px solid var(--color-border, #304638);
+  border-radius: var(--ds-radius-surface);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--color-focus-ring, #b5ff47);
+  outline-offset: 3px;
+}
+
+@media (max-width: 699px) {
+  html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-product-info {
+    min-height: 136px;
+  }
+  html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen .shop-add-button {
+    padding-inline: 7px;
+    font-size: .72rem;
+  }
+  html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-status {
+    align-items: flex-start;
+  }
+}

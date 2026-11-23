@@ -190,6 +190,8 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const requestedKind = searchParams.get("professionalKind") || "";
+  const requestedReturn = searchParams.get("returnTo") || "";
+  const safeReturnTo = requestedReturn.startsWith("/") && !requestedReturn.startsWith("//") ? requestedReturn : "";
   const authCallbackError = searchParams.get("authError");
   const professionalKind = PROFESSIONAL_CATEGORIES.some(category => category.id === requestedKind) ? requestedKind : "";
   const [mode, setMode] = useState(recovery ? "update" : professionalKind ? "signup" : initialMode);
@@ -308,7 +310,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         setMessageType("success");
         if (data?.session) {
           if (fields.kind !== "cliente") navigate(`/professional/manage?category=${encodeURIComponent(fields.kind)}`);
-          else navigate("/home");
+          else navigate(safeReturnTo || "/home");
         } else {
           setMode("login");
         }
@@ -344,8 +346,11 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
           if (!isUsernameAvailabilityFunctionMissing(error)) throw error;
           console.warn("A verificação de username não está instalada no Supabase; a restrição única do banco validará o cadastro.");
         }
+        const redirectUrl = new URL(window.location.href);
+        redirectUrl.hash = "";
+        redirectUrl.searchParams.set("fortalfy_return", safeReturnTo || "/home");
         const redirectTo = fields.kind === "cliente"
-          ? `${window.location.origin}${window.location.pathname}`
+          ? redirectUrl.toString()
           : `${window.location.origin}${window.location.pathname}#/professional/manage?category=${encodeURIComponent(fields.kind)}`;
         const data = await createAccount(client, fields, redirectTo);
         if (isExistingEmailSignup(data)) {
@@ -376,6 +381,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
           setMessageType("success");
           notify?.("Conta criada com sucesso!");
           if (fields.kind !== "cliente") navigate(`/professional/manage?category=${encodeURIComponent(fields.kind)}`);
+          else navigate(safeReturnTo || "/home");
           return;
         }
         if (data?.user) {
@@ -424,6 +430,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
         if (data?.session) {
           notify?.("Bem-vindo(a) de volta!");
           if (professionalKind) navigate(`/professional/manage?category=${encodeURIComponent(professionalKind)}`);
+          else if (safeReturnTo) navigate(safeReturnTo);
         }
       }
     } catch (error) {
@@ -534,7 +541,7 @@ function SocialAuth({ client, configured, notify, recovery = false, onRecovered,
     try {
       const returnTo = professionalKind
         ? `/professional/manage?category=${encodeURIComponent(professionalKind)}`
-        : `${location.pathname}${location.search}`;
+        : safeReturnTo || `${location.pathname}${location.search}`;
       const callbackUrl = new URL(window.location.href);
       callbackUrl.hash = "";
       callbackUrl.searchParams.set("fortalfy_return", returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/home");
