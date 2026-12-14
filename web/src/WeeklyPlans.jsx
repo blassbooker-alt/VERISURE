@@ -334,10 +334,10 @@ export function WeeklyClientPlan({ client, session, kind, notify }) {
   const datePlan = kind === "personal" && plans.find(plan => plan.week_start === getMonday(new Date(`${selectedDate}T12:00:00`)));
   const dateIndex = (new Date(`${selectedDate}T12:00:00`).getDay() + 6) % 7;
 
-  if (!userId) return <section className="weekly-empty"><CircleAlert size={22} /><h2>Entre para acessar seu plano</h2><p>Planos semanais sao privados e aparecem somente na conta do cliente.</p><Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link></section>;
+  if (!userId) return <section className="weekly-empty"><CircleAlert size={22} /><h2>Entre para acessar seu plano</h2><p>Planos semanais são privados e aparecem somente na conta do cliente.</p><Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link></section>;
   return <section className="weekly-client-area">
     <PlanNotice error={error} loading={loading} retry={reload} />
-    {!loading && !error && plans.length === 0 && <div className="weekly-empty"><span className="weekly-empty-icon">{kind === "personal" ? <Dumbbell size={24} /> : <Utensils size={24} />}</span><h2>Nenhum plano semanal disponivel</h2><p>Quando seu profissional enviar um plano real, ele aparecera aqui para voce revisar e confirmar.</p></div>}
+    {!loading && !error && plans.length === 0 && <div className="weekly-empty"><span className="weekly-empty-icon">{kind === "personal" ? <Dumbbell size={24} /> : <Utensils size={24} />}</span><h2>Nenhum plano semanal disponível</h2><p>Quando seu profissional enviar um plano real, ele aparecerá aqui para você revisar e confirmar.</p></div>}
     {!loading && !error && selectedPlan && kind === "personal" && <div className="training-view-tabs" role="tablist" aria-label="Visualização da agenda de treinos">
       {[ ["day", "Dia"], ["week", "Semana"], ["month", "Mês"] ].map(([value, label]) => <button type="button" role="tab" aria-selected={trainingView === value} className={trainingView === value ? "active" : ""} key={value} onClick={() => setTrainingView(value)}>{label}</button>)}
     </div>}

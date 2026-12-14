@@ -203,6 +203,7 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
     </header>
     <main className="screen-content shop-content">
       <section className="shop-search-panel" aria-label="Buscar produtos">
+        <h1 className="shop-search-title">{initialDialog === "cart" ? "Sua sacola" : "Encontre produtos para sua rotina"}</h1>
         <label className="shop-search-label" htmlFor="shop-search-input">O que você procura?</label>
         <div className="shop-search-area" onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setSearchFocused(false);

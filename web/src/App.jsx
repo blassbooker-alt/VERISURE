@@ -17,7 +17,8 @@ import Brand from "./Brand.jsx";
 import CreatorGallery from "./CreatorGallery.jsx";
 import SponsoredCreative from "./SponsoredCreative.jsx";
 import { credibilityPackAsset } from "./assetPath.js";
-import BottomNav, { NavigationDrawer } from "./MobileNavigation.jsx";
+import BottomNav, { NavigationDrawer, NavigationProfileContext } from "./MobileNavigation.jsx";
+import { isApprovedProfessionalProfile } from "./mobileNavigationData.js";
 const FortalShop = lazy(() => import("./FortalShop.jsx"));
 const FortalfyStudio = lazy(() => import("./FortalfyStudio.jsx"));
 const FortalCreator = lazy(() => import("./FortalCreator.jsx"));
@@ -1064,7 +1065,7 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
     setError("");
     notify("Treino registrado.");
   };
-  return <Screen title="Treino" subtitle="MOVIMENTO COM ACOMPANHAMENTO" className="workout-screen">
+  return <Screen title="Treinos" subtitle="MOVIMENTO COM ACOMPANHAMENTO" className="workout-screen">
     <header className="workout-hero">
       <img src="/assets/visual-pack/fortalfy-pack-hero-training.jpg" alt="Atleta treinando em uma academia" />
       <div className="workout-hero-shade" />
@@ -1211,9 +1212,41 @@ function ProgressScreen({ client, session }) {
   </Screen>;
 }
 
-function EarningsScreen({ session }) {
+function EarningsScreen({ session, authReady, profile, profileError, onRetryProfile }) {
+  let title = "Nenhum rendimento disponível";
+  let message = "A Fortalfy ainda não tem um provedor de pagamentos ativo nem registros de repasse nesta conta. Nenhum saldo ou transação é simulado.";
+  let action = null;
+  let to = null;
+  let loading = false;
+
+  if (!authReady) {
+    title = "Validando sua sessão";
+    message = "Aguarde enquanto confirmamos o acesso à sua conta.";
+    loading = true;
+  } else if (!session?.user?.id) {
+    title = "Acesso profissional";
+    message = "Entre na sua conta para consultar rendimentos profissionais, quando o serviço estiver habilitado.";
+    action = "Entrar na conta";
+    to = "/profile?returnTo=%2Fearnings";
+  } else if (profileError) {
+    title = "Não foi possível validar seu perfil";
+    message = profileError;
+  } else if (!profile) {
+    title = "Validando seu perfil profissional";
+    message = "Aguarde enquanto verificamos as permissões da sua conta.";
+    loading = true;
+  } else if (!isApprovedProfessionalProfile(profile)) {
+    title = "Área exclusiva para profissionais aprovados";
+    message = "Rendimentos são restritos a perfis profissionais aprovados. Nenhum dado financeiro foi carregado para esta conta.";
+    action = "Conhecer a área profissional";
+    to = "/professional";
+  } else {
+    action = "Gerenciar meu cadastro";
+    to = `/professional/manage?category=${encodeURIComponent(profile.kind)}`;
+  }
+
   return <Screen title="Rendimentos" subtitle="INFORMAÇÕES FINANCEIRAS REAIS" className="earnings-screen">
-    <section className="weekly-empty earnings-empty"><span className="weekly-empty-icon"><Wallet size={24} /></span><h2>Nenhum rendimento disponível</h2><p>{session?.user?.id ? "A Fortalfy ainda não tem um provedor de pagamentos ativo nem registros de repasse nesta conta. Nenhum saldo ou transação é simulado." : "Entre em uma conta real para consultar informações financeiras quando esse serviço estiver disponível."}</p>{session?.user?.id ? <Link className="button subtle" to="/trainer">Ver área profissional <ArrowRight size={16} /></Link> : <Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link>}<Link className="text-link" to="/progress">Ver meu desempenho <ArrowRight size={15} /></Link></section>
+    <section className="weekly-empty earnings-empty" aria-busy={loading}><span className="weekly-empty-icon"><Wallet size={24} /></span><h2>{title}</h2><p>{message}</p>{profileError && <button type="button" className="button subtle" onClick={onRetryProfile}>Tentar novamente</button>}{action && to && <Link className="button primary" to={to}>{action} <ArrowRight size={16} /></Link>}{session?.user?.id && isApprovedProfessionalProfile(profile) && <Link className="text-link" to="/professional">Ver minha área profissional <ArrowRight size={15} /></Link>}</section>
   </Screen>;
 }
 
@@ -1341,7 +1374,7 @@ function LiveScreen({ client, session, notify }) {
     </article>;
   };
 
-  return <Screen title="Fortalfy Live" subtitle="APRENDIZADO EM MOVIMENTO" className="live-screen">
+  return <Screen className="live-screen">
     <section className="live-page-intro"><div><span className="eyebrow">TRANSMISSÕES</span><h1>Fortalfy <strong>Live</strong></h1><p>Aprenda ao vivo com especialistas do universo fitness.</p></div><label className="live-search"><Search size={16}/><input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Buscar por tema ou profissional..." aria-label="Buscar transmissões"/></label></section>
 
     {liveId ? selectedLive ? <section className="live-detail-layout">
@@ -1974,12 +2007,22 @@ function AppContent() {
   useEffect(() => {
     const publicDescription = "Descubra academias e profissionais aprovados, explore conteúdos de bem-estar e acompanhe sua rotina com a Fortalfy.";
     const routeTitles = [
-      ["/home", "Início"], ["/feed", "Feed"], ["/reels", "FortalReels"], ["/people", "Pessoas"],
-      ["/messages", "Mensagens"], ["/food", "FortalFood"], ["/pass", "FortalPass"], ["/partner/gym", "Academias parceiras"], ["/profile", "Perfil"],
-      ["/workout", "Treinos"], ["/nutrition", "Diário alimentar"], ["/progress", "Meu desempenho"],
-      ["/earnings", "Rendimentos"], ["/academy", "Fortalfy Academy"], ["/live", "Fortalfy Live"],
-      ["/shop", "FortalShop"], ["/professional", "Área profissional"], ["/partner", "Parceiros"],
-      ["/settings", "Configurações"], ["/notifications", "Notificações"],
+      ["/settings/notifications", "Preferências de notificação"], ["/admin/gym-partnerships", "Gestão de parcerias"],
+      ["/admin/gym-plates", "Placas oficiais"], ["/partner/manage", "Gestão de parceiros"],
+      ["/partner/checkins", "Acessos FortalPass"], ["/partner/nutritionist", "Nutricionistas"],
+      ["/partner/personal", "Personal trainers"], ["/partner/gym", "Academias parceiras"],
+      ["/benefits-terms", "Termos e benefícios"], ["/professional/manage", "Área profissional"],
+      ["/nutritionist", "Painel do nutricionista"], ["/trainer", "Painel do personal"],
+      ["/campaigns", "Campanhas oficiais"], ["/creator", "FortalCreator"],
+      ["/community", "Comunidade"], ["/feed", "Feed"], ["/messages", "Mensagens"], ["/notifications", "Notificações"],
+      ["/profile", "Perfil"], ["/workout", "Treinos"], ["/nutrition", "Diário alimentar"],
+      ["/progress", "Meu desempenho"], ["/earnings", "Rendimentos"], ["/academy", "Fortalfy Academy"],
+      ["/live", "Fortalfy Live"], ["/reels", "FortalReels"], ["/people", "Pessoas"],
+      ["/stories", "Stories"], ["/studio", "Fortalfy Studio"], ["/food", "FortalFood"],
+      ["/pass", "FortalPass"], ["/shop", "FortalShop"], ["/cart", "Sacola FortalShop"],
+      ["/hire", "Contratar profissional"], ["/checkin", "Validar presença"], ["/more", "Mais"],
+      ["/home", "Início"], ["/professional", "Área profissional"], ["/partner", "Parceiros"],
+      ["/settings", "Configurações"],
     ];
     const match = routeTitles.find(([path]) => location.pathname === path || location.pathname.startsWith(`${path}/`));
     const title = location.pathname === "/" ? "Fortalfy — bem-estar no seu ritmo" : `${match?.[1] || "Fortalfy"} | Fortalfy`;
@@ -2539,6 +2582,7 @@ function AppContent() {
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
     <InstallAppContext.Provider value={{ isAppInstalled, startInstall }}>
     <NotificationContext.Provider value={{ open: () => setNotificationCenterOpen(true), unreadCount: unreadNotificationCount, push: pushNotification }}>
+    <NavigationProfileContext.Provider value={socialProfile}>
     <Routes>
       <Route path="/" element={authSession?.user?.id ? <Navigate to={authReturnPath} replace /> : <PublicLanding />} />
       <Route path="/home" element={<HomeScreen activity={activity} session={authSession} profile={socialProfile} activityError={activityError} activityStatus={activityStatus} />} />
@@ -2548,14 +2592,14 @@ function AppContent() {
       <Route path="/benefits-terms" element={<BenefitsTerms client={supabase} session={authSession} notify={notify} />} />
       <Route path="/feed" element={<Screen compactHeader className="feed-screen community-feed-screen">{authSession?.user?.id && socialProfile && <StoryExperience client={supabase} configured={isSupabaseConfigured} session={authSession} user={socialProfile} notify={notify} />}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} feedArts={feedArts} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} /></Screen>} />
       <Route path="/pass" element={<LivePassScreen client={supabase} session={authSession} notify={notify} />} />
-      <Route path="/reels" element={<Screen title="FortalReels" subtitle="VÍDEOS VERTICAIS" immersive={immersiveReels} className="reels-screen">{!authSession?.user?.id && <section className="reel-preview-feature"><img src={visualPackAsset("fortalfy-pack-reels-training.jpg")} alt="Pessoa praticando mobilidade em um espaço iluminado" loading="lazy" /><div><span className="eyebrow">FORTALREELS · INSPIRAÇÃO EM MOVIMENTO</span><h2>Ideias rápidas para manter seu ritmo.</h2><p>Vídeos de treino, mobilidade e bem-estar publicados pela comunidade.</p><Link to="/feed" className="button primary">Entrar para explorar <ArrowRight size={16} /></Link></div></section>}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} mediaType="video" /></Screen>} />
+      <Route path="/reels" element={<Screen title="FortalReels" subtitle="VÍDEOS VERTICAIS" immersive={immersiveReels} className="reels-screen">{!authSession?.user?.id && <section className="reel-preview-feature"><img src={visualPackAsset("fortalfy-pack-reels-training.jpg")} alt="Pessoa praticando mobilidade em um espaço iluminado" loading="lazy" /><div><span className="eyebrow">FORTALREELS · INSPIRAÇÃO EM MOVIMENTO</span><h2>Ideias rápidas para manter seu ritmo.</h2><p>Vídeos de treino, mobilidade e bem-estar publicados pela comunidade.</p><Link to="/profile?returnTo=%2Freels" className="button primary">Entrar para explorar Reels <ArrowRight size={16} /></Link></div></section>}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} mediaType="video" /></Screen>} />
       <Route path="/people" element={<Screen title="Pessoas" subtitle="COMUNIDADE FORTALFY" className="feed-screen people-screen"><ProfessionalsDirectory client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/messages" element={<Screen title="Mensagens" subtitle="CONVERSAS PRIVADAS" className="feed-screen messages-screen"><SocialMessages client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} onNotification={pushNotification} messagePreferences={notificationPreferences} /></Screen>} />
       <Route path="/creator" element={<Screen title="FortalCreator" subtitle="PROGRAMA DE CRIADORES" className="creator-screen"><FortalCreator session={authSession} client={supabase} notify={notify} /></Screen>} />
       <Route path="/cre" element={<Navigate to="/creator" replace />} />
       <Route path="/food" element={<FoodScreen client={supabase} configured={isSupabaseConfigured} session={authSession} />} />
-      <Route path="/partner/gym" element={<Screen className="gym-partnership-screen"><GymPartnershipsPage client={supabase} session={authSession} notify={notify} /></Screen>} />
-      <Route path="/partner/gym/:partnershipId" element={<Screen className="gym-partnership-screen"><GymPartnershipDetailPage client={supabase} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/partner/gym" element={<Screen title="Academias parceiras" subtitle="REDE DE PARCERIAS FORTALFY" className="gym-partnership-screen"><GymPartnershipsPage client={supabase} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/partner/gym/:partnershipId" element={<Screen title="Academias parceiras" subtitle="REDE DE PARCERIAS FORTALFY" className="gym-partnership-screen"><GymPartnershipDetailPage client={supabase} session={authSession} notify={notify} /></Screen>} />
       <Route path="/admin/gym-partnerships" element={<Screen title="Academias parceiras" subtitle="GESTÃO DE PARCERIAS FORTALFY" className="gym-admin-screen"><GymPartnershipAdminPage client={supabase} session={authSession} notify={notify} admin /></Screen>} />
       <Route path="/checkin/:publicId" element={<Screen title="Validar presença" subtitle="FORTALPASS · ACESSO SEGURO" className="gym-access-screen"><GymCheckInPage client={supabase} session={authSession} /></Screen>} />
       <Route path="/partner/checkins" element={<Screen title="Acessos FortalPass" subtitle="PAINEL DA ACADEMIA" className="gym-admin-screen"><GymPartnerCheckinsPage client={supabase} session={authSession} /></Screen>} />
@@ -2569,7 +2613,7 @@ function AppContent() {
       <Route path="/nutrition" element={<NutritionScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
       <Route path="/curated" element={<Navigate to="/food" replace />} />
       <Route path="/progress" element={<ProgressScreen client={supabase} session={authSession} />} />
-      <Route path="/earnings" element={<EarningsScreen session={authSession} />} />
+      <Route path="/earnings" element={<EarningsScreen session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} />} />
       <Route path="/academy" element={<AcademyScreen client={supabase} />} />
       <Route path="/live" element={<LiveScreen client={supabase} session={authSession} notify={notify} />} />
       <Route path="/live/:liveId" element={<LiveScreen client={supabase} session={authSession} notify={notify} />} />
@@ -2589,8 +2633,8 @@ function AppContent() {
       <Route path="/professional/manage" element={<ProfessionalPortal client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
       <Route path="/partner/personal/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="personal" /></Screen>} />
       <Route path="/partner/nutritionist/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="nutricionista" /></Screen>} />
-      <Route path="/partner/nutritionist" element={<Screen title="Encontre seu nutricionista" subtitle="PROFISSIONAIS E CADASTROS APROVADOS" className="nutritionist-discovery-screen"><NutritionistDirectory client={supabase} /></Screen>} />
-      <Route path="/partner/personal" element={<Screen title="Encontre seu personal" subtitle="PROFISSIONAIS E CADASTROS APROVADOS" className="nutritionist-discovery-screen personal-discovery-screen"><PersonalDirectory client={supabase} /></Screen>} />
+      <Route path="/partner/nutritionist" element={<Screen className="nutritionist-discovery-screen"><NutritionistDirectory client={supabase} /></Screen>} />
+      <Route path="/partner/personal" element={<Screen className="nutritionist-discovery-screen personal-discovery-screen"><PersonalDirectory client={supabase} /></Screen>} />
       <Route path="/partner/:type" element={<LivePartnerScreen client={supabase} />} />
       <Route path="/hire/:role" element={<LiveHiringScreen key={location.pathname} client={supabase} session={authSession} notify={notify} />} />
       <Route path="/shop" element={<FortalShop client={supabase} cart={shopCart} setCart={setShopCart} notify={notify} />} />
@@ -2600,6 +2644,7 @@ function AppContent() {
       <Route path="/nutritionist" element={<Dashboard key="nutritionist" role="nutritionist" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} />} />
       <Route path="*" element={<Screen title="Página não encontrada" subtitle="FORTALFY"><div className="empty-state"><CircleHelp size={24} /><h3>Este endereço não existe</h3><p>Escolha uma área disponível para continuar.</p><Link className="button subtle" to="/home">Voltar ao início <ArrowRight size={16} /></Link></div></Screen>} />
     </Routes>
+    </NavigationProfileContext.Provider>
     {notificationCenterOpen && <NotificationCenter notifications={notifications} loading={notificationLoading} error={notificationError} onRetry={refreshNotifications} onClose={() => setNotificationCenterOpen(false)} onRead={markNotificationRead} onReadAll={markAllNotificationsRead} onClear={accountUserId ? null : clearNotifications} onNavigate={openNotificationTarget} />}
     </NotificationContext.Provider>
     </InstallAppContext.Provider>

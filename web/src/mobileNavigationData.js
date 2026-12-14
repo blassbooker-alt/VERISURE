@@ -49,6 +49,39 @@ export const MORE_GROUPS = [
   },
 ];
 
+const APPROVED_PROFESSIONAL_ROUTES = {
+  personal: ["/trainer"],
+  nutricionista: ["/nutritionist"],
+  academia: ["/partner/manage", "/partner/checkins"],
+  marca: ["/partner/manage"],
+  restaurante: ["/partner/manage"],
+  vendedor: ["/partner/manage"],
+  empresa: ["/partner/manage"],
+  influenciador: [],
+};
+
+export function isApprovedProfessionalProfile(profile) {
+  return profile?.partnerApproved === true
+    && Object.prototype.hasOwnProperty.call(APPROVED_PROFESSIONAL_ROUTES, profile.kind);
+}
+
+export function getApprovedProfessionalNavigationRoutes(profile) {
+  if (!isApprovedProfessionalProfile(profile)) return [];
+  return APPROVED_PROFESSIONAL_ROUTES[profile.kind];
+}
+
+export function filterNavigationGroups(groups, profile) {
+  const allowedRoutes = new Set(getApprovedProfessionalNavigationRoutes(profile));
+  return groups
+    .map(group => group.title === "Área profissional"
+      ? {
+          ...group,
+          items: group.items.filter(item => item.to === "/professional" || allowedRoutes.has(item.to)),
+        }
+      : group)
+    .filter(group => group.items.length > 0);
+}
+
 function normalizeSearchText(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
 }

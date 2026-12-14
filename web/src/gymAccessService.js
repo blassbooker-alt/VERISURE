@@ -24,6 +24,9 @@ export function buildPlateUrl(origin, publicId, method = "qr") {
 }
 
 export async function loadPublicPlate(client, publicId) {
+  if (typeof publicId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(publicId)) {
+    return null;
+  }
   const { data, error } = await client.rpc("fortalfy_plate_public_info", { p_public_id: publicId });
   if (error) throw error;
   return data;

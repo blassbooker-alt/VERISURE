@@ -3,7 +3,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { COMMUNITY_DESTINATIONS, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS } from "../src/mobileNavigationData.js";
+import {
+  COMMUNITY_DESTINATIONS, filterNavigationGroups, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS,
+} from "../src/mobileNavigationData.js";
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const sourceDirectory = path.resolve(testDirectory, "../src");
@@ -65,6 +67,36 @@ test("mobile navigation and hub destinations resolve to registered routes", () =
   ];
   const unresolved = destinations.filter(({ to }) => !routes.some(route => routeMatchesTarget(route, to)));
   assert.deepEqual(unresolved.map(item => item.to), []);
+});
+
+test("professional navigation only exposes dashboards approved for the active account kind", () => {
+  const groups = [{
+    title: "Área profissional",
+    items: [
+      { to: "/trainer" },
+      { to: "/nutritionist" },
+      { to: "/partner/manage" },
+      { to: "/partner/checkins" },
+      { to: "/earnings" },
+      { to: "/professional" },
+    ],
+  }];
+  const destinationsFor = profile => filterNavigationGroups(groups, profile)
+    .flatMap(group => group.items.map(item => item.to));
+
+  assert.deepEqual(destinationsFor({ kind: "cliente", partnerApproved: false }), ["/professional"]);
+  assert.deepEqual(destinationsFor({ kind: "personal", partnerApproved: false }), ["/professional"]);
+  assert.deepEqual(destinationsFor({ kind: "personal", partnerApproved: true }), ["/trainer", "/professional"]);
+  assert.deepEqual(destinationsFor({ kind: "nutricionista", partnerApproved: true }), ["/nutritionist", "/professional"]);
+  assert.deepEqual(destinationsFor({ kind: "academia", partnerApproved: true }), ["/partner/manage", "/partner/checkins", "/professional"]);
+  assert.deepEqual(destinationsFor(null), ["/professional"]);
+});
+
+test("the Reels login CTA returns to Reels instead of sending the visitor to Feed", () => {
+  const reelsRoute = appSource.split("\n").find(line => line.includes('<Route path="/reels"')) || "";
+  assert.match(reelsRoute, /to="\/profile\?returnTo=%2Freels"/);
+  assert.match(reelsRoute, /Entrar para explorar Reels/);
+  assert.doesNotMatch(reelsRoute, /to="\/feed"/);
 });
 
 test("PWA shell uses a cache name and safe navigation fallback", () => {

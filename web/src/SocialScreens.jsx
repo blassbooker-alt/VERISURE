@@ -24,7 +24,7 @@ import {
   getProfileImageCropRect, prepareProfileImage, recordReelView,
   reportComment, reportPost, respondFollowRequest, searchProfiles, sendDirectMessage,
   setBookmark, removeProfileImage, setCommentLike, setFollow as persistFollow, setPostLike, sharePost, startConversation, normalizeSocialCount,
-  updateComment, updatePost, uploadProfileImage,
+  signMedia, updateComment, updatePost, uploadProfileImage,
 } from "./socialService.js";
 import {
   createAccount, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifyRecoveryOtp, verifySignupOtp,
@@ -203,6 +203,7 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const authTabChangeRef = useRef(false);
   const requestedKind = searchParams.get("professionalKind") || "";
   const requestedReturn = searchParams.get("returnTo") || "";
   const safeReturnTo = requestedReturn.startsWith("/") && !requestedReturn.startsWith("//") ? requestedReturn : "";
@@ -225,6 +226,26 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
   const [messageType, setMessageType] = useState("info");
   const signupUsername = fields.username.trim().replace(/^@/, "").toLowerCase();
   const [usernameCheck, setUsernameCheck] = useState({ username: "", checking: false, available: null, error: "", missingFunction: false });
+  const changeAuthMode = nextMode => {
+    if (nextMode === mode) return;
+    authTabChangeRef.current = true;
+    setMode(nextMode);
+    setSignupStep(1);
+    setMessage("");
+    setGoogleHelpOpen(false);
+  };
+  const handleAuthTabKeyDown = event => {
+    const modes = ["login", "signup"];
+    const currentIndex = modes.indexOf(mode);
+    const nextIndex = event.key === "ArrowRight" ? (currentIndex + 1) % modes.length
+      : event.key === "ArrowLeft" ? (currentIndex + modes.length - 1) % modes.length
+        : event.key === "Home" ? 0
+          : event.key === "End" ? modes.length - 1
+            : -1;
+    if (nextIndex < 0) return;
+    event.preventDefault();
+    changeAuthMode(modes[nextIndex]);
+  };
 
   const signupGoals = [
     ["emagrecimento", "🔥 Emagrecimento"],
@@ -250,6 +271,12 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
       setMessage("");
     }
   }, [recovery]);
+
+  useEffect(() => {
+    if (!authTabChangeRef.current) return;
+    authTabChangeRef.current = false;
+    window.requestAnimationFrame(() => document.getElementById("auth-panel-heading")?.focus({ preventScroll: true }));
+  }, [mode]);
 
   useEffect(() => {
     if (authCallbackError === "expired") {
@@ -282,7 +309,7 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
             if (active) setUsernameCheck({ username: signupUsername, checking: false, available: null, error: "", missingFunction: true });
             return;
           }
-          console.error("Falha ao verificar a disponibilidade do nome de usuario.", error);
+          console.error("Falha ao verificar a disponibilidade do nome de usuário.", error);
           if (active) setUsernameCheck({ username: signupUsername, checking: false, available: null, error: getErrorMessage(error), missingFunction: false });
         });
     }, 350);
@@ -352,7 +379,7 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
         if (!configured || !client) throw new Error("A conexão com o servidor de autenticação ainda não foi configurada.");
         try {
           if (!await isUsernameAvailable(client, signupUsername)) {
-            const unavailable = new Error("Esse nome de usuario ja esta em uso ou reservado.");
+            const unavailable = new Error("Esse nome de usuário já está em uso ou reservado.");
             unavailable.code = "fortalfy_username_unavailable";
             throw unavailable;
           }
@@ -611,33 +638,46 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
         {/* Right Column: Interactive Auth Hub */}
         <section className={`social-auth-form-card${mode === "confirm" ? " auth-confirm-mode" : ""}`}>
           {/* Segmented Mode Selector */}
-          {!['confirm', 'recovery-code', 'update'].includes(mode) && <div className="auth-tab-switch" role="tablist">
+          {["login", "signup"].includes(mode) && <div className="auth-tab-switch" role="tablist" aria-label="Acesso à conta" onKeyDown={handleAuthTabKeyDown}>
             <button
+              id="auth-login-tab"
               type="button"
               role="tab"
               aria-selected={mode === "login"}
+              aria-controls="auth-access-panel"
+              tabIndex={mode === "login" ? 0 : -1}
               className={`auth-tab-btn ${mode === "login" ? "active" : ""}`}
-              onClick={() => { setMode("login"); setSignupStep(1); setMessage(""); setGoogleHelpOpen(false); }}
+              onClick={() => changeAuthMode("login")}
             >
               Entrar
             </button>
             <button
+              id="auth-signup-tab"
               type="button"
               role="tab"
               aria-selected={mode === "signup"}
+              aria-controls="auth-access-panel"
+              tabIndex={mode === "signup" ? 0 : -1}
               className={`auth-tab-btn ${mode === "signup" ? "active" : ""}`}
-              onClick={() => { setMode("signup"); setSignupStep(1); setMessage(""); setGoogleHelpOpen(false); }}
+              onClick={() => changeAuthMode("signup")}
             >
-              Criar Conta
+              Criar conta
             </button>
           </div>}
 
+          <div
+            id={["login", "signup"].includes(mode) ? "auth-access-panel" : undefined}
+            role={["login", "signup"].includes(mode) ? "tabpanel" : undefined}
+            aria-labelledby={mode === "signup" ? "auth-signup-tab" : mode === "login" ? "auth-login-tab" : undefined}
+            tabIndex={["login", "signup"].includes(mode) ? 0 : undefined}
+            className="auth-access-panel"
+          >
           {!['confirm', 'recovery-code', 'update'].includes(mode) && <div className="auth-card-header">
             <span className="auth-badge-pill">
               <Sparkles size={13} />
               {mode === "signup" ? "Novo por aqui?" : mode === "reset" ? "Recuperação segura" : mode === "update" ? "Nova senha" : "Bem-vindo(a) de volta"}
             </span>
-            <h3>
+            <h3 id="auth-panel-heading" tabIndex={-1}>
               {mode === "signup"
                 ? "Crie sua conta no Fortalfy"
                 : mode === "reset"
@@ -1068,7 +1108,7 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
               <button
                 type="button"
                 className="auth-link-btn"
-                onClick={() => { setMode("login"); setSignupStep(1); setMessage(""); setGoogleHelpOpen(false); }}
+                onClick={() => changeAuthMode("login")}
               >
                 Já tem uma conta? <strong>Entrar</strong>
               </button>
@@ -1077,11 +1117,12 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
               <button
                 type="button"
                 className="auth-link-btn"
-                onClick={() => { setMode("signup"); setSignupStep(1); setMessage(""); setGoogleHelpOpen(false); }}
+                onClick={() => changeAuthMode("signup")}
               >
                 Ainda não tem conta? <strong>Cadastre-se gratuitamente</strong>
               </button>
             )}
+          </div>
           </div>
         </section>
       </div>
@@ -1209,11 +1250,11 @@ export function OnboardingGate({ client, userId, configured, notify, onSignOut }
   </div>;
 }
 
-function AuthorLink({ author, ownId }) {
+function AuthorLink({ author, ownId, onAvatarError }) {
   if (!author) return <span className="social-avatar social-avatar-fallback">?</span>;
   const target = author.id === ownId ? "/profile" : `/profile/${author.id}`;
   return <Link className="social-avatar" to={target} aria-label={`Abrir perfil de ${author.name}`}>
-    {author.avatar ? <img src={mediaUrl(author.avatar)} alt="" /> : author.name.slice(0, 1).toUpperCase()}
+    {author.avatar ? <img src={mediaUrl(author.avatar)} alt="" onError={onAvatarError} /> : author.name.slice(0, 1).toUpperCase()}
   </Link>;
 }
 
@@ -2659,6 +2700,18 @@ export function SocialProfile({ client, session, profile, profileError = "", con
   const profileUsername = draft.username.trim().replace(/^@/, "").toLowerCase();
   const [profileUsernameCheck, setProfileUsernameCheck] = useState({ username: "", checking: false, available: null, error: "" });
   const followStateRevision = useRef(0);
+  const refreshProfileMedia = async field => {
+    const path = field === "avatar_path" ? person?.avatarPath : person?.coverPath;
+    if (!client || !path) return;
+    const property = field === "avatar_path" ? "avatar" : "cover";
+    try {
+      const url = await signMedia(client, path);
+      setPerson(current => current?.id === targetId ? { ...current, [property]: url } : current);
+    } catch (failure) {
+      console.error("Não foi possível renovar a imagem do perfil.", failure);
+      setPerson(current => current?.id === targetId ? { ...current, [property]: "" } : current);
+    }
+  };
   const professionalProfile = Boolean(person && (
     person.kind !== "cliente" || approvedProfessionalProfiles.length || hasProfessionalApplication
   ));
@@ -2749,7 +2802,7 @@ export function SocialProfile({ client, session, profile, profileError = "", con
     setPostsError("");
     setDetailsError("");
     setError("");
-    if (!client || !userId || !targetId) return undefined;
+    if (!client || !userId || !targetId || (isOwn && !profile)) return undefined;
     let active = true;
     const loadProfileData = async () => {
       let nextPerson;
@@ -3037,11 +3090,11 @@ export function SocialProfile({ client, session, profile, profileError = "", con
   return <div className="social-profile">
     <CommunityNavigation active="" />
     <section className="social-profile-card">
-      <div className={`social-profile-cover${person.cover ? " has-image" : ""}`}>{person.cover ? <img src={person.cover} alt="" /> : <img className="social-profile-cover-default" src={visualPackAsset("fortalfy-pack-wellness-morning.jpg")} alt="" loading="lazy" />}
+      <div className={`social-profile-cover${person.cover ? " has-image" : ""}`}>{person.cover ? <img src={person.cover} alt="" onError={() => void refreshProfileMedia("cover_path")} /> : <img className="social-profile-cover-default" src={visualPackAsset("fortalfy-pack-wellness-morning.jpg")} alt="" loading="lazy" />}
         {isOwn && <label className="social-profile-cover-edit" title="Alterar foto de capa"><Camera size={16} /><span>Editar capa</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Escolher foto de capa" onChange={event => updateProfileImage(event, "cover_path")} disabled={busy} /></label>}
       </div>
       <div className="social-profile-main">
-        <div className="social-profile-avatar-wrap"><AuthorLink author={author} ownId={userId} />
+        <div className="social-profile-avatar-wrap"><AuthorLink author={author} ownId={userId} onAvatarError={() => void refreshProfileMedia("avatar_path")} />
           {isOwn && <label className="social-profile-avatar-edit" title="Alterar foto do perfil"><Camera size={14} /><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Escolher foto do perfil" onChange={event => updateProfileImage(event, "avatar_path")} disabled={busy} /></label>}
         </div>
         <div className="social-profile-bio"><h2>{person.name}{person.verified && <VerificationBadge size={18} />}</h2><span>@{person.username || "fortalfy"}</span>{person.isPrivate && <small className="social-profile-privacy-badge"><LockKeyhole size={12} /> Perfil privado</small>}<p>{person.bio || "Bem-estar no seu ritmo."}</p>{person.city && <small>{person.city}</small>}

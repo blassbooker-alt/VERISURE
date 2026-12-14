@@ -4,7 +4,7 @@ import {
   deletePost, getErrorMessage, isUsernameAvailable, loadComments, loadFeed, loadFollowState, loadFollowStates,
   loadMutualFollowState, loadProfileConnections, mapProfile, recordReelView,
   getProfileImageCropRect, normalizeSocialCount, prepareProfileImage, publishPost, respondFollowRequest, startConversation,
-  setFollow,
+  setFollow, signMedia,
 } from "../src/socialService.js";
 
 function query(result, onSelect = () => {}, onRange = () => {}) {
@@ -49,6 +49,37 @@ test("profile mapping only shows verification for actually verified or approved 
   assert.equal(mapProfile(null), null);
   assert.equal(mapProfile({ verified_at: "2026-10-16T12:00:00Z" }).verified, true);
   assert.equal(mapProfile({ partner_approved_at: "2026-10-16T12:00:00Z" }).verified, true);
+});
+
+test("signed profile media is renewed after its cache lifetime", async () => {
+  const originalNow = Date.now;
+  let now = 1_800_000_000_000;
+  let calls = 0;
+  Date.now = () => now;
+  const client = {
+    supabaseUrl: "https://example.supabase.co",
+    storage: {
+      from: bucket => ({
+        createSignedUrl: async (path, expiresIn) => {
+          calls += 1;
+          assert.equal(bucket, "social-media");
+          assert.equal(path, "profile/avatar-test.webp");
+          assert.equal(expiresIn, 3600);
+          return { data: { signedUrl: `https://example.supabase.co/${calls}` }, error: null };
+        },
+      }),
+    },
+  };
+  try {
+    const firstUrl = await signMedia(client, "profile/avatar-test.webp");
+    now += 55 * 60 * 1000 + 1;
+    const refreshedUrl = await signMedia(client, "profile/avatar-test.webp");
+    assert.equal(firstUrl, "https://example.supabase.co/1");
+    assert.equal(refreshedUrl, "https://example.supabase.co/2");
+    assert.equal(calls, 2);
+  } finally {
+    Date.now = originalNow;
+  }
 });
 
 test("profile, Reel, and commercial schema errors point to the required Supabase migrations", () => {
