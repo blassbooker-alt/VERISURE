@@ -28,7 +28,7 @@ import {
 } from "./socialService.js";
 import {
   createAccount, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifyRecoveryOtp, verifySignupOtp,
-  validateOnboarding, validateSignup,
+  AUTH_SCREEN_ENABLED, validateOnboarding, validateSignup,
 } from "./authService.js";
 import {
   loadApprovedProfessionalProfiles, loadProfessionalApplications, loadProfileLinks, PROFESSIONAL_CATEGORIES,
@@ -185,7 +185,21 @@ function getAuthEmailFailureMessage(error, fallback) {
   return fallback;
 }
 
-function SocialAuth({ client, configured, notify, recovery = false, onRecovered, variant = "", initialMode = "login" }) {
+function AuthUnavailable() {
+  return <section className="social-auth-disabled empty-state" role="status">
+    <LockKeyhole size={24} />
+    <h3>Acesso temporariamente indisponível</h3>
+    <p>A tela de login está desativada por enquanto. Tente novamente mais tarde.</p>
+    <Link className="button subtle" to="/home">Voltar ao início <ArrowRight size={16} /></Link>
+  </section>;
+}
+
+function SocialAuth(props) {
+  if (!AUTH_SCREEN_ENABLED) return <AuthUnavailable />;
+  return <EnabledSocialAuth {...props} />;
+}
+
+function EnabledSocialAuth({ client, configured, notify, recovery = false, onRecovered, variant = "", initialMode = "login" }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -2020,7 +2034,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     </section>}
     {shareOpen && <div className="social-share-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && setShareOpen(false)}><section className="social-share-dialog" role="dialog" aria-modal="true" aria-label="Compartilhar publicação"><header><strong>Compartilhar no Feed</strong><button className="social-icon-button" onClick={() => setShareOpen(false)} aria-label="Fechar"><X size={18} /></button></header><textarea value={shareText} maxLength={2000} onChange={event => setShareText(event.target.value)} placeholder="Escreva algo sobre esta publicação (opcional)" /><button className="button primary wide-button" onClick={handleShare}>Compartilhar agora <Share2 size={16} /></button><button className="social-native-share" onClick={async () => { try { if (navigator.share) await navigator.share({ title: "Publicação Fortalfy", text: post.body, url: window.location.href }); else await copyLink(); } catch (error) { if (error.name !== "AbortError") { console.error("Falha ao compartilhar pelo dispositivo.", error); notify("Não foi possível abrir o compartilhamento do dispositivo."); } } }}>Compartilhar por outro app</button></section></div>}
     {reportOpen && <div className="social-share-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && setReportOpen(false)}><form className="social-share-dialog social-reel-report-dialog" role="dialog" aria-modal="true" aria-label="Denunciar Reel" onSubmit={submitReport}><header><strong>Denunciar publicação</strong><button type="button" className="social-icon-button" onClick={() => setReportOpen(false)} aria-label="Fechar"><X size={18} /></button></header><p>Selecione o motivo. A denúncia será enviada à moderação do Fortalfy.</p><label>Motivo<select value={reportReason} onChange={event => setReportReason(event.target.value)}><option value="Spam ou conteúdo enganoso">Spam ou conteúdo enganoso</option><option value="Assédio ou discurso de ódio">Assédio ou discurso de ódio</option><option value="Conteúdo perigoso">Conteúdo perigoso</option><option value="Conteúdo sexual">Conteúdo sexual</option><option value="Violação de direitos autorais">Violação de direitos autorais</option><option value="Outro motivo">Outro motivo</option></select></label><footer><button type="button" className="button subtle" onClick={() => setReportOpen(false)}>Cancelar</button><button type="submit" className="button primary" disabled={busy}>Enviar denúncia</button></footer></form></div>}
-    {lightboxIndex != null && lightboxMedia[lightboxIndex] && <div className="social-lightbox" role="dialog" aria-modal="true" aria-label="Visualizar mídia"><button className="social-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Fechar"><X size={22} /></button>{lightboxMedia[lightboxIndex].media_type === "video" ? <video controls autoPlay src={lightboxMedia[lightboxIndex].url} /> : <img src={lightboxMedia[lightboxIndex].url} alt="Mídia ampliada" />}{lightboxMedia.length > 1 && <div className="social-lightbox-nav"><button disabled={lightboxIndex === 0} onClick={() => setLightboxIndex(index => index - 1)}><ArrowLeft size={18} /> Anterior</button><span>{lightboxIndex + 1} / {lightboxMedia.length}</span><button disabled={lightboxIndex >= lightboxMedia.length - 1} onClick={() => setLightboxIndex(index => index + 1)}>Próxima <ChevronRight size={18} /></button></div>}</div>}
+    {lightboxIndex != null && lightboxMedia[lightboxIndex] && <div className="social-lightbox" role="dialog" aria-modal="true" aria-label="Visualizar mídia"><button className="social-lightbox-close" onClick={() => setLightboxIndex(null)} aria-label="Fechar"><X size={22} /></button>{lightboxMedia[lightboxIndex].media_type === "video" ? <video controls autoPlay preload="none" src={lightboxMedia[lightboxIndex].url} /> : <img src={lightboxMedia[lightboxIndex].url} alt="Mídia ampliada" />}{lightboxMedia.length > 1 && <div className="social-lightbox-nav"><button disabled={lightboxIndex === 0} onClick={() => setLightboxIndex(index => index - 1)}><ArrowLeft size={18} /> Anterior</button><span>{lightboxIndex + 1} / {lightboxMedia.length}</span><button disabled={lightboxIndex >= lightboxMedia.length - 1} onClick={() => setLightboxIndex(index => index + 1)}>Próxima <ChevronRight size={18} /></button></div>}</div>}
   </article>;
 }
 

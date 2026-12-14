@@ -1,29 +1,28 @@
-export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v1";
-export const THEME_METADATA_KEY = "fortalfy_theme";
-// Light appearance is temporarily disabled throughout the product.
-export const THEME_PREFERENCES = ["dark"];
+export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v2";
+export const THEME_METADATA_KEY = "fortalfy_theme_v2";
+export const THEME_PREFERENCES = ["light", "dark"];
 
 function browserStorage() {
   try { return globalThis.localStorage; } catch { return null; }
 }
 
 export function normalizeThemePreference(value) {
-  return THEME_PREFERENCES.includes(value) ? value : "dark";
+  return THEME_PREFERENCES.includes(value) ? value : "light";
 }
 
-export function resolveThemePreference(preference, systemPrefersDark = true) {
-  return "dark";
+export function resolveThemePreference(preference) {
+  return normalizeThemePreference(preference);
 }
 
 export function themeStorageKey(userId) {
-  return userId ? `fortalfy.theme.user.${userId}.v1` : THEME_PREFERENCE_KEY;
+  return userId ? `fortalfy.theme.user.${userId}.v2` : THEME_PREFERENCE_KEY;
 }
 
 export function readThemePreference(storage = browserStorage(), userId = null) {
   try {
     return normalizeThemePreference(storage?.getItem(themeStorageKey(userId)));
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -36,8 +35,8 @@ export function saveLocalThemePreference(preference, storage = browserStorage(),
   }
 }
 
-export function applyThemePreference(preference, systemPrefersDark = true, documentElement = globalThis.document?.documentElement) {
-  const theme = resolveThemePreference(preference, systemPrefersDark);
+export function applyThemePreference(preference, documentElement = globalThis.document?.documentElement) {
+  const theme = resolveThemePreference(preference);
   if (documentElement) {
     documentElement.dataset.theme = theme;
     documentElement.style.colorScheme = theme;
@@ -47,9 +46,7 @@ export function applyThemePreference(preference, systemPrefersDark = true, docum
 
 export function initializeThemePreference() {
   const preference = readThemePreference();
-  let systemPrefersDark = true;
-  try { systemPrefersDark = globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true; } catch { /* use the dark default */ }
-  applyThemePreference(preference, systemPrefersDark);
+  applyThemePreference(preference);
   return preference;
 }
 
@@ -63,5 +60,8 @@ export async function saveThemePreference(client, userId, preference) {
 }
 
 export function getAccountThemePreference(user, storage = browserStorage()) {
-  return "dark";
+  const metadataPreference = user?.user_metadata?.[THEME_METADATA_KEY];
+  return THEME_PREFERENCES.includes(metadataPreference)
+    ? metadataPreference
+    : readThemePreference(storage, user?.id || null);
 }

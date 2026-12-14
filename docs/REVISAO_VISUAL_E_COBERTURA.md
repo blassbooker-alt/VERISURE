@@ -64,3 +64,51 @@ Observações de interpretação:
 - A conta autenticada e os registros de parceiros estavam indisponíveis. Isso limita a validação de dados reais, permissões, serviços externos e rotas que dependem de registros existentes.
 
 Esta revisão não declara cobertura total nem conformidade WCAG global. Os estados que dependem de login, dados de parceiros, permissões administrativas ou identificadores reais precisam de validação em uma sessão com contas e registros apropriados.
+
+## Atualização: reduzindo o excesso de branco
+
+Em 13/12/2026, a avaliação de 13 telas representativas identificou duas causas principais: uma regra mobile forçava o fundo do app para branco, e definições de tema posteriores mantinham cartões e navegação quase brancos.
+
+Após novo feedback de que o verde-menta ainda parecia azul, desloquei a paleta para um verde claro mais evidente, preservando a luminosidade: fundo (`#e5f0d8`), cartões (`#f0f7e9`) e superfícies secundárias (`#d6e7c7`). A navegação inferior do tema claro agora usa verde-floresta escuro, rótulos claros e destaque ativo lima, separando-a visualmente do restante do app. O tema escuro e o alto contraste não foram alterados.
+
+As 13 rotas representativas foram verificadas em 390 px e os cinco destinos principais em 1440 px, sem overflow horizontal; esta última correção de cor foi conferida visualmente na tela Comunidade a 390 px. Nas superfícies analisadas, os cartões não usam branco puro. Contraste calculado no tema claro: texto principal 13,02:1 e texto secundário 6,28:1 sobre os cartões; borda 2,94:1. Claro e escuro foram conferidos em telas representativas; o modo de alto contraste foi checado pontualmente, sem auditoria WCAG completa.
+
+Validação desta rodada: `npm.cmd test` (153 testes, 0 falhas) e `npm.cmd run build` concluídos. As medições de contraste são referências e não substituem uma auditoria de acessibilidade.
+
+## Atualização: navegação mobile Fortalfy V2
+
+Em 13/12/2026, foi implementada a nova organização mobile, preservando as rotas e os serviços existentes:
+
+- A barra inferior passou a ter cinco destinos: Início, Treinos, Nutrição, Comunidade e Mais. Em celular, usa safe area e um indicador ativo que não depende apenas da cor.
+- `/community` reúne Feed, FortalReels, Pessoas, Mensagens e Ao vivo. `/more` agrupa parceiros, criadores, benefícios e conta, com busca por nome e sinônimos.
+- Início usa contagens e registros de atividade existentes; não mostra métricas zeradas como se fossem progresso. Atividade recente leva ao diário correspondente, e o estado informa se os dados estão sincronizados ou apenas no navegador.
+- A aparência clara agora é o padrão para novas preferências, com opção escura ainda disponível em Configurações. A preferência foi versionada para não interpretar o antigo tema escuro forçado como escolha explícita.
+- Treinos e Nutrição mantêm seus formulários, histórico e vínculo com a conta; a indicação de sincronização foi aproximada dos registros.
+
+Validação desta atualização: `npm test` (153 testes, 0 falhas) e `npm run build` concluídos no projeto `web`. Início, Treinos, Nutrição, Comunidade e Mais foram verificados nas larguras 320, 360, 390, 430, 768, 1280 e 1440 px (35 combinações), sem overflow horizontal. A checagem de DOM confirmou o cabeçalho sem sobreposição, a marca centralizada, alvos de cabeçalho de 44 px e os cinco rótulos da navegação sem corte; no celular, o último conteúdo permaneceu acima da navegação inferior.
+
+Também foram exercitados o registro de treino e o resumo semanal, o diário de nutrição, a busca por “coach” (que encontra Personal trainers) e os cinco destinos do hub Comunidade. Os registros de teste foram removidos do armazenamento local ao final. A tela de login continua preservada, mas desativada pela configuração `AUTH_SCREEN_ENABLED`; sem sessão, `/profile` retorna a Início e não apresenta campos de senha. A alternância entre temas claro e escuro havia sido testada na rodada anterior. Não foi feita uma auditoria WCAG completa nem uma validação autenticada dos serviços de backend.
+
+## Atualização: legibilidade e Nutrição
+
+Em 13/12/2026, foi corrigida a escala tipográfica excessivamente reduzida na tela Nutrição, refinados seus cartões e superfícies conforme os tokens do tema e ajustado o layout em tablets. Os títulos das cinco áreas principais foram uniformizados. As imagens locais existentes das refeições foram mantidas, sem dependência de imagens externas.
+
+Nutrição foi verificada em 320, 360, 390, 430, 620, 768, 1024 e 1440 px, sem overflow horizontal; também foram exercitados o registro e remoção de alimento, a troca de data e o carregamento das imagens. A aparência clara e escura foi conferida: os cartões, textos e seletor de data acompanharam o tema. A preferência de tema de convidado usada no teste foi removida ao final para manter o padrão claro.
+
+Validação final: `npm.cmd test` (153 testes, 0 falhas) e `npm.cmd run build` concluídos. A revisão visual cobre as cinco áreas principais; as demais rotas não receberam uma nova auditoria visual completa nesta etapa. Alto contraste, autenticação e serviços que dependem de dados reais continuam fora desta validação.
+
+## Atualização: sistema visual mobile Verde Premium
+
+A camada compartilhada foi alinhada à identidade solicitada, com verde profundo `#003D2B`, verde institucional `#075B3B`, verde `#168447` e lima `#A8EF32`. Após o feedback de que as telas estavam brancas demais, o fundo passou para um verde-neutro claro (`#EDF4E9`) e as superfícies para tons suaves (`#F7FAF5` e `#EAF2E7`), mantendo cartões brancos apenas onde a leitura ou os formulários se beneficiam desse contraste. Áreas de destaque mantêm fotografias locais e verdes escuros de forma estratégica. Nenhuma imagem externa foi adicionada.
+
+A navegação inferior voltou ao verde profundo, com ícones e rótulos claros e estado selecionado em lima, preservando o padrão anterior solicitado pelo usuário também nas telas profissionais e de comunidade. Foram ajustados pontos em que a cascata antiga ainda contrariava o padrão, como os painéis de Treinos, o cabeçalho do Feed, os gráficos de desempenho e a FortalShop. A aplicação das mudanças ficou restrita à apresentação; rotas, autenticação, backend, banco de dados e regras de negócio foram preservados. A tela de login continua mantida e desativada pela configuração já existente.
+
+Validação desta etapa:
+
+- `npm.cmd test`: 153 testes aprovados, 0 falhas.
+- `npm.cmd run build`: compilação de produção concluída.
+- 55 caminhos, incluindo rotas parametrizadas, aliases e fallback, renderizaram conteúdo sem overflow horizontal a 360 px.
+- Início, Treinos, Nutrição, Comunidade, Mais e FortalShop foram verificadas a 320 px; não houve overflow nem rótulos cortados na navegação.
+- Revisão visual manual em Início, Treinos, Nutrição, Meu desempenho, Feed/Comunidade, Mais, FortalShop, FortalFood, Studio e cadastro profissional.
+
+O smoke test cobre a montagem e a largura das páginas em estados sem autenticação; não valida dados reais, permissões, integrações nem todos os estados de contas profissionais. Não foi feita auditoria WCAG completa.

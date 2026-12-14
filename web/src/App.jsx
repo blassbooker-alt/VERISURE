@@ -5,7 +5,7 @@ import {
   Bell, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download,
   CircleHelp, Clock3, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle,
   ImagePlus, PencilLine, Play, Plus, Search, Send, Share2, ShieldCheck,
-  Globe2, Phone, ShoppingBag, SlidersHorizontal, Sparkles, Star, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, Users, Utensils, Wallet, X,
+  Globe2, Phone, ShoppingBag, SlidersHorizontal, Sparkles, Star, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
 } from "lucide-react";
 const Dashboard = lazy(() => import("./Dashboards.jsx"));
 const ProfessionalPortal = lazy(() => import("./ProfessionalPortal.jsx"));
@@ -38,19 +38,22 @@ const GymPartnershipsPage = lazy(() => import("./GymPartnerships.jsx"));
 const GymPartnershipDetailPage = lazy(() => import("./GymPartnerships.jsx").then(module => ({ default: module.GymPartnershipDetailPage })));
 const GymPartnershipAdminPage = lazy(() => import("./GymPartnerships.jsx").then(module => ({ default: module.GymPartnershipAdminPage })));
 const SocialProfile = lazy(() => import("./SocialScreens.jsx").then(module => ({ default: module.SocialProfile })));
+const CommunityHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.CommunityHub })));
+const MoreHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.MoreHub })));
 import {
   cancelFollowRequest, getErrorMessage, isDemoUser, loadFollowStates, loadProfile,
   setFollow as persistFollow,
 } from "./socialService.js";
+import { AUTH_SCREEN_ENABLED } from "./authService.js";
 import { loadAccountActivity, recordAccountActivity } from "./activityService.js";
 import {
   loadApprovedPartners, loadOwnPartnerListing, openStreetMapUrl,
   orderPartnersByDistance, savePartnerListing,
 } from "./partnerService.js";
-import { adPackAsset, brandCampaignAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
+import { brandCampaignAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
 import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 import { gyms, profile } from "./data.js";
-import { localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
 import { loadAvailableFoodMenu } from "./foodService.js";
 import { loadCreatorCourses, loadCreatorLives, loadMyCreatorLiveRegistrations, loadPublicCreatorLiveCatalog, registerCreatorLive } from "./creatorProgramService.js";
 import { applyThemePreference, getAccountThemePreference, readThemePreference, saveThemePreference } from "./themeService.js";
@@ -211,10 +214,13 @@ function CommentThread({ comments = [], userName, userAvatar = "", onAdd, onTogg
 }
 
 function MobileHeader({ location = "", action, onNotificationsOpen, notificationCount = 0, desktopMenuOpen, onDesktopMenuOpenChange, hideNavigation = false }) {
-  return <header className={`mobile-header${hideNavigation ? " compact-mobile-header" : ""}`}><NavigationDrawer desktopOpen={desktopMenuOpen} onDesktopOpenChange={onDesktopMenuOpenChange} /><Link to="/home" aria-label="Fortalfy, página inicial"><Brand /></Link>
+  return <header className={`mobile-header${hideNavigation ? " compact-mobile-header" : ""}`}><NavigationDrawer desktopOpen={desktopMenuOpen} onDesktopOpenChange={onDesktopMenuOpenChange} /><Link className="mobile-header-brand" to="/home" aria-label="Fortalfy, página inicial"><Brand /></Link>
     {location && <button type="button" className="location-chip" onClick={action} aria-label={location ? `Alterar região: ${location}` : "Definir região"}><MapPin size={15} /><span>{location}</span><ChevronDown size={14} /></button>}
-    {hideNavigation && <Link to="/people" className="feed-header-search icon-button" aria-label="Encontrar pessoas"><Search size={19} /></Link>}
-    <button className="icon-button notification-bell" aria-label={notificationCount ? `Notificações, ${notificationCount} não lidas` : "Notificações"} onClick={onNotificationsOpen}><Bell size={20} />{notificationCount > 0 && <span className="notification-bell-count">{notificationCount > 9 ? "9+" : notificationCount}</span>}</button>
+    <div className="mobile-header-actions">
+      {hideNavigation && <Link to="/people" className="feed-header-search icon-button" aria-label="Encontrar pessoas"><Search size={19} /></Link>}
+      <Link to="/profile" className="icon-button mobile-profile-link" aria-label="Meu perfil"><UserRound size={19} /></Link>
+      <button className="icon-button notification-bell" aria-label={notificationCount ? `Notificações, ${notificationCount} não lidas` : "Notificações"} onClick={onNotificationsOpen}><Bell size={20} />{notificationCount > 0 && <span className="notification-bell-count">{notificationCount > 9 ? "9+" : notificationCount}</span>}</button>
+    </div>
   </header>;
 }
 
@@ -376,19 +382,15 @@ const HOME_BRAND_CAMPAIGNS = [
   ["fortalfy_gym_20_manifesto.jpg", "Manifesto Fortalfy"]
 ].map(([filename, title], index) => ({ image: brandCampaignAsset(filename), title, number: String(index + 1).padStart(2, "0") }));
 
-function HomeScreen({ activity, session, profile: accountProfile, activityError }) {
+function HomeScreen({ activity, session, profile: accountProfile, activityError, activityStatus }) {
   const metadata = session?.user?.user_metadata || {};
   const displayName = accountProfile?.display_name || metadata.display_name || metadata.full_name || metadata.name || "";
   const firstName = displayName.trim().split(/\s+/)[0];
   const isSignedIn = Boolean(session?.user?.id);
-  const today = new Date();
-  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
-  const workoutsThisWeek = activity.workoutEntries.filter(entry => {
-    const date = new Date(`${entry.date}T00:00:00`);
-    return Number.isFinite(date.getTime()) && date >= monday && date <= today;
-  }).length;
+  const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
+  const routinePulse = buildRoutinePulse(activity);
   const nextStep = !isSignedIn
-    ? { label: "Entrar ou criar conta", title: "Tenha seu espaço na comunidade.", description: "Acesse sua conta para organizar seus registros e preferências.", to: "/profile", icon: UserPlus }
+    ? { label: "Explorar comunidade", title: "Seu próximo passo começa aqui.", description: "Conheça conteúdos, pessoas e experiências Fortalfy.", to: "/community", icon: Users }
     : activityError
       ? { label: "Abrir treinos", title: "Seu resumo está temporariamente indisponível.", description: "Você ainda pode consultar seus registros enquanto os dados são atualizados.", to: "/workout", icon: Dumbbell }
       : !activity.workoutsLogged
@@ -396,19 +398,79 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError 
         : !activity.mealsLogged
           ? { label: "Registrar refeição", title: "Acompanhe sua alimentação no seu ritmo.", description: "Adicione uma refeição ao diário quando fizer sentido para você.", to: "/nutrition", icon: Utensils }
           : { label: "Encontrar profissionais", title: "Encontre apoio para sua rotina.", description: "Conheça academias e profissionais com cadastro aprovado no FortalPass.", to: "/pass", icon: MapPin };
-  const featured = [
-    { campaign: HOME_BRAND_CAMPAIGNS[0], category: "TREINOS", title: "Registrar atividade", to: "/workout" },
-    { campaign: HOME_BRAND_CAMPAIGNS[12], category: "COMUNIDADE", title: "Abrir o Feed", to: "/feed" },
-    { campaign: HOME_BRAND_CAMPAIGNS[19], category: "CRIADORES", title: "Conhecer o FortalCreator", to: "/creator" },
-  ];
+  const hasActivity = Boolean(activity.workoutsLogged || activity.mealsLogged);
+  const metrics = [
+    ...(activity.workoutsLogged ? [{ value: workoutsThisWeek, label: "treinos nesta semana" }] : []),
+    ...(activity.workoutsLogged ? [{ value: activity.workoutsLogged, label: "treinos registrados" }] : []),
+    ...(activity.mealsLogged ? [{ value: activity.mealsLogged, label: "refeições no diário" }] : []),
+  ].slice(0, 3);
+  const formatDate = value => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Data não informada" : new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(date);
+  };
+  const recentActivity = [
+    ...activity.workoutEntries.map(entry => ({
+      id: `workout-${entry.id}`,
+      title: entry.name,
+      detail: `Treino · ${entry.minutes} min · ${formatDate(`${entry.date}T12:00:00`)}`,
+      to: "/workout",
+      date: `${entry.date}T${entry.time || "12:00"}`,
+      icon: Dumbbell,
+    })),
+    ...activity.mealEntries.map(entry => ({
+      id: `meal-${entry.id}`,
+      title: entry.name,
+      detail: `Refeição · ${entry.calories.toLocaleString("pt-BR")} kcal · ${formatDate(`${entry.date}T12:00:00`)}`,
+      to: "/nutrition",
+      date: `${entry.date}T${entry.time || "12:00"}`,
+      icon: Utensils,
+    })),
+  ].sort((first, second) => second.date.localeCompare(first.date)).slice(0, 3);
   return <Screen className="home-screen">
-    <Link to="/pass" className="home-hero-art" aria-label="Seu próximo nível começa hoje. Explorar a Fortalfy e conhecer parceiros."><img src={adPackAsset("01-home-hero.png")} alt="Seu próximo nível começa hoje. Campanha institucional Fortalfy com atleta treinando em uma academia." fetchpriority="high" decoding="async" /></Link>{/* Hero art includes its own logo, message and CTA. */}
     <div className="screen-inner home-inner">
-      <section className="home-next-step" id="home-next-step" aria-labelledby="home-next-step-title"><div className="home-next-step-icon"><nextStep.icon size={23} aria-hidden="true" /></div><div className="home-next-step-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-next-step-title">{nextStep.title}</h2><p>{nextStep.description}</p></div><Link to={nextStep.to} className="button primary home-next-step-action">{nextStep.label} <ArrowRight size={16} /></Link></section>
-      <section className="home-performance" aria-labelledby="home-performance-title"><div className="home-section-heading"><span className="eyebrow">SEU DESEMPENHO</span><h2 id="home-performance-title">Sua evolução em números</h2><p>{activity.workoutsLogged || activity.mealsLogged ? "Resumo dos registros da sua conta." : "Comece seu primeiro treino para acompanhar sua evolução."}</p></div><div className="home-performance-metrics"><div><strong>{workoutsThisWeek}</strong><span>treinos nesta semana</span></div><div><strong>{activity.workoutsLogged}</strong><span>treinos registrados</span></div><div><strong>{activity.mealsLogged}</strong><span>refeições registradas</span></div></div>{activityError && <p className="home-data-status" role="status">{activityError}</p>}</section>
-      <SponsoredCreative image="02-home-native-card.png" alt="Fortalfy em destaque: uma rotina que acompanha seu ritmo." to="/creator" className="home-native-creative" />
-      <section className="home-shortcuts" aria-labelledby="home-shortcuts-title"><div className="home-section-heading"><span className="eyebrow">ACESSO RÁPIDO</span><h2 id="home-shortcuts-title">Sua rotina</h2></div><div className="home-shortcut-grid"><Link to="/workout" className="home-shortcut"><Dumbbell size={24} /><strong>Treinos</strong><span>Registre sua atividade</span><ArrowUpRight size={17} /></Link><Link to="/progress" className="home-shortcut"><Activity size={24} /><strong>Meu progresso</strong><span>Acompanhe seus registros</span><ArrowUpRight size={17} /></Link><Link to="/feed" className="home-shortcut"><Users size={24} /><strong>Comunidade</strong><span>Converse e compartilhe</span><ArrowUpRight size={17} /></Link><Link to="/nutrition" className="home-shortcut"><Utensils size={24} /><strong>Nutrição</strong><span>Abra seu diário alimentar</span><ArrowUpRight size={17} /></Link></div></section>
-      <section className="home-featured" aria-labelledby="home-featured-title"><div className="home-section-heading"><span className="eyebrow">EXPLORE EM DESTAQUE</span><h2 id="home-featured-title">Acesse outras áreas</h2><p>Treino, comunidade e criação de conteúdo, em seus espaços próprios.</p></div><div className="home-featured-grid">{featured.map(({ campaign: { image }, category, title, to }) => <Link key={category} to={to} className="home-featured-card"><img src={image} alt="" loading="lazy" decoding="async" /><span className="home-featured-label">{category}</span><strong>{title}</strong><span className="home-featured-arrow"><ArrowUpRight size={18} /></span></Link>)}</div><Link to="/campaigns" className="home-inline-link">Ver campanhas oficiais <ArrowRight size={15} /></Link></section>
+      <header className="home-welcome">
+        <span className="eyebrow">SUA JORNADA FORTALFY</span>
+        <h1>{firstName ? <>Bom dia, <strong>{firstName}</strong></> : "Bem-vindo à Fortalfy"}</h1>
+        <p>Seu próximo passo começa hoje.</p>
+      </header>
+      <section className="home-context-card" aria-labelledby="home-context-title">
+        <img src={visualPackAsset("fortalfy-pack-hero-training.jpg")} alt="" fetchpriority="high" decoding="async" />
+        <span className="home-context-shade" />
+        <div className="home-context-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-context-title">{nextStep.title}</h2><p>{nextStep.description}</p><Link to={nextStep.to} className="button lime-button">{nextStep.label} <ArrowRight size={16} /></Link></div>
+      </section>
+      <section className="home-performance home-clean-performance" aria-labelledby="home-performance-title">
+        <div className="home-section-heading"><span className="eyebrow">SEU DESEMPENHO</span><h2 id="home-performance-title">Atividade registrada</h2></div>
+        {activityError ? <p className="home-data-status" role="alert">{activityError}</p>
+          : metrics.length ? <><div className="home-performance-metrics">{metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div><p className="home-activity-source">{activityStatus}</p></>
+            : <div className="home-empty-activity"><p>{isSignedIn ? "Seus registros aparecerão aqui quando você começar." : "Registre treinos e refeições neste aparelho para acompanhar sua rotina."}</p><small>{activityStatus}</small></div>}
+      </section>
+      <section className="routine-pulse" aria-labelledby="routine-pulse-title">
+        <div className="routine-pulse-heading">
+          <div><span className="eyebrow">RITMO DOS ÚLTIMOS 7 DIAS</span><h2 id="routine-pulse-title">{routinePulse.title}</h2></div>
+          <strong>{routinePulse.activeDays}<small>/7 dias</small></strong>
+        </div>
+        <p>{routinePulse.description}</p>
+        <div className="routine-pulse-days" aria-label="Atividade dos últimos sete dias">
+          {routinePulse.days.map(day => <div className={day.recorded ? "is-recorded" : ""} key={day.key} aria-label={`${day.label}: ${day.recorded ? "atividade registrada" : "sem registros"}`}><span>{day.label}</span><i aria-hidden="true"><Check size={12} /></i>{day.today && <small>hoje</small>}</div>)}
+        </div>
+        <Link to={routinePulse.to} className="routine-pulse-action">{routinePulse.action} <ArrowRight size={15} /></Link>
+      </section>
+      <section className="home-shortcuts home-clean-shortcuts" aria-labelledby="home-shortcuts-title">
+        <div className="home-section-heading"><span className="eyebrow">COMECE POR AQUI</span><h2 id="home-shortcuts-title">Acesso rápido</h2></div>
+        <div className="home-shortcut-grid">
+          <Link to="/workout" className="home-shortcut"><Dumbbell size={22} /><strong>Treinos</strong><span>Registrar atividade</span><ArrowUpRight size={17} /></Link>
+          <Link to="/nutrition" className="home-shortcut"><Apple size={22} /><strong>Nutrição</strong><span>Abrir diário alimentar</span><ArrowUpRight size={17} /></Link>
+          <Link to="/community" className="home-shortcut"><Users size={22} /><strong>Comunidade</strong><span>Feed e conversas</span><ArrowUpRight size={17} /></Link>
+          <Link to="/progress" className="home-shortcut"><Activity size={22} /><strong>Progresso</strong><span>Ver histórico</span><ArrowUpRight size={17} /></Link>
+        </div>
+      </section>
+      <section className="home-recent-activity" aria-labelledby="home-recent-title">
+        <div className="home-section-heading"><span className="eyebrow">SUA ROTINA</span><h2 id="home-recent-title">Atividade recente</h2>{hasActivity && <Link to="/progress" className="home-inline-link">Ver todas <ArrowRight size={14} /></Link>}</div>
+        {recentActivity.length ? <div className="home-recent-list">{recentActivity.map(item => {
+          const Icon = item.icon;
+          return <Link to={item.to} key={item.id} className="home-recent-item"><span><Icon size={18} aria-hidden="true" /></span><span><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={18} aria-hidden="true" /></Link>;
+        })}</div> : <p className="home-recent-empty">Ainda não há atividade para mostrar.</p>}
+      </section>
     </div>
   </Screen>;
 }
@@ -981,6 +1043,7 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
   const [name, setName] = useState("");
   const [minutes, setMinutes] = useState("");
   const [error, setError] = useState("");
+  const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
   const saveWorkout = async event => {
     event.preventDefault();
     const workoutName = name.trim();
@@ -1005,22 +1068,22 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
     <header className="workout-hero">
       <img src="/assets/visual-pack/fortalfy-pack-hero-training.jpg" alt="Atleta treinando em uma academia" />
       <div className="workout-hero-shade" />
-      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Seu plano de treino<br />está te esperando.</h2><p>Acompanhe suas sessões e evolua com orientação profissional.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Profissionais cadastrados no Fortalfy</small></span><ArrowRight size={16} /></Link></div>
+      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Organize seus treinos com clareza.</h2><p>Registre suas sessões, acompanhe seu histórico e encontre orientação profissional.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Profissionais cadastrados no Fortalfy</small></span><ArrowRight size={16} /></Link></div>
     </header>
+    <details className="workout-log-details"><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
     <div className="workout-dashboard">
       <aside className="workout-rail workout-summary-rail">
-        <section className="workout-panel workout-summary-panel"><span className="eyebrow">RESUMO DA ROTINA</span><h2>{activity.workoutsLogged}</h2><p>{activity.workoutsLogged === 1 ? "treino registrado" : "treinos registrados"}</p><div className="workout-summary-foot"><CheckCircle2 size={15} /><span>Registros salvos na sua conta</span></div></section>
+        <section className="workout-panel workout-summary-panel"><span className="eyebrow">RESUMO DA ROTINA</span><h2>{activity.workoutsLogged}</h2><p>{activity.workoutsLogged === 1 ? "treino registrado" : "treinos registrados"}</p><small className="workout-weekly-summary">{workoutsThisWeek ? `${workoutsThisWeek} ${workoutsThisWeek === 1 ? "treino" : "treinos"} nesta semana` : "Sem treinos registrados nesta semana"}</small><div className="workout-summary-foot"><CheckCircle2 size={15} /><span>{activityStatus}</span></div></section>
         <section className="workout-panel workout-guidance"><span className="eyebrow">SEU ACOMPANHAMENTO</span><h3>Treine com orientação.</h3><p>Receba um plano semanal preparado por um personal vinculado à sua conta.</p><Link className="button lime-button small-button" to="/partner/personal">Encontrar personal <ArrowRight size={14} /></Link></section>
         <details className="workout-panel workout-history-panel"><summary><span><Activity size={16} /> Registros recentes</span><ChevronDown size={15} /></summary>{activity.workoutEntries.length ? <div className="workout-history-list">{[...activity.workoutEntries].reverse().slice(0, 5).map(entry => <article key={entry.id}><Dumbbell size={15} /><span><strong>{entry.name}</strong><small>{entry.minutes} min · {entry.date}</small></span></article>)}</div> : <p className="workout-history-empty">Seus registros aparecerão aqui.</p>}</details>
       </aside>
-      <section className="workout-plan-column" aria-label="Plano semanal de treino"><div className="workout-section-heading"><div><span className="eyebrow">ACOMPANHAMENTO SEMANAL</span><h2>Seu plano de treino</h2></div><span className="workout-live-badge"><span /> Dados da sua conta</span></div><WeeklyClientPlan client={client} session={session} kind="personal" notify={notify} /></section>
+      <section className="workout-plan-column" aria-label="Plano semanal de treino"><div className="workout-section-heading"><div><span className="eyebrow">ACOMPANHAMENTO SEMANAL</span><h2>Seu plano de treino</h2></div></div><WeeklyClientPlan client={client} session={session} kind="personal" notify={notify} /></section>
       <aside className="workout-rail workout-side-rail">
-        <section className="workout-panel workout-progress-panel"><div className="workout-panel-title"><CalendarDays size={17} /><h3>Seu progresso</h3></div><div className="workout-progress-ring"><strong>{activity.workoutsLogged}</strong><span>{activity.workoutsLogged === 1 ? "treino" : "treinos"}</span></div><p>Treinos registrados nesta conta</p><Link to="/progress" className="workout-panel-link">Ver evolução <ArrowRight size={14} /></Link></section>
+        <section className="workout-panel workout-progress-panel"><div className="workout-panel-title"><CalendarDays size={17} /><h3>Seu progresso</h3></div><div className="workout-progress-ring"><strong>{activity.workoutsLogged}</strong><span>{activity.workoutsLogged === 1 ? "treino" : "treinos"}</span></div><p>Treinos registrados</p><Link to="/progress" className="workout-panel-link">Ver evolução <ArrowRight size={14} /></Link></section>
         <details className="workout-panel workout-discovery-panel"><summary><span><Users size={16} /> Personal trainers</span><ChevronDown size={15} /></summary><p>Encontre profissionais para acompanhar seus objetivos.</p><Link className="button lime-button small-button" to="/partner/personal">Explorar profissionais <ArrowRight size={14} /></Link></details>
         <section className="workout-panel workout-safety"><ShieldCheck size={18} /><div><strong>Orientação responsável</strong><p>Os planos publicados pelo seu profissional aparecem aqui após o vínculo com sua conta.</p></div></section>
       </aside>
     </div>
-    <details className="workout-log-details"><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
     <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
   </Screen>;
 }
@@ -1043,6 +1106,9 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
   const calories = sumMealCalories(todaysMeals);
   const selectedDateObj = new Date(`${selectedDate}T12:00:00`);
   const selectedDateLabel = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObj);
+  const compactSelectedDateLabel = selectedDate === todayKey
+    ? "Hoje"
+    : new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" }).format(selectedDateObj).replace(" de ", " ").replace(".", "");
   const previousDate = new Date(selectedDateObj); previousDate.setDate(previousDate.getDate() - 1);
   const nextDate = new Date(selectedDateObj); nextDate.setDate(nextDate.getDate() + 1);
   const dateOffset = date => localDateKey(date);
@@ -1107,11 +1173,13 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
         <button type="button" aria-label="Dia anterior" disabled={previousKey < localDateKey(new Date(Date.now() - 29 * 86400000))} onClick={() => setSelectedDate(previousKey)}><ArrowLeft size={16} /></button>
         <CalendarDays size={17} />
         <span className="nutrition-date-label">{selectedDate === todayKey ? "Hoje, " : ""}{new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(selectedDateObj)}</span>
+        <span className="nutrition-date-label-compact" aria-hidden="true">{compactSelectedDateLabel}</span>
         <input className="nutrition-date-input" aria-label="Selecionar data do diário" type="date" min={localDateKey(new Date(Date.now() - 29 * 86400000))} max={todayKey} value={selectedDate} onChange={event => event.target.value && setSelectedDate(event.target.value)} />
         <button type="button" aria-label="Próximo dia" disabled={selectedDate >= todayKey} onClick={() => setSelectedDate(nextKey)}><ArrowRight size={16} /></button>
       </div>
       <button className="button primary nutrition-add-main" onClick={() => addingMeal ? (setAddingMeal(false), resetMealForm()) : openMealForm()}><Plus size={17} /> Adicionar alimento</button>
     </section>
+    <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
     <section className="nutrition-dashboard-grid">
       <div className="nutrition-primary-column">
         <div className="nutrition-date-heading"><div><span className="eyebrow">RESUMO DO DIA</span><h2>{selectedDateLabel}</h2></div><span className="nutrition-record-count">{todaysMeals.length} {todaysMeals.length === 1 ? "registro" : "registros"}</span></div>
@@ -1131,7 +1199,6 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
         <Link to="/food" className="nutrition-curation"><span className="quick-icon mint"><Utensils size={18} /></span><span><small>FORTALFOOD</small><strong>Cardápios de restaurantes aprovados</strong><small>Consulte porções e dados declarados.</small></span><ArrowRight size={18} /></Link>
       </aside>
     </section>
-    <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
     <section className="nutrition-history-card"><header><div><span className="eyebrow">ÚLTIMOS 30 DIAS</span><h2>Histórico de refeições</h2></div><span>{activity.mealEntries.length} registros</span></header><div className="nutrition-history-list">{[...activity.mealEntries].filter(meal => meal.date !== selectedDate).sort((a, b) => `${b.date}${b.time || ""}`.localeCompare(`${a.date}${a.time || ""}`)).slice(0, 5).map(meal => <article key={meal.id}><span className="nutrition-history-date">{new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(new Date(`${meal.date}T12:00:00`))}</span><div><strong>{meal.name}</strong><small>{meal.time || meal.mealType || "Registro alimentar"}</small></div><b>{meal.calories.toLocaleString("pt-BR")} kcal</b><button type="button" aria-label={`Ver registros de ${meal.date}`} onClick={() => setSelectedDate(meal.date)}><ArrowRight size={15} /></button></article>)}{activity.mealEntries.filter(meal => meal.date !== selectedDate).length === 0 && <p className="nutrition-history-empty">Registros de outros dias aparecerão aqui.</p>}</div></section>
     <p className="sr-only" aria-live="polite">{todaysMeals.length} registros em {selectedDateLabel}; {calories} quilocalorias informadas.</p>
     <details className="nutrition-related-features"><summary><span><strong>Acompanhamento profissional</strong><small>Nutricionistas e planos vinculados à sua conta</small></span><ChevronDown size={17} /></summary><PartnerDiscoverySection client={client} session={session} kind="nutricionista" notify={notify} /><WeeklyClientPlan client={client} session={session} kind="nutrition" notify={notify} /></details>
@@ -2150,9 +2217,8 @@ function AppContent() {
     };
   }, [accessibilityPreferences]);
   useEffect(() => {
-    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
-    applyThemePreference("dark", media?.matches ?? true);
-  }, []);
+    applyThemePreference(themePreference);
+  }, [themePreference]);
   const changeThemePreference = async preference => {
     setThemePreference(preference);
     try {
@@ -2467,7 +2533,7 @@ function AppContent() {
       setToast("A sacola está visível, mas não pôde ser salva neste navegador.");
     }
   }, [shopCart]);
-  const mobilePaths = ["/home", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications"];
+  const mobilePaths = ["/home", "/community", "/more", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications"];
   const mobile = mobilePaths.includes(location.pathname) || location.pathname.startsWith("/hire/") || location.pathname.startsWith("/checkin/");
   const immersiveReels = location.pathname === "/reels" && Boolean(authSession?.user?.id);
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
@@ -2475,7 +2541,9 @@ function AppContent() {
     <NotificationContext.Provider value={{ open: () => setNotificationCenterOpen(true), unreadCount: unreadNotificationCount, push: pushNotification }}>
     <Routes>
       <Route path="/" element={authSession?.user?.id ? <Navigate to={authReturnPath} replace /> : <PublicLanding />} />
-      <Route path="/home" element={<HomeScreen activity={activity} session={authSession} profile={socialProfile} activityError={activityError} />} />
+      <Route path="/home" element={<HomeScreen activity={activity} session={authSession} profile={socialProfile} activityError={activityError} activityStatus={activityStatus} />} />
+      <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub /></Screen>} />
+      <Route path="/more" element={<Screen title="Mais" subtitle="ENCONTRE OUTRAS ÁREAS DO FORTALFY" className="more-hub-screen"><MoreHub /></Screen>} />
       <Route path="/campaigns" element={<CampaignsScreen />} />
       <Route path="/benefits-terms" element={<BenefitsTerms client={supabase} session={authSession} notify={notify} />} />
       <Route path="/feed" element={<Screen compactHeader className="feed-screen community-feed-screen">{authSession?.user?.id && socialProfile && <StoryExperience client={supabase} configured={isSupabaseConfigured} session={authSession} user={socialProfile} notify={notify} />}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} feedArts={feedArts} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} /></Screen>} />
@@ -2492,7 +2560,9 @@ function AppContent() {
       <Route path="/checkin/:publicId" element={<Screen title="Validar presença" subtitle="FORTALPASS · ACESSO SEGURO" className="gym-access-screen"><GymCheckInPage client={supabase} session={authSession} /></Screen>} />
       <Route path="/partner/checkins" element={<Screen title="Acessos FortalPass" subtitle="PAINEL DA ACADEMIA" className="gym-admin-screen"><GymPartnerCheckinsPage client={supabase} session={authSession} /></Screen>} />
       <Route path="/admin/gym-plates" element={<Screen title="Placas oficiais" subtitle="ADMINISTRAÇÃO FORTALFY" className="gym-admin-screen"><GymPlateAdminPage client={supabase} session={authSession} /></Screen>} />
-      <Route path="/profile" element={<Screen title="Meu perfil" subtitle="SUA JORNADA NA COMUNIDADE" className="social-profile-screen"><SocialProfile client={supabase} session={authSession} profile={socialProfile} profileError={socialProfileError} configured={isSupabaseConfigured} notify={notify} onProfileUpdated={refreshSocialProfile} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} onSignOut={handleSignOut} /></Screen>} />
+      <Route path="/profile" element={!AUTH_SCREEN_ENABLED && authReady && !authSession?.user?.id
+        ? <Navigate to="/home" replace />
+        : <Screen title="Meu perfil" subtitle="SUA JORNADA NA COMUNIDADE" className="social-profile-screen"><SocialProfile client={supabase} session={authSession} profile={socialProfile} profileError={socialProfileError} configured={isSupabaseConfigured} notify={notify} onProfileUpdated={refreshSocialProfile} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} onSignOut={handleSignOut} /></Screen>} />
       <Route path="/profile/:profileId" element={<Screen title="Perfil" subtitle="COMUNIDADE FORTALFY" className="social-profile-screen"><SocialProfile client={supabase} session={authSession} profile={socialProfile} profileError={socialProfileError} configured={isSupabaseConfigured} notify={notify} onProfileUpdated={refreshSocialProfile} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} onSignOut={handleSignOut} /></Screen>} />
       <Route path="/profile/local" element={<Navigate to="/profile" replace />} />
       <Route path="/workout" element={<WorkoutScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />

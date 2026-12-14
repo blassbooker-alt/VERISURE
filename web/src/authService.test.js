@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateSignup, verifyRecoveryOtp } from "./authService.js";
+import { AUTH_SCREEN_ENABLED, validateSignup, verifyRecoveryOtp } from "./authService.js";
+
+test("real account authentication screen is enabled", () => {
+  assert.equal(AUTH_SCREEN_ENABLED, true);
+});
 
 const signupFields = username => ({
   name: "Pessoa Fortalfy",

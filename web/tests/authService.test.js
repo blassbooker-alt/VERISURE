@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  createAccount, isDemoUser, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, saveOnboarding, signInWithGoogle,
+  AUTH_SCREEN_ENABLED, createAccount, isDemoUser, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, saveOnboarding, signInWithGoogle,
   resendSignupOtp, validateOnboarding, validateSignup, verifySignupOtp,
 } from "../src/authService.js";
 
@@ -17,6 +17,11 @@ const validFields = {
   interests: ["feed", "treinos"],
   acceptedTerms: true,
 };
+
+test("auth screen is enabled without changing auth service contracts", () => {
+  assert.equal(AUTH_SCREEN_ENABLED, true);
+  assert.equal(typeof createAccount, "function");
+});
 
 test("signup validates username, birth date, goals, interests, and consent", () => {
   assert.deepEqual(validateSignup(validFields, new Date("2026-10-14T12:00:00")), {});

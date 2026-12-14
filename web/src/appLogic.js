@@ -2,6 +2,16 @@ export function localDateKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
+export function countWorkoutsThisWeek(entries, currentDate = new Date()) {
+  const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  return entries.filter(entry => {
+    const date = new Date(`${entry.date}T00:00:00`);
+    return Number.isFinite(date.getTime()) && date >= monday && date <= today;
+  }).length;
+}
+
 export function normalizeMealEntries(value) {
   if (!Array.isArray(value)) return [];
   const today = new Date();
@@ -42,4 +52,60 @@ export function mealsForDate(entries, date = localDateKey()) {
 
 export function isValidVideoDuration(duration, limitSeconds = 30) {
   return Number.isFinite(duration) && duration > 0 && duration <= limitSeconds;
+}
+
+export function buildRoutinePulse(activity, currentDate = new Date()) {
+  const normalizedActivity = {
+    workoutEntries: Array.isArray(activity?.workoutEntries) ? activity.workoutEntries : [],
+    mealEntries: Array.isArray(activity?.mealEntries) ? activity.mealEntries : [],
+  };
+  const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - (6 - index));
+    const key = localDateKey(date);
+    const workoutCount = normalizedActivity.workoutEntries.filter(entry => entry?.date === key).length;
+    const mealCount = normalizedActivity.mealEntries.filter(entry => entry?.date === key).length;
+    return {
+      key,
+      label: new Intl.DateTimeFormat("pt-BR", { weekday: "narrow" }).format(date).replace(".", ""),
+      workoutCount,
+      mealCount,
+      recorded: workoutCount > 0 || mealCount > 0,
+      today: key === localDateKey(today),
+    };
+  });
+  const activeDays = days.filter(day => day.recorded).length;
+  const workoutCount = normalizedActivity.workoutEntries.filter(entry => {
+    const date = new Date(`${entry?.date}T00:00:00`);
+    return Number.isFinite(date.getTime()) && date >= new Date(`${days[0].key}T00:00:00`) && date <= today;
+  }).length;
+  const mealCount = normalizedActivity.mealEntries.filter(entry => days.some(day => day.key === entry?.date)).length;
+  let title = "Construa seu próximo passo";
+  let description = "Hoje ainda não há registros. Comece por uma atividade ou refeição que faça parte da sua rotina.";
+  let action = "Registrar agora";
+  let to = "/workout";
+
+  if (workoutCount === 0 && mealCount > 0) {
+    title = "Movimento entra como próximo passo";
+    description = "Você registrou alimentação recente. Quando fizer sentido, adicione um treino realizado.";
+    action = "Registrar treino";
+  } else if (workoutCount > 0 && mealCount === 0) {
+    title = "Complete o panorama da rotina";
+    description = "Há treinos registrados. Adicione uma refeição para acompanhar movimento e alimentação juntos.";
+    action = "Registrar refeição";
+    to = "/nutrition";
+  } else if (activeDays >= 5) {
+    title = "Sua rotina está recorrente";
+    description = "Você registrou atividades em muitos dias desta semana. Revise o histórico sem transformar o resumo em meta clínica.";
+    action = "Ver evolução";
+    to = "/progress";
+  } else if (workoutCount > 0 || mealCount > 0) {
+    title = "Consistência nasce em pequenos registros";
+    description = "Sua rotina já possui dados reais dos últimos sete dias. Continue registrando no seu ritmo.";
+    action = "Ver progresso";
+    to = "/progress";
+  }
+
+  return { days, activeDays, workoutCount, mealCount, title, description, action, to };
 }

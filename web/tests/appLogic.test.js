@@ -1,6 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidVideoDuration, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, isValidVideoDuration, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+
+test("weekly workout count includes the current Monday-to-today range only", () => {
+  const today = new Date(2026, 11, 13);
+  assert.equal(countWorkoutsThisWeek([
+    { date: "2026-12-07" },
+    { date: "2026-12-13" },
+    { date: "2026-12-14" },
+    { date: "not-a-date" },
+  ], today), 2);
+});
+
+test("weekly workout count handles Monday as the start of the week", () => {
+  assert.equal(countWorkoutsThisWeek([
+    { date: "2026-12-06" },
+    { date: "2026-12-07" },
+  ], new Date(2026, 11, 7)), 1);
+});
 
 test("meal totals include each valid registered meal exactly once", () => {
   const entries = [
@@ -56,4 +73,35 @@ test("video duration accepts up to 30 seconds and rejects longer or unreadable m
   assert.equal(isValidVideoDuration(30), true);
   assert.equal(isValidVideoDuration(30.01), false);
   assert.equal(isValidVideoDuration(Number.NaN), false);
+});
+
+test("routine pulse summarizes real seven-day activity without inventing a goal", () => {
+  const pulse = buildRoutinePulse({
+    workoutEntries: [
+      { id: "w1", date: "2026-12-13" },
+      { id: "w2", date: "2026-12-14" },
+    ],
+    mealEntries: [
+      { id: "m1", date: "2026-12-12" },
+      { id: "m2", date: "2026-12-14" },
+    ],
+  }, new Date(2026, 11, 14));
+
+  assert.equal(pulse.days.length, 7);
+  assert.equal(pulse.activeDays, 3);
+  assert.equal(pulse.workoutCount, 2);
+  assert.equal(pulse.mealCount, 2);
+  assert.equal(pulse.action, "Ver progresso");
+  assert.equal(pulse.to, "/progress");
+});
+
+test("routine pulse recommends a real missing data type instead of making a health claim", () => {
+  const pulse = buildRoutinePulse({
+    workoutEntries: [],
+    mealEntries: [{ id: "m1", date: localDateKey() }],
+  }, new Date());
+
+  assert.equal(pulse.title, "Movimento entra como próximo passo");
+  assert.equal(pulse.action, "Registrar treino");
+  assert.equal(pulse.to, "/workout");
 });

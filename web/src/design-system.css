@@ -16,6 +16,16 @@
   --color-warning: #f0c36a;
   --color-warning-surface: #302817;
   --color-error-surface: #321f1d;
+  --ds-brand-deep: #003d2b;
+  --ds-brand-primary: #075b3b;
+  --ds-brand-green: #168447;
+  --ds-brand-lime: #a8ef32;
+  --ds-brand-soft: #eaf4e9;
+  --ds-brand-canvas: #edf4e9;
+  --ds-brand-ink: #17251f;
+  --ds-brand-muted: #68746c;
+  --ds-brand-border: #dce7dc;
+  --ds-brand-shadow: 0 8px 24px #003d2b12;
 }
 
 html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen {
@@ -124,5 +134,684 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-screen :is(button
   }
   html[data-theme="dark"]:not([data-high-contrast="true"]) .shop-marketplace-status {
     align-items: flex-start;
+  }
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) {
+  color-scheme: light;
+  --color-background: var(--ds-brand-canvas);
+  --color-background-secondary: var(--ds-brand-soft);
+  --color-surface: #f7faf5;
+  --color-surface-secondary: #eaf2e7;
+  --color-surface-elevated: #fbfcfa;
+  --color-text-primary: var(--ds-brand-ink);
+  --color-text-secondary: var(--ds-brand-muted);
+  --color-text-tertiary: #68746c;
+  --color-border: var(--ds-brand-border);
+  --color-control-border: var(--ds-brand-border);
+  --color-primary: var(--ds-brand-primary);
+  --color-primary-foreground: #ffffff;
+  --color-success: var(--ds-brand-green);
+  --color-input-background: #ffffff;
+  --color-navigation-background: #ffffff;
+  --color-focus: var(--ds-brand-green);
+  --color-focus-ring: var(--ds-brand-lime);
+  --color-warning: #805500;
+  --color-warning-surface: #fff7e2;
+  --color-error-surface: #fff1ef;
+  --canvas: var(--ds-brand-canvas);
+  --card: #ffffff;
+  --line: var(--ds-brand-border);
+  --ink-950: var(--ds-brand-ink);
+  --ink-700: var(--ds-brand-muted);
+  --quiet: var(--ds-brand-muted);
+  --muted-500: var(--ds-brand-muted);
+  --forest: var(--ds-brand-primary);
+  --deep: var(--ds-brand-deep);
+  --lime: var(--ds-brand-lime);
+  --brand-shadow-sm: var(--ds-brand-shadow);
+  --brand-shadow-md: 0 16px 38px #003d2b14;
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) body,
+html[data-theme="light"]:not([data-high-contrast="true"]) #root {
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app {
+  color: var(--color-text-primary);
+  background: var(--color-background) !important;
+  background-image: none !important;
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .app-screen {
+  color: var(--color-text-primary);
+  background: transparent !important;
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root,
+html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .professional-app,
+html[data-theme="light"]:not([data-high-contrast="true"]) .public-landing {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+@media (max-width: 767px) {
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .screen-content {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 22px 16px calc(112px + env(safe-area-inset-bottom));
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .home-screen > .screen-content {
+    max-width: none;
+    padding: 0 0 calc(112px + env(safe-area-inset-bottom));
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .screen-heading {
+    margin-bottom: 20px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .screen-heading h1,
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .social-feed-header h1 {
+    color: var(--ds-brand-deep);
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    font-weight: 780;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(.screen-heading p, .social-feed-header p) {
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .home-performance, .home-live-product, .home-shortcut, .home-recent-item,
+    .more-function-card, .weekly-empty, .nutrition-overview-card, .nutrition-meal-card,
+    .nutrition-side-card, .nutrition-history-card, .nutrition-entry-form,
+    .nutrition-related-features, .nutrition-curation, .nutrition-date-picker,
+    .nutrition-macro-card, .partner-discovery, .exercise-card, .workout-stats > div,
+    .weekly-plan-card, .weekly-manager, .weekly-exercise, .weekly-meal-card,
+    .food-card, .food-menu-card, .food-visual-preview, .shop-department-card,
+    .shop-product-card, .hub-link-card, .studio-controls, .studio-preview-column,
+    .creator-card, .creator-welcome, .creator-story, .creator-pillar-card,
+    .creator-step-card, .creator-testimonial, .creator-admin-form, .creator-program-item,
+    .professional-category-card, .performance-metric, .performance-chart-card,
+    .gym-card, .social-discovery-card, .social-person-card, .social-messages-panel,
+    .social-profile-card, .profile-identity-card, .profile-content-section,
+    .profile-post-card, .profile-privacy-choice, .feed-post, .composer-card,
+    .stories-experience, .delivery-card, .theme-settings-card, .adherence-card,
+    .measurement-card, .professional-care, .partner-store-product, .partner-product-form
+  ) {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--brand-shadow-sm);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .more-group, .creator-landing-section
+  ) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .nutrition-related-features, .shop-search-panel, .shop-catalog-heading
+  ) {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .home-context-card, .performance-hero, .workout-summary-panel, .pass-hero,
+    .shop-studio-cta
+  ) {
+    color: #ffffff;
+    background-color: var(--ds-brand-deep);
+    border-color: var(--ds-brand-deep);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .home-context-card, .performance-hero, .workout-summary-panel, .pass-hero,
+    .shop-studio-cta
+  ) :is(h1, h2, h3, p, span, small, strong, a) {
+    color: inherit;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .home-context-card, .performance-hero, .workout-summary-panel, .pass-hero,
+    .shop-studio-cta
+  ) :is(.eyebrow, .accent, .highlight) {
+    color: var(--ds-brand-lime);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-hero {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #003d2b, #075b3b 80%) !important;
+    border-color: #075b3b !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-hero h2 {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-hero p {
+    color: #eaf4e9 !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-hero .eyebrow {
+    color: var(--ds-brand-lime) !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-metric-label, .performance-chart-heading h3,
+    .performance-load-list article strong, .performance-session-list article strong
+  ) {
+    color: var(--color-text-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-metric small, .chart-period, .performance-bar-value,
+    .performance-bar-column small, .performance-month-column span,
+    .performance-month-column small, .performance-load-list article small,
+    .performance-session-list article small, .performance-session-list article > span:last-child,
+    .performance-note
+  ) {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-metric-icon, .performance-load-icon
+  ) {
+    color: var(--ds-brand-primary);
+    background: var(--ds-brand-soft);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-metric strong {
+    color: var(--ds-brand-deep);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-chart-heading .eyebrow,
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-chart-heading > svg {
+    color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-bars, .performance-month-bars
+  ) {
+    border-bottom-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-bar {
+    background: linear-gradient(180deg, #168447, #075b3b);
+    border-color: #075b3b;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-bar.today {
+    background: var(--ds-brand-lime);
+    border-color: #8bc51e;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-month-column i {
+    background: linear-gradient(180deg, #168447, #075b3b);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-month-column span {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-load-list article, .performance-session-list article
+  ) {
+    border-top-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-load-values b {
+    color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-session-status.completed {
+    color: var(--ds-brand-deep);
+    background: var(--ds-brand-lime);
+    border-color: var(--ds-brand-lime);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard :is(
+    .performance-session-status.in_progress, .performance-session-status.paused
+  ) {
+    color: #805500;
+    background: #fff7e2;
+    border-color: #eed9ac;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .performance-dashboard .performance-inline-empty {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .home-performance, .home-shortcut, .more-function-card, .nutrition-overview-card,
+    .nutrition-meal-card, .nutrition-side-card, .nutrition-history-card,
+    .partner-discovery, .exercise-card, .weekly-plan-card, .weekly-manager,
+    .food-card, .shop-product-card, .hub-link-card, .creator-card,
+    .professional-category-card, .performance-metric, .performance-chart-card,
+    .social-profile-card, .feed-post, .dash-panel, .dash-metric
+  ) {
+    border-radius: var(--ds-radius-surface);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .mobile-header, .navigation-drawer
+  ) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .mobile-header {
+    box-shadow: 0 4px 18px #003d2b08;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .navigation-drawer {
+    box-shadow: 0 18px 48px #003d2b26;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav {
+    color: #e4efe5;
+    background: var(--ds-brand-deep) !important;
+    border-color: #315744;
+    box-shadow: 0 -8px 24px #003d2b33;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .drawer-group a {
+    color: var(--color-text-primary);
+    border-color: transparent;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .drawer-group a.active {
+    color: var(--ds-brand-primary);
+    background: var(--ds-brand-soft);
+    border-color: var(--ds-brand-lime);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px #003d2b33;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item {
+    position: relative;
+    color: #c4d6c9 !important;
+    background: transparent;
+    border-color: transparent;
+    transition: color .18s ease, transform .18s ease;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item.active {
+    color: var(--ds-brand-lime) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item.active .bottom-nav-icon {
+    color: var(--ds-brand-lime) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item.active .bottom-nav-icon svg {
+    color: var(--ds-brand-lime) !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item.active::after {
+    background: var(--ds-brand-lime) !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .mobile-header :is(.icon-button, .shop-bag-button) {
+    color: var(--ds-brand-primary) !important;
+    background: #ffffff !important;
+    border-color: var(--color-border) !important;
+    box-shadow: 0 4px 14px #003d2b0d;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .bottom-nav .bottom-nav-item:active {
+    transform: scale(.96);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(.button.primary, button.primary, a.primary) {
+    color: #ffffff;
+    background: var(--ds-brand-primary);
+    border-color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    .button, .bottom-nav-item, .drawer-group a
+  ) {
+    min-height: 44px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(.button.lime-button, button.lime-button, a.lime-button) {
+    color: var(--ds-brand-deep);
+    background: var(--ds-brand-lime);
+    border-color: var(--ds-brand-lime);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(.button.subtle, button.subtle, a.subtle) {
+    color: var(--ds-brand-primary);
+    background: #ffffff;
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea, select
+  ) {
+    color: var(--color-text-primary);
+    background: #ffffff;
+    border-color: var(--color-border);
+    border-radius: 12px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    select
+  ) {
+    min-height: 44px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app textarea {
+    min-height: 96px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen :is(
+    .workout-panel:not(.workout-summary-panel), .workout-log-details
+  ) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--brand-shadow-sm);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-summary-panel {
+    color: #ffffff;
+    background: var(--ds-brand-deep);
+    border-color: var(--ds-brand-deep);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-summary-panel :is(h2, p) {
+    color: #ffffff;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-summary-panel :is(
+    .eyebrow, .workout-weekly-summary
+  ) {
+    color: var(--ds-brand-lime);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-summary-foot {
+    color: #eaf4e9;
+    border-color: #ffffff33;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen :is(
+    .workout-guidance > .eyebrow, .workout-panel-title, .workout-panel-link,
+    .workout-history-panel summary svg, .workout-discovery-panel summary svg,
+    .workout-safety > svg
+  ) {
+    color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen :is(
+    .workout-guidance h3, .workout-progress-panel h3, .workout-safety strong,
+    .workout-history-panel > summary, .workout-discovery-panel > summary,
+    .workout-history-list strong
+  ) {
+    color: var(--color-text-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen :is(
+    .workout-guidance p, .workout-discovery-panel > p, .workout-safety p,
+    .workout-progress-panel > p, .workout-progress-ring span,
+    .workout-history-list small, .workout-history-empty
+  ) {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-progress-ring {
+    border-color: var(--ds-brand-green);
+    box-shadow: 0 0 18px #16844714, inset 0 0 12px #1684470a;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-progress-ring strong {
+    color: var(--ds-brand-deep);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen :is(
+    .workout-history-list, .workout-history-list article, .workout-discovery-panel[open] > summary
+  ) {
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-log-details > summary {
+    color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-log-details > summary svg {
+    color: var(--ds-brand-green);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-log-details .meal-entry-form {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-section-heading :is(.eyebrow, h2) {
+    color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column :is(
+    .weekly-plan-card, .weekly-empty, .weekly-day, .weekly-exercise
+  ) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column :is(
+    .weekly-plan-title h2, .weekly-day summary strong, .weekly-exercise h4,
+    .weekly-empty h2, .weekly-empty h3
+  ) {
+    color: var(--color-text-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column :is(
+    .weekly-plan-title p, .weekly-day summary small, .weekly-empty p,
+    .weekly-day-count, .weekly-progress span
+  ) {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column .weekly-progress-track {
+    background: var(--color-surface-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column .training-view-tabs {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column .training-view-tabs button {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .workout-screen .workout-plan-column .training-view-tabs button.active {
+    color: var(--ds-brand-primary);
+    background: var(--ds-brand-soft);
+    border-color: var(--ds-brand-soft);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(
+    button, a, input, textarea, select
+  ):focus-visible,
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root :is(
+    button, a, input, textarea, select
+  ):focus-visible {
+    outline: 3px solid var(--ds-brand-green);
+    outline-offset: 3px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen {
+    color: var(--color-text-primary);
+    background: var(--color-background);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen :is(
+    .shop-search-panel, .shop-departments, .shop-live-marketplace, .shop-catalog
+  ) {
+    color: var(--color-text-primary);
+    background: transparent;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen :is(
+    .shop-search, .shop-sort, .shop-marketplace-status, .shop-marketplace-empty,
+    .shop-catalog-heading
+  ) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-product-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--ds-radius-surface);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-product-name {
+    color: var(--color-text-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen :is(
+    .shop-product-category, .shop-demo-price, .shop-product-info > span
+  ) {
+    color: var(--color-text-secondary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-category-chip.is-active {
+    color: #ffffff;
+    background: var(--ds-brand-primary);
+    border-color: var(--ds-brand-primary);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app .shop-screen .shop-studio-cta {
+    margin-top: 20px;
+    border-radius: var(--ds-radius-feature);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .professional-app {
+    color: var(--color-text-primary);
+    background: transparent;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .mobile-header {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .mobile-header :is(.icon-button, .shop-bag-button) {
+    color: var(--ds-brand-primary) !important;
+    background: #ffffff !important;
+    border-color: var(--color-border) !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav {
+    color: #e4efe5;
+    background: var(--ds-brand-deep) !important;
+    border-color: #315744;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px #003d2b33;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav .bottom-nav-item {
+    color: #c4d6c9 !important;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav .bottom-nav-item.active {
+    color: var(--ds-brand-lime) !important;
+    background: transparent !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav .bottom-nav-item.active .bottom-nav-icon {
+    color: var(--ds-brand-lime) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav .bottom-nav-item.active .bottom-nav-icon svg {
+    color: var(--ds-brand-lime) !important;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .bottom-nav .bottom-nav-item.active::after {
+    position: absolute;
+    bottom: -1px;
+    width: 24px;
+    height: 3px;
+    content: "";
+    background: var(--ds-brand-lime);
+    border-radius: 999px;
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root :is(
+    .dash-sidebar, .dash-panel, .dash-metric, .professional-applications-list,
+    .professional-application-editor, .professional-admin-review, .weekly-manager,
+    .weekly-plan-card, .training-client-session-list > article
+  ) {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--brand-shadow-sm);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root .dash-main {
+    background: var(--color-background);
+  }
+
+  html[data-theme="light"]:not([data-high-contrast="true"]) .public-landing :is(
+    .public-header, .public-how-section, .public-benefit-grid article,
+    .public-routine-section, .install-help-card
+  ) {
+    border-color: var(--color-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app *,
+  html[data-theme="light"]:not([data-high-contrast="true"]) .professional-root * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }

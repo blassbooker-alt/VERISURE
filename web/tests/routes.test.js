@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { COMMUNITY_DESTINATIONS, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS } from "../src/mobileNavigationData.js";
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const sourceDirectory = path.resolve(testDirectory, "../src");
@@ -53,4 +54,28 @@ test("premium professional portfolios use category-specific routes only", () => 
   const nutrition = readFileSync(path.join(sourceDirectory, "NutritionistDirectory.jsx"), "utf8");
   assert.match(personal, /to=\{`\/partner\/personal\/\$\{partner\.profileId\}`\}/);
   assert.match(nutrition, /to=\{`\/partner\/nutritionist\/\$\{partner\.profileId\}`\}/);
+});
+
+test("mobile navigation and hub destinations resolve to registered routes", () => {
+  const routes = [...appSource.matchAll(/<Route\s+path="([^"]+)"/g)].map(match => match[1]);
+  const destinations = [
+    ...MOBILE_PRIMARY_DESTINATIONS,
+    ...COMMUNITY_DESTINATIONS,
+    ...MORE_GROUPS.flatMap(group => group.items),
+  ];
+  const unresolved = destinations.filter(({ to }) => !routes.some(route => routeMatchesTarget(route, to)));
+  assert.deepEqual(unresolved.map(item => item.to), []);
+});
+
+test("PWA shell uses a cache name and safe navigation fallback", () => {
+  const worker = readFileSync(path.resolve(sourceDirectory, "../public/service-worker.js"), "utf8");
+  assert.match(worker, /fortalfy-pwa-v\d+/);
+  assert.match(worker, /event\.request\.mode === "navigate"/);
+  assert.match(worker, /fetch\(new Request\(event\.request,\s*\{ cache: "reload" \}\)\)/);
+});
+
+test("remote reel and lightbox video elements do not preload implicitly", () => {
+  const socialScreens = readFileSync(path.join(sourceDirectory, "SocialScreens.jsx"), "utf8");
+  assert.match(socialScreens, /preload="none"/);
+  assert.doesNotMatch(socialScreens, /<video[^>]+(?:preload="(?!none")[^>]+>?)/);
 });

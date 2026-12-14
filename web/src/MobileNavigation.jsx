@@ -1,15 +1,11 @@
-import { Activity, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, ShoppingBag, ShoppingCart, Sparkles, Utensils, Wallet, X, Ticket, UserRound, Users, Settings2, Compass, Radio } from "lucide-react";
+import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, ShoppingCart, Sparkles, Utensils, Wallet, X, Ticket, UserRound, Users, Settings2, Compass, Radio } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { MOBILE_PRIMARY_DESTINATIONS } from "./mobileNavigationData.js";
 
-const primaryTabs = [
-  { to: "/home", label: "Início", icon: Home },
-  { to: "/workout", label: "Treinos", icon: Dumbbell },
-  { to: "/feed", label: "Comunidade", icon: Users },
-  { to: "/shop", label: "Loja", icon: ShoppingBag },
-  { to: "/profile", label: "Perfil", icon: UserRound },
-];
+const primaryTabIcons = { home: Home, workout: Dumbbell, nutrition: Apple, community: Users, more: MoreHorizontal };
+const primaryTabs = MOBILE_PRIMARY_DESTINATIONS.map(tab => ({ ...tab, icon: primaryTabIcons[tab.icon] }));
 
 const navigationGroups = [
   { title: "Principal", items: [
@@ -123,14 +119,12 @@ export default function BottomNav({ desktopExpanded = false, onNotificationsOpen
   }, []);
   const expanded = desktop && desktopExpanded;
   const activeGroup = navigationGroups.find(group => group.items.some(item => location.pathname === item.to || (item.to !== "/" && location.pathname.startsWith(`${item.to}/`))))?.title;
-  const communityRoutes = ["/feed", "/reels", "/people", "/messages", "/live"];
+  const communityRoutes = ["/community", "/feed", "/reels", "/people", "/messages", "/live"];
   const active = location.pathname === "/home" ? "/home"
     : ["/workout", "/progress", "/trainer"].includes(location.pathname) ? "/workout"
-    : communityRoutes.includes(location.pathname) ? "/feed"
-    : ["/shop", "/cart", "/studio"].includes(location.pathname) ? "/shop"
-    : location.pathname.startsWith("/profile") ? "/profile"
-    : undefined;
-  if (location.pathname === "/reels") return null;
+    : location.pathname === "/nutrition" ? "/nutrition"
+    : communityRoutes.includes(location.pathname) ? "/community"
+    : "/more";
   const activeIndex = primaryTabs.findIndex(tab => tab.to === active);
   const renderDesktopGroups = () => navigationGroups.map(group => {
     const groupOpen = expandedGroups[group.title] ?? (group.title === "Principal" || group.title === activeGroup);

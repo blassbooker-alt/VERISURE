@@ -1,3 +1,5 @@
+export const AUTH_SCREEN_ENABLED = true;
+
 const GOALS = new Set(["emagrecimento", "forca", "cardio", "mobilidade", "alimentacao", "bem-estar", "comunidade"]);
 const INTERESTS = new Set(["feed", "food", "shop", "treinos", "pass"]);
 const ACCOUNT_KINDS = new Set([
