@@ -12779,11 +12779,12 @@ html[data-theme="dark"] .mobile-app :is(button, a, input, textarea, select):focu
 
 @media (min-width: 761px) and (max-width: 1023px) {
   .mobile-app .home-screen .home-inner { width: min(100%, 1160px); grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 22px; }
-  .mobile-app .home-screen .home-next-step { grid-column: 1 / -1; grid-row: 1; }
-  .mobile-app .home-screen .home-performance { grid-column: 1 / span 6; grid-row: 2; }
-  .mobile-app .home-screen .home-shortcuts { grid-column: 7 / -1; grid-row: 2; }
-  .mobile-app .home-screen .home-native-creative { grid-column: 1 / -1; grid-row: 3; }
-  .mobile-app .home-screen .home-featured { grid-column: 1 / -1; grid-row: 4; }
+  .mobile-app .home-screen .home-welcome { grid-column: 1 / -1; grid-row: 1; }
+  .mobile-app .home-screen .home-context-card { grid-column: 1 / -1; grid-row: 2; }
+  .mobile-app .home-screen .home-performance { grid-column: 1 / span 6; grid-row: 3; }
+  .mobile-app .home-screen .routine-pulse { grid-column: 7 / -1; grid-row: 3; }
+  .mobile-app .home-screen .home-shortcuts { grid-column: 1 / -1; grid-row: 4; }
+  .mobile-app .home-screen .home-recent-activity { grid-column: 1 / -1; grid-row: 5; }
   .mobile-app .home-screen .home-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-app .home-screen .home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-app .home-screen .home-hero-art { width: min(calc(100% - 40px), 1280px); margin: 20px auto 0; }
@@ -12798,15 +12799,23 @@ html[data-theme="dark"] .mobile-app :is(button, a, input, textarea, select):focu
   .mobile-app .home-screen .screen-content { padding: 0 0 54px; }
   .mobile-app .home-screen .home-hero-art { width: min(calc(100% - 48px), 1440px); margin: 22px auto 0; }
   .mobile-app .home-screen .home-inner { width: min(100%, 1480px); grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding: 30px clamp(26px, 3vw, 52px) 56px; }
-  .mobile-app .home-screen .home-next-step { grid-column: 1 / -1; grid-row: 1; }
-  .mobile-app .home-screen .home-performance { grid-column: 1 / span 5; grid-row: 2; }
-  .mobile-app .home-screen .home-shortcuts { grid-column: 6 / -1; grid-row: 2; }
-  .mobile-app .home-screen .home-native-creative { grid-column: 1 / -1; grid-row: 3; }
-  .mobile-app .home-screen .home-featured { grid-column: 1 / -1; grid-row: 4; }
+  .mobile-app .home-screen .home-welcome { grid-column: 1 / -1; grid-row: 1; }
+  .mobile-app .home-screen .home-context-card { grid-column: 1 / -1; grid-row: 2; min-height: 340px; }
+  .mobile-app .home-screen .home-performance { grid-column: 1 / span 5; grid-row: 3; }
+  .mobile-app .home-screen .routine-pulse { grid-column: 6 / -1; grid-row: 3; }
+  .mobile-app .home-screen .home-shortcuts { grid-column: 1 / -1; grid-row: 4; }
+  .mobile-app .home-screen .home-recent-activity { grid-column: 1 / -1; grid-row: 5; }
   .mobile-app .home-screen .home-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .mobile-app .home-screen .home-shortcut { min-height: 132px; }
   .mobile-app .home-screen .home-native-creative { width: min(100%, 980px); margin: 0 auto; }
   .mobile-app .home-screen .home-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .mobile-app .home-screen .home-performance { grid-column: 1 / -1; }
+  .mobile-app .home-screen .routine-pulse { grid-column: 1 / -1; grid-row: 4; }
+  .mobile-app .home-screen .home-shortcuts { grid-row: 5; }
+  .mobile-app .home-screen .home-recent-activity { grid-row: 6; }
 }
 
 @media (min-width: 1400px) {
