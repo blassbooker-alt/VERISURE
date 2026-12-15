@@ -78,6 +78,14 @@ test("home community actions lead directly to the Feed", () => {
   assert.doesNotMatch(homeScreen, /<Link to="\/community" className="home-shortcut"/);
 });
 
+test("auth screen preserves a visible back action and secure access label", () => {
+  const socialScreensPath = path.join(sourceDirectory, "SocialScreens.jsx");
+  const socialScreensSource = readFileSync(socialScreensPath, "utf8");
+  assert.match(socialScreensSource, /auth-card-actions/);
+  assert.match(socialScreensSource, /auth-back-button/);
+  assert.match(socialScreensSource, /Acesso seguro/);
+});
+
 test("professional navigation only exposes dashboards approved for the active account kind", () => {
   const groups = [{
     title: "Área profissional",

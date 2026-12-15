@@ -273,6 +273,11 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
   }, [recovery]);
 
   useEffect(() => {
+    if (!["login", "reset"].includes(mode)) return;
+    window.requestAnimationFrame(() => document.getElementById("auth-field-email")?.focus({ preventScroll: true }));
+  }, [mode]);
+
+  useEffect(() => {
     if (!authTabChangeRef.current) return;
     authTabChangeRef.current = false;
     window.requestAnimationFrame(() => document.getElementById("auth-panel-heading")?.focus({ preventScroll: true }));
@@ -637,6 +642,16 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
 
         {/* Right Column: Interactive Auth Hub */}
         <section className={`social-auth-form-card${mode === "confirm" ? " auth-confirm-mode" : ""}`}>
+          <div className="auth-card-actions">
+            <button
+              type="button"
+              className="auth-back-button"
+              onClick={() => navigate(safeReturnTo || "/home")}
+            >
+              <ArrowLeft size={16} /> Voltar
+            </button>
+            <span className="auth-secure-label"><LockKeyhole size={13} /> Acesso seguro</span>
+          </div>
           {/* Segmented Mode Selector */}
           {["login", "signup"].includes(mode) && <div className="auth-tab-switch" role="tablist" aria-label="Acesso à conta" onKeyDown={handleAuthTabKeyDown}>
             <button

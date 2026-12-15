@@ -18068,3 +18068,115 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     display: none;
   }
 }
+
+/* Fortalfy authentication: focused access, full-width mobile form and clear return. */
+.auth-card-actions {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -8px 0 14px;
+}
+.auth-back-button,
+.auth-secure-label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-back-button {
+  padding: 0 10px;
+  color: var(--color-text-primary);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 700;
+}
+.auth-back-button:hover,
+.auth-back-button:focus-visible {
+  border-color: var(--color-border);
+  background: var(--color-surface-secondary);
+}
+.auth-secure-label {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.auth-secure-label svg {
+  color: var(--color-success);
+}
+
+@media (min-width: 1024px) {
+  .social-auth-hero-container {
+    max-width: 1180px;
+    margin: 24px auto 48px;
+  }
+  .social-auth-split {
+    grid-template-columns: minmax(330px, .85fr) minmax(460px, 1.15fr);
+    gap: 24px;
+  }
+  .social-auth-showcase {
+    min-height: 640px;
+  }
+  .social-auth-form-card {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-screen:has(.social-auth-hero-container) {
+    min-height: 100dvh;
+  }
+  .app-screen:has(.social-auth-hero-container) > .screen-content {
+    padding: 0 !important;
+  }
+  .app-screen:has(.social-auth-hero-container) .screen-content,
+  .app-screen:has(.social-auth-hero-container) .social-auth-hero-container {
+    max-width: none;
+  }
+  .social-auth-hero-container {
+    margin: 0;
+    padding: 0;
+  }
+  .social-auth-split {
+    display: block;
+  }
+  .social-auth-showcase {
+    display: none;
+  }
+  .social-auth-form-card {
+    min-height: 100dvh;
+    width: 100%;
+    padding: max(14px, env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .auth-card-actions {
+    margin: 0 0 8px;
+  }
+  .auth-tab-switch {
+    margin-bottom: 18px;
+  }
+  .auth-card-header {
+    margin-bottom: 16px;
+  }
+  .auth-card-header h3 {
+    font-size: 1.5rem;
+  }
+  .auth-card-header p {
+    font-size: .875rem;
+  }
+  .social-auth-form {
+    gap: 12px;
+  }
+  .auth-submit-btn {
+    min-height: 52px;
+  }
+  .auth-input-box,
+  .auth-input-box input,
+  .social-google-button {
+    min-height: 48px;
+  }
+}
