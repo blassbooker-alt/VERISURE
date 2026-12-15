@@ -5,7 +5,7 @@ import {
   Bell, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download,
   CircleHelp, Clock3, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle,
   ImagePlus, PencilLine, Play, Plus, Search, Send, Share2, ShieldCheck,
-  Globe2, Phone, ShoppingBag, SlidersHorizontal, Sparkles, Star, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
+  Globe2, Phone, Settings2, ShoppingBag, SlidersHorizontal, Sparkles, Star, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
 } from "lucide-react";
 const Dashboard = lazy(() => import("./Dashboards.jsx"));
 const ProfessionalPortal = lazy(() => import("./ProfessionalPortal.jsx"));
@@ -55,7 +55,7 @@ import {
 import { brandCampaignAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
 import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 import { gyms, profile } from "./data.js";
-import { buildRoutinePulse, countWorkoutsThisWeek, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, groupNotificationsByPeriod, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
 import { loadAvailableFoodMenu } from "./foodService.js";
 import { loadCreatorCourses, loadCreatorLives, loadMyCreatorLiveRegistrations, loadPublicCreatorLiveCatalog, registerCreatorLive } from "./creatorProgramService.js";
 import { applyThemePreference, getAccountThemePreference, readThemePreference, saveThemePreference } from "./themeService.js";
@@ -116,17 +116,18 @@ function NotificationCenter({ notifications, onClose, onRead, onReadAll, onClear
     if (filter === "account") return ["shop.order_update", "shop", "product_delivery", "food_delivery", "professional.approved", "professional.review_update", "partner.request_accepted", "account.security", "system.important"].includes(item.type);
     return true;
   });
+  const notificationGroups = groupNotificationsByPeriod(filteredNotifications);
   const filters = [["all", "Todas"], ["unread", "Não lidas"], ["social", "Comunidade"], ["messages", "Mensagens"], ["training", "Treinos"], ["account", "Conta e pedidos"]];
   return <div className={page ? "notification-center-page" : "notification-center-scrim"} role={page ? undefined : "presentation"} onMouseDown={event => !page && event.target === event.currentTarget && onClose()}>
     <section className={`notification-center${page ? " notification-center-full-page" : ""}`} role={page ? "region" : "dialog"} aria-modal={page ? undefined : "true"} aria-labelledby="notification-center-title">
-      <header><div><span className="eyebrow">FORTALFY</span><h2 id="notification-center-title">Notificações</h2><p>Avisos recentes deste app e aparelho.</p>{!page && <button type="button" className="notification-full-page-link" onClick={() => { onClose(); onNavigate?.("/notifications"); }}>Abrir central completa <ArrowRight size={14} /></button>}</div><button className="icon-button" aria-label="Fechar notificações" onClick={onClose}><X size={19} /></button></header>
+      <header><div><span className="eyebrow">FORTALFY</span><h2 id="notification-center-title">Notificações</h2><p>Avisos recentes deste app e aparelho.</p>{!page && <button type="button" className="notification-full-page-link" onClick={() => { onClose(); onNavigate?.("/notifications"); }}>Abrir central completa <ArrowRight size={14} /></button>}</div>{!page ? <button className="icon-button" aria-label="Fechar notificações" onClick={onClose}><X size={19} /></button> : <button type="button" className="notification-preferences-link" onClick={() => onNavigate?.("/settings/notifications")}><Settings2 size={16} /> Preferências</button>}</header>
       {!!notifications.length && <><div className="notification-center-filters" role="group" aria-label="Filtrar avisos">{filters.map(([key, label]) => <button key={key} type="button" className={filter === key ? "is-active" : ""} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div><div className="notification-center-actions"><button type="button" onClick={onReadAll}>Marcar todas como lidas</button>{onClear && <button type="button" onClick={onClear}>Limpar avisos locais</button>}</div></>}
       {loading && <div className="notification-loading" role="status">Carregando notificações…</div>}
       {error && <div className="notification-load-error" role="alert">{error}{onRetry && <button type="button" onClick={onRetry}>Tentar novamente</button>}</div>}
-      {!loading && !error && !notifications.length ? <div className="notification-center-empty"><Bell size={24} /><strong>Tudo em dia</strong><span>Os avisos importantes do app aparecerão aqui.</span></div> : !loading && !error && !filteredNotifications.length ? <div className="notification-center-empty"><Bell size={24} /><strong>Nenhum aviso nesta categoria</strong><span>Escolha outra categoria para continuar.</span></div> : <ol className="notification-center-list">{[...filteredNotifications].sort((left, right) => new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime()).map(item => <li key={item.id} className={item.read ? "is-read" : "is-unread"}>
+      {!loading && !error && !notifications.length ? <div className="notification-center-empty"><Bell size={24} /><strong>Tudo em dia</strong><span>Os avisos importantes do app aparecerão aqui.</span></div> : !loading && !error && !filteredNotifications.length ? <div className="notification-center-empty"><Bell size={24} /><strong>Nenhum aviso nesta categoria</strong><span>Escolha outra categoria para continuar.</span></div> : <div className="notification-center-groups">{notificationGroups.map(group => <section className="notification-center-group" key={group.label}><h3>{group.label}</h3><ol className="notification-center-list">{group.items.map(item => <li key={item.id} className={item.read ? "is-read" : "is-unread"}>
         <span className="notification-center-icon"><Bell size={16} /></span><button className="notification-content-button" type="button" onClick={() => { onRead(item.id); onNavigate?.(item.targetRoute || "/home"); onClose(); }}><strong>{item.title}</strong><p>{item.message}</p><small>{APP_NOTIFICATION_LABELS[item.type] || "Fortalfy"}{item.groupCount > 1 ? ` · ${item.groupCount} atividades` : ""}</small><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</time></button>
         {!item.read && <button type="button" aria-label="Marcar como lida" onClick={() => onRead(item.id)}><span /></button>}
-      </li>)}</ol>}
+      </li>)}</ol></section>)}</div>}
       <p className="notification-center-note">Push fora do app requer permissão e suporte do navegador. Preferências e avisos persistidos ficam associados à sua conta Fortalfy.</p>
     </section>
   </div>;
@@ -1256,7 +1257,20 @@ function EarningsScreen({ session, authReady, profile, profileError, onRetryProf
   }
 
   return <Screen title="Rendimentos" subtitle="INFORMAÇÕES FINANCEIRAS REAIS" className="earnings-screen">
-    <section className="weekly-empty earnings-empty" aria-busy={loading}><span className="weekly-empty-icon"><Wallet size={24} /></span><h2>{title}</h2><p>{message}</p>{profileError && <button type="button" className="button subtle" onClick={onRetryProfile}>Tentar novamente</button>}{action && to && <Link className="button primary" to={to}>{action} <ArrowRight size={16} /></Link>}{session?.user?.id && isApprovedProfessionalProfile(profile) && <Link className="text-link" to="/professional">Ver minha área profissional <ArrowRight size={15} /></Link>}</section>
+    <section className="earnings-layout" aria-busy={loading}>
+      <section className="weekly-empty earnings-empty"><span className="weekly-empty-icon"><Wallet size={24} /></span><h2>{title}</h2><p>{message}</p>{profileError && <button type="button" className="button subtle" onClick={onRetryProfile}>Tentar novamente</button>}{action && to && <Link className="button primary" to={to}>{action} <ArrowRight size={16} /></Link>}{session?.user?.id && isApprovedProfessionalProfile(profile) && <Link className="text-link" to="/professional">Ver minha área profissional <ArrowRight size={15} /></Link>}</section>
+      <section className="earnings-preview" aria-label="Estrutura da área financeira">
+        <div className="earnings-preview-heading"><div><span className="eyebrow">VISÃO ESTRUTURAL</span><h2>Resumo financeiro</h2></div><span>Dados não carregados</span></div>
+        <div className="earnings-preview-metrics">
+          <article><span>Disponível</span><strong>—</strong><small>Saldo real indisponível</small></article>
+          <article><span>A receber</span><strong>—</strong><small>Nenhum repasse confirmado</small></article>
+          <article><span>Recebido no período</span><strong>—</strong><small>Sem integração ativa</small></article>
+          <article><span>Próximo repasse</span><strong>—</strong><small>Calendário não configurado</small></article>
+        </div>
+        <div className="earnings-preview-chart"><div><span>Movimentação</span><strong>Sem dados</strong></div><div className="earnings-preview-bars" aria-label="Gráfico vazio; não há valores financeiros"><i /><i /><i /><i /><i /><i /><i /></div></div>
+        <div className="earnings-preview-table"><div><strong>Extrato</strong><span>Aguardando integração financeira</span></div><div className="earnings-preview-row"><span>Data / origem</span><span>Status</span><span>Bruto</span><span>Taxas</span><span>Líquido</span></div><p>Nenhuma transação será exibida até haver dados reais do provedor.</p></div>
+      </section>
+    </section>
   </Screen>;
 }
 

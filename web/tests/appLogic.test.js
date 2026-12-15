@@ -1,6 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildRoutinePulse, countWorkoutsThisWeek, isValidVideoDuration, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, groupNotificationsByPeriod, isValidVideoDuration, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+
+test("notification groups separate today, yesterday and earlier periods", () => {
+  const now = new Date(2026, 11, 15, 12, 0, 0);
+  const groups = groupNotificationsByPeriod([
+    { id: "old", createdAt: "2026-12-10T10:00:00" },
+    { id: "today", createdAt: "2026-12-15T09:00:00" },
+    { id: "yesterday", createdAt: "2026-12-14T18:00:00" },
+  ], now);
+  assert.deepEqual(groups.map(group => [group.label, group.items.map(item => item.id)]), [
+    ["Hoje", ["today"]],
+    ["Ontem", ["yesterday"]],
+    ["Períodos anteriores", ["old"]],
+  ]);
+});
 
 test("workout dates match the server's 365-day window", () => {
   const today = new Date(2026, 11, 14);

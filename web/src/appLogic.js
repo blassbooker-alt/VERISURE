@@ -64,6 +64,30 @@ export function isValidVideoDuration(duration, limitSeconds = 30) {
   return Number.isFinite(duration) && duration > 0 && duration <= limitSeconds;
 }
 
+export function groupNotificationsByPeriod(items, currentDate = new Date()) {
+  const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const groups = [
+    { label: "Hoje", items: [] },
+    { label: "Ontem", items: [] },
+    { label: "Períodos anteriores", items: [] },
+  ];
+  [...(Array.isArray(items) ? items : [])].sort((left, right) => new Date(right.createdAt).getTime() - new Date(left.createdAt).getTime()).forEach(item => {
+    const date = new Date(item?.createdAt);
+    if (!Number.isFinite(date.getTime())) {
+      groups[2].items.push(item);
+    } else if (date >= today) {
+      groups[0].items.push(item);
+    } else if (date >= yesterday) {
+      groups[1].items.push(item);
+    } else {
+      groups[2].items.push(item);
+    }
+  });
+  return groups.filter(group => group.items.length);
+}
+
 export function buildRoutinePulse(activity, currentDate = new Date()) {
   const normalizedActivity = {
     workoutEntries: Array.isArray(activity?.workoutEntries) ? activity.workoutEntries : [],
