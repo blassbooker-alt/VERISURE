@@ -1,16 +1,33 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  COMMUNITY_DESTINATIONS, filterMoreGroups, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS,
+  ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups,
+  getMobilePrimaryDestination, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS,
 } from "../src/mobileNavigationData.js";
 
 test("mobile primary navigation has the five requested destinations in order", () => {
   assert.deepEqual(MOBILE_PRIMARY_DESTINATIONS.map(({ label, to }) => [label, to]), [
     ["Início", "/home"],
-    ["Treinos", "/workout"],
-    ["Nutrição", "/nutrition"],
     ["Comunidade", "/community"],
-    ["Mais", "/more"],
+    ["Descobrir", "/more"],
+    ["Atividade", "/activity"],
+    ["Perfil", "/profile"],
+  ]);
+});
+
+test("module routes keep the matching primary destination active", () => {
+  assert.equal(getMobilePrimaryDestination("/feed"), "/community");
+  assert.equal(getMobilePrimaryDestination("/partner/gym/partner-123"), "/more");
+  assert.equal(getMobilePrimaryDestination("/settings/notifications"), "/profile");
+  assert.equal(getMobilePrimaryDestination("/nutrition"), "/activity");
+  assert.equal(getMobilePrimaryDestination("/unrecognized"), "/home");
+});
+
+test("activity hub links to the core routine surfaces", () => {
+  assert.deepEqual(ACTIVITY_DESTINATIONS.map(({ to }) => to), [
+    "/workout",
+    "/nutrition",
+    "/progress",
   ]);
 });
 

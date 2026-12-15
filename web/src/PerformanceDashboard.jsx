@@ -92,7 +92,13 @@ export default function PerformanceDashboard({ client, session }) {
   return <div className="performance-dashboard">
     <img className="performance-editorial-art" src={credibilityPackAsset("24-progress-achievement.png")} alt="Registro de treino em um caderno ao lado de uma garrafa esportiva" loading="lazy" />
     <section className="performance-hero"><div><span className="eyebrow">DADOS DAS SUAS SESSÕES</span><h2>A evolução começa com consistência.</h2><p>Veja seus treinos concluídos e o que foi registrado ao longo do tempo.</p></div><Link className="button lime-button" to="/workout">Abrir meus treinos <ArrowRight size={16} /></Link></section>
-    {!userId && <section className="weekly-empty"><span className="weekly-empty-icon"><Activity size={22} /></span><h2>Entre para acompanhar seu desempenho</h2><p>Histórico de sessões e cargas fica associado à sua conta.</p><Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link></section>}
+    {!userId && <>
+      <section className="weekly-empty"><span className="weekly-empty-icon"><Activity size={22} /></span><h2>Entre para acompanhar seu desempenho</h2><p>Histórico de sessões e cargas fica associado à sua conta.</p><Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link></section>
+      <section className="performance-chart-card">
+        <div className="performance-chart-heading"><div><span className="eyebrow">PRÉVIA DO ACOMPANHAMENTO</span><h3>O que você poderá acompanhar</h3></div><TrendingUp size={18} /></div>
+        <p className="performance-note">Frequência semanal, duração das sessões, planejamento cumprido e evolução de cargas por exercício, conforme os treinos forem registrados no app.</p>
+      </section>
+    </>}
     {loading && <p className="social-inline-status" role="status"><LoaderCircle className="spin" size={17} /> Carregando seus registros de treino…</p>}
     {error && <p className="social-inline-error" role="alert">{error}</p>}
     {userId && !loading && !error && <>

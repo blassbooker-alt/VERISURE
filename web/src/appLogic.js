@@ -2,6 +2,16 @@ export function localDateKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
+export function isValidWorkoutDate(value, currentDate = new Date()) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00`);
+  if (!Number.isFinite(date.getTime()) || localDateKey(date) !== value) return false;
+  const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const oldestDate = new Date(today);
+  oldestDate.setDate(oldestDate.getDate() - 365);
+  return date >= oldestDate && date <= today;
+}
+
 export function countWorkoutsThisWeek(entries, currentDate = new Date()) {
   const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
   const monday = new Date(today);

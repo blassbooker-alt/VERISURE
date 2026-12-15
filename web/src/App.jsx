@@ -39,6 +39,7 @@ const GymPartnershipsPage = lazy(() => import("./GymPartnerships.jsx"));
 const GymPartnershipDetailPage = lazy(() => import("./GymPartnerships.jsx").then(module => ({ default: module.GymPartnershipDetailPage })));
 const GymPartnershipAdminPage = lazy(() => import("./GymPartnerships.jsx").then(module => ({ default: module.GymPartnershipAdminPage })));
 const SocialProfile = lazy(() => import("./SocialScreens.jsx").then(module => ({ default: module.SocialProfile })));
+const ActivityHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.ActivityHub })));
 const CommunityHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.CommunityHub })));
 const MoreHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.MoreHub })));
 import {
@@ -54,7 +55,7 @@ import {
 import { brandCampaignAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
 import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 import { gyms, profile } from "./data.js";
-import { buildRoutinePulse, countWorkoutsThisWeek, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
 import { loadAvailableFoodMenu } from "./foodService.js";
 import { loadCreatorCourses, loadCreatorLives, loadMyCreatorLiveRegistrations, loadPublicCreatorLiveCatalog, registerCreatorLive } from "./creatorProgramService.js";
 import { applyThemePreference, getAccountThemePreference, readThemePreference, saveThemePreference } from "./themeService.js";
@@ -391,7 +392,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
   const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
   const routinePulse = buildRoutinePulse(activity);
   const nextStep = !isSignedIn
-    ? { label: "Explorar comunidade", title: "Seu próximo passo começa aqui.", description: "Conheça conteúdos, pessoas e experiências Fortalfy.", to: "/community", icon: Users }
+    ? { label: "Explorar comunidade", title: "Seu próximo passo começa aqui.", description: "Conheça conteúdos, pessoas e experiências Fortalfy.", to: "/feed", icon: Users }
     : activityError
       ? { label: "Abrir treinos", title: "Seu resumo está temporariamente indisponível.", description: "Você ainda pode consultar seus registros enquanto os dados são atualizados.", to: "/workout", icon: Dumbbell }
       : !activity.workoutsLogged
@@ -461,7 +462,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
         <div className="home-shortcut-grid">
           <Link to="/workout" className="home-shortcut"><Dumbbell size={22} /><strong>Treinos</strong><span>Registrar atividade</span><ArrowUpRight size={17} /></Link>
           <Link to="/nutrition" className="home-shortcut"><Apple size={22} /><strong>Nutrição</strong><span>Abrir diário alimentar</span><ArrowUpRight size={17} /></Link>
-          <Link to="/community" className="home-shortcut"><Users size={22} /><strong>Comunidade</strong><span>Feed e conversas</span><ArrowUpRight size={17} /></Link>
+          <Link to="/feed" className="home-shortcut"><Users size={22} /><strong>Comunidade</strong><span>Ver publicações</span><ArrowUpRight size={17} /></Link>
           <Link to="/progress" className="home-shortcut"><Activity size={22} /><strong>Progresso</strong><span>Ver histórico</span><ArrowUpRight size={17} /></Link>
         </div>
       </section>
@@ -1043,7 +1044,11 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
 function WorkoutScreen({ notify, onActivity, activity, client, session, activityStatus, activityError }) {
   const [name, setName] = useState("");
   const [minutes, setMinutes] = useState("");
+  const [workoutDate, setWorkoutDate] = useState(localDateKey());
   const [error, setError] = useState("");
+  const today = localDateKey();
+  const oldestAllowedDate = new Date();
+  oldestAllowedDate.setDate(oldestAllowedDate.getDate() - 365);
   const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
   const saveWorkout = async event => {
     event.preventDefault();
@@ -1053,15 +1058,20 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
       setError("Informe o tipo de treino e uma duração entre 1 e 600 minutos.");
       return;
     }
+    if (!isValidWorkoutDate(workoutDate)) {
+      setError("Escolha uma data de hoje ou dos últimos 365 dias.");
+      return;
+    }
     const saved = await onActivity("workout", {
       id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`,
       name: workoutName,
       minutes: duration,
-      date: localDateKey(),
+      date: workoutDate,
     });
     if (!saved) return;
     setName("");
     setMinutes("");
+    setWorkoutDate(today);
     setError("");
     notify("Treino registrado.");
   };
@@ -1071,7 +1081,7 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
       <div className="workout-hero-shade" />
       <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Organize seus treinos com clareza.</h2><p>Registre suas sessões, acompanhe seu histórico e encontre orientação profissional.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Profissionais cadastrados no Fortalfy</small></span><ArrowRight size={16} /></Link></div>
     </header>
-    <details className="workout-log-details"><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
+    <details className="workout-log-details"><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label><label>Data do treino<input required type="date" min={localDateKey(oldestAllowedDate)} max={today} value={workoutDate} onChange={event => setWorkoutDate(event.target.value)} /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
     <div className="workout-dashboard">
       <aside className="workout-rail workout-summary-rail">
         <section className="workout-panel workout-summary-panel"><span className="eyebrow">RESUMO DA ROTINA</span><h2>{activity.workoutsLogged}</h2><p>{activity.workoutsLogged === 1 ? "treino registrado" : "treinos registrados"}</p><small className="workout-weekly-summary">{workoutsThisWeek ? `${workoutsThisWeek} ${workoutsThisWeek === 1 ? "treino" : "treinos"} nesta semana` : "Sem treinos registrados nesta semana"}</small><div className="workout-summary-foot"><CheckCircle2 size={15} /><span>{activityStatus}</span></div></section>
@@ -2020,7 +2030,7 @@ function AppContent() {
       ["/live", "Fortalfy Live"], ["/reels", "FortalReels"], ["/people", "Pessoas"],
       ["/stories", "Stories"], ["/studio", "Fortalfy Studio"], ["/food", "FortalFood"],
       ["/pass", "FortalPass"], ["/shop", "FortalShop"], ["/cart", "Sacola FortalShop"],
-      ["/hire", "Contratar profissional"], ["/checkin", "Validar presença"], ["/more", "Mais"],
+      ["/hire", "Contratar profissional"], ["/checkin", "Validar presença"], ["/activity", "Atividade"], ["/more", "Descobrir"],
       ["/home", "Início"], ["/professional", "Área profissional"], ["/partner", "Parceiros"],
       ["/settings", "Configurações"],
     ];
@@ -2576,8 +2586,8 @@ function AppContent() {
       setToast("A sacola está visível, mas não pôde ser salva neste navegador.");
     }
   }, [shopCart]);
-  const mobilePaths = ["/home", "/community", "/more", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications"];
-  const mobile = mobilePaths.includes(location.pathname) || location.pathname.startsWith("/hire/") || location.pathname.startsWith("/checkin/");
+  const mobilePaths = ["/home", "/community", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
+  const mobile = mobilePaths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   const immersiveReels = location.pathname === "/reels" && Boolean(authSession?.user?.id);
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
     <InstallAppContext.Provider value={{ isAppInstalled, startInstall }}>
@@ -2586,8 +2596,9 @@ function AppContent() {
     <Routes>
       <Route path="/" element={authSession?.user?.id ? <Navigate to={authReturnPath} replace /> : <PublicLanding />} />
       <Route path="/home" element={<HomeScreen activity={activity} session={authSession} profile={socialProfile} activityError={activityError} activityStatus={activityStatus} />} />
+      <Route path="/activity" element={<Screen title="Atividade" subtitle="SUA ROTINA EM MOVIMENTO" className="activity-hub-screen"><ActivityHub /></Screen>} />
       <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub /></Screen>} />
-      <Route path="/more" element={<Screen title="Mais" subtitle="ENCONTRE OUTRAS ÁREAS DO FORTALFY" className="more-hub-screen"><MoreHub /></Screen>} />
+      <Route path="/more" element={<Screen title="Descobrir" subtitle="ENCONTRE OUTRAS ÁREAS DO FORTALFY" className="more-hub-screen"><MoreHub /></Screen>} />
       <Route path="/campaigns" element={<CampaignsScreen />} />
       <Route path="/benefits-terms" element={<BenefitsTerms client={supabase} session={authSession} notify={notify} />} />
       <Route path="/feed" element={<Screen compactHeader className="feed-screen community-feed-screen">{authSession?.user?.id && socialProfile && <StoryExperience client={supabase} configured={isSupabaseConfigured} session={authSession} user={socialProfile} notify={notify} />}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} feedArts={feedArts} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} /></Screen>} />

@@ -17052,7 +17052,7 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .mobile-app :is(input:n
   .mobile-app .bottom-nav-icon { width: 42px; height: 38px; }
   .mobile-app .bottom-nav-item.active .bottom-nav-icon svg { color: #c8f21a; animation: none; }
   .mobile-app .bottom-nav-item:not(.active) .bottom-nav-icon svg { color: #e4eee6; }
-  .community-hub-screen .screen-content, .more-hub-screen .screen-content { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .activity-hub-screen .screen-content, .community-hub-screen .screen-content, .more-hub-screen .screen-content { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
   .home-inner { gap: 19px; padding: 14px 17px 0; }
   .home-context-card { min-height: 228px; }
   .mobile-app .home-screen .home-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -17234,15 +17234,15 @@ html[data-theme="light"] .nutrition-screen .nutrition-date-label {
 }
 
 /* Primary destinations share a calm, readable type scale. */
-.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .community-hub-screen, .more-hub-screen) {
+.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .activity-hub-screen, .community-hub-screen, .more-hub-screen) {
   color: var(--color-text-primary);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
-.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .community-hub-screen, .more-hub-screen) p {
+.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .activity-hub-screen, .community-hub-screen, .more-hub-screen) p {
   line-height: 1.55;
 }
-.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .community-hub-screen, .more-hub-screen) > .screen-heading h1 {
+.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .activity-hub-screen, .community-hub-screen, .more-hub-screen) > .screen-heading h1 {
   color: var(--color-text-primary);
   font-size: clamp(1.75rem, 5vw, 2.35rem);
   font-weight: 800;
@@ -17250,7 +17250,7 @@ html[data-theme="light"] .nutrition-screen .nutrition-date-label {
   letter-spacing: -.045em;
   text-wrap: balance;
 }
-.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .community-hub-screen, .more-hub-screen) > .screen-heading .eyebrow {
+.mobile-app main:is(.home-screen, .workout-screen, .nutrition-screen, .activity-hub-screen, .community-hub-screen, .more-hub-screen) > .screen-heading .eyebrow {
   color: var(--color-text-secondary);
   font-size: .75rem;
   font-weight: 700;

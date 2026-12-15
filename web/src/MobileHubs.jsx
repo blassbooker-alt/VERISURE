@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import {
-  Apple, ArrowRight, BookOpen, Brush, Building2, ChevronRight, Clapperboard,
+  Activity, Apple, ArrowRight, BookOpen, Brush, Building2, ChevronRight, Clapperboard,
   Compass, Dumbbell, MessageCircle, Radio, Search, Send, ShoppingBag, Sparkles,
   Ticket, Utensils, UserRound, BriefcaseBusiness,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { visualPackAsset } from "./assetPath.js";
-import { COMMUNITY_DESTINATIONS, filterMoreGroups, MORE_GROUPS } from "./mobileNavigationData.js";
+import { ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups, MORE_GROUPS } from "./mobileNavigationData.js";
 
 const icons = {
+  activity: Activity,
   message: MessageCircle,
   play: Clapperboard,
   people: Compass,
@@ -26,6 +27,25 @@ const icons = {
   briefcase: BriefcaseBusiness,
   user: UserRound,
 };
+
+export function ActivityHub() {
+  return <div className="mobile-hub activity-hub">
+    <section className="hub-section" aria-labelledby="activity-hub-title">
+      <h2 id="activity-hub-title">Sua rotina</h2>
+      <p>Registre o que você fez e acompanhe sua evolução no seu ritmo.</p>
+      <nav className="hub-link-list" aria-label="Áreas de atividade">
+        {ACTIVITY_DESTINATIONS.map(item => {
+          const Icon = icons[item.icon];
+          return <Link className="hub-link-card" key={item.to} to={item.to}>
+            <span className="hub-link-icon"><Icon size={25} aria-hidden="true" /></span>
+            <span className="hub-link-copy"><strong>{item.label}</strong><small>{item.description}</small></span>
+            <ChevronRight size={20} aria-hidden="true" />
+          </Link>;
+        })}
+      </nav>
+    </section>
+  </div>;
+}
 
 export function CommunityHub() {
   return <div className="mobile-hub community-hub">

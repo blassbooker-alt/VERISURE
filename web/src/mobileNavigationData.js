@@ -1,10 +1,48 @@
 export const MOBILE_PRIMARY_DESTINATIONS = [
   { to: "/home", label: "Início", icon: "home" },
-  { to: "/workout", label: "Treinos", icon: "workout" },
-  { to: "/nutrition", label: "Nutrição", icon: "nutrition" },
   { to: "/community", label: "Comunidade", icon: "community" },
-  { to: "/more", label: "Mais", icon: "more" },
+  { to: "/more", label: "Descobrir", icon: "discover" },
+  { to: "/activity", label: "Atividade", icon: "activity" },
+  { to: "/profile", label: "Perfil", icon: "profile" },
 ];
+
+export const ACTIVITY_DESTINATIONS = [
+  { to: "/workout", label: "Treinos", description: "Registre suas atividades", icon: "dumbbell" },
+  { to: "/nutrition", label: "Diário alimentar", description: "Acompanhe suas refeições", icon: "apple" },
+  { to: "/progress", label: "Meu progresso", description: "Veja seu histórico e suas metas", icon: "activity" },
+];
+
+const PRIMARY_ROUTE_GROUPS = [
+  {
+    destination: "/community",
+    routes: ["/community", "/feed", "/reels", "/people", "/messages", "/live", "/stories"],
+  },
+  {
+    destination: "/more",
+    routes: [
+      "/more", "/food", "/pass", "/shop", "/cart", "/partner/gym", "/partner/personal",
+      "/partner/nutritionist", "/creator", "/campaigns", "/academy", "/studio", "/hire",
+    ],
+  },
+  {
+    destination: "/activity",
+    routes: ["/activity", "/workout", "/nutrition", "/progress", "/checkin"],
+  },
+  {
+    destination: "/profile",
+    routes: [
+      "/profile", "/settings", "/notifications", "/trainer", "/nutritionist", "/earnings",
+      "/professional", "/partner/manage", "/partner/checkins", "/admin",
+    ],
+  },
+];
+
+export function getMobilePrimaryDestination(pathname) {
+  const group = PRIMARY_ROUTE_GROUPS.find(({ routes }) => routes.some(
+    route => pathname === route || pathname.startsWith(`${route}/`),
+  ));
+  return group?.destination || "/home";
+}
 
 export const COMMUNITY_DESTINATIONS = [
   { to: "/feed", label: "Feed", description: "Publicações da comunidade", icon: "message" },
@@ -72,13 +110,12 @@ export function getApprovedProfessionalNavigationRoutes(profile) {
 
 export function filterNavigationGroups(groups, profile) {
   const allowedRoutes = new Set(getApprovedProfessionalNavigationRoutes(profile));
+  const approvalRequiredRoutes = new Set([...Object.values(APPROVED_PROFESSIONAL_ROUTES).flat(), "/earnings"]);
   return groups
-    .map(group => group.title === "Área profissional"
-      ? {
-          ...group,
-          items: group.items.filter(item => item.to === "/professional" || allowedRoutes.has(item.to)),
-        }
-      : group)
+    .map(group => ({
+      ...group,
+      items: group.items.filter(item => !approvalRequiredRoutes.has(item.to) || allowedRoutes.has(item.to)),
+    }))
     .filter(group => group.items.length > 0);
 }
 

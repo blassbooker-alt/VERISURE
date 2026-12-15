@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildRoutinePulse, countWorkoutsThisWeek, isValidVideoDuration, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+import { buildRoutinePulse, countWorkoutsThisWeek, isValidVideoDuration, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "../src/appLogic.js";
+
+test("workout dates match the server's 365-day window", () => {
+  const today = new Date(2026, 11, 14);
+  assert.equal(isValidWorkoutDate("2026-12-14", today), true);
+  assert.equal(isValidWorkoutDate("2025-12-14", today), true);
+  assert.equal(isValidWorkoutDate("2025-12-13", today), false);
+  assert.equal(isValidWorkoutDate("2026-12-15", today), false);
+  assert.equal(isValidWorkoutDate("2026-02-31", today), false);
+});
 
 test("weekly workout count includes the current Monday-to-today range only", () => {
   const today = new Date(2026, 11, 13);

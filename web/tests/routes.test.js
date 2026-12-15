@@ -4,7 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  COMMUNITY_DESTINATIONS, filterNavigationGroups, MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS,
+  ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterNavigationGroups,
+  MOBILE_PRIMARY_DESTINATIONS, MORE_GROUPS,
 } from "../src/mobileNavigationData.js";
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -62,11 +63,19 @@ test("mobile navigation and hub destinations resolve to registered routes", () =
   const routes = [...appSource.matchAll(/<Route\s+path="([^"]+)"/g)].map(match => match[1]);
   const destinations = [
     ...MOBILE_PRIMARY_DESTINATIONS,
+    ...ACTIVITY_DESTINATIONS,
     ...COMMUNITY_DESTINATIONS,
     ...MORE_GROUPS.flatMap(group => group.items),
   ];
   const unresolved = destinations.filter(({ to }) => !routes.some(route => routeMatchesTarget(route, to)));
   assert.deepEqual(unresolved.map(item => item.to), []);
+});
+
+test("home community actions lead directly to the Feed", () => {
+  const homeScreen = appSource.slice(appSource.indexOf("function HomeScreen"), appSource.indexOf("function CampaignsScreen"));
+  assert.match(homeScreen, /description: "Conheça conteúdos, pessoas e experiências Fortalfy\.", to: "\/feed"/);
+  assert.match(homeScreen, /<Link to="\/feed" className="home-shortcut"><Users/);
+  assert.doesNotMatch(homeScreen, /<Link to="\/community" className="home-shortcut"/);
 });
 
 test("professional navigation only exposes dashboards approved for the active account kind", () => {
