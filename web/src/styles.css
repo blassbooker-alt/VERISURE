@@ -18192,9 +18192,11 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     transform: none;
     overflow: visible;
     border: 0;
+    border-top: 1px solid #24483a;
     border-radius: 0;
-    background: color-mix(in srgb, var(--color-navigation-background) 97%, transparent);
-    box-shadow: 0 -8px 24px #0000001a;
+    background: #0d3025;
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-indicator {
@@ -18204,33 +18206,64 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item {
     min-width: 0;
     height: 58px;
-    gap: 3px;
+    gap: 4px;
+    color: #a9bdb2;
     font-size: clamp(0.5rem, 2.4vw, 0.625rem);
-    font-weight: 650;
-    line-height: 1;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
     white-space: nowrap;
+    transition: color 0.16s ease, transform 0.16s ease;
   }
 
   .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-icon {
-    width: 40px;
-    height: 30px;
-    border-radius: 10px;
-    transition: color 0.18s ease, background-color 0.18s ease;
+    width: 28px;
+    height: 28px;
+    color: currentColor;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active .bottom-nav-icon {
-    color: var(--color-primary);
-    background: color-mix(in srgb, var(--color-primary) 16%, var(--color-navigation-background));
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.9;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active {
+    color: #06d6a0;
+    font-weight: 700;
+    background: transparent;
     box-shadow: none;
   }
 
   .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active::after {
-    display: none;
-    content: none;
+    width: 14px;
+    height: 2px;
+    position: absolute;
+    bottom: 1px;
+    content: "";
+    border-radius: 999px;
+    background: #06d6a0;
   }
 
   .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active .bottom-nav-icon svg {
-    color: var(--color-primary);
+    color: #06d6a0;
     animation: none;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item:not(.active):hover {
+    color: #e0ebe5;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item:active {
+    transform: scale(0.97);
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item:focus-visible {
+    border-radius: 10px;
+    outline: 2px solid #06d6a0;
+    outline-offset: -3px;
   }
 }
