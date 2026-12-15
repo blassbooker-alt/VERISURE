@@ -1,13 +1,14 @@
 export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v2";
 export const THEME_METADATA_KEY = "fortalfy_theme_v2";
 export const THEME_PREFERENCES = ["light", "dark"];
+const DEFAULT_THEME_PREFERENCE = "dark";
 
 function browserStorage() {
   try { return globalThis.localStorage; } catch { return null; }
 }
 
 export function normalizeThemePreference(value) {
-  return THEME_PREFERENCES.includes(value) ? value : "light";
+  return THEME_PREFERENCES.includes(value) ? value : DEFAULT_THEME_PREFERENCE;
 }
 
 export function resolveThemePreference(preference) {
@@ -22,7 +23,7 @@ export function readThemePreference(storage = browserStorage(), userId = null) {
   try {
     return normalizeThemePreference(storage?.getItem(themeStorageKey(userId)));
   } catch {
-    return "light";
+    return DEFAULT_THEME_PREFERENCE;
   }
 }
 
@@ -39,7 +40,7 @@ export function applyThemePreference(preference, documentElement = globalThis.do
   const theme = resolveThemePreference(preference);
   if (documentElement) {
     documentElement.dataset.theme = theme;
-    documentElement.style.colorScheme = theme;
+    documentElement.style.colorScheme = "dark";
   }
   return theme;
 }
