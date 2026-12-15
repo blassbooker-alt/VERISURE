@@ -17724,3 +17724,137 @@ html[data-theme="light"]:not([data-high-contrast="true"]) .mobile-app :is(.creat
   background-color: var(--color-background-secondary);
   border-color: var(--color-border);
 }
+
+/* Fortalfy responsive master: full-viewport mobile chrome and full-width desktop workspace. */
+html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
+.mobile-app, .app-screen { width: 100%; max-width: 100%; }
+
+@media (max-width: 760px) {
+  .mobile-app { min-height: 100dvh; padding-bottom: 0; }
+  .mobile-header {
+    width: 100% !important;
+    height: 64px !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 0 12px !important;
+    border-radius: 0 !important;
+  }
+  .mobile-app .screen-content,
+  .mobile-app .app-screen > .screen-content,
+  .mobile-app .screen-content.feed-screen,
+  .mobile-app .screen-content.workout-screen,
+  .mobile-app .screen-content.nutrition-screen,
+  .mobile-app .screen-content.pass-screen,
+  .mobile-app .screen-content.shop-screen,
+  .mobile-app .screen-content.profile-screen,
+  .mobile-app .screen-content.food-screen {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+  }
+  .mobile-app .screen-heading { width: 100%; margin: 0 0 12px; }
+  .mobile-app .screen-heading h1 { max-width: 100%; font-size: clamp(1.55rem, 8vw, 2rem); }
+  .mobile-app .bottom-nav {
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(72px + env(safe-area-inset-bottom)) !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 6px 4px env(safe-area-inset-bottom) !important;
+    transform: none !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--color-border) !important;
+    border-radius: 0 !important;
+  }
+  .bottom-nav-item { min-width: 44px; height: 60px; }
+  .bottom-nav-indicator { inset: 0 4px; }
+  .bottom-nav-indicator > span { left: calc(var(--nav-active-offset) + 5px) !important; }
+  .home-screen .screen-content { padding: 0 0 calc(88px + env(safe-area-inset-bottom)) !important; }
+  .home-screen .home-inner {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .home-screen .home-context-card,
+  .home-screen .home-performance,
+  .home-screen .routine-pulse,
+  .home-screen .home-shortcuts,
+  .home-screen .home-recent-activity { width: 100%; max-width: none; }
+  .home-screen .home-hello { margin: 18px 0 12px; }
+  .home-screen .home-hello h1 { font-size: clamp(2rem, 10vw, 2.65rem); }
+  .home-screen .home-context-card { min-height: 220px; }
+  .home-screen .home-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-screen .home-shortcut { min-height: 112px; }
+  .home-screen .home-featured-grid { grid-template-columns: minmax(0, 1fr); }
+  .workout-screen .workout-dashboard,
+  .nutrition-screen .nutrition-layout,
+  .performance-dashboard .performance-chart-grid,
+  .performance-dashboard .performance-metrics { grid-template-columns: minmax(0, 1fr); }
+  .shop-screen .shop-product-grid,
+  .shop-screen .shop-department-grid,
+  .food-screen .food-card-grid,
+  .food-screen .food-marketplace-grid,
+  .partner-discovery-grid,
+  .gym-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-screen .shop-catalog-toolbar,
+  .shop-screen .shop-search-area,
+  .food-screen .food-toolbar,
+  .pass-screen .pass-toolbar { width: 100%; }
+  .shop-dialog, .notification-center, .navigation-drawer, .modal-card { max-height: calc(100dvh - 12px); }
+  .social-feed-authenticated,
+  .community-feed-screen .social-feed-authenticated,
+  .social-profile,
+  .social-messages-layout { width: 100%; max-width: none; }
+  .social-feed-main, .social-feed-side-panel { width: 100%; }
+  .social-feed-side-panel { display: none; }
+  .social-post-card, .composer-card, .stories-experience {
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+  }
+  .reels-app .social-reels-page,
+  .reels-app .social-reels-shell { width: 100%; max-width: none; }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mobile-app .screen-content { width: 100%; max-width: none; padding: 24px; }
+  .mobile-app .bottom-nav {
+    width: 100%;
+    max-width: none;
+    height: 72px;
+    left: 0;
+    bottom: 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+    transform: none;
+  }
+  .home-screen .home-inner { width: 100%; max-width: none; }
+  .shop-screen .shop-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .app-screen:not(.immersive-screen) > .screen-content,
+  .mobile-app .app-screen:not(.immersive-screen) > .screen-content > .screen-heading {
+    width: 100%;
+    max-width: none;
+  }
+  .mobile-app .earnings-screen,
+  .mobile-app .notification-screen,
+  .mobile-app .settings-screen { width: 100%; max-width: none; }
+  .earnings-overview,
+  .earnings-layout,
+  .notification-layout,
+  .settings-layout { width: 100%; }
+  .shop-screen .shop-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .food-screen .food-card-grid,
+  .food-screen .food-marketplace-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .social-feed-authenticated { width: 100%; max-width: 1180px; }
+  .social-messages-layout { width: 100%; max-width: none; }
+  .reels-app .social-reels-page { width: 100%; max-width: none; }
+}

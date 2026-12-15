@@ -1,4 +1,4 @@
-import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, ShoppingBag, ShoppingCart, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio } from "lucide-react";
+import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, ShoppingCart, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -6,7 +6,7 @@ import { filterNavigationGroups, getMobilePrimaryDestination, MOBILE_PRIMARY_DES
 
 export const NavigationProfileContext = createContext(null);
 
-const primaryTabIcons = { home: Home, community: Users, discover: Compass, activity: Activity, profile: UserRound };
+const primaryTabIcons = { home: Home, workout: Dumbbell, nutrition: Apple, community: Users, more: MoreHorizontal };
 const primaryTabs = MOBILE_PRIMARY_DESTINATIONS.map(tab => ({ ...tab, icon: primaryTabIcons[tab.icon] }));
 
 const navigationGroups = [

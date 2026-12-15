@@ -1,9 +1,9 @@
 export const MOBILE_PRIMARY_DESTINATIONS = [
   { to: "/home", label: "Início", icon: "home" },
+  { to: "/workout", label: "Treinos", icon: "workout" },
+  { to: "/nutrition", label: "Nutrição", icon: "nutrition" },
   { to: "/community", label: "Comunidade", icon: "community" },
-  { to: "/more", label: "Descobrir", icon: "discover" },
-  { to: "/activity", label: "Atividade", icon: "activity" },
-  { to: "/profile", label: "Perfil", icon: "profile" },
+  { to: "/more", label: "Mais", icon: "more" },
 ];
 
 export const ACTIVITY_DESTINATIONS = [
@@ -14,6 +14,14 @@ export const ACTIVITY_DESTINATIONS = [
 
 const PRIMARY_ROUTE_GROUPS = [
   {
+    destination: "/workout",
+    routes: ["/workout", "/progress", "/trainer", "/checkin"],
+  },
+  {
+    destination: "/nutrition",
+    routes: ["/nutrition", "/curated"],
+  },
+  {
     destination: "/community",
     routes: ["/community", "/feed", "/reels", "/people", "/messages", "/live", "/stories"],
   },
@@ -22,17 +30,8 @@ const PRIMARY_ROUTE_GROUPS = [
     routes: [
       "/more", "/food", "/pass", "/shop", "/cart", "/partner/gym", "/partner/personal",
       "/partner/nutritionist", "/creator", "/campaigns", "/academy", "/studio", "/hire",
-    ],
-  },
-  {
-    destination: "/activity",
-    routes: ["/activity", "/workout", "/nutrition", "/progress", "/checkin"],
-  },
-  {
-    destination: "/profile",
-    routes: [
-      "/profile", "/settings", "/notifications", "/trainer", "/nutritionist", "/earnings",
-      "/professional", "/partner/manage", "/partner/checkins", "/admin",
+      "/profile", "/settings", "/notifications", "/earnings", "/professional", "/partner/manage",
+      "/partner/checkins", "/admin", "/nutritionist",
     ],
   },
 ];
