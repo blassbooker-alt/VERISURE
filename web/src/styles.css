@@ -18180,3 +18180,57 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     min-height: 48px;
   }
 }
+
+@media (max-width: 767px) {
+  .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav {
+    width: 100%;
+    max-width: none;
+    height: calc(72px + env(safe-area-inset-bottom));
+    bottom: 0;
+    left: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    transform: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--color-navigation-background) 97%, transparent);
+    box-shadow: 0 -8px 24px #0000001a;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-indicator {
+    display: none;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item {
+    min-width: 0;
+    height: 58px;
+    gap: 3px;
+    font-size: clamp(0.5rem, 2.4vw, 0.625rem);
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-icon {
+    width: 40px;
+    height: 30px;
+    border-radius: 10px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active .bottom-nav-icon {
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 16%, var(--color-navigation-background));
+    box-shadow: none;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active::after {
+    display: none;
+    content: none;
+  }
+
+  .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active .bottom-nav-icon svg {
+    color: var(--color-primary);
+    animation: none;
+  }
+}
