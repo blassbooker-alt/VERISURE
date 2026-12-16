@@ -2283,3 +2283,125 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   .food-screen .food-discovery-controls { align-items: stretch; flex-direction: column; }
   .food-screen .food-card-list { grid-template-columns: 1fr; }
 }
+
+/* Final responsive refinements from the cross-screen review. */
+@media (min-width: 1024px) {
+  .mobile-app:has(.app-screen.navigation-expanded) {
+    --premium-nav-width: 280px;
+  }
+
+  .mobile-app:has(.app-screen:not(.navigation-expanded)) {
+    --premium-nav-width: 82px;
+  }
+
+  .mobile-app .mobile-header {
+    margin-left: var(--premium-nav-width);
+    width: auto;
+  }
+}
+
+.mobile-app .professional-directory-filters fieldset:first-of-type {
+  display: none;
+}
+
+.mobile-app .professional-directory-tabs {
+  display: flex;
+  max-width: 100%;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.mobile-app .professional-directory-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-app .professional-directory-tabs > button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding-inline: 16px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  font-weight: 650;
+  transition: color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.mobile-app .professional-directory-tabs > button.active {
+  color: var(--color-text-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 58%, var(--premium-border-strong));
+  box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+.mobile-app .social-chat-placeholder {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(24px, 5vw, 56px);
+  text-align: center;
+}
+
+.mobile-app .social-chat-placeholder > span,
+.mobile-app .social-chat-placeholder > svg {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  padding: 16px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-surface-secondary);
+}
+
+.mobile-app .social-chat-placeholder h3 {
+  max-width: 34ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  letter-spacing: -.025em;
+}
+
+.mobile-app .social-chat-placeholder p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.mobile-app .social-conversation-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mobile-app .social-conversation-empty h3,
+.mobile-app .social-conversation-empty p {
+  margin: 0;
+}
+
+.mobile-app .social-conversation-empty p {
+  max-width: 34ch;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.mobile-app :is(.professional-directory-tabs > button, .social-chat-placeholder a, .social-conversation-empty a):focus-visible {
+  outline: 3px solid var(--premium-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .mobile-app .professional-directory-tabs {
+    margin-inline: -2px;
+    padding: 2px 2px 8px;
+  }
+
+  .mobile-app .social-chat-placeholder {
+    min-height: 42dvh;
+  }
+}
