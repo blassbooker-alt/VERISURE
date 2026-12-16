@@ -1166,6 +1166,13 @@ export function OnboardingGate({ client, userId, configured, notify, onSignOut }
     let active = true;
     setLoading(true);
     setMessage("");
+    const timeout = window.setTimeout(() => {
+      if (!active) return;
+      active = false;
+      setMessage("A consulta está demorando. Você pode tentar novamente ou continuar; suas informações continuarão protegidas.");
+      setLoading(false);
+    }, 10000);
+
     loadUserPreferences(client, userId)
       .then(result => {
         if (!active) return;
@@ -1183,7 +1190,7 @@ export function OnboardingGate({ client, userId, configured, notify, onSignOut }
         setMessage(getErrorMessage(error, "Não foi possível carregar seu onboarding."));
       })
       .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    return () => { active = false; window.clearTimeout(timeout); };
   }, [client, userId, retry]);
 
   const toggle = (field, value) => setFields(current => ({
