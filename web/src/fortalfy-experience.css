@@ -210,7 +210,6 @@
   .mobile-app .reels-app .social-reels-list {
     position: absolute;
     inset: 0;
-    display: block;
     width: 100%;
     max-height: none;
     margin: 0;
@@ -232,8 +231,6 @@
     width: 100%;
     height: 100%;
     min-height: 100%;
-    display: block;
-    flex: none;
     overflow: hidden;
     margin: 0;
     padding: 0;
@@ -242,40 +239,48 @@
     box-shadow: none;
     scroll-snap-align: start;
     scroll-snap-stop: always;
-    background: #050806;
   }
 
-  .mobile-app .reels-app .social-reel-card .social-media-grid,
-  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-grid {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: block;
+  .mobile-app .reels-app .social-reel-caption {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-app .reels-app .social-reel-side-rail {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-app .reels-app .social-reel-card .social-comments {
     width: 100%;
-    height: 100%;
-    max-height: none;
-    margin: 0;
+    max-height: 68%;
+  }
+
+  .reels-app .reel-preview-feature {
+    display: none;
+  }
+
+  .reels-app .social-auth-hero-container {
+    min-height: 100svh;
+    height: 100svh;
     padding: 0;
-    overflow: hidden;
-    border-radius: 0;
-    background: #050806;
+    background: #09120d;
   }
 
-  .mobile-app .reels-app .social-reel-card .social-media-item,
-  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-item {
-    position: absolute;
-    inset: 0;
+  .reels-app .social-auth-split,
+  .reels-app .social-auth-form-card {
     width: 100%;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    border-radius: 0;
+    min-height: 100svh;
   }
 
-  .mobile-app .reels-app .social-reel-card .social-media-item video,
-  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-item video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  .reels-app .social-auth-showcase {
+    display: none;
+  }
+
+  .reels-app .social-auth-form-card {
+    max-width: 520px;
+    margin-inline: auto;
+    border: 0;
+    border-radius: 0;
+    background: #f7faf7;
   }
 }

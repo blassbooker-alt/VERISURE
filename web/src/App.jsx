@@ -2602,7 +2602,7 @@ function AppContent() {
   }, [shopCart]);
   const mobilePaths = ["/home", "/community", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
   const mobile = mobilePaths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
-  const immersiveReels = location.pathname === "/reels" && Boolean(authSession?.user?.id);
+  const immersiveReels = location.pathname === "/reels";
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
     <InstallAppContext.Provider value={{ isAppInstalled, startInstall }}>
     <NotificationContext.Provider value={{ open: () => setNotificationCenterOpen(true), unreadCount: unreadNotificationCount, push: pushNotification }}>
