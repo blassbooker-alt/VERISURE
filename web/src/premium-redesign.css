@@ -1935,3 +1935,74 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
     padding: 22px;
   }
 }
+
+/* Desktop proportion fix — the shell already reserves the sidebar; Feed must fill the remaining canvas only once. */
+@media (min-width: 1024px) {
+  .mobile-app .screen-content.feed-screen {
+    width: auto;
+    max-width: none;
+    margin-left: var(--premium-nav-width);
+    padding: 32px clamp(28px, 4vw, 64px) 80px;
+  }
+
+  .mobile-app .community-feed-screen .stories-experience,
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    width: min(100%, 1120px);
+    margin-inline: auto;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    grid-template-columns: minmax(0, 760px) minmax(240px, 280px);
+    gap: clamp(20px, 2.4vw, 32px);
+    justify-content: center;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-main {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-side-panel {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-header {
+    min-height: 164px;
+    padding: 26px 28px;
+    border-radius: 22px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-header h1 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-side-panel section {
+    padding: 18px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .mobile-app .screen-content.feed-screen {
+    padding-inline: 28px;
+  }
+
+  .mobile-app .community-feed-screen .stories-experience,
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    width: 100%;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated .social-feed-main {
+    max-width: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    width: 100%;
+  }
+}
