@@ -2499,3 +2499,42 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   color: #a8ef32 !important;
   text-shadow: 0 0 12px #a8ef3240;
 }
+
+@media (max-width: 767px) {
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav {
+    background: #062b22 !important;
+    border-color: #0b765a !important;
+    box-shadow: 0 12px 30px #00000055 !important;
+    backdrop-filter: none !important;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item:not(.active) {
+    background: transparent !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active {
+    color: #06d6a0 !important;
+    background: linear-gradient(180deg, #064c3b 0%, #083b30 100%) !important;
+    border-color: #087b5b !important;
+    box-shadow: 0 0 16px #06d6a022, inset 0 1px 0 #06d6a033 !important;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active .bottom-nav-icon,
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active .bottom-nav-icon svg {
+    color: #06d6a0 !important;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active .bottom-nav-icon {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active::after {
+    background: #06d6a0 !important;
+    box-shadow: none !important;
+  }
+}
