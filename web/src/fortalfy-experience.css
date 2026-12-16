@@ -333,4 +333,61 @@
     inset: 0 !important;
     z-index: 2 !important;
   }
+
+  .mobile-app.reels-app,
+  .mobile-app.reels-app .immersive-screen,
+  .mobile-app.reels-app .screen-content.reels-screen,
+  .mobile-app.reels-app .social-reels-page,
+  .mobile-app.reels-app .social-reels-list,
+  .mobile-app.reels-app .social-reel-card,
+  .mobile-app.reels-app .social-reel-card.is-active-reel {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card::after {
+    width: 100vw !important;
+    height: 38dvh !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-media-grid,
+  .mobile-app.reels-app .social-reel-card .social-media-item,
+  .mobile-app.reels-app .social-reel-card .social-media-item video {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-width: 100vw !important;
+    min-height: 100dvh !important;
+    transform: none !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-media-item video {
+    object-position: center center !important;
+  }
+
+  .mobile-app.reels-app .social-reel-caption {
+    width: calc(100vw - 86px) !important;
+    max-width: none !important;
+    max-height: 42dvh !important;
+    left: 12px !important;
+    right: 74px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .mobile-app.reels-app .social-reel-side-rail {
+    right: 8px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .mobile-app.reels-app .social-reel-media-error {
+    width: calc(100vw - 48px) !important;
+  }
+
+  .reels-app .toast-message {
+    top: calc(66px + env(safe-area-inset-top)) !important;
+    bottom: auto !important;
+  }
 }
