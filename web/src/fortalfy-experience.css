@@ -1,0 +1,160 @@
+/* Fortalfy 2026 — responsive module polish */
+.mobile-app {
+  --fortalfy-radius-card: 22px;
+  --fortalfy-radius-control: 14px;
+  --fortalfy-shadow-card: 0 14px 38px rgb(3 27 22 / 10%);
+  --fortalfy-shadow-floating: 0 22px 54px rgb(3 27 22 / 18%);
+}
+
+.mobile-app :is(.social-post-card, .shop-product-card, .food-card, .social-person-card,
+  .pass-hero, .pass-marketplace-shell, .notification-center-full-page) {
+  border-radius: var(--fortalfy-radius-card);
+  box-shadow: var(--fortalfy-shadow-card);
+}
+
+.mobile-app :is(.social-feed-toolbar, .shop-catalog-toolbar, .food-discovery-controls,
+  .partner-discovery-controls, .notification-center-filters) {
+  min-width: 0;
+}
+
+.mobile-app :is(.button, button, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-app :is(.button, .icon-button, .bottom-nav-item, .social-filter-tabs button,
+  .shop-category-chip, .food-filter-chip, .pass-tabs button) {
+  touch-action: manipulation;
+}
+
+.mobile-app .social-feed-toolbar,
+.mobile-app .shop-catalog-toolbar,
+.mobile-app .food-discovery-controls,
+.mobile-app .pass-tabs,
+.mobile-app .notification-center-filters {
+  scrollbar-width: thin;
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    grid-template-columns: minmax(0, 760px) minmax(250px, 300px);
+  }
+
+  .mobile-app .shop-screen .screen-content {
+    max-width: 1380px;
+  }
+
+  .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mobile-app .food-screen .screen-content {
+    max-width: 1320px;
+  }
+
+  .mobile-app .food-screen .food-card-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-app .reels-screen .social-reels-page {
+    min-height: calc(100dvh - 82px);
+  }
+
+  .mobile-app .reels-screen .social-reel-shell {
+    width: min(420px, 38vw);
+  }
+
+  .mobile-app .pass-marketplace-shell {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(220px, 270px);
+  }
+
+  .mobile-app .messages-screen .social-messages-panel {
+    min-height: min(76dvh, 820px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-app .food-screen .food-card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-app .community-feed-screen .social-feed-side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .mobile-app {
+    overflow-x: hidden;
+  }
+
+  .mobile-app :is(.screen-content, .screen-content > *) {
+    min-width: 0;
+  }
+
+  .mobile-app .screen-content {
+    padding-inline: 15px;
+  }
+
+  .mobile-app .social-feed-toolbar,
+  .mobile-app .shop-catalog-toolbar,
+  .mobile-app .food-discovery-controls,
+  .mobile-app .pass-tabs,
+  .mobile-app .notification-center-filters {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .mobile-app .social-filter-tabs,
+  .mobile-app .shop-categories,
+  .mobile-app .food-filter-row,
+  .mobile-app .pass-tabs {
+    width: max-content;
+    max-width: none;
+  }
+
+  .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-app .shop-screen .shop-product-info {
+    min-height: 168px;
+  }
+
+  .mobile-app .food-screen .food-card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-app .food-screen .food-card-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .mobile-app .reels-screen .social-reel-shell {
+    width: min(100%, 430px);
+  }
+
+  .mobile-app .pass-marketplace-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-app .pass-account-panel,
+  .mobile-app .pass-filters-panel {
+    width: 100%;
+  }
+
+  .mobile-app .messages-screen .social-messages-panel {
+    border-radius: 18px;
+  }
+
+  .mobile-app .notification-center-full-page {
+    min-height: calc(100dvh - 170px);
+  }
+}

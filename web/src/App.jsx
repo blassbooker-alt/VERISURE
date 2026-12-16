@@ -2637,6 +2637,8 @@ function AppContent() {
       <Route path="/workout" element={<WorkoutScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
       <Route path="/nutrition" element={<NutritionScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
       <Route path="/curated" element={<Navigate to="/food" replace />} />
+      <Route path="/diary" element={<Navigate to="/nutrition" replace />} />
+      <Route path="/partnerships" element={<Navigate to="/partner/gym" replace />} />
       <Route path="/progress" element={<ProgressScreen client={supabase} session={authSession} />} />
       <Route path="/earnings" element={<EarningsScreen session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} />} />
       <Route path="/academy" element={<AcademyScreen client={supabase} />} />

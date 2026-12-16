@@ -7,6 +7,7 @@ import { initializeAccessibilityPreferences } from "./accessibilityService.js";
 import "./styles.css";
 import "./design-system.css";
 import "./premium-redesign.css";
+import "./fortalfy-experience.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();
