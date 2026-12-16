@@ -1587,7 +1587,7 @@ function PostMedia({ media, onOpen, reelMode = false, reelActive = true, onReelW
   </div>;
 }
 
-function CreatePost({ client, userId, onPublished, notify, videosOnly = false, soundtrackByDefault = false }) {
+function CreatePost({ client, userId, profile, onPublished, notify, videosOnly = false, soundtrackByDefault = false }) {
   const [body, setBody] = useState("");
   const [files, setFiles] = useState([]);
   const [visibility, setVisibility] = useState("public");
@@ -1682,6 +1682,10 @@ function CreatePost({ client, userId, onPublished, notify, videosOnly = false, s
 
   return <>
   <form id={videosOnly ? undefined : "social-create-post"} className={`social-create-post${videosOnly ? " social-reel-create-post" : ""}`} onSubmit={submit}>
+    {!videosOnly && <div className="social-composer-prompt">
+      <span className="social-avatar" aria-hidden="true">{profile?.avatar ? <img src={profile.avatar} alt="" /> : (profile?.name || "F").slice(0, 1).toUpperCase()}</span>
+      <span>Compartilhe com a comunidade</span>
+    </div>}
     <label className="social-create-text"><span className="sr-only">{videosOnly ? "Legenda do Reel" : "Texto da publicação"}</span><textarea value={body} maxLength={5000} rows={3} onChange={event => setBody(event.target.value)} placeholder={videosOnly ? "Escreva uma legenda para seu Reel..." : "Compartilhe uma conquista, dica de treino ou novidade do esporte..."} /><small>{body.length}/5.000</small></label>
     {!!files.length && <div className="social-file-list">{files.map((file, index) => <span key={`${file.name}-${index}`}>{file.type.startsWith("video/") ? <Video size={14} /> : <ImagePlus size={14} />}{file.name}<button type="button" aria-label={`Remover ${file.name}`} onClick={() => setFiles(current => current.filter((_, itemIndex) => itemIndex !== index))}><X size={14} /></button></span>)}</div>}
     <div className="social-create-footer">
@@ -2661,7 +2665,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
     }}><Video size={15} />{composerOpen ? "Fechar criação" : "Criar Reel"}</button></div>}
     {!reelMode && <div className="social-feed-toolbar"><div className="social-filter-tabs">{filters.map(([value, label]) => <button key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>{label}</button>)}</div><button className="social-refresh" onClick={refresh} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={15} /> : "Atualizar"}</button></div>}
     {reelMode && <div className="social-feed-toolbar social-reels-toolbar" role="group" aria-label="Escolher vídeos do FortalReels"><div className="social-filter-tabs">{[["latest", "Recentes"], ["following", "Seguindo"]].map(([value, label]) => <button key={value} type="button" className={filter === value ? "active" : ""} aria-pressed={filter === value} onClick={() => changeFeedFilter(value)}>{label}</button>)}</div><button className="social-refresh" type="button" onClick={refresh} disabled={refreshing} aria-label="Atualizar vídeos">{refreshing ? <LoaderCircle className="spin" size={15} /> : "Atualizar"}</button></div>}
-    {(!reelMode || composerOpen) && <CreatePost client={client} userId={userId} onPublished={async () => { setComposerOpen(false); await refresh(); }} notify={notify} videosOnly={reelMode} soundtrackByDefault={reelMode && profile.username?.toLowerCase() === "fortalfy"} />}
+    {(!reelMode || composerOpen) && <CreatePost client={client} userId={userId} profile={profile} onPublished={async () => { setComposerOpen(false); await refresh(); }} notify={notify} videosOnly={reelMode} soundtrackByDefault={reelMode && profile.username?.toLowerCase() === "fortalfy"} />}
     {!reelMode && feedArts.length > 0 && <section className="social-local-creations"><h3>Criações deste aparelho</h3><p>Essas peças ainda não foram publicadas para outras contas.</p><div>{feedArts.map(art => <article key={art.id}><img src={art.dataUrl} alt={`Criação local: ${art.title}`} /><span>SOMENTE NESTE APARELHO</span><strong>{art.title}</strong></article>)}</div></section>}
     {reelMode
       ? <section className="social-reels-list" ref={reelListRef} aria-label="Vídeos FortalReels" onTouchStart={event => { reelTouchStartRef.current = event.changedTouches[0]?.clientY || 0; }} onTouchEnd={event => {
