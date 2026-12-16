@@ -2640,6 +2640,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   if (!profile) return <div className="social-inline-status"><LoaderCircle className="spin" size={17} /> Preparando seu perfil…</div>;
   return <div className={`social-feed${reelMode ? ` social-reels-page${composerOpen ? " is-composing" : ""}` : " social-feed-authenticated"}`}>
     <main className="social-feed-main">
+      <div className={`social-feed-center-column${reelMode ? " is-reel-column" : ""}`}>
     {!reelMode && <><CommunityNavigation active="feed" /><header className="social-feed-header"><div><span className="eyebrow">SUA COMUNIDADE FORTALFY</span><h1>Feed da comunidade</h1><p>Inspiração, rotina e bem-estar no seu ritmo.</p></div><nav className="social-feed-quick-actions" aria-label="Ações rápidas"><Link to="/workout"><Dumbbell size={16} /> Registrar treino</Link><Link to="/nutrition"><Activity size={16} /> Registrar alimentação</Link></nav></header></>}
     {reelMode && <div className="social-reels-intro"><Link className="social-reels-back" to="/feed" aria-label="Voltar ao Feed"><ArrowLeft size={20} /></Link><Clapperboard size={19} /><span><strong>FortalReels</strong><small>Vídeos verticais 9:16 · até {FORTALREEL_MAX_DURATION_SECONDS / 60} minutos</small></span><button type="button" className="button primary small-button" onClick={() => {
       if (!canPublishReels) {
@@ -2677,6 +2678,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
         {posts.map((post, index) => <Fragment key={post.id}>{index === 5 && posts.length >= 6 && <SponsoredCreative frequencyKey="fortalfy.ads.session.v1" image="06-feed-sponsored.png" alt="Publicação patrocinada Fortalfy sobre evolução e consistência no treino." label="Patrocinado · Fortalfy" to="/campaigns" className="feed-sponsored-creative" />}<SocialPost post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} /></Fragment>)}
         {hasMore && <button className="button subtle wide-button social-load-more" onClick={loadMore} disabled={loading}>{loading ? "Carregando…" : "Carregar mais publicações"}</button>}
       </>}
+      </div>
     </main>
     {!reelMode && <aside className="social-feed-side-panel" aria-label="Descubra mais na Fortalfy"><section><span className="eyebrow">FORTALPASS</span><h2>Encontre seu próximo treino</h2><p>Explore academias, modalidades e parceiros disponíveis na sua região.</p><Link to="/pass">Explorar FortalPass <ArrowRight size={15} /></Link></section><section><span className="eyebrow">SUA ROTINA</span><h2>Bem-estar no seu ritmo</h2><p>Registre treinos e refeições para acompanhar sua própria jornada.</p><Link to="/home">Ver minha jornada <ArrowRight size={15} /></Link></section><section><span className="eyebrow">COMUNIDADE</span><h2>Conheça quem faz parte</h2><p>Descubra perfis de pessoas e parceiros da Fortalfy.</p><Link to="/people">Explorar pessoas <ArrowRight size={15} /></Link></section></aside>}
   </div>;
