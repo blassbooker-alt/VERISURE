@@ -342,3 +342,376 @@ html[data-theme="light"]:not([data-high-contrast="true"]) {
     animation-duration: .01ms !important;
   }
 }
+
+/* Module polish: make each destination feel intentional while sharing one system. */
+.mobile-app .earnings-screen .earnings-layout {
+  display: grid;
+  gap: 22px;
+}
+
+.mobile-app .earnings-screen .earnings-empty {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-surface) 92%, var(--color-primary) 8%), var(--color-surface));
+}
+
+.mobile-app .earnings-screen .earnings-empty::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -64px;
+  top: -80px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px color-mix(in srgb, var(--color-primary) 7%, transparent), 0 0 0 48px color-mix(in srgb, var(--color-primary) 4%, transparent);
+  pointer-events: none;
+}
+
+.mobile-app .earnings-screen .earnings-preview {
+  padding: clamp(20px, 3vw, 32px);
+  background: color-mix(in srgb, var(--color-surface) 95%, var(--color-primary) 5%);
+}
+
+.mobile-app .earnings-screen .earnings-preview-heading {
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mobile-app .earnings-screen .earnings-preview-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: .68rem;
+  font-weight: 750;
+}
+
+.mobile-app .earnings-screen .earnings-preview-heading > span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-warning, #f0c36a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-warning, #f0c36a) 15%, transparent);
+}
+
+.mobile-app .earnings-screen .earnings-preview-metrics article {
+  min-height: 126px;
+  padding: 18px;
+  background: color-mix(in srgb, var(--color-surface-secondary) 86%, var(--color-surface) 14%);
+  border-color: var(--premium-border-soft);
+}
+
+.mobile-app .earnings-screen .earnings-preview-metrics article strong {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.mobile-app .earnings-screen .earnings-preview-chart,
+.mobile-app .earnings-screen .earnings-preview-table {
+  background: color-mix(in srgb, var(--color-surface-secondary) 72%, var(--color-surface) 28%);
+  border-color: var(--premium-border-soft);
+}
+
+/* FortalShop: stronger merchandising hierarchy and marketplace clarity. */
+.mobile-app .shop-screen .shop-search-panel {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-lg);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--color-surface) 86%, var(--color-primary) 14%), var(--color-surface));
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app .shop-screen .shop-search-title {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  letter-spacing: -.04em;
+}
+
+.mobile-app .shop-screen .shop-search {
+  min-height: 54px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--premium-border-soft);
+}
+
+.mobile-app .shop-screen .shop-department-card {
+  min-height: 128px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-md);
+  background: var(--color-surface);
+  transition: transform .2s var(--premium-ease), border-color .2s ease, box-shadow .2s ease;
+}
+
+.mobile-app .shop-screen .shop-department-card:hover,
+.mobile-app .shop-screen .shop-department-card.is-active {
+  border-color: var(--color-primary);
+  box-shadow: var(--premium-shadow-sm);
+  transform: translateY(-3px);
+}
+
+.mobile-app .shop-screen .shop-product-card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border-color: var(--premium-border-soft);
+}
+
+.mobile-app .shop-screen .shop-product-visual {
+  min-height: 210px;
+  background: color-mix(in srgb, var(--color-surface-secondary) 80%, var(--color-background) 20%);
+}
+
+.mobile-app .shop-screen .shop-product-tag {
+  top: 12px;
+  left: 12px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+}
+
+.mobile-app .shop-screen .shop-product-info {
+  padding: 16px;
+}
+
+.mobile-app .shop-screen .shop-product-name {
+  min-height: 2.6em;
+  font-size: .98rem;
+  line-height: 1.28;
+}
+
+.mobile-app .shop-screen .shop-add-button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+/* FortalFood: discovery-first layout. */
+.mobile-app .food-screen .food-promo {
+  border-radius: var(--premium-radius-lg);
+  box-shadow: var(--premium-shadow-md);
+}
+
+.mobile-app .food-screen .food-menu-heading,
+.mobile-app .food-screen .food-filter-row,
+.mobile-app .food-screen .food-sort-control {
+  margin-top: 18px;
+}
+
+.mobile-app .food-screen .food-card {
+  border-color: var(--premium-border-soft);
+}
+
+.mobile-app .food-screen .food-card-image {
+  min-height: 190px;
+}
+
+.mobile-app .food-screen .food-card-body {
+  padding: 16px;
+}
+
+/* Social modules: denser desktop shell, clearer mobile actions. */
+.mobile-app .social-feed-main,
+.mobile-app .social-discovery-card,
+.mobile-app .social-chat-window,
+.mobile-app .social-conversation-list,
+.mobile-app .social-feed-side-panel {
+  border-color: var(--premium-border-soft);
+  border-radius: var(--premium-radius-md);
+}
+
+.mobile-app .social-feed-header {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-surface) 90%, var(--color-primary) 10%), var(--color-surface));
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app .social-community-tabs,
+.mobile-app .social-filter-tabs,
+.mobile-app .social-feed-toolbar {
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface-secondary) 60%, transparent);
+}
+
+.mobile-app .social-community-tabs button,
+.mobile-app .social-filter-tabs button {
+  min-height: 40px;
+  border-radius: 999px;
+}
+
+.mobile-app .social-post-card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border-color: var(--premium-border-soft);
+}
+
+.mobile-app .social-chat-window {
+  min-height: min(68vh, 720px);
+  background: var(--color-surface);
+  box-shadow: var(--premium-shadow-md);
+}
+
+.mobile-app .social-chat-composer {
+  min-height: 58px;
+  border-top: 1px solid var(--premium-border-soft);
+}
+
+/* People and professional discovery. */
+.mobile-app .professional-directory-heading,
+.mobile-app .social-discovery-heading {
+  margin-bottom: 18px;
+}
+
+.mobile-app .professional-directory-search,
+.mobile-app .social-discovery-search {
+  min-height: 52px;
+  border-radius: 16px;
+  border-color: var(--premium-border-soft);
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app .professional-directory-layout {
+  gap: 20px;
+}
+
+.mobile-app .professional-result-card,
+.mobile-app .professional-mini-card {
+  padding: 16px;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--premium-shadow-sm);
+  transition: transform .2s var(--premium-ease), box-shadow .2s ease;
+}
+
+.mobile-app .professional-result-card:hover,
+.mobile-app .professional-mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--premium-shadow-md);
+}
+
+.mobile-app .professional-result-avatar {
+  border: 3px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+
+/* Full-page notification center. */
+.mobile-app .notification-screen .screen-content {
+  min-height: calc(100dvh - var(--premium-header-height));
+}
+
+.mobile-app .notification-center-full-page,
+.mobile-app .notification-center {
+  width: 100%;
+  max-width: var(--premium-content-max);
+  min-height: 62vh;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-primary) 8%);
+  box-shadow: var(--premium-shadow-md);
+}
+
+.mobile-app .notification-center-group {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--premium-border-soft);
+}
+
+.mobile-app .notification-center-group:last-child {
+  border-bottom: 0;
+}
+
+.mobile-app .notification-center-note,
+.mobile-app .notification-content-button {
+  border-radius: var(--premium-radius-sm);
+  transition: background .2s ease, transform .2s var(--premium-ease);
+}
+
+.mobile-app .notification-content-button:hover {
+  background: var(--color-surface-secondary);
+  transform: translateX(3px);
+}
+
+/* Partnership and FortalPass surfaces. */
+.mobile-app .gym-partnership-page,
+.mobile-app .gym-access-content {
+  width: 100%;
+}
+
+.mobile-app .gym-partnership-hero {
+  min-height: clamp(280px, 36vw, 460px);
+  border-radius: var(--premium-radius-lg);
+  box-shadow: var(--premium-shadow-md);
+}
+
+.mobile-app .gym-partnership-card,
+.mobile-app .gym-partnership-event-card,
+.mobile-app .gym-partnership-campaign-card,
+.mobile-app .gym-detail-panel,
+.mobile-app .gym-access-card {
+  overflow: hidden;
+  border: 1px solid var(--premium-border-soft);
+  border-radius: var(--premium-radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app .gym-partnership-card:hover,
+.mobile-app .gym-partnership-event-card:hover,
+.mobile-app .gym-partnership-campaign-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--premium-shadow-md);
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .earnings-screen .earnings-layout,
+  .mobile-app .professional-directory-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-app .shop-screen .shop-department-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-app .professional-directory-layout {
+    grid-template-columns: minmax(220px, .28fr) minmax(0, .72fr);
+    align-items: start;
+  }
+
+  .mobile-app .professional-directory-filters,
+  .mobile-app .professional-directory-rail {
+    position: sticky;
+    top: 94px;
+  }
+}
+
+@media (max-width: 650px) {
+  .mobile-app .notification-center-full-page,
+  .mobile-app .notification-center {
+    min-height: 70vh;
+    padding: 18px 14px;
+    border-radius: var(--premium-radius-md);
+  }
+
+  .mobile-app .social-chat-window {
+    min-height: calc(100dvh - 168px);
+    border-radius: var(--premium-radius-md);
+  }
+
+  .mobile-app .shop-screen .shop-product-visual {
+    min-height: 150px;
+  }
+
+  .mobile-app .shop-screen .shop-product-info {
+    padding: 12px;
+  }
+
+  .mobile-app .shop-screen .shop-product-name {
+    font-size: .84rem;
+  }
+}
