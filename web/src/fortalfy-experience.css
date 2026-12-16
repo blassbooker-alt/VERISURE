@@ -224,10 +224,10 @@
     max-height: none;
     margin: 0;
     padding: 0;
-    overflow-y: auto;
+    overflow: hidden;
     overflow-x: hidden;
-    overscroll-behavior-y: contain;
-    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: none;
+    scroll-snap-type: none;
     scrollbar-width: none;
   }
 
@@ -314,5 +314,23 @@
   .mobile-app.reels-app .social-reels-page .social-reel-card .social-media-item video {
     display: block;
     object-fit: cover;
+  }
+
+  .mobile-app.reels-app .social-reels-page .social-reels-list > .social-reel-card.is-inactive-reel {
+    display: block !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+  }
+
+  .mobile-app.reels-app .social-reels-page .social-reels-list > .social-reel-card.is-active-reel {
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
   }
 }

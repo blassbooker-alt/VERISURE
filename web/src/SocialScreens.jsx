@@ -1326,7 +1326,7 @@ function SocialComment({ comment, userId, onLike, onEdit, onDelete, onReply, onR
   </article>;
 }
 
-function PostMedia({ media, onOpen, reelMode = false, onReelWatch, autoAdvance = false, playbackRate = 1, onCaptionsAvailable, onRetry }) {
+function PostMedia({ media, onOpen, reelMode = false, reelActive = true, onReelWatch, autoAdvance = false, playbackRate = 1, onCaptionsAvailable, onRetry }) {
   const watchedMedia = useRef(new Set());
   const containerRef = useRef(null);
   const audioTrackCheckRef = useRef({ path: "", promise: null, hasAudio: null });
@@ -1547,7 +1547,7 @@ function PostMedia({ media, onOpen, reelMode = false, onReelWatch, autoAdvance =
   return <div ref={containerRef} className={`social-media-grid count-${Math.min(media.length, 4)}${hasVideo && !reelMode ? " has-landscape-video" : ""}`}>
     {media.slice(0, 4).map((item, index) => <div key={item.id || item.storage_path} className={`social-media-item${item.media_type === "video" && !reelMode ? " is-landscape-video" : ""}`}>
       {item.media_type === "video"
-        ? <><video src={item.url} controls={!reelMode} playsInline preload={reelMode ? "none" : "none"} loop={reelMode && !autoAdvance} muted={reelMode ? true : undefined} tabIndex={reelMode ? 0 : undefined} aria-label={reelMode ? (isPlaying ? "Pausar vídeo do Reel" : "Reproduzir vídeo do Reel") : undefined} onError={reelMode ? () => { setIsPlaying(false); setMediaFailed(true); } : undefined} onCanPlay={reelMode ? () => setMediaFailed(false) : undefined} onEnded={reelMode && autoAdvance ? event => event.currentTarget.closest(".social-reel-card")?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" }) : undefined} onPlay={reelMode ? () => { setIsPlaying(true); setMediaFailed(false); } : undefined} onPause={reelMode ? () => setIsPlaying(false) : undefined} onClick={reelMode ? event => {
+        ? <><video src={reelActive ? item.url : undefined} controls={!reelMode} playsInline preload={reelActive && reelMode ? "metadata" : "none"} loop={reelMode && !autoAdvance} muted={reelMode ? true : undefined} tabIndex={reelMode ? 0 : undefined} aria-label={reelMode ? (isPlaying ? "Pausar vídeo do Reel" : "Reproduzir vídeo do Reel") : undefined} onError={reelMode ? () => { setIsPlaying(false); setMediaFailed(true); } : undefined} onCanPlay={reelMode ? () => setMediaFailed(false) : undefined} onEnded={reelMode && autoAdvance ? event => event.currentTarget.closest(".social-reel-card")?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" }) : undefined} onPlay={reelMode ? () => { setIsPlaying(true); setMediaFailed(false); } : undefined} onPause={reelMode ? () => setIsPlaying(false) : undefined} onClick={reelMode ? event => {
           const video = event.currentTarget;
           if (video.paused) video.play().catch(error => console.error("Não foi possível iniciar a reprodução do Reel.", error));
           else video.pause();
@@ -1701,7 +1701,7 @@ function CreatePost({ client, userId, onPublished, notify, videosOnly = false, s
   </>;
 }
 
-function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false, onCreateReel }) {
+function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false, reelActive = true, reelIndex = 0, onCreateReel }) {
   const [comments, setComments] = useState([]);
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [commentsLoading, setCommentsLoading] = useState(false);
@@ -2056,13 +2056,13 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     <div className="social-reel-view-count"><Eye size={15} /> {formatCompactCount(reelViewCount)} {"visualiza\u00e7\u00f5es"}</div>
   </aside>;
 
-  return <article className={`social-post-card${reelMode ? " social-reel-card" : ""}`} id={`post-${post.id}`}>
+  return <article className={`social-post-card${reelMode ? " social-reel-card" : ""}${reelActive ? " is-active-reel" : " is-inactive-reel"}`} data-reel-index={reelIndex} id={`post-${post.id}`}>
     {post.shared_post_id && <div className="social-shared-label"><Share2 size={14} /> {post.author?.name || "Uma pessoa"} compartilhou</div>}
     {reelMode
       ? reelInfo
       : <>{authorHeader}{postDescription}</>}
     {reelMode && <div className="social-reel-top-menu">{postMenu}</div>}
-    {post.media?.length > 0 && <PostMedia media={post.media} reelMode={reelMode} onReelWatch={registerReelView} autoAdvance={autoAdvance} playbackRate={playbackRate} onCaptionsAvailable={setCaptionsAvailable} onRetry={reelMode ? onRefresh : undefined} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} />}
+    {post.media?.length > 0 && <PostMedia media={post.media} reelMode={reelMode} reelActive={reelActive} onReelWatch={registerReelView} autoAdvance={autoAdvance} playbackRate={playbackRate} onCaptionsAvailable={setCaptionsAvailable} onRetry={reelMode ? onRefresh : undefined} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} />}
     {post.original && <div className="social-original-post"><div className="social-original-author"><AuthorLink author={post.original.author} ownId={userId} /><span><strong>{post.original.author?.name}</strong><small>{formatDate(post.original.published_at)}</small></span></div><LinkifiedText text={post.original.body} /><PostMedia media={post.original.media} reelMode={reelMode} onReelWatch={registerReelView} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} /></div>}
     <div className="social-post-stats"><span>{likeCount > 0 && <><Heart size={14} fill="currentColor" /> {likeCount} curtida{likeCount === 1 ? "" : "s"}</>}</span><span>{reelMode && <><Eye size={14} /> {reelViewCount} visualizaç{reelViewCount === 1 ? "ão" : "ões"} · </>}{post.commentCount} comentário{post.commentCount === 1 ? "" : "s"} · {post.shareCount} compartilhamento{post.shareCount === 1 ? "" : "s"}</span></div>
     {!reelMode && postActions}
@@ -2463,11 +2463,13 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   const [composerOpen, setComposerOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
+  const [activeReelIndex, setActiveReelIndex] = useState(0);
   const authDialogRef = useRef(null);
   const authReturnFocusRef = useRef(null);
   const [searchParams] = useSearchParams();
   const reelListRef = useRef(null);
   const loadingMoreRef = useRef(false);
+  const reelTouchStartRef = useRef(0);
   const userId = session?.user?.id;
   const canPublishReels = Boolean(profile?.partnerApproved
     && ["personal", "nutricionista", "academia", "marca"].includes(profile.kind));
@@ -2543,6 +2545,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   const changeFeedFilter = nextFilter => {
     if (nextFilter === filter) return;
     if (mediaType === "video") {
+      setActiveReelIndex(0);
       try {
         sessionStorage.removeItem("fortalfy.reels.scroll");
       } catch (failure) {
@@ -2654,12 +2657,32 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
     {(!reelMode || composerOpen) && <CreatePost client={client} userId={userId} onPublished={async () => { setComposerOpen(false); await refresh(); }} notify={notify} videosOnly={reelMode} soundtrackByDefault={reelMode && profile.username?.toLowerCase() === "fortalfy"} />}
     {!reelMode && feedArts.length > 0 && <section className="social-local-creations"><h3>Criações deste aparelho</h3><p>Essas peças ainda não foram publicadas para outras contas.</p><div>{feedArts.map(art => <article key={art.id}><img src={art.dataUrl} alt={`Criação local: ${art.title}`} /><span>SOMENTE NESTE APARELHO</span><strong>{art.title}</strong></article>)}</div></section>}
     {reelMode
-      ? <section className="social-reels-list" ref={reelListRef} aria-label="Vídeos FortalReels" onScroll={event => {
+      ? <section className="social-reels-list" ref={reelListRef} aria-label="Vídeos FortalReels" onTouchStart={event => { reelTouchStartRef.current = event.changedTouches[0]?.clientY || 0; }} onTouchEnd={event => {
+        const endY = event.changedTouches[0]?.clientY || reelTouchStartRef.current;
+        const delta = reelTouchStartRef.current - endY;
+        if (Math.abs(delta) < 45) return;
+        if (delta > 0) {
+          setActiveReelIndex(current => {
+            const next = Math.min(posts.length - 1, current + 1);
+            if (next >= posts.length - 2 && hasMore) void loadMore();
+            return next;
+          });
+        } else {
+          setActiveReelIndex(current => Math.max(0, current - 1));
+        }
+      }} onWheel={event => {
+        if (Math.abs(event.deltaY) < 25) return;
+        if (event.deltaY > 0) setActiveReelIndex(current => Math.min(posts.length - 1, current + 1));
+        else setActiveReelIndex(current => Math.max(0, current - 1));
+      }} onScroll={event => {
         try {
           sessionStorage.setItem("fortalfy.reels.scroll", String(event.currentTarget.scrollTop));
         } catch (failure) {
           console.error("Não foi possível salvar a posição do FortalReels.", failure);
         }
+        const viewportHeight = event.currentTarget.clientHeight || 1;
+        const nextIndex = Math.max(0, Math.round(event.currentTarget.scrollTop / viewportHeight));
+        setActiveReelIndex(current => current === nextIndex ? current : nextIndex);
         if (hasMore && !loadingMoreRef.current
             && event.currentTarget.scrollHeight - event.currentTarget.scrollTop - event.currentTarget.clientHeight < event.currentTarget.clientHeight * 2) {
           void loadMore();
@@ -2668,7 +2691,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
         {error && <div className="social-feed-error" role="alert"><CircleAlert size={17} /><span>{error}</span><button onClick={refresh}>Tentar novamente</button></div>}
         {loading && !posts.length && <p className="social-inline-status"><LoaderCircle className="spin" size={17} /> Carregando Reels…</p>}
         {!loading && !error && !posts.length && <div className="social-empty-feed"><img className="credibility-empty-art" src={credibilityPackAsset("23-empty-live-illustration.png")} alt="Estúdio preparado para uma transmissão ao vivo" loading="lazy" /><Users size={25} /><h2>{filter === "following" ? "Ainda não há Reels de perfis seguidos" : "Ainda não há Reels"}</h2><p>{filter === "following" ? "Siga criadores para ver os vídeos deles aqui." : "Os vídeos verticais 9:16 publicados pela comunidade aparecerão aqui."}</p></div>}
-        {posts.map((post, index) => <Fragment key={post.id}>{index === 2 && posts.length >= 3 && <SponsoredCreative frequencyKey="fortalfy.ads.session.v1" image="07-reels-sponsored.png" alt="Reel patrocinado Fortalfy: ligue o modo treino. Constância vence." label="Patrocinado" to="/campaigns" className="reels-sponsored-creative" />}<SocialPost post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} reelMode onCreateReel={canPublishReels ? () => setComposerOpen(true) : undefined} /></Fragment>)}
+        {posts.map((post, index) => <SocialPost key={post.id} post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} reelMode reelActive={index === activeReelIndex} reelIndex={index} onCreateReel={canPublishReels ? () => setComposerOpen(true) : undefined} />)}
         {hasMore && <button className="button subtle wide-button social-load-more" onClick={loadMore} disabled={loading}>{loading ? "Carregando…" : "Carregar mais Reels"}</button>}
       </section>
       : <>
