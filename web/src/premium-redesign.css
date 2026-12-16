@@ -1558,3 +1558,18 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
 @media (prefers-reduced-motion: reduce) {
   .mobile-app *, .mobile-app *::before, .mobile-app *::after, .professional-root *, .professional-root *::before, .professional-root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+/* Contrast repair: keep dark canvas, make all community hub copy readable. */
+.mobile-app .community-hub-screen .hub-section h2,
+.mobile-app .community-hub-screen #community-hub-title { color: var(--color-text-primary) !important; }
+.mobile-app .community-hub-screen .hub-link-card small,
+.mobile-app .community-hub-screen .hub-link-card :is(p, span:not(.hub-link-icon)) { color: var(--color-text-secondary) !important; opacity: 1; }
+.mobile-app .community-hub-screen .hub-section { color: var(--color-text-primary); }
+.mobile-app .community-hub-screen .hub-link-card { background: color-mix(in srgb, var(--color-surface) 84%, var(--color-primary) 16%); border-color: var(--premium-border-strong); }
+
+/* Community hub uses .community-hub as its main screen class. */
+.mobile-app .community-hub .hub-section h2,
+.mobile-app .community-hub #community-hub-title { color: var(--color-text-primary) !important; }
+.mobile-app .community-hub .hub-link-copy small { color: var(--color-text-secondary) !important; opacity: 1; }
+.mobile-app .community-hub .hub-link-card { background: color-mix(in srgb, var(--color-surface) 84%, var(--color-primary) 16%); border-color: var(--premium-border-strong); }
