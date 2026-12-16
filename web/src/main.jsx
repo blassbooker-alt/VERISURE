@@ -6,6 +6,7 @@ import { initializeThemePreference } from "./themeService.js";
 import { initializeAccessibilityPreferences } from "./accessibilityService.js";
 import "./styles.css";
 import "./design-system.css";
+import "./premium-redesign.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();
