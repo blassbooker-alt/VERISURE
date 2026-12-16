@@ -2405,3 +2405,8 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
     min-height: 42dvh;
   }
 }
+
+/* Restore the empty conversation detail pane for new accounts. */
+.mobile-app .social-messages-panel.no-conversations > .social-chat-placeholder {
+  display: grid;
+}
