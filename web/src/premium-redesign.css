@@ -1365,3 +1365,196 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   .mobile-app .community-feed-screen .social-post-card { padding: 16px 14px 10px; }
   .mobile-app .social-person-card { min-height: 190px; padding: 15px; }
 }
+
+
+/* FORTALFY 2026 — system-wide interface art direction.
+   The application canvas variables remain untouched; this layer refines content surfaces only. */
+:root {
+  --premium-accent: #54ddb2;
+  --premium-accent-strong: #25bd8e;
+  --premium-accent-soft: #c3f0d8;
+  --premium-border-soft: color-mix(in srgb, var(--color-text-primary) 17%, transparent);
+  --premium-border-strong: color-mix(in srgb, var(--color-text-primary) 30%, transparent);
+  --premium-radius-sm: 13px;
+  --premium-radius-md: 22px;
+  --premium-radius-lg: 30px;
+  --premium-shadow-sm: 0 12px 30px rgb(0 0 0 / 18%);
+  --premium-shadow-md: 0 26px 64px rgb(0 0 0 / 26%);
+}
+
+/* Canvas is deliberately not restyled. Tune contrast and spacing inside app content. */
+.mobile-app, .professional-root, .public-landing { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.mobile-app { --premium-card-fill: color-mix(in srgb, var(--color-surface) 76%, #0d6048 24%); --premium-card-quiet: color-mix(in srgb, var(--color-surface-secondary) 78%, var(--color-surface) 22%); }
+.mobile-app .screen-content { max-width: 1520px; }
+.mobile-app .screen-heading { margin-bottom: clamp(26px, 3.2vw, 42px); }
+.mobile-app .screen-heading h1 { color: var(--color-text-primary); font-size: clamp(2.15rem, 4vw, 3.45rem); font-weight: 820; letter-spacing: -.065em; line-height: 1.04; }
+.mobile-app .screen-heading .eyebrow, .mobile-app .home-hello .eyebrow, .mobile-app .home-welcome .eyebrow { display: inline-flex; margin-bottom: 10px; color: var(--premium-accent-soft) !important; font-size: .72rem; font-weight: 850; letter-spacing: .13em; }
+.mobile-app :is(p, small, .text-secondary, .muted) { color: var(--color-text-secondary); }
+.mobile-app :is(.weekly-empty, .earnings-preview, .performance-dashboard, .performance-card, .composer-card, .social-post-card, .social-discovery-card, .social-person-card, .social-messages-panel, .notification-center-full-page, .notification-center, .food-card, .shop-product-card, .shop-marketplace-status, .shop-marketplace-empty, .people-results, .workout-summary-panel, .nutrition-summary-panel, .nutrition-overview-card, .nutrition-meal-card, .nutrition-side-card, .pass-hero, .gym-partnership-hero, .gym-partnership-card, .gym-partnership-event-card, .gym-partnership-campaign-card, .performance-metric, .performance-chart-card, .home-performance, .home-next-step, .home-shortcuts, .routine-pulse, .hub-link-card) {
+  color: var(--color-text-primary); border: 1px solid var(--premium-border-soft); border-radius: var(--premium-radius-md);
+  background-color: var(--premium-card-fill); box-shadow: var(--premium-shadow-sm);
+}
+.mobile-app :is(.social-post-card, .food-card, .shop-product-card, .social-person-card, .gym-partnership-card, .gym-partnership-event-card, .gym-partnership-campaign-card, .hub-link-card) { transition: transform .24s cubic-bezier(.22,1,.36,1), border-color .24s ease, box-shadow .24s ease; }
+@media (hover:hover) {
+  .mobile-app :is(.social-post-card, .food-card, .shop-product-card, .social-person-card, .gym-partnership-card, .gym-partnership-event-card, .gym-partnership-campaign-card, .hub-link-card):hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--premium-accent) 66%, var(--premium-border-strong)); box-shadow: var(--premium-shadow-md); }
+}
+.mobile-app :is(button, a.button, .button, a[role="button"]) { min-height: 46px; border-radius: 14px; font-weight: 780; letter-spacing: -.012em; }
+.mobile-app :is(input, select, textarea, .search-field, .shop-search) { min-height: 48px; border-radius: 14px; }
+.mobile-app :is(button, .button, a[role="button"], input, select, textarea):focus-visible { outline: 2px solid var(--premium-accent-soft); outline-offset: 3px; }
+.mobile-app :is(.button.primary, button.primary, a.primary, .lime-button, a.lime-button, .shop-add-button, .social-feed-primary) { color: #06291f; background: var(--premium-accent); border-color: var(--premium-accent); box-shadow: 0 10px 24px color-mix(in srgb, var(--premium-accent) 19%, transparent); }
+.mobile-app :is(.button.subtle, .button.secondary, .social-post-follow) { color: var(--color-text-primary); border: 1px solid var(--premium-border-strong); background: var(--premium-card-quiet); }
+
+/* Community landing: clear hero, visible section label and deliberate shortcut hierarchy. */
+.mobile-app .community-hub-screen .screen-heading { margin-bottom: 22px; }
+.mobile-app .community-hub-feature { min-height: clamp(300px, 35vw, 440px); border: 1px solid var(--premium-border-strong); border-radius: 30px; box-shadow: var(--premium-shadow-md); }
+.mobile-app .community-hub-feature-shade { background: linear-gradient(90deg, rgb(2 28 21 / 94%) 0%, rgb(2 32 23 / 74%) 46%, rgb(2 34 25 / 18%) 100%); }
+.mobile-app .community-hub-feature-copy { width: min(62%, 560px); gap: 22px; }
+.mobile-app .community-hub-feature-copy > strong { font-size: clamp(2.15rem, 4vw, 3.8rem); line-height: 1.02; letter-spacing: -.06em; }
+.mobile-app .community-hub-feature-copy .button { min-height: 52px; padding-inline: 22px; }
+.mobile-app .community-hub .hub-section { margin-top: 34px; }
+.mobile-app .community-hub .hub-section > h2 { margin: 0 0 16px; color: var(--color-text-primary) !important; font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 820; letter-spacing: -.04em; }
+.mobile-app .community-hub .hub-link-list { gap: 14px; }
+.mobile-app .community-hub .hub-link-card { min-height: 112px; padding: 18px; border-radius: 20px; background: linear-gradient(145deg, color-mix(in srgb, var(--premium-card-fill) 82%, var(--premium-accent) 18%), var(--premium-card-fill)); }
+.mobile-app .community-hub .hub-link-icon { width: 52px; height: 52px; flex: 0 0 52px; border: 1px solid color-mix(in srgb, var(--premium-accent) 40%, transparent); border-radius: 16px; color: #06291f; background: var(--premium-accent-soft); }
+.mobile-app .community-hub .hub-link-copy strong { color: var(--color-text-primary); font-size: .96rem; font-weight: 820; }
+.mobile-app .community-hub .hub-link-copy small { color: #bedbd1 !important; font-size: .78rem; line-height: 1.45; }
+
+/* Home and activity hubs. */
+.mobile-app .home-screen .home-hello h1 { font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -.07em; }
+.mobile-app .home-screen :is(.home-performance, .home-next-step, .routine-pulse, .home-shortcuts, .home-recent-activity) { padding: clamp(18px, 2.5vw, 28px); border-radius: 24px; }
+.mobile-app .home-screen .home-shortcut { min-height: 118px; border: 1px solid var(--premium-border-soft); border-radius: 18px; background: var(--premium-card-quiet); }
+.mobile-app .mobile-hub .hub-section > h2 { color: var(--color-text-primary) !important; font-size: 1.45rem; font-weight: 820; }
+.mobile-app .activity-hub .hub-link-card, .mobile-app .more-hub .hub-link-card { min-height: 104px; }
+
+/* FortalShop: product-led marketplace, consistent image ratios and readable product cards. */
+.mobile-app .shop-screen .shop-content { width: min(100%, 1480px); }
+.mobile-app .shop-screen .shop-search-panel { padding: clamp(22px, 3.5vw, 40px); border: 1px solid var(--premium-border-strong); border-radius: 28px; background: linear-gradient(135deg, color-mix(in srgb, var(--premium-card-fill) 78%, var(--premium-accent) 22%), var(--premium-card-fill)); box-shadow: var(--premium-shadow-md); }
+.mobile-app .shop-screen .shop-search-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 850; letter-spacing: -.055em; }
+.mobile-app .shop-screen .shop-search { min-height: 56px; border: 1px solid var(--premium-border-strong); }
+.mobile-app .shop-screen .shop-department-grid { gap: 14px; }
+.mobile-app .shop-screen .shop-department-card { min-height: 132px; padding: 20px; border: 1px solid var(--premium-border-soft); border-radius: 20px; background: var(--premium-card-quiet); }
+.mobile-app .shop-screen .shop-product-grid { align-items: stretch; gap: clamp(14px, 1.6vw, 22px); }
+.mobile-app .shop-screen .shop-product-card { overflow: hidden; border-radius: 22px; }
+.mobile-app .shop-screen .shop-product-visual { aspect-ratio: 1 / 1; min-height: 0; }
+.mobile-app .shop-screen .shop-product-info { min-height: 184px; padding: 16px; }
+.mobile-app .shop-screen .shop-product-category { color: var(--premium-accent-soft); font-weight: 750; }
+.mobile-app .shop-screen .shop-product-name { min-height: 2.6em; color: var(--color-text-primary); font-size: .96rem; font-weight: 800; line-height: 1.35; }
+.mobile-app .shop-screen .shop-add-button { width: 100%; min-height: 46px; }
+.mobile-app .food-screen .food-promo { min-height: 230px; border: 1px solid var(--premium-border-strong); border-radius: 28px; box-shadow: var(--premium-shadow-md); }
+.mobile-app .food-screen .food-card { overflow: hidden; border-radius: 22px; }
+.mobile-app .food-screen .food-card-image { aspect-ratio: 16 / 10; min-height: 0; }
+.mobile-app .food-screen .food-card-body { padding: 18px; }
+
+/* Feed, people and messages. */
+.mobile-app .community-feed-screen .stories-experience { padding: 24px; border: 1px solid var(--premium-border-strong); border-radius: 26px; background: var(--premium-card-fill); }
+.mobile-app .community-feed-screen .social-feed-header { padding: 10px 0 22px; }
+.mobile-app .community-feed-screen .social-feed-header h1 { font-size: clamp(2rem, 3.4vw, 3.15rem); font-weight: 850; }
+.mobile-app .community-feed-screen .social-feed-toolbar { padding: 8px; border-radius: 18px; background: var(--premium-card-quiet); }
+.mobile-app .community-feed-screen .social-filter-tabs button { min-height: 42px; padding-inline: 16px; border-radius: 12px; }
+.mobile-app .community-feed-screen .social-filter-tabs button.active { color: #06291f; background: var(--premium-accent); }
+.mobile-app .community-feed-screen .social-create-post { padding: 22px; border: 1px solid var(--premium-border-strong); border-radius: 24px; background: var(--premium-card-fill); box-shadow: var(--premium-shadow-sm); }
+.mobile-app .community-feed-screen .social-create-post::before { color: var(--color-text-primary); font-size: .95rem; }
+.mobile-app .community-feed-screen .social-create-post .social-create-text textarea { min-height: 104px; color: var(--color-text-primary); border: 1px solid var(--premium-border-soft); border-radius: 16px; background: var(--premium-card-quiet); }
+.mobile-app .community-feed-screen .social-post-card { padding: 20px 22px 14px; border-radius: 24px; background: var(--premium-card-fill); }
+.mobile-app .community-feed-screen .social-post-text { color: var(--color-text-primary); font-size: .98rem; line-height: 1.72; }
+.mobile-app .community-feed-screen .social-post-author > span { color: var(--color-text-tertiary); }
+.mobile-app .community-feed-screen .social-post-actions button { min-height: 46px; border-radius: 12px; }
+.mobile-app .social-discovery-card { padding: 24px; border-radius: 24px; }
+.mobile-app .social-discovery-heading h2 { color: var(--color-text-primary); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 850; }
+.mobile-app .social-discovery-heading p { color: var(--color-text-secondary); }
+.mobile-app .social-discovery-search, .mobile-app .professional-directory-search { min-height: 56px; border: 1px solid var(--premium-border-strong); background: var(--premium-card-quiet); }
+.mobile-app .social-people-grid, .mobile-app .professional-directory-results { gap: 16px; }
+.mobile-app .social-person-card, .mobile-app .professional-result-card { min-height: 210px; padding: 18px; border-radius: 22px; }
+.mobile-app .social-person-card button, .mobile-app .professional-result-card button { min-height: 42px; }
+.mobile-app .social-messages-panel { grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); min-height: min(76dvh, 840px); overflow: hidden; border: 1px solid var(--premium-border-strong); border-radius: 26px; background: var(--premium-card-fill); }
+.mobile-app .social-conversation-list { border-right: 1px solid var(--premium-border-soft); background: var(--premium-card-quiet); }
+.mobile-app .social-chat-window { min-height: min(76dvh, 840px); background: var(--color-surface); }
+.mobile-app .social-chat-composer { min-height: 70px; padding: 12px 16px; border-top: 1px solid var(--premium-border-soft); }
+
+/* Diary, training and performance. */
+.mobile-app .nutrition-toolbar { padding: 16px; border: 1px solid var(--premium-border-strong); border-radius: 22px; background: var(--premium-card-fill); box-shadow: var(--premium-shadow-sm); }
+.mobile-app .nutrition-overview-card { min-height: 176px; padding: 22px; border: 1px solid var(--premium-border-strong); border-radius: 22px; background: linear-gradient(150deg, color-mix(in srgb, var(--premium-card-fill) 80%, var(--premium-accent) 20%), var(--premium-card-fill)); }
+.mobile-app .nutrition-meal-card { min-height: 168px; padding: 20px; border-radius: 20px; background: var(--premium-card-quiet); }
+.mobile-app .nutrition-dashboard-grid, .mobile-app .nutrition-meal-grid { gap: 18px; }
+.mobile-app .workout-screen :is(.workout-summary-panel, .workout-card, .weekly-empty, .weekly-plan-card) { border-radius: 24px; }
+.mobile-app .performance-dashboard { padding: clamp(20px, 3vw, 34px); border: 1px solid var(--premium-border-strong); border-radius: 26px; }
+.mobile-app :is(.performance-metric, .performance-chart-card) { min-height: 150px; padding: 20px; border-radius: 20px; background: var(--premium-card-quiet); }
+
+/* FortalPass, gym partnership and notifications. */
+.mobile-app .pass-screen .pass-hero, .mobile-app .gym-partnership-screen .gym-partnership-hero { min-height: 300px; padding: clamp(26px, 4vw, 52px); border: 1px solid var(--premium-border-strong); border-radius: 30px; box-shadow: var(--premium-shadow-md); }
+.mobile-app .pass-screen .pass-hero h2, .mobile-app .gym-partnership-screen .gym-partnership-hero h2 { font-size: clamp(1.8rem, 3.3vw, 3rem); font-weight: 850; letter-spacing: -.05em; }
+.mobile-app :is(.gym-partnership-card, .gym-partnership-event-card, .gym-partnership-campaign-card, .gym-access-card) { padding: 20px; border-radius: 22px; }
+.mobile-app .notification-screen .screen-content { min-height: calc(100dvh - var(--premium-header-height)); }
+.mobile-app .notification-screen .notification-center-full-page { width: 100%; max-width: 1180px; min-height: min(78dvh, 920px); margin-inline: auto; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--premium-border-strong); border-radius: 28px; background: var(--premium-card-fill); box-shadow: var(--premium-shadow-md); }
+.mobile-app .notification-center-group { padding-block: 18px; border-bottom-color: var(--premium-border-soft); }
+.mobile-app .notification-content-button { color: var(--color-text-primary); }
+
+/* Earnings + professional workspaces. */
+.mobile-app .earnings-screen .earnings-layout { gap: 24px; }
+.mobile-app .earnings-screen .earnings-empty { min-height: 248px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--premium-border-strong); border-radius: 28px; background: linear-gradient(145deg, color-mix(in srgb, var(--premium-card-fill) 76%, var(--premium-accent) 24%), var(--premium-card-fill)); box-shadow: var(--premium-shadow-md); }
+.mobile-app .earnings-screen .earnings-empty h2 { max-width: 780px; font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 850; letter-spacing: -.05em; }
+.mobile-app .earnings-screen .earnings-preview { gap: 20px; padding: clamp(22px, 3vw, 38px); border: 1px solid var(--premium-border-strong); border-radius: 28px; background: var(--premium-card-fill); box-shadow: var(--premium-shadow-md); }
+.mobile-app .earnings-screen .earnings-preview-heading { padding-bottom: 16px; border-bottom: 1px solid var(--premium-border-soft); }
+.mobile-app .earnings-screen .earnings-preview-heading h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 850; }
+.mobile-app .earnings-screen .earnings-preview-metrics article { min-height: 140px; align-content: space-between; padding: 18px; border: 1px solid var(--premium-border-soft); border-radius: 19px; background: var(--premium-card-quiet); }
+.mobile-app .earnings-screen .earnings-preview-metrics article strong { font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 850; }
+.mobile-app .earnings-screen .earnings-preview-chart, .mobile-app .earnings-screen .earnings-preview-table { padding: 20px; border: 1px solid var(--premium-border-soft); border-radius: 20px; background: var(--premium-card-quiet); }
+.professional-root { --professional-surface: #12392f; --professional-outline: rgb(212 238 226 / 18%); }
+.professional-root :is(.dash-panel, .dash-metric, .professional-card, .professional-category-card, .training-session-panel, .training-client-session-list, .performance-metric, .performance-chart-card) { border-color: var(--professional-outline); border-radius: 20px; box-shadow: var(--premium-shadow-sm); }
+.professional-root :is(h1, h2, h3) { text-wrap: balance; letter-spacing: -.035em; }
+
+/* Desktop layouts use the canvas without stretching information across the whole screen. */
+@media (min-width: 1024px) {
+  .mobile-app .screen-content { padding: 42px clamp(32px, 4vw, 72px) 84px; }
+  .mobile-app .community-hub .hub-link-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mobile-app .community-hub .hub-link-card { min-height: 162px; flex-direction: column; align-items: flex-start; padding: 20px; }
+  .mobile-app .community-hub .hub-link-copy { align-items: flex-start; }
+  .mobile-app .earnings-screen .earnings-layout { grid-template-columns: minmax(290px, .72fr) minmax(0, 1.6fr); align-items: start; }
+  .mobile-app .earnings-screen .earnings-empty { position: sticky; top: 96px; }
+  .mobile-app .earnings-screen .earnings-preview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mobile-app .shop-screen .shop-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mobile-app .social-people-grid, .mobile-app .professional-directory-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mobile-app .pass-screen .pass-card-grid, .mobile-app .gym-partnership-screen .gym-partnership-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .mobile-app .community-hub .hub-link-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mobile-app .shop-screen .shop-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Mobile spacing protects the fixed navigation and gives every card room to breathe. */
+@media (max-width: 1023px) {
+  .mobile-app .screen-content { padding: 28px 18px calc(112px + env(safe-area-inset-bottom)); }
+  .mobile-app .screen-heading { margin-bottom: 20px; }
+  .mobile-app .screen-heading h1 { font-size: clamp(2rem, 8.4vw, 2.75rem); }
+  .mobile-app .social-messages-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; overflow: visible; }
+  .mobile-app .social-messages-panel.conversation-open { display: block; }
+  .mobile-app .social-messages-panel.conversation-open .social-chat-window { min-height: calc(100dvh - 188px - env(safe-area-inset-bottom)); }
+  .mobile-app .social-messages-panel.no-conversations .social-conversation-list { min-height: 58dvh; }
+}
+@media (max-width: 650px) {
+  .mobile-app .screen-content { padding-inline: 15px; }
+  .mobile-app .community-hub-feature { min-height: 250px; border-radius: 24px; }
+  .mobile-app .community-hub-feature-copy { width: 82%; }
+  .mobile-app .community-hub-feature-copy > strong { font-size: clamp(1.9rem, 8vw, 2.65rem); }
+  .mobile-app .community-hub .hub-section { margin-top: 26px; }
+  .mobile-app .community-hub .hub-link-list { gap: 10px; }
+  .mobile-app .community-hub .hub-link-card { min-height: 100px; padding: 13px; gap: 10px; }
+  .mobile-app .community-hub .hub-link-icon { width: 44px; height: 44px; flex-basis: 44px; border-radius: 14px; }
+  .mobile-app .community-hub .hub-link-copy small { font-size: .72rem; }
+  .mobile-app .earnings-screen .earnings-preview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mobile-app .earnings-screen .earnings-preview-metrics article { min-height: 124px; padding: 14px; }
+  .mobile-app .shop-screen .shop-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .mobile-app .shop-screen .shop-product-info { min-height: 164px; padding: 12px; }
+  .mobile-app .shop-screen .shop-product-name { font-size: .84rem; }
+  .mobile-app .nutrition-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mobile-app .nutrition-toolbar :is(.nutrition-date-picker, .nutrition-add-main) { width: 100%; }
+  .mobile-app .nutrition-overview-card, .mobile-app .nutrition-meal-card { min-height: 0; padding: 16px; }
+  .mobile-app .community-feed-screen .social-create-post, .mobile-app .community-feed-screen .social-post-card { padding: 16px 14px 12px; }
+  .mobile-app .social-people-grid, .mobile-app .professional-directory-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mobile-app .social-person-card { min-height: 178px; padding: 13px; }
+  .mobile-app .pass-screen .pass-hero, .mobile-app .gym-partnership-screen .gym-partnership-hero { min-height: 0; padding: 22px 18px; }
+  .mobile-app .notification-screen .notification-center-full-page { min-height: calc(100dvh - 190px - env(safe-area-inset-bottom)); padding: 18px 14px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app *, .mobile-app *::before, .mobile-app *::after, .professional-root *, .professional-root *::before, .professional-root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
