@@ -1,0 +1,344 @@
+/* Fortalfy Premium Redesign
+ * Shared visual layer: preserves the established canvas while improving hierarchy,
+ * density, navigation, surfaces, controls and responsive behavior.
+ */
+:root {
+  --premium-content-max: 1440px;
+  --premium-sidebar-open: 280px;
+  --premium-sidebar-closed: 82px;
+  --premium-header-height: 72px;
+  --premium-radius-sm: 12px;
+  --premium-radius-md: 18px;
+  --premium-radius-lg: 26px;
+  --premium-ease: cubic-bezier(.22, 1, .36, 1);
+  --premium-shadow-sm: 0 8px 24px rgb(3 27 22 / 7%);
+  --premium-shadow-md: 0 18px 48px rgb(3 27 22 / 11%);
+  --premium-focus: var(--color-focus-ring, #a8ef32);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) {
+  --premium-glass: rgb(14 27 20 / 82%);
+  --premium-border-soft: rgb(196 217 208 / 18%);
+  --premium-border-strong: rgb(196 217 208 / 30%);
+}
+
+html[data-theme="light"]:not([data-high-contrast="true"]) {
+  --premium-glass: rgb(255 255 255 / 86%);
+  --premium-border-soft: rgb(7 91 59 / 13%);
+  --premium-border-strong: rgb(7 91 59 / 23%);
+}
+
+/* Desktop: the primary navigation becomes a real sidebar instead of a bottom bar. */
+@media (min-width: 1024px) {
+  .mobile-app .app-screen {
+    --premium-nav-width: var(--premium-sidebar-open);
+  }
+
+  .mobile-app .app-screen:not(.navigation-expanded) {
+    --premium-nav-width: var(--premium-sidebar-closed);
+  }
+
+  .mobile-app .mobile-header {
+    height: var(--premium-header-height);
+    margin-left: var(--premium-nav-width);
+    padding-inline: clamp(24px, 4vw, 64px);
+    background: var(--premium-glass);
+    border-bottom: 1px solid var(--premium-border-soft);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 3%);
+  }
+
+  .mobile-app .screen-content {
+    width: min(calc(100% - var(--premium-nav-width)), var(--premium-content-max));
+    max-width: none;
+    margin-left: var(--premium-nav-width);
+    padding: 38px clamp(28px, 4vw, 72px) 80px;
+  }
+
+  .mobile-app .app-screen > .bottom-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--premium-nav-width);
+    height: 100dvh;
+    padding: 92px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: none;
+    border: 0;
+    border-right: 1px solid var(--premium-border-soft);
+    border-radius: 0;
+    background: var(--premium-glass);
+    box-shadow: 14px 0 40px rgb(3 27 22 / 10%);
+    backdrop-filter: blur(22px);
+  }
+
+  .mobile-app .bottom-nav-indicator {
+    display: none;
+  }
+
+  .mobile-app .desktop-nav-group {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+  }
+
+  .mobile-app .desktop-nav-group-toggle,
+  .mobile-app .desktop-nav-notifications,
+  .mobile-app .desktop-nav-group .bottom-nav-item {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 11px;
+    border-radius: var(--premium-radius-sm);
+    font-size: .73rem;
+    text-align: left;
+  }
+
+  .mobile-app .desktop-nav-group-toggle {
+    color: var(--color-text-tertiary);
+    border: 0;
+    background: transparent;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .mobile-app .desktop-nav-group-toggle svg {
+    margin-left: auto;
+    transition: transform .2s var(--premium-ease);
+  }
+
+  .mobile-app .desktop-nav-group.is-open .desktop-nav-group-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .mobile-app .desktop-nav-group .bottom-nav-item {
+    color: var(--color-text-secondary);
+    font-weight: 700;
+    transition: color .2s ease, background .2s ease, transform .2s var(--premium-ease);
+  }
+
+  .mobile-app .desktop-nav-group .bottom-nav-item:hover,
+  .mobile-app .desktop-nav-group .bottom-nav-item:focus-visible,
+  .mobile-app .desktop-nav-notifications:hover,
+  .mobile-app .desktop-nav-notifications:focus-visible {
+    color: var(--color-text-primary);
+    background: var(--color-surface-secondary);
+    transform: translateX(2px);
+  }
+
+  .mobile-app .desktop-nav-group .bottom-nav-item.active {
+    color: var(--color-primary-foreground);
+    background: var(--color-primary);
+    box-shadow: 0 7px 18px rgb(6 214 160 / 18%);
+  }
+
+  .mobile-app .desktop-nav-group .bottom-nav-item.active .bottom-nav-icon svg {
+    color: currentColor;
+  }
+
+  .mobile-app .desktop-nav-icon,
+  .mobile-app .bottom-nav-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+
+  .mobile-app .desktop-nav-notifications {
+    margin-top: auto;
+    flex: 0 0 auto;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--premium-border-soft);
+    background: transparent;
+    font-weight: 750;
+  }
+
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-group-toggle,
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-group .bottom-nav-item,
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-notifications {
+    justify-content: center;
+    padding-inline: 0;
+    font-size: 0;
+  }
+
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-group-toggle svg {
+    display: none;
+  }
+
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-group .bottom-nav-item .bottom-nav-icon,
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-notifications .bottom-nav-icon {
+    margin: 0;
+  }
+
+  .mobile-app .app-screen:not(.navigation-expanded) .desktop-nav-group-items[hidden] {
+    display: none;
+  }
+
+  .mobile-app .screen-heading {
+    max-width: var(--premium-content-max);
+    margin-bottom: 30px;
+  }
+
+  .mobile-app .screen-heading h1 {
+    font-size: clamp(2rem, 3vw, 3.35rem);
+    letter-spacing: -.055em;
+  }
+}
+
+/* Shared premium rhythm for all screens. */
+.mobile-app .screen-heading h1,
+.mobile-app h1,
+.mobile-app h2,
+.mobile-app h3 {
+  text-wrap: balance;
+}
+
+.mobile-app .screen-heading h1 {
+  letter-spacing: -.04em;
+}
+
+.mobile-app :is(.button, button.primary, a.primary, button.lime-button, a.lime-button) {
+  min-height: 46px;
+  border-radius: var(--premium-radius-sm);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  transition: transform .2s var(--premium-ease), box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.mobile-app :is(.button, button.primary, a.primary, button.lime-button, a.lime-button):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app :is(input, textarea, select, .search-field, .shop-search) {
+  min-height: 46px;
+  border-radius: var(--premium-radius-sm);
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.mobile-app :is(input, textarea, select):focus-visible,
+.mobile-app :is(.search-field, .shop-search):focus-within {
+  border-color: var(--premium-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--premium-focus) 22%, transparent);
+}
+
+/* More breathing room and less visual noise in common surfaces. */
+.mobile-app :is(.weekly-empty, .earnings-preview, .performance-dashboard, .performance-card, .composer-card, .social-post-card, .food-card, .shop-product-card, .shop-marketplace-status, .shop-marketplace-empty, .people-results, .notification-panel, .messages-panel, .workout-summary-panel, .nutrition-summary-panel) {
+  border-radius: var(--premium-radius-md);
+  box-shadow: var(--premium-shadow-sm);
+}
+
+.mobile-app :is(.weekly-empty, .earnings-preview, .social-post-card, .food-card, .shop-product-card) {
+  transition: transform .22s var(--premium-ease), box-shadow .22s ease, border-color .22s ease;
+}
+
+@media (hover: hover) {
+  .mobile-app :is(.weekly-empty, .social-post-card, .food-card, .shop-product-card):hover {
+    transform: translateY(-3px);
+    box-shadow: var(--premium-shadow-md);
+  }
+}
+
+/* Data-heavy layouts become easier to scan. */
+.mobile-app :is(.earnings-preview-metrics, .shop-product-grid, .food-card-list) {
+  gap: clamp(14px, 1.7vw, 24px);
+}
+
+.mobile-app :is(.earnings-preview-metrics article, .earnings-preview-chart, .earnings-preview-table) {
+  border-radius: var(--premium-radius-sm);
+}
+
+.mobile-app .earnings-preview-metrics article strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+
+/* Desktop cards should use the available canvas instead of a narrow mobile column. */
+@media (min-width: 1024px) {
+  .mobile-app :is(.home-screen, .feed-screen, .people-screen, .messages-screen, .food-screen, .pass-screen, .shop-screen, .earnings-screen) .screen-content {
+    width: min(calc(100% - var(--premium-nav-width)), var(--premium-content-max));
+  }
+
+  .mobile-app :is(.shop-product-grid, .food-card-list) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mobile-app :is(.social-feed-header, .shop-header, .food-promo, .pass-hero, .earnings-preview) {
+    max-width: var(--premium-content-max);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .mobile-app :is(.shop-product-grid, .food-card-list) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-app .screen-content {
+    padding-top: 28px;
+  }
+
+  .mobile-app .mobile-header {
+    min-height: 64px;
+    background: var(--premium-glass);
+    border-bottom-color: var(--premium-border-soft);
+  }
+
+  .mobile-app .bottom-nav {
+    border-color: var(--premium-border-soft);
+    box-shadow: 0 14px 38px rgb(3 27 22 / 18%);
+  }
+}
+
+@media (max-width: 650px) {
+  .mobile-app .screen-content {
+    padding-inline: 16px;
+  }
+
+  .mobile-app .screen-heading {
+    margin-bottom: 22px;
+  }
+
+  .mobile-app .screen-heading h1 {
+    font-size: clamp(1.72rem, 8vw, 2.25rem);
+    letter-spacing: -.045em;
+  }
+
+  .mobile-app :is(.weekly-empty, .earnings-preview, .social-post-card, .food-card, .shop-product-card) {
+    box-shadow: 0 7px 20px rgb(3 27 22 / 8%);
+  }
+
+  .mobile-app :is(.shop-product-grid, .food-card-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-app :is(.earnings-preview-metrics, .earnings-preview-chart) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-app :is(.shop-product-grid, .food-card-list) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app *,
+  .mobile-app *::before,
+  .mobile-app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
