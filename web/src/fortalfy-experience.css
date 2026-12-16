@@ -158,3 +158,124 @@
     min-height: calc(100dvh - 170px);
   }
 }
+
+/* FortalReels mobile hotfix: keep the immersive player as a full-height vertical stage. */
+@media (max-width: 760px) {
+  .mobile-app .reels-app .screen-content.reels-screen,
+  .mobile-app .reels-app .social-reels-page {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .mobile-app .reels-app .social-reels-page .social-reels-intro {
+    position: absolute;
+    z-index: 5;
+    inset: calc(12px + env(safe-area-inset-top)) auto auto 12px;
+    display: block;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+    pointer-events: none;
+  }
+
+  .mobile-app .reels-app .social-reels-page .social-reels-intro > :not(.social-reels-back) {
+    display: none !important;
+  }
+
+  .mobile-app .reels-app .social-reels-page .social-reels-back {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(6 18 13 / 84%);
+    pointer-events: auto;
+  }
+
+  .mobile-app .reels-app .social-reels-page .social-feed-toolbar {
+    display: none !important;
+  }
+
+  .mobile-app .reels-app .social-reels-list {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+
+  .mobile-app .reels-app .social-reels-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-app .reels-app .social-reel-card,
+  .mobile-app .reels-app .social-reels-list .social-post-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    display: block;
+    flex: none;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background: #050806;
+  }
+
+  .mobile-app .reels-app .social-reel-card .social-media-grid,
+  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #050806;
+  }
+
+  .mobile-app .reels-app .social-reel-card .social-media-item,
+  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .mobile-app .reels-app .social-reel-card .social-media-item video,
+  .mobile-app .reels-app .social-reels-list .social-post-card .social-media-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
