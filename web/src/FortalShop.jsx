@@ -2,12 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp, ArrowLeft, ArrowRight, Check, ChevronRight, Minus, Plus, Search, ShoppingBag, ShoppingCart, Sparkles, Trash2, X, ZoomIn } from "lucide-react";
 import { Link } from "react-router-dom";
 import Brand from "./Brand.jsx";
+import { publicAsset } from "./assetPath.js";
 import BottomNav, { NavigationDrawer } from "./MobileNavigation.jsx";
 import { demoShopProducts, filterShopProducts, getShopDepartment } from "./shopData.js";
 import { addShopCartItem, getShopCartLineKey, getShopCartOptionsLabel, getShopCartProduct, getShopCartSummary, removeShopCartItem, updateShopCartQuantity } from "./shopCartService.js";
 import { loadMarketplaceProducts } from "./partnerStoreService.js";
 
 const formatPrice = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
+const shopDepartmentArtwork = {
+  "Acessórios": publicAsset("shop/category-cutouts/accessories.png"),
+  "Nutrição": publicAsset("shop/category-cutouts/nutrition.png"),
+  "Roupas": publicAsset("shop/category-cutouts/apparel.png"),
+};
 function ShopDialog({ product, onClose, onAddToCart }) {
   const [selectedOption, setSelectedOption] = useState(product?.variation?.values[0] || "");
   const [quantity, setQuantity] = useState(1);
@@ -199,9 +205,10 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
     <header className="mobile-header shop-header">
       <NavigationDrawer />
       <Link to="/home" aria-label="Fortalfy, página inicial"><Brand /></Link>
-      <div className="shop-header-actions"><Link className="button subtle small-button shop-history-button" to="/studio">Studio</Link><button className="shop-bag-button" aria-label="Abrir sacola de compras" onClick={() => setDialog("cart")}><ShoppingBag size={20} />{itemCount > 0 && <span className="shop-cart-count" aria-label={`${itemCount} itens na sacola`}>{itemCount}</span>}</button></div>
+      <div className="shop-header-actions"><button className="shop-bag-button" aria-label="Abrir sacola de compras" onClick={() => setDialog("cart")}><ShoppingBag size={20} />{itemCount > 0 && <span className="shop-cart-count" aria-label={`${itemCount} itens na sacola`}>{itemCount}</span>}</button></div>
     </header>
     <main className="screen-content shop-content">
+
       <section className="shop-search-panel" aria-label="Buscar produtos">
         <h1 className="shop-search-title">{initialDialog === "cart" ? "Sua sacola" : "Encontre produtos para sua rotina"}</h1>
         <label className="shop-search-label" htmlFor="shop-search-input">O que você procura?</label>
@@ -212,15 +219,21 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
           {searchFocused && searchSuggestions.length > 0 && <div className="shop-search-suggestions" id="shop-search-suggestions" role="listbox" aria-label="Sugestões de produtos">{searchSuggestions.map((product, index) => <button key={product.id} id={`shop-suggestion-${product.id}`} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={event => event.preventDefault()} onClick={() => selectSearchSuggestion(product)}><img src={product.image} alt="" /><span><strong>{product.name}</strong><small>{product.isDemo ? "Demonstração" : "Loja parceira"} · {getShopDepartment(product)}</small></span><ChevronRight size={16} /></button>)}</div>}
         </div>
       </section>
+      <section className="shop-storefront-hero" aria-label="Bem-vindo à FortalShop">
+        <div className="shop-storefront-copy"><span className="eyebrow">FORTALSHOP · PARA A SUA ROTINA</span><h2>Seu ritmo pede os itens certos.</h2><p>Explore nutrição, acessórios e vestuário para acompanhar seus treinos.</p><button className="button lime-button" type="button" onClick={() => document.getElementById("shop-products")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Explorar produtos <ArrowRight size={16} /></button></div>
+        <div className="shop-storefront-art" aria-hidden="true"><img className="shop-storefront-product shop-storefront-product-whey" src={shopDepartmentArtwork["Nutrição"]} alt="" /><img className="shop-storefront-product shop-storefront-product-bottle" src={shopDepartmentArtwork["Acessórios"]} alt="" /><span>MOVE · CUIDE · EVOLUA</span></div>
+      </section>
       <section className="shop-departments" aria-label="Explore por departamento">
         <div className="shop-section-heading"><div><span className="eyebrow">FORTALSHOP</span><h2>Categorias</h2></div><span>{categories.length - 1} departamentos</span></div>
         <div className="shop-department-grid">{categories.slice(1).map(department => {
           const departmentProducts = searchableProducts.filter(item => getShopDepartment(item) === department);
           const product = departmentProducts[0];
           const count = departmentProducts.length;
-          return <button key={department} type="button" className={`shop-department-card${category === department ? " is-active" : ""}`} onClick={() => selectCategory(department)} aria-pressed={category === department}><img src={product.image} alt="" /><span><strong>{department}</strong><small>{count} produtos</small></span><ChevronRight size={17} /></button>;
+          const image = shopDepartmentArtwork[department] || product?.image;
+          return <button key={department} type="button" className={`shop-department-card${category === department ? " is-active" : ""}`} onClick={() => selectCategory(department)} aria-pressed={category === department}><span className="shop-department-art"><img src={image} alt="" loading="lazy" /></span><span className="shop-department-copy"><strong>{department}</strong><small>{count} produtos</small></span><ChevronRight className="shop-department-arrow" size={17} /></button>;
         })}</div>
       </section>
+      {(catalogLoading || catalogError || visibleMarketplaceProducts.length > 0) && (
       <section className="shop-live-marketplace" aria-label="Produtos publicados por lojas parceiras">
         <div className="shop-catalog-heading"><div><span className="eyebrow">MARKETPLACE</span><h2>Lojas parceiras</h2><p>Produtos ativos publicados por vendedores aprovados.</p></div><span className="shop-catalog-count">{catalogLoading ? "Carregando" : `${visibleMarketplaceProducts.length} ${visibleMarketplaceProducts.length === 1 ? "produto" : "produtos"}`}</span></div>
         {catalogError ? <div className="shop-marketplace-status is-error" role="alert"><span>{catalogError}</span><button type="button" className="button subtle" onClick={() => setCatalogRevision(value => value + 1)}>Tentar novamente</button></div>
@@ -228,6 +241,7 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
             : visibleMarketplaceProducts.length ? <div className="shop-product-grid">{visibleMarketplaceProducts.map(product => <article className="shop-product-card" key={`partner-${product.id}`}><button className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={`Ver detalhes de ${product.name}`}><img src={product.image} alt={product.imageAlt} loading="lazy" /><span className="shop-product-tag">{getShopDepartment(product)}</span></button><div className="shop-product-info"><span className="shop-product-category">Loja parceira · {getShopDepartment(product)}</span><button className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><span className="shop-demo-price">Preço publicado pela loja</span><div className="shop-price-line"><strong>{formatPrice(product.price)}</strong></div><button className="button subtle shop-add-button" onClick={() => setSelectedProduct(product)}>Ver produto <ChevronRight size={15} /></button></div></article>)}</div>
             : <div className="empty-state shop-marketplace-empty"><ShoppingBag size={23} /><h3>{search || category !== "Todas" ? "Nenhum produto corresponde à busca" : "Nenhum produto parceiro disponível agora"}</h3><p>{search || category !== "Todas" ? "A vitrine demonstrativa abaixo não representa uma oferta ativa." : "Produtos publicados por lojas parceiras aparecerão aqui quando estiverem ativos."}</p>{(search || category !== "Todas") && <button className="button subtle" type="button" onClick={() => { setSearch(""); setCategory("Todas"); }}>Limpar filtros</button>}</div>}
       </section>
+      )}
       <section className="shop-catalog" id="shop-products" aria-label="Vitrine demonstrativa FortalShop">
         <div className="shop-catalog-heading"><div><span className="eyebrow">AMBIENTE DE DEMONSTRAÇÃO</span><h2>Explore uma vitrine de exemplo</h2><p>Produtos, imagens e valores abaixo são ilustrativos; não são ofertas ativas.</p></div><span className="shop-catalog-count">{visibleProducts.length} {visibleProducts.length === 1 ? "item" : "itens"}</span></div>
         <div className="shop-catalog-toolbar">
@@ -242,7 +256,7 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
           {!visibleProducts.length && <div className="empty-state shop-empty"><Search size={24} /><h2>Nenhum produto encontrado</h2><p>Tente buscar outro nome ou selecione outra categoria.</p><button className="button subtle" onClick={() => { setSearch(""); setCategory("Todas"); }}>Limpar filtros</button></div>}
         </div>
       </section>
-      <section className="shop-studio-cta"><div className="shop-studio-icon"><Sparkles size={20} /></div><div><span className="eyebrow">FORTALFY STUDIO</span><h2>Suas ideias merecem virar arte.</h2><p>Crie imagens originais para sua rotina e compartilhe no Feed.</p></div><Link to="/studio" className="button lime-button">Abrir Studio <ArrowRight size={16} /></Link></section>
+
     </main>
     <BottomNav />
     {selectedProduct && <ShopDialog key={selectedProduct.id} product={selectedProduct} onClose={() => setSelectedProduct(null)} onAddToCart={addToCart} />}
