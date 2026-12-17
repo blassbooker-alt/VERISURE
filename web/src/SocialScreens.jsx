@@ -1272,9 +1272,16 @@ export function OnboardingGate({ client, userId, configured, notify, onSignOut }
   </div>;
 }
 
-function AuthorLink({ author, ownId, onAvatarError }) {
+function profileLink(author, ownId, fallbackId = "") {
+  const id = author?.id || fallbackId;
+  if (!id) return "";
+  return id === ownId ? "/profile" : `/profile/${id}`;
+}
+
+function AuthorLink({ author, ownId, fallbackId = "", onAvatarError }) {
   if (!author) return <span className="social-avatar social-avatar-fallback">?</span>;
-  const target = author.id === ownId ? "/profile" : `/profile/${author.id}`;
+  const target = profileLink(author, ownId, fallbackId);
+  if (!target) return <span className="social-avatar social-avatar-fallback">{author.name?.slice(0, 1).toUpperCase() || "?"}</span>;
   return <Link className="social-avatar" to={target} aria-label={`Abrir perfil de ${author.name}`}>
     {author.avatar ? <img src={mediaUrl(author.avatar)} alt="" onError={onAvatarError} /> : author.name.slice(0, 1).toUpperCase()}
   </Link>;
@@ -1313,11 +1320,14 @@ function SocialComment({ comment, userId, onLike, onEdit, onDelete, onReply, onR
   const [replying, setReplying] = useState(false);
   const [reply, setReply] = useState("");
   const own = comment.author_id === userId;
+  const commentProfileLink = profileLink(comment.author, userId, comment.author_id);
   return <article className={`social-comment-row ${comment.parent_comment_id ? "is-reply" : ""}`}>
-    <AuthorLink author={comment.author} ownId={userId} />
+    <AuthorLink author={comment.author} ownId={userId} fallbackId={comment.author_id} />
     <div className="social-comment-main">
       <div className="social-comment-bubble">
-        <Link className="social-comment-author" to={own ? "/profile" : `/profile/${comment.author?.id}`}>{comment.author?.name || "Pessoa Fortalfy"}{comment.author?.verified && <VerificationBadge size={12} />}</Link>
+        {commentProfileLink
+          ? <Link className="social-comment-author" to={commentProfileLink}>{comment.author?.name || "Pessoa Fortalfy"}{comment.author?.verified && <VerificationBadge size={12} />}</Link>
+          : <span className="social-comment-author">{comment.author?.name || "Pessoa Fortalfy"}{comment.author?.verified && <VerificationBadge size={12} />}</span>}
         {editing ? <form className="social-inline-edit" onSubmit={async event => { event.preventDefault(); await onEdit(draft); setEditing(false); }}><textarea value={draft} maxLength={2000} onChange={event => setDraft(event.target.value)} required /><button className="button primary small-button" disabled={busy}>Salvar</button><button className="button subtle small-button" type="button" onClick={() => { setDraft(comment.body); setEditing(false); }}>Cancelar</button></form> : <p>{comment.body}</p>}
       </div>
       <div className="social-comment-meta">
@@ -2031,9 +2041,11 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     </div>}
   </div>;
   const authorHeader = <header className={`social-post-header${reelMode ? " social-reel-author-header" : ""}`}>
-    <AuthorLink author={post.author} ownId={userId} />
+    <AuthorLink author={post.author} ownId={userId} fallbackId={post.author_id} />
     <div className="social-post-author">
-      <Link to={own ? "/profile" : `/profile/${post.author?.id}`}><strong>{post.author?.name || "Pessoa Fortalfy"}</strong>{post.author?.verified && <VerificationBadge />}</Link>
+      {profileLink(post.author, userId, post.author_id)
+        ? <Link to={profileLink(post.author, userId, post.author_id)}><strong>{post.author?.name || "Pessoa Fortalfy"}</strong>{post.author?.verified && <VerificationBadge />}</Link>
+        : <span><strong>{post.author?.name || "Pessoa Fortalfy"}</strong>{post.author?.verified && <VerificationBadge />}</span>}
       {reelMode
         ? <span className="social-reel-author-meta">{post.author?.username && <><span className="social-reel-handle">@{post.author.username}</span><span aria-hidden="true">·</span></>}{communityRole(post.author?.kind) || "Criador Fortalfy"}<span aria-hidden="true">·</span>{post.visibility === "followers" ? "Seguidores" : "Público"}{post.commercial_content && <><span aria-hidden="true">·</span>Publicidade</>}</span>
         : <span>{post.commercial_content && <><strong className="social-author-role">Publicidade</strong> · </>}{communityRole(post.author?.kind) && <><strong className="social-author-role">{communityRole(post.author.kind)}</strong> · </>}<time dateTime={post.published_at}>{formatDate(post.published_at)}</time> · <Users size={12} /> {post.visibility === "followers" ? "Seguidores" : "Público"}</span>}
@@ -2057,7 +2069,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     <div className="social-reel-caption">{authorHeader}{postDescription}</div>
     <div className="social-reel-side-rail">
       <div className="social-reel-creator-action">
-        <AuthorLink author={post.author} ownId={userId} />
+        <AuthorLink author={post.author} ownId={userId} fallbackId={post.author_id} />
         {!own && <button type="button" className={`social-reel-follow-badge${followingAuthor || authorFollowRequest === "pending" ? " is-following" : ""}`} onClick={toggleFollow} disabled={busy || !followStateLoaded} aria-label={reelFollowLabel} title={reelFollowLabel}>
           {followingAuthor || authorFollowRequest === "pending" ? <Check size={14} /> : <UserPlus size={14} />}
         </button>}
@@ -2074,7 +2086,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
       : <>{authorHeader}{postDescription}</>}
     {reelMode && <div className="social-reel-top-menu">{postMenu}</div>}
     {post.media?.length > 0 && <PostMedia media={post.media} reelMode={reelMode} reelActive={reelActive} onReelWatch={registerReelView} autoAdvance={autoAdvance} playbackRate={playbackRate} onCaptionsAvailable={setCaptionsAvailable} onRetry={reelMode ? onRefresh : undefined} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} />}
-    {post.original && <div className="social-original-post"><div className="social-original-author"><AuthorLink author={post.original.author} ownId={userId} /><span><strong>{post.original.author?.name}</strong><small>{formatDate(post.original.published_at)}</small></span></div><LinkifiedText text={post.original.body} /><PostMedia media={post.original.media} reelMode={reelMode} onReelWatch={registerReelView} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} /></div>}
+    {post.original && <div className="social-original-post"><div className="social-original-author"><AuthorLink author={post.original.author} ownId={userId} fallbackId={post.original.author_id} /><span>{profileLink(post.original.author, userId, post.original.author_id) ? <Link to={profileLink(post.original.author, userId, post.original.author_id)}><strong>{post.original.author?.name}</strong></Link> : <strong>{post.original.author?.name}</strong>}<small>{formatDate(post.original.published_at)}</small></span></div><LinkifiedText text={post.original.body} /><PostMedia media={post.original.media} reelMode={reelMode} onReelWatch={registerReelView} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} /></div>}
     <div className="social-post-stats"><span>{likeCount > 0 && <><Heart size={14} fill="currentColor" /> {likeCount} curtida{likeCount === 1 ? "" : "s"}</>}</span><span>{reelMode && <><Eye size={14} /> {reelViewCount} visualizaç{reelViewCount === 1 ? "ão" : "ões"} · </>}{post.commentCount} comentário{post.commentCount === 1 ? "" : "s"} · {post.shareCount} compartilhamento{post.shareCount === 1 ? "" : "s"}</span></div>
     {!reelMode && postActions}
     {commentsOpen && <section className="social-comments" ref={commentsPanelRef}><header className="social-reel-comments-header"><strong>Comentários</strong><span>{formatCompactCount(post.commentCount)}</span><button type="button" onClick={() => setCommentsOpen(false)} aria-label="Fechar comentários"><X size={18} /></button></header>

@@ -629,6 +629,34 @@
   gap: 10px;
 }
 
+.mobile-app .community-feed-screen .social-post-header .social-avatar,
+.mobile-app .community-feed-screen .social-comment-row > .social-avatar,
+.mobile-app .community-feed-screen .social-original-author > .social-avatar {
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.mobile-app .community-feed-screen .social-post-header .social-avatar:hover,
+.mobile-app .community-feed-screen .social-comment-row > .social-avatar:hover,
+.mobile-app .community-feed-screen .social-original-author > .social-avatar:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.mobile-app .community-feed-screen .social-post-author > a,
+.mobile-app .community-feed-screen .social-comment-author,
+.mobile-app .community-feed-screen .social-original-author a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.mobile-app .community-feed-screen .social-post-author > a:hover,
+.mobile-app .community-feed-screen .social-comment-author:hover,
+.mobile-app .community-feed-screen .social-original-author a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .mobile-app .community-feed-screen .social-post-author > a strong {
   font-size: .86rem;
 }
