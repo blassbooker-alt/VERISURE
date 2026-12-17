@@ -44,6 +44,7 @@ const CommunityHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ def
 const MoreHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default: module.MoreHub })));
 const FortalChallenges = lazy(() => import("./FortalChallenges.jsx"));
 const FortalCommunities = lazy(() => import("./FortalCommunities.jsx"));
+const FortalAgenda = lazy(() => import("./FortalAgenda.jsx"));
 import {
   cancelFollowRequest, getErrorMessage, isDemoUser, loadFollowStates, loadProfile,
   setFollow as persistFollow,
@@ -2629,7 +2630,7 @@ function AppContent() {
       setToast("A sacola está visível, mas não pôde ser salva neste navegador.");
     }
   }, [shopCart]);
-  const mobilePaths = ["/home", "/community", "/communities", "/challenges", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/evolution", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
+  const mobilePaths = ["/home", "/community", "/communities", "/agenda", "/challenges", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/evolution", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
   const mobile = mobilePaths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   const immersiveReels = location.pathname === "/reels";
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
@@ -2642,6 +2643,7 @@ function AppContent() {
       <Route path="/activity" element={<Screen title="Atividade" subtitle="SUA ROTINA EM MOVIMENTO" className="activity-hub-screen"><ActivityHub /></Screen>} />
       <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub /></Screen>} />
       <Route path="/communities" element={<Screen title="Fortal Comunidades" subtitle="GRUPOS PÚBLICOS E PRIVADOS" className="communities-screen"><FortalCommunities client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/agenda" element={<Screen title="Fortal Agenda" subtitle="SEUS ATENDIMENTOS" className="agenda-screen"><FortalAgenda client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/challenges" element={<Screen title="Fortal Desafios" subtitle="CONSISTÊNCIA E CONQUISTAS" className="challenges-screen"><FortalChallenges client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/evolution" element={<Navigate to="/progress" replace />} />
       <Route path="/more" element={<Screen title="Descobrir" subtitle="ENCONTRE OUTRAS ÁREAS DO FORTALFY" className="more-hub-screen"><MoreHub /></Screen>} />

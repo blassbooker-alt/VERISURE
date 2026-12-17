@@ -302,6 +302,41 @@ export async function loadProfessionalBookings(client, professionalId) {
   }));
 }
 
+export async function loadCustomerBookings(client, customerId) {
+  if (!client) throw new Error("A conexão com o Supabase não está configurada.");
+  if (!customerId) throw new Error("Entre em uma conta Fortalfy para consultar sua agenda.");
+  const { data, error } = await client.from("bookings").select(`
+    id,customer_id,professional_id,starts_at,modality,status,created_at,
+    professional:profiles!bookings_professional_id_fkey(id,display_name,username,avatar_path,kind,verified_at,partner_approved_at,is_private)
+  `)
+    .eq("customer_id", customerId)
+    .order("starts_at", { ascending: true })
+    .limit(100);
+  if (error) throw error;
+  return Promise.all((data || []).map(async row => {
+    const professional = mapProfile(row.professional);
+    if (!professional) throw new Error("Um agendamento não possui um perfil profissional válido.");
+    return {
+      id: row.id,
+      professional: { ...professional, avatar: await signMedia(client, professional.avatar) },
+      startsAt: row.starts_at,
+      modality: row.modality,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  }));
+}
+
+export async function updateProfessionalBookingStatus(client, bookingId, status) {
+  if (!client) throw new Error("A conexão com o Supabase não está configurada.");
+  if (!["confirmada", "recusada", "concluida", "cancelada"].includes(status)) {
+    throw new Error("Status de agendamento inválido.");
+  }
+  const { error } = await client.rpc("fortalfy_update_professional_booking_status", { p_booking_id: bookingId, p_status: status });
+  if (error) throw error;
+  return true;
+}
+
 function isMissingOptionalApplicationColumn(error) {
   return ["42703", "PGRST204"].includes(error?.code)
     && /professional_applications\.(sla_due_at|reviewed_at|approved_at|rejected_at|current_revision)/i.test(error.message || "");

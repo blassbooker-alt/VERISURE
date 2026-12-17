@@ -57,6 +57,7 @@ export const MORE_GROUPS = [
   {
     title: "Parceiros",
     items: [
+      { to: "/agenda", label: "Fortal Agenda", description: "Suas solicitações e atendimentos", icon: "ticket", terms: ["agenda", "agendamento", "consulta", "atendimento"] },
       { to: "/partner/gym", label: "Academias parceiras", description: "Encontre academias cadastradas", icon: "building", terms: ["academia", "academias", "gym"] },
       { to: "/partner/personal", label: "Personal trainers", description: "Profissionais de treino", icon: "dumbbell", terms: ["personal", "treinador", "treinadores", "coach"] },
       { to: "/partner/nutritionist", label: "Nutricionistas", description: "Profissionais de nutrição", icon: "apple", terms: ["nutricionista", "nutricionistas", "nutri", "alimentação"] },

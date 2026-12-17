@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, CircleAlert, Dumbbell, LoaderCircle, RefreshCw, Users } from "lucide-react";
 import Brand from "./Brand.jsx";
-import { loadProfessionalBookings } from "./professionalService.js";
+import { loadProfessionalBookings, updateProfessionalBookingStatus } from "./professionalService.js";
 import { WeeklyPlanManager } from "./WeeklyPlans.jsx";
 import { loadProfessionalTrainingPerformance } from "./weeklyPlanService.js";
 
@@ -46,6 +46,7 @@ export default function Dashboard({ role, client, configured, session, profile, 
   const [trainingSessions, setTrainingSessions] = useState([]);
   const [trainingLoading, setTrainingLoading] = useState(false);
   const [trainingError, setTrainingError] = useState("");
+  const [bookingAction, setBookingAction] = useState("");
   const userId = session?.user?.id;
   const name = profile?.name || session?.user?.user_metadata?.display_name || "";
   const activeBookings = useMemo(() => bookings.filter(item => ["solicitada", "confirmada"].includes(item.status)), [bookings]);
@@ -97,6 +98,19 @@ export default function Dashboard({ role, client, configured, session, profile, 
   }, [client, linkedClients, nutrition, trainingRetry, userId]);
 
   const refreshTraining = () => setTrainingRetry(value => value + 1);
+  const changeBookingStatus = async (booking, status) => {
+    setBookingAction(booking.id);
+    setError("");
+    try {
+      await updateProfessionalBookingStatus(client, booking.id, status);
+      setBookings(current => current.map(item => item.id === booking.id ? { ...item, status } : item));
+      window.dispatchEvent(new CustomEvent("fortalfy-toast", { detail: "Status do agendamento atualizado." }));
+    } catch (failure) {
+      setError(failure.message || "Não foi possível atualizar o agendamento.");
+    } finally {
+      setBookingAction("");
+    }
+  };
 
   if (!configured || !client) {
     return <AccessState title="Painel profissional" message="O painel precisa da conexão existente com o Supabase para consultar dados reais." action="Abrir a comunidade" />;
@@ -135,7 +149,7 @@ export default function Dashboard({ role, client, configured, session, profile, 
         {loading && <p className="social-inline-status" role="status"><LoaderCircle className="story-spinner" size={16} /> Carregando agendamentos…</p>}
         {error && <div className="social-inline-error" role="alert"><CircleAlert size={16} /> {error}<button className="button subtle small-button" onClick={() => setRetry(value => value + 1)}>Tentar novamente</button></div>}
         {!loading && !error && bookings.length === 0 && <div className="dash-empty">Ainda não há agendamentos vinculados a este perfil.</div>}
-        {!loading && !error && bookings.length > 0 && <div className="dash-table-wrap"><table className="dash-table"><thead><tr><th>Cliente</th><th>Data</th><th>Modalidade</th><th>Status</th><th>Perfil</th></tr></thead><tbody>{bookings.map(item => <tr key={item.id}><td><div className="dash-person">{item.customer.avatar && <img src={item.customer.avatar} alt="" />}<strong>{item.customer.name}</strong></div></td><td>{formatDate(item.startsAt)}</td><td>{item.modality === "online" ? "Online" : item.modality === "presencial" ? "Presencial" : "Não informada"}</td><td>{bookingStatus(item.status)}</td><td><Link className="text-link" to={`/profile/${item.customer.id}`}>Ver perfil</Link></td></tr>)}</tbody></table></div>}
+        {!loading && !error && bookings.length > 0 && <div className="dash-table-wrap"><table className="dash-table"><thead><tr><th>Cliente</th><th>Data</th><th>Modalidade</th><th>Status</th><th>Ações</th></tr></thead><tbody>{bookings.map(item => <tr key={item.id}><td><div className="dash-person">{item.customer.avatar && <img src={item.customer.avatar} alt="" />}<strong>{item.customer.name}</strong></div></td><td>{formatDate(item.startsAt)}</td><td>{item.modality === "online" ? "Online" : item.modality === "presencial" ? "Presencial" : "Não informada"}</td><td>{bookingStatus(item.status)}</td><td>{item.status === "solicitada" ? <div className="booking-actions"><button type="button" className="button primary small-button" disabled={bookingAction === item.id} onClick={() => changeBookingStatus(item, "confirmada")}>Confirmar</button><button type="button" className="button subtle small-button" disabled={bookingAction === item.id} onClick={() => changeBookingStatus(item, "recusada")}>Recusar</button></div> : item.status === "confirmada" ? <button type="button" className="button subtle small-button" disabled={bookingAction === item.id} onClick={() => changeBookingStatus(item, "concluida")}>Concluir</button> : <Link className="text-link" to={`/profile/${item.customer.id}`}>Ver perfil</Link>}</td></tr>)}</tbody></table></div>}
       </section>
       {!nutrition && <section className="dash-panel training-client-monitor">
         <div className="dash-panel-head"><div><h2><Dumbbell size={18} /> Execução dos treinos</h2><p>Registros feitos pelos clientes vinculados nos últimos 90 dias.</p></div><button className="button subtle small-button" onClick={refreshTraining} disabled={trainingLoading}><RefreshCw size={15} /> Atualizar</button></div>
