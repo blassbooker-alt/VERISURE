@@ -1250,6 +1250,127 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   }
 }
 
+/* Discover/More hub — cleaner premium directory surface. */
+.mobile-app .more-hub-screen .screen-content {
+  max-width: 820px;
+  background: transparent;
+}
+
+.mobile-app .more-hub-screen .more-hub {
+  gap: 16px;
+}
+
+.mobile-app .more-hub-screen .more-search {
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(4 31 22 / 8%);
+}
+
+.mobile-app .more-hub-screen .more-search input {
+  min-height: 54px;
+  color: var(--color-text-primary);
+  background: transparent;
+  font-size: .92rem;
+}
+
+.mobile-app .more-hub-screen .more-search input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.mobile-app .more-hub-screen .more-search:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.mobile-app .more-hub-screen .more-group {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-app .more-hub-screen .more-group h2 {
+  margin: 2px 2px 10px;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  letter-spacing: -.02em;
+}
+
+.mobile-app .more-hub-screen .more-group-items {
+  gap: 8px;
+}
+
+.mobile-app .more-hub-screen .more-function-card {
+  min-height: 68px;
+  gap: 12px;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  box-shadow: 0 7px 20px rgb(4 31 22 / 7%);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.mobile-app .more-hub-screen .more-function-card:hover,
+.mobile-app .more-hub-screen .more-function-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 52%, var(--color-border));
+  box-shadow: 0 10px 24px rgb(4 31 22 / 11%);
+}
+
+.mobile-app .more-hub-screen .more-function-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  border-radius: 14px;
+  color: #102016;
+  background: #d8ef78;
+}
+
+.mobile-app .more-hub-screen .more-function-copy strong {
+  color: var(--color-text-primary);
+  font-size: .88rem;
+  letter-spacing: -.01em;
+}
+
+.mobile-app .more-hub-screen .more-function-copy small {
+  color: var(--color-text-secondary);
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+.mobile-app .more-hub-screen .more-function-card > svg {
+  color: var(--color-text-tertiary);
+}
+
+@media (max-width: 760px) {
+  .mobile-app .more-hub-screen .screen-content {
+    padding-inline: 14px;
+  }
+
+  .mobile-app .more-hub-screen .more-hub {
+    gap: 14px;
+  }
+
+  .mobile-app .more-hub-screen .more-search {
+    min-height: 54px;
+  }
+
+  .mobile-app .more-hub-screen .more-function-card {
+    min-height: 66px;
+  }
+
+  .mobile-app .more-hub-screen .more-function-icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+
 /* Final mobile Reels composer override. This is isolated from older comment-form
    rules so the bottom bar cannot inherit a legacy full-width white surface. */
 @media (max-width: 760px) {
