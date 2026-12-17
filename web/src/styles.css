@@ -8974,28 +8974,44 @@ html[data-theme] .public-routine-section h2 {
     position: sticky;
     bottom: 0;
     align-items: center;
-    min-height: 70px;
+    min-height: 64px;
     margin: 0 -14px;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid #dfe7e1;
-    background: #fff;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-top: 0;
+    background: #111a15;
   }
 
   .reels-app.mobile-app .social-reel-card .social-comment-form textarea,
   .mobile-app.reels-app .social-reel-card .social-comment-form textarea {
-    min-height: 44px;
-    max-height: 44px;
+    min-height: 42px;
+    max-height: 42px;
     resize: none;
-    border-radius: 22px;
+    border: 1px solid #ffffff18;
+    border-radius: 21px;
+    color: #f2f6f3;
+    background: #202a24;
+  }
+
+  .reels-app.mobile-app .social-reel-card .social-comment-form textarea::placeholder,
+  .mobile-app.reels-app .social-reel-card .social-comment-form textarea::placeholder {
+    color: #9eaaa2;
   }
 
   .reels-app.mobile-app .social-reel-card .social-comment-form .button,
   .mobile-app.reels-app .social-reel-card .social-comment-form .button {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
     padding: 0;
     border-radius: 50%;
+    color: #102016;
+    background: #c8eb59;
+  }
+
+  .reels-app.mobile-app .social-reel-card .social-comment-form .button:disabled,
+  .mobile-app.reels-app .social-reel-card .social-comment-form .button:disabled {
+    opacity: .45;
+    background: #91a56a;
   }
 }
 
