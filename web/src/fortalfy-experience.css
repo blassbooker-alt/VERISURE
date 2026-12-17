@@ -1135,19 +1135,34 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
     grid-column: 2;
     grid-row: 2;
     align-self: center;
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    overflow: hidden;
-    gap: 0;
-    padding: 0;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--nutrition-line) !important;
     border-radius: 50%;
-    font-size: 0;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    text-indent: 0;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-add-food > span {
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .mobile-app .nutrition-screen .nutrition-add-food svg {
-    width: 18px;
-    height: 18px;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 auto;
   }
 
   .mobile-app .nutrition-screen .nutrition-food-list {
