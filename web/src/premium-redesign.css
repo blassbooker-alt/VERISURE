@@ -2410,3 +2410,440 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
 .mobile-app .social-messages-panel.no-conversations > .social-chat-placeholder {
   display: grid;
 }
+
+
+/* FortalShop storefront: marketplace hierarchy, product-first categories and responsive catalog. */
+.mobile-app .shop-screen .shop-storefront-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+  align-items: center;
+  min-height: 274px;
+  margin: 2px 0 22px;
+  padding: clamp(22px, 4vw, 38px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 26%, var(--color-border));
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 84% 22%, color-mix(in srgb, #b9e961 18%, transparent), transparent 34%),
+    linear-gradient(112deg, color-mix(in srgb, var(--color-surface) 92%, #0c3527 8%), color-mix(in srgb, var(--color-surface-secondary) 82%, #0b4d32 18%));
+  box-shadow: 0 18px 44px rgb(0 20 14 / 20%);
+}
+
+.mobile-app .shop-screen .shop-storefront-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+}
+
+.mobile-app .shop-screen .shop-storefront-copy > .eyebrow {
+  color: #bde965;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+
+.mobile-app .shop-screen .shop-storefront-copy h2 {
+  max-width: 570px;
+  margin: 10px 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 820;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.mobile-app .shop-screen .shop-storefront-copy p {
+  max-width: 460px;
+  margin: 0 0 18px;
+  color: var(--color-text-secondary);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.mobile-app .shop-screen .shop-storefront-copy .button {
+  min-height: 44px;
+  border-radius: 13px;
+}
+
+.mobile-app .shop-screen .shop-storefront-art {
+  position: relative;
+  display: block;
+  min-height: 220px;
+  align-self: stretch;
+}
+
+.mobile-app .shop-screen .shop-storefront-product {
+  position: absolute;
+  width: min(56%, 228px);
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 28%));
+}
+
+.mobile-app .shop-screen .shop-storefront-product-whey {
+  z-index: 1;
+  top: 0;
+  left: 4%;
+  transform: rotate(-7deg) scale(.94);
+}
+
+.mobile-app .shop-screen .shop-storefront-product-bottle {
+  z-index: 2;
+  top: 3px;
+  right: 5%;
+  transform: rotate(7deg);
+}
+
+.mobile-app .shop-screen .shop-storefront-art > span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: rgb(228 244 230 / 70%);
+  font-size: .58rem;
+  font-weight: 850;
+  letter-spacing: .18em;
+}
+
+.mobile-app .shop-screen .shop-search-panel {
+  margin-bottom: 20px;
+  padding: 20px clamp(16px, 2.5vw, 26px);
+  border-radius: 20px;
+}
+
+.mobile-app .shop-screen .shop-search-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+}
+
+.mobile-app .shop-screen .shop-search-label {
+  margin-bottom: 7px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.mobile-app .shop-screen .shop-departments {
+  margin: 24px 0;
+}
+
+.mobile-app .shop-screen .shop-department-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mobile-app .shop-screen .shop-department-card {
+  display: grid;
+  grid-template-columns: minmax(90px, .9fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 138px;
+  padding: 10px 14px 10px 10px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.mobile-app .shop-screen .shop-department-art {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 114px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 50% 75%, rgb(199 238 111 / 19%), transparent 62%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-surface-secondary) 88%, #78a961 12%), color-mix(in srgb, var(--color-surface) 84%, #0d3225 16%));
+}
+
+.mobile-app .shop-screen .shop-department-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 18%));
+}
+
+.mobile-app .shop-screen .shop-department-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mobile-app .shop-screen .shop-department-copy strong {
+  color: var(--color-text-primary);
+  font-size: clamp(.86rem, 1.3vw, 1.02rem);
+  line-height: 1.15;
+}
+
+.mobile-app .shop-screen .shop-department-copy small {
+  color: var(--color-text-secondary);
+  font-size: .72rem;
+}
+
+.mobile-app .shop-screen .shop-department-arrow {
+  color: var(--color-primary);
+}
+
+.mobile-app .shop-screen .shop-live-marketplace,
+.mobile-app .shop-screen .shop-catalog {
+  margin-top: 24px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--premium-border-soft, var(--color-border));
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.mobile-app .shop-screen .shop-catalog-heading {
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.mobile-app .shop-screen .shop-catalog-heading h2 {
+  margin-block: 5px;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  letter-spacing: -.035em;
+}
+
+.mobile-app .shop-screen .shop-catalog-heading p {
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.mobile-app .shop-screen .shop-catalog-toolbar {
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.mobile-app .shop-screen .shop-category-chip {
+  min-height: 36px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 720;
+}
+
+.mobile-app .shop-screen .shop-product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mobile-app .shop-screen .shop-product-card {
+  min-width: 0;
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgb(0 20 14 / 11%);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.mobile-app .shop-screen .shop-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgb(0 20 14 / 17%);
+}
+
+.mobile-app .shop-screen .shop-product-visual {
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 9px;
+}
+
+.mobile-app .shop-screen .shop-product-visual > img {
+  border-radius: 11px;
+  object-fit: contain;
+}
+
+.mobile-app .shop-screen .shop-product-info {
+  min-width: 0;
+  padding: 13px;
+}
+
+.mobile-app .shop-screen .shop-product-name {
+  min-height: 2.5em;
+  font-size: .88rem;
+  line-height: 1.3;
+}
+
+.mobile-app .shop-screen .shop-price-line strong {
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1360px) {
+  .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-app .shop-screen .shop-content {
+    padding-inline: 14px;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(110px, .7fr);
+    min-height: 230px;
+    margin: 0 0 16px;
+    padding: 19px 16px;
+    border-radius: 20px;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-copy h2 {
+    font-size: clamp(1.45rem, 7.4vw, 2rem);
+  }
+
+  .mobile-app .shop-screen .shop-storefront-copy p {
+    max-width: 240px;
+    margin-bottom: 13px;
+    font-size: .78rem;
+    line-height: 1.42;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-copy .eyebrow {
+    font-size: .54rem;
+    letter-spacing: .1em;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-copy .button {
+    min-height: 39px;
+    padding-inline: 11px;
+    font-size: .73rem;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-art {
+    min-height: 180px;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-product {
+    width: 68%;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-product-whey {
+    left: -4%;
+    transform: rotate(-8deg) scale(.87);
+  }
+
+  .mobile-app .shop-screen .shop-storefront-product-bottle {
+    right: -5%;
+    transform: rotate(7deg) scale(.92);
+  }
+
+  .mobile-app .shop-screen .shop-storefront-art > span {
+    right: -2px;
+    bottom: -2px;
+    font-size: .43rem;
+    letter-spacing: .1em;
+  }
+
+  .mobile-app .shop-screen .shop-search-panel {
+    margin-bottom: 17px;
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  .mobile-app .shop-screen .shop-departments {
+    margin: 18px 0;
+  }
+
+  .mobile-app .shop-screen .shop-department-grid {
+    grid-template-columns: repeat(3, minmax(105px, 1fr));
+    gap: 9px;
+    overflow-x: auto;
+    padding: 2px 1px 8px;
+    scrollbar-width: none;
+  }
+
+  .mobile-app .shop-screen .shop-department-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-app .shop-screen .shop-department-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 88px auto;
+    align-content: start;
+    gap: 8px 4px;
+    min-height: 134px;
+    padding: 7px;
+    border-radius: 15px;
+  }
+
+  .mobile-app .shop-screen .shop-department-art {
+    grid-column: 1 / -1;
+    height: 88px;
+    border-radius: 11px;
+  }
+
+  .mobile-app .shop-screen .shop-department-copy {
+    gap: 3px;
+    padding-inline: 2px;
+  }
+
+  .mobile-app .shop-screen .shop-department-copy strong {
+    font-size: .72rem;
+  }
+
+  .mobile-app .shop-screen .shop-department-copy small {
+    font-size: .62rem;
+  }
+
+  .mobile-app .shop-screen .shop-department-arrow {
+    width: 14px;
+  }
+
+  .mobile-app .shop-screen .shop-live-marketplace,
+  .mobile-app .shop-screen .shop-catalog {
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 18px;
+  }
+
+  .mobile-app .shop-screen .shop-catalog-heading {
+    align-items: start;
+  }
+
+  .mobile-app .shop-screen .shop-catalog-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .mobile-app .shop-screen .shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mobile-app .shop-screen .shop-product-visual {
+    aspect-ratio: 1 / 1;
+    padding: 6px;
+  }
+
+  .mobile-app .shop-screen .shop-product-info {
+    padding: 10px;
+  }
+
+  .mobile-app .shop-screen .shop-product-name {
+    min-height: 2.65em;
+    font-size: .78rem;
+  }
+
+  .mobile-app .shop-screen .shop-add-button {
+    min-height: 39px;
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .mobile-app .shop-screen .shop-storefront-hero {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    padding-inline: 13px;
+  }
+
+  .mobile-app .shop-screen .shop-storefront-copy h2 {
+    font-size: 1.42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app .shop-screen .shop-product-card,
+  .mobile-app .shop-screen .shop-department-card {
+    transition: none;
+  }
+}
