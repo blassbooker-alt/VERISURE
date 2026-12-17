@@ -1253,6 +1253,103 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   }
 }
 
+/* Global mobile content-safety pass: overlays and compact cards must stay readable.
+   Keep meaningful titles/numbers out of fixed, clipping containers. */
+@media (max-width: 760px) {
+  .mobile-app :is(.live-event-topic, .live-event-access, .shop-product-tag,
+    .food-card-image-label, .food-verified-pill) {
+    max-width: calc(100% - 18px);
+    min-width: 0;
+    height: auto;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    line-height: 1.18;
+  }
+
+  .mobile-app :is(.live-event-copy h3, .shop-product-name, .food-card-heading h3,
+    .gym-card-name, .professional-result-name) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-app :is(.live-event-card, .shop-product-card, .food-card, .gym-card,
+    .professional-result-card) {
+    min-width: 0;
+  }
+
+  .mobile-app .live-event-cover,
+  .mobile-app .shop-screen .shop-product-visual,
+  .mobile-app .food-card-image {
+    min-height: 150px;
+  }
+
+  .mobile-app .live-event-card { height: auto; }
+  .mobile-app .live-event-copy { min-width: 0; }
+  .mobile-app .live-event-instructor { min-width: 0; }
+  .mobile-app .live-event-instructor > span:nth-child(2) {
+    min-width: 0;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  .mobile-app .pass-hero {
+    height: auto !important;
+    min-height: 260px;
+  }
+
+  .mobile-app .pass-hero-overlay {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-end;
+    padding: 18px;
+  }
+
+  .mobile-app .pass-hero-overlay h2 {
+    max-width: 16ch;
+    margin: 5px 0;
+    font-size: clamp(1.35rem, 7vw, 1.7rem);
+    line-height: 1.08;
+  }
+
+  .mobile-app .pass-hero-overlay p {
+    max-width: 36ch;
+    margin-bottom: 10px;
+    font-size: .72rem;
+    line-height: 1.42;
+  }
+
+  .mobile-app .pass-hero-overlay .button {
+    max-width: 100%;
+  }
+
+  .mobile-app :is(.shop-cart-count, .shop-bag-button span, .notification-count,
+    .live-filter-tabs button span) {
+    min-width: 18px;
+    height: auto;
+    min-height: 18px;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .mobile-app :is(.shop-product-info, .food-card-body, .live-event-copy,
+    .gym-card-copy, .professional-result-card) {
+    min-width: 0;
+  }
+
+  .mobile-app :is(.shop-product-info, .food-card-body, .live-event-copy) {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* FortalFood marketplace — modern delivery discovery inspired by mature food apps. */
 .mobile-app .food-screen .screen-content {
   width: 100%;
