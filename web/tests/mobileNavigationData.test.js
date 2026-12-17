@@ -35,6 +35,8 @@ test("community hub exposes each existing social destination exactly once", () =
   assert.deepEqual(COMMUNITY_DESTINATIONS.map(({ label, to }) => [label, to]), [
     ["Feed", "/feed"],
     ["FortalReels", "/reels"],
+    ["Fortal Comunidades", "/communities"],
+    ["Fortal Desafios", "/challenges"],
     ["Pessoas", "/people"],
     ["Mensagens", "/messages"],
     ["Ao vivo", "/live"],

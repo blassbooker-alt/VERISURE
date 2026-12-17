@@ -1350,6 +1350,377 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   }
 }
 
+/* Stage 2 — Fortal Desafios and community discovery. */
+.fortal-challenges {
+  display: grid;
+  gap: 18px;
+}
+
+.challenges-hero {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 38px);
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(120deg, #092218, #17452f);
+}
+
+.challenges-hero > div {
+  max-width: 620px;
+}
+
+.challenges-hero .eyebrow {
+  color: #d7f56d;
+}
+
+.challenges-hero h2 {
+  margin: 8px 0;
+  font-size: clamp(1.65rem, 4vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.challenges-hero p {
+  max-width: 560px;
+  margin: 0;
+  color: rgb(255 255 255 / 78%);
+  line-height: 1.55;
+}
+
+.challenges-hero > svg {
+  flex: 0 0 auto;
+  color: #d7f56d;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 30%));
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.challenge-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: var(--brand-shadow-sm);
+}
+
+.challenge-card > header,
+.challenge-meta,
+.challenge-progress-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.challenge-duration,
+.challenge-medal,
+.challenge-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.challenge-duration,
+.challenge-medal {
+  color: var(--color-text-secondary);
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.challenge-medal {
+  color: var(--color-primary);
+}
+
+.challenge-card h3 {
+  margin: 2px 0 0;
+  color: var(--color-text-primary);
+  font-size: 1.15rem;
+}
+
+.challenge-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.challenge-meta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  color: var(--color-text-tertiary);
+  font-size: .72rem;
+}
+
+.challenge-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-secondary);
+}
+
+.challenge-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.challenge-progress-copy {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.challenges-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  color: var(--color-text-secondary);
+}
+
+.challenges-error {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, var(--color-border));
+  border-radius: 14px;
+  color: var(--color-danger);
+  background: var(--color-surface);
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .challenge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .challenges-hero {
+    min-height: 180px;
+    border-radius: 18px;
+  }
+
+  .challenges-hero > svg {
+    width: 42px;
+  }
+
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-card {
+    border-radius: 16px;
+  }
+}
+
+.fortal-communities {
+  display: grid;
+  gap: 16px;
+}
+
+.communities-toolbar,
+.community-room > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.communities-toolbar h2 {
+  margin: 4px 0 0;
+}
+
+.community-create {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.community-create label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.community-create textarea,
+.community-create input,
+.community-create select {
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+  font: inherit;
+}
+
+.community-create textarea {
+  min-height: 42px;
+  resize: vertical;
+}
+
+.community-create .button {
+  align-self: end;
+}
+
+.communities-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.communities-list,
+.community-room {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+
+.communities-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 8px;
+}
+
+.communities-list button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: transparent;
+  text-align: left;
+}
+
+.communities-list button.active {
+  background: var(--color-surface-secondary);
+}
+
+.communities-list button > span {
+  grid-row: 1 / 3;
+}
+
+.communities-list button strong,
+.communities-list button small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.community-room {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.community-room header h3 {
+  margin: 3px 0 0;
+}
+
+.community-room header span,
+.community-private-notice {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.community-private-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--color-surface-secondary);
+}
+
+.community-post-list {
+  display: grid;
+  gap: 8px;
+}
+
+.community-post-list article {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.community-post-list p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.community-post-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.community-post-form textarea {
+  min-height: 44px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+  font: inherit;
+}
+
+.communities-status,
+.communities-empty {
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+}
+
+.communities-error {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, var(--color-border));
+  border-radius: 14px;
+  color: var(--color-danger);
+}
+
+@media (max-width: 760px) {
+  .communities-toolbar {
+    align-items: flex-start;
+  }
+
+  .communities-toolbar .button {
+    flex: 0 0 auto;
+  }
+
+  .community-create {
+    grid-template-columns: 1fr;
+  }
+
+  .communities-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .communities-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* FortalFood marketplace — modern delivery discovery inspired by mature food apps. */
 .mobile-app .food-screen .screen-content {
   width: 100%;

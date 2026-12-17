@@ -46,6 +46,8 @@ export function getMobilePrimaryDestination(pathname) {
 export const COMMUNITY_DESTINATIONS = [
   { to: "/feed", label: "Feed", description: "Publicações da comunidade", icon: "message" },
   { to: "/reels", label: "FortalReels", description: "Vídeos curtos de treino e bem-estar", icon: "play" },
+  { to: "/communities", label: "Fortal Comunidades", description: "Grupos públicos e privados", icon: "people" },
+  { to: "/challenges", label: "Fortal Desafios", description: "Participe e acompanhe desafios", icon: "ticket" },
   { to: "/people", label: "Pessoas", description: "Encontre membros e profissionais", icon: "people" },
   { to: "/messages", label: "Mensagens", description: "Suas conversas", icon: "send" },
   { to: "/live", label: "Ao vivo", description: "Treinos e encontros ao vivo", icon: "radio" },
