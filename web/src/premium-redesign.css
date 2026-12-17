@@ -3693,3 +3693,18 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   color: #10200e;
   background: #d4f59d;
 }
+
+/* FortalShop mobile contrast and brand CTA finish */
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy button.lime-button {
+  color: #10200e !important;
+  background: #c4ef77 !important;
+  border-color: #c4ef77 !important;
+  box-shadow: 0 10px 28px rgb(170 230 90 / 20%) !important;
+}
+@media (max-width: 640px) {
+  #root .shop-screen .shop-campaign-hero::before {
+    background:
+      linear-gradient(90deg, rgb(7 22 15 / 58%) 0%, rgb(7 22 15 / 35%) 48%, rgb(7 22 15 / 4%) 100%),
+      linear-gradient(0deg, rgb(7 22 15 / 96%) 0%, rgb(7 22 15 / 83%) 38%, rgb(7 22 15 / 22%) 78%, rgb(7 22 15 / 6%) 100%);
+  }
+}
