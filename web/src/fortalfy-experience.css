@@ -1865,6 +1865,325 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   }
 }
 
+.fortal-ia,
+.fortal-connect,
+.fortal-beneficios {
+  display: grid;
+  gap: 16px;
+}
+
+.ia-hero,
+.connect-hero,
+.benefits-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(120deg, #092218, #17452f);
+}
+
+.ia-hero h2,
+.connect-hero h2,
+.benefits-hero h2 {
+  margin: 6px 0;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.ia-hero p,
+.connect-hero p,
+.benefits-hero p {
+  max-width: 680px;
+  margin: 0;
+  color: rgb(255 255 255 / 78%);
+  line-height: 1.5;
+}
+
+.ia-icon,
+.benefits-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 18px;
+  color: #102016;
+  background: #d7f56d;
+}
+
+.ia-safety,
+.connect-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.ia-safety p,
+.connect-consent p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ia-chat {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+
+.ia-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-surface-secondary);
+}
+
+.ia-answer p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ia-chat label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+}
+
+.ia-chat input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+}
+
+.ia-chat label button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  color: #102016;
+  background: var(--color-primary);
+}
+
+.ia-suggestions > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ia-suggestions a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.ia-suggestions a span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.ia-suggestions a small {
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+}
+
+.connect-integrations,
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.connect-integrations article,
+.benefits-grid article {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.connect-integrations article div,
+.benefits-grid article {
+  min-width: 0;
+}
+
+.connect-integrations article div {
+  display: grid;
+  gap: 3px;
+}
+
+.connect-integrations article span {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.connect-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.connect-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.connect-form input,
+.connect-form select {
+  min-height: 42px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+}
+
+.connect-form .connect-consent-check {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connect-form .button {
+  grid-column: 1 / -1;
+}
+
+.connect-history {
+  display: grid;
+  gap: 8px;
+}
+
+.connect-history article {
+  display: grid;
+  gap: 3px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.connect-history article span {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.benefits-balance {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+
+.benefits-balance > div {
+  display: grid;
+  justify-items: center;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-surface-secondary);
+}
+
+.benefits-balance strong {
+  font-size: 2rem;
+}
+
+.benefits-balance p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.benefits-grid article {
+  display: grid;
+  gap: 6px;
+}
+
+.benefits-grid article h3,
+.benefits-grid article p {
+  margin: 0;
+}
+
+.benefits-grid article p {
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.benefits-status,
+.benefits-error {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+}
+
+.benefits-error {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, var(--color-border));
+  border-radius: 14px;
+  color: var(--color-danger);
+}
+
+@media (max-width: 760px) {
+  .ia-hero,
+  .connect-hero,
+  .benefits-hero {
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .ia-suggestions > div,
+  .connect-integrations,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .connect-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefits-balance {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* FortalFood marketplace — modern delivery discovery inspired by mature food apps. */
 .mobile-app .food-screen .screen-content {
   width: 100%;

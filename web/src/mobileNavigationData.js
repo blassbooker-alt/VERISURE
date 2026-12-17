@@ -58,6 +58,9 @@ export const MORE_GROUPS = [
     title: "Parceiros",
     items: [
       { to: "/agenda", label: "Fortal Agenda", description: "Suas solicitações e atendimentos", icon: "ticket", terms: ["agenda", "agendamento", "consulta", "atendimento"] },
+      { to: "/ia", label: "Fortal IA", description: "Orientação guiada pelas áreas do app", icon: "sparkles", terms: ["ia", "inteligencia", "assistente", "ajuda"] },
+      { to: "/connect", label: "Fortal Connect", description: "Consentimento e registros de atividade", icon: "activity", terms: ["connect", "saude", "health", "relógio", "passos"] },
+      { to: "/benefits", label: "Fortal Benefícios", description: "Saldo e regras de recompensas", icon: "sparkles", terms: ["beneficios", "benefícios", "pontos", "recompensa", "cupons"] },
       { to: "/partner/gym", label: "Academias parceiras", description: "Encontre academias cadastradas", icon: "building", terms: ["academia", "academias", "gym"] },
       { to: "/partner/personal", label: "Personal trainers", description: "Profissionais de treino", icon: "dumbbell", terms: ["personal", "treinador", "treinadores", "coach"] },
       { to: "/partner/nutritionist", label: "Nutricionistas", description: "Profissionais de nutrição", icon: "apple", terms: ["nutricionista", "nutricionistas", "nutri", "alimentação"] },

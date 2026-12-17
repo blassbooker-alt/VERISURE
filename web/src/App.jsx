@@ -45,6 +45,9 @@ const MoreHub = lazy(() => import("./MobileHubs.jsx").then(module => ({ default:
 const FortalChallenges = lazy(() => import("./FortalChallenges.jsx"));
 const FortalCommunities = lazy(() => import("./FortalCommunities.jsx"));
 const FortalAgenda = lazy(() => import("./FortalAgenda.jsx"));
+const FortalIA = lazy(() => import("./FortalIA.jsx"));
+const FortalConnect = lazy(() => import("./FortalConnect.jsx"));
+const FortalBeneficios = lazy(() => import("./FortalBeneficios.jsx"));
 import {
   cancelFollowRequest, getErrorMessage, isDemoUser, loadFollowStates, loadProfile,
   setFollow as persistFollow,
@@ -2630,7 +2633,7 @@ function AppContent() {
       setToast("A sacola está visível, mas não pôde ser salva neste navegador.");
     }
   }, [shopCart]);
-  const mobilePaths = ["/home", "/community", "/communities", "/agenda", "/challenges", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/evolution", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
+  const mobilePaths = ["/home", "/community", "/communities", "/agenda", "/ia", "/connect", "/benefits", "/challenges", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/evolution", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
   const mobile = mobilePaths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   const immersiveReels = location.pathname === "/reels";
   return <Suspense fallback={<div className="app-loading" role="status">Carregando Fortalfy…</div>}><div className={`${mobile ? "mobile-app" : "professional-root"}${immersiveReels ? " reels-app" : ""}`}>
@@ -2644,6 +2647,9 @@ function AppContent() {
       <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub /></Screen>} />
       <Route path="/communities" element={<Screen title="Fortal Comunidades" subtitle="GRUPOS PÚBLICOS E PRIVADOS" className="communities-screen"><FortalCommunities client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/agenda" element={<Screen title="Fortal Agenda" subtitle="SEUS ATENDIMENTOS" className="agenda-screen"><FortalAgenda client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/ia" element={<Screen title="Fortal IA" subtitle="ORIENTAÇÃO GUIADA" className="ia-screen"><FortalIA notify={notify} /></Screen>} />
+      <Route path="/connect" element={<Screen title="Fortal Connect" subtitle="ATIVIDADE E CONSENTIMENTO" className="connect-screen"><FortalConnect client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/benefits" element={<Screen title="Fortal Benefícios" subtitle="RECOMPENSAS COM REGRAS" className="benefits-screen"><FortalBeneficios client={supabase} configured={isSupabaseConfigured} session={authSession} /></Screen>} />
       <Route path="/challenges" element={<Screen title="Fortal Desafios" subtitle="CONSISTÊNCIA E CONQUISTAS" className="challenges-screen"><FortalChallenges client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/evolution" element={<Navigate to="/progress" replace />} />
       <Route path="/more" element={<Screen title="Descobrir" subtitle="ENCONTRE OUTRAS ÁREAS DO FORTALFY" className="more-hub-screen"><MoreHub /></Screen>} />
