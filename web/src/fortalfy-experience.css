@@ -3053,3 +3053,60 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
     transition: none;
   }
 }
+
+@media (max-width: 760px) {
+  .mobile-app .community-feed-screen .stories-experience {
+    min-height: 0;
+    margin: 2px 0 8px;
+    padding: 10px 10px 5px;
+  }
+
+  .mobile-app .community-feed-screen .stories-section-heading {
+    min-height: 34px;
+    margin-bottom: 4px;
+  }
+
+  .mobile-app .community-feed-screen .stories-row {
+    height: 76px;
+    min-height: 76px;
+    gap: 8px;
+    margin: 0;
+    padding: 0 2px 4px;
+  }
+
+  .mobile-app .community-feed-screen .story-item-wrap,
+  .mobile-app .community-feed-screen .story-item {
+    width: 58px;
+    flex-basis: 58px;
+  }
+
+  .mobile-app .community-feed-screen .story-ring {
+    width: 54px;
+    height: 54px;
+  }
+
+  .mobile-app .community-feed-screen .story-item {
+    gap: 5px;
+    font-size: .62rem;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-toolbar {
+    min-height: 44px;
+    margin: 0 0 8px;
+    padding: 2px 0 6px;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs {
+    min-height: 38px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post {
+    margin: 0 0 12px;
+    padding: 10px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-text textarea {
+    height: 76px;
+    min-height: 76px;
+  }
+}
