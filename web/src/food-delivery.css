@@ -109,3 +109,65 @@
   .food-screen .food-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+.food-showcase-banner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 7px 18px; margin: 0 0 14px; padding: 13px 15px; color: var(--color-text-primary, #f4f7f4); background: var(--color-surface, #122017); border: 1px solid var(--color-border, #304437); border-radius: 14px; }
+.food-showcase-banner > span { display: flex; align-items: center; gap: 7px; color: #d0efa8; font-size: .67rem; font-weight: 800; letter-spacing: .07em; }
+.food-showcase-banner > p { grid-column: 1; margin: 0; color: var(--color-text-secondary, #aab6ac); font-size: .75rem; line-height: 1.45; }
+.food-showcase-banner > button { grid-column: 2; grid-row: 1 / span 2; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; color: #152018; background: #c8ef9b; border: 0; border-radius: 11px; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+.food-showcase-banner > button b { min-width: 20px; padding: 3px 5px; background: #ffffffa8; border-radius: 12px; text-align: center; }
+.food-screen .food-card.is-showcase { overflow: hidden; }
+.food-screen .food-card.is-showcase .food-card-image-label { color: #18241b; background: #e4f3d7; }
+.food-cart-panel { display: grid; gap: 12px; }
+.food-cart-empty { display: grid; justify-items: center; gap: 8px; padding: 24px 12px; color: var(--color-text-secondary, #aab6ac); text-align: center; }
+.food-cart-empty h3 { margin: 2px 0 0; color: var(--color-text-primary, #f4f7f4); }
+.food-cart-empty p { margin: 0; font-size: .82rem; }
+.food-cart-line { min-width: 0; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--color-border, #304437); }
+.food-cart-line > img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.food-cart-line > div { min-width: 0; display: grid; gap: 4px; }
+.food-cart-line > div > strong { color: var(--color-text-primary, #f4f7f4); font-size: .84rem; }
+.food-cart-line small { color: var(--color-text-secondary, #aab6ac); font-size: .72rem; }
+.food-cart-line > b { color: #d0efa8; font-size: .83rem; white-space: nowrap; }
+.food-cart-quantity { display: flex; align-items: center; gap: 9px; color: var(--color-text-primary, #f4f7f4); }
+.food-cart-quantity button { min-width: 28px; min-height: 28px; display: grid; place-items: center; color: var(--color-text-primary, #f4f7f4); background: var(--color-surface, #122017); border: 1px solid var(--color-border, #304437); border-radius: 8px; cursor: pointer; }
+.food-cart-quantity .food-cart-remove { width: auto; padding: 0 8px; color: #efb3a9; font-size: .67rem; }
+.food-cart-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0 4px; color: var(--color-text-secondary, #aab6ac); border-top: 1px solid var(--color-border, #304437); font-size: .82rem; }
+.food-cart-total strong { color: var(--color-text-primary, #f4f7f4); font-size: 1.1rem; }
+.food-checkout-form { display: grid; gap: 13px; }
+.food-checkout-form > p { margin: 0; color: var(--color-text-secondary, #aab6ac); font-size: .82rem; line-height: 1.5; }
+.food-checkout-form > label { display: grid; gap: 6px; color: var(--color-text-primary, #f4f7f4); font-size: .78rem; font-weight: 700; }
+.food-checkout-form input { min-height: 44px; padding: 0 12px; color: var(--color-text-primary, #f4f7f4); background: var(--color-surface, #122017); border: 1px solid var(--color-border, #304437); border-radius: 9px; font: inherit; }
+.food-order-complete { display: grid; justify-items: center; gap: 10px; color: var(--color-text-secondary, #aab6ac); text-align: center; }
+.food-order-complete > svg { color: #c8ef9b; }
+.food-order-complete h3, .food-order-complete p { margin: 0; }
+.food-order-complete h3 { color: var(--color-text-primary, #f4f7f4); }
+.food-order-complete p { font-size: .82rem; line-height: 1.5; }
+.food-order-complete .button { margin-top: 8px; }
+@media (max-width: 760px) {
+  .food-showcase-banner { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 8px; padding: 11px; }
+  .food-showcase-banner > span { font-size: .58rem; letter-spacing: .035em; }
+  .food-showcase-banner > p { font-size: .67rem; }
+  .food-showcase-banner > button { min-height: 38px; gap: 5px; padding: 0 9px; font-size: .72rem; }
+  .food-cart-line { grid-template-columns: 54px minmax(0, 1fr); }
+  .food-cart-line > img { width: 54px; height: 54px; }
+  .food-cart-line > b { grid-column: 2; justify-self: end; }
+  .food-screen .food-delivery-hero { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-inline: -2px; padding: 17px; border-radius: 17px; }
+  .food-screen .food-area-control, .food-screen .food-search-field { grid-column: 1; grid-row: auto; }
+  .food-delivery-copy h2 { font-size: 1.7rem; }
+  .food-delivery-copy p { font-size: .8rem; }
+  .food-categories { margin: 12px -12px 22px; padding: 2px 12px 9px; gap: 9px; scroll-snap-type: x mandatory; }
+  .food-categories button { min-width: 116px; height: 88px; border-radius: 14px; }
+  .food-categories button > span { padding: 26px 9px 10px; font-size: .75rem; }
+  .food-restaurant-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .food-restaurant-card { min-height: 76px; grid-template-columns: 58px minmax(0, 1fr) 16px; gap: 10px; padding: 8px; }
+  .food-restaurant-card > img, .food-restaurant-placeholder { width: 58px; height: 58px; }
+  .food-screen .food-discovery-controls { align-items: stretch; }
+  .food-screen .food-sort-control { align-self: flex-end; }
+  .food-screen .food-card-list { grid-template-columns: minmax(0, 1fr); }
+  .food-screen .food-card { grid-template-columns: 112px minmax(0, 1fr); }
+  .food-screen .food-card-image { min-height: 164px; }
+  .food-error-state { align-items: flex-start; flex-wrap: wrap; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .food-restaurant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .food-screen .food-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
