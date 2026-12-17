@@ -1,4 +1,4 @@
-const CACHE = "fortalfy-pwa-v65";
+const CACHE = "fortalfy-pwa-v66";
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const response = await fetch("./precache-manifest.json", { cache: "reload" });
