@@ -7,7 +7,7 @@ export async function loadAvailableFoodMenu(client) {
     .from("food_menu_items")
     .select("id,restaurant_id,name,description,price,currency,image_paths,ingredients,portion_label,portion_weight_g,allergens,available,stock,created_at")
     .eq("available", true)
-    .order("created_at", { ascending: false })
+    .order("updated_at", { ascending: false })
     .limit(100);
   if (menuError) throw menuError;
 
