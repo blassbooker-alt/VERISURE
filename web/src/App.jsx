@@ -2,10 +2,10 @@ import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useR
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   Activity, Apple, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Camera,
-  Bell, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download,
+  Bell, Bike, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download,
   CircleHelp, Clock3, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle,
   ImagePlus, PencilLine, Play, Plus, Search, Send, Share2, ShieldCheck,
-  Globe2, Phone, Settings2, ShoppingBag, SlidersHorizontal, Sparkles, Star, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
+  Globe2, Percent, Phone, Settings2, ShoppingBag, SlidersHorizontal, Sparkles, Star, Store, Tag, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
 } from "lucide-react";
 const Dashboard = lazy(() => import("./Dashboards.jsx"));
 const ProfessionalPortal = lazy(() => import("./ProfessionalPortal.jsx"));
@@ -639,10 +639,36 @@ function FoodScreen({ client, configured, session }) {
     ["Sódio", "sodium_mg", "mg"],
     ["Sal", "salt_g", "g"],
   ];
-  return <Screen title="FortalFood" subtitle="DELIVERY FORTALFY" className="food-screen">
-    <section className="food-delivery-hero" aria-label="Descobrir restaurantes">
-      <div className="food-delivery-copy"><span className="eyebrow">BOM TE VER POR AQUI</span><h2>O que vai ser hoje?</h2><p>Encontre restaurantes e pratos publicados por parceiros Fortalfy.</p></div>
-      <label className="food-area-control"><MapPin size={18} /><span><small>BUSCAR NA REGIÃO</small><input value={deliveryArea} onChange={event => setDeliveryArea(event.target.value)} placeholder="Cidade ou bairro" aria-label="Filtrar restaurantes por cidade ou bairro" /></span>{deliveryArea && <button type="button" aria-label="Limpar região" onClick={() => setDeliveryArea("")}><X size={17}/></button>}</label>
+  const foodCategories = [
+    { name: "Saudável", icon: Apple, image: visualPackAsset("fortalfy-pack-food-breakfast.jpg") },
+    { name: "Promoções", icon: Percent, image: fortalfyAsset("ofertas", "oferta-food.jpg") },
+    { name: "Marmitas", icon: Utensils, image: visualPackAsset("fortalfy-pack-food-card.jpg") },
+    { name: "Vegetariano", icon: Sparkles, image: visualPackAsset("fortalfy-pack-food-grocery.jpg") },
+    { name: "Lanches", icon: ShoppingBag, image: visualPackAsset("fortalfy-pack-food-smoothie.jpg") },
+    { name: "Restaurantes", icon: Store, image: visualPackAsset("fortalfy-pack-food-dinner.jpg") },
+  ];
+  const foodCampaigns = [
+    { image: visualPackAsset("fortalfy-pack-food-breakfast.jpg"), tag: "CAFÉ DA MANHÃ", title: "Comece a manhã com mais energia", subtitle: "Opções completas para uma rotina mais leve", cta: "Ver opções" },
+    { image: visualPackAsset("fortalfy-pack-food-smoothie.jpg"), tag: "BEBIDAS", title: "Refresque a sua pausa", subtitle: "Frutas, sabor e praticidade no seu caminho", cta: "Explorar bebidas" },
+    { image: visualPackAsset("fortalfy-pack-food-dinner.jpg"), tag: "JANTAR", title: "Seu jantar sem complicação", subtitle: "Refeições preparadas por parceiros da região", cta: "Escolher prato" },
+  ];
+  return <Screen title="FortalFood" subtitle="COMIDA PARA SUA ROTINA" className="food-screen">
+    <div className="food-mobile-location-bar"><button type="button" aria-label="Alterar endereço"><MapPin size={18} /><span><small>ENTREGAR EM</small><strong>Fortaleza, CE</strong></span><ChevronDown size={16} /></button><button type="button" className="food-account-action" aria-label="Minha conta"><UserRound size={20} /></button></div>
+    <section className="food-marketplace-hero">
+      <img src={visualPackAsset("fortalfy-pack-food-card.jpg")} alt="Mesa com refeições frescas" />
+      <div className="food-marketplace-hero-overlay" />
+      <div className="food-marketplace-hero-copy"><span className="food-hero-kicker"><Sparkles size={14} /> PEDIDOS PARA SUA ROTINA</span><h2>Comida boa, perto de você.</h2><p>Encontre refeições equilibradas e restaurantes parceiros em Fortaleza.</p><button type="button" onClick={() => document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Explorar agora <ArrowRight size={17} /></button></div>
+    </section>
+    <section className="food-category-section" aria-label="Categorias do FortalFood">
+      <div className="food-section-heading"><div><span>CATEGORIAS</span><h2>O que você quer comer?</h2></div><button type="button">Ver tudo <ChevronRight size={16} /></button></div>
+      <div className="food-category-grid">{foodCategories.map(category => <button type="button" key={category.name} onClick={() => document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" })}><span className="food-category-image"><img src={category.image} alt="" loading="lazy" /><category.icon size={18} /></span><strong>{category.name}</strong></button>)}</div>
+    </section>
+    <section className="food-campaign-section" aria-label="Campanhas de parceiros">
+      <div className="food-section-heading"><div><span>DESTAQUES</span><h2>Escolhas para seu dia</h2></div></div>
+      <div className="food-campaign-grid">{foodCampaigns.map(campaign => <article className="food-campaign-card" key={campaign.title}><img src={campaign.image} alt="" loading="lazy" /><div className="food-campaign-shade" /><div className="food-campaign-copy"><span>{campaign.tag}</span><h3>{campaign.title}</h3><p>{campaign.subtitle}</p><button type="button" onClick={() => document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{campaign.cta} <ArrowRight size={15} /></button></div></article>)}</div>
+    </section>
+    <section className="food-delivery-search" aria-label="Buscar no delivery">
+      <label className="food-area-control"><MapPin size={18} /><span><small>ENTREGAR EM</small><input value={deliveryArea} onChange={event => setDeliveryArea(event.target.value)} placeholder="Cidade ou bairro" aria-label="Filtrar restaurantes por cidade ou bairro" /></span>{deliveryArea && <button type="button" aria-label="Limpar região" onClick={() => setDeliveryArea("")}><X size={17}/></button>}</label>
       <label className="search-field food-search-field"><Search size={19} /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Buscar restaurante ou prato" aria-label="Buscar restaurante ou prato" /><button type="button" aria-label="Limpar busca" onClick={() => setSearch("")}>{search && <X size={17} />}</button></label>
     </section>
     <nav className="food-categories" aria-label="Categorias de comida">{categories.map((category, index) => <button type="button" key={category.id} className={activeCategory === category.id ? "active" : ""} aria-pressed={activeCategory === category.id} onClick={() => { setActiveCategory(category.id); setSelectedRestaurant(""); }}><span aria-hidden="true">{["✦", "🍽", "🥗", "🍔", "🥤", "🍰"][index]}</span>{category.label}</button>)}</nav>
