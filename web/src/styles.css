@@ -3169,8 +3169,12 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .acti
 .social-reel-card .social-reel-side-rail { position: absolute; z-index: 4; top: min(84%, calc(100% - 145px)); right: max(12px, calc((100% - var(--reel-frame-width)) / 2 + 12px)); display: grid; justify-items: center; gap: 13px; transform: translateY(-50%); }
 .social-reel-card .social-reel-creator-action { width: 48px; height: 58px; position: relative; display: grid; justify-items: center; }
 .social-reel-card .social-reel-creator-action > .social-avatar { width: 44px; height: 44px; border: 2px solid #f2fff5; box-shadow: 0 0 0 1px #65ab73; }
-.social-reel-card .social-reel-follow-badge { width: 25px; height: 25px; position: absolute; bottom: 0; left: 50%; display: grid; place-items: center; padding: 0; border: 2px solid #09120d; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #55a96b, #267449); box-shadow: 0 2px 8px #0008; transform: translate(-50%, 20%); cursor: pointer; }
-.social-reel-card .social-reel-follow-badge.is-following { color: #214430; background: #e7f2e5; }
+.social-reel-card .social-reel-follow-badge { width: 30px; height: 30px; position: absolute; bottom: -5px; left: 50%; display: grid; place-items: center; padding: 0; border: 3px solid #09120d; border-radius: 50%; color: #102016; background: #c8eb59; box-shadow: 0 4px 12px #0009; transform: translateX(-50%); cursor: pointer; transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease; }
+.social-reel-card .social-reel-follow-badge svg { width: 15px; height: 15px; stroke-width: 2.6; }
+.social-reel-card .social-reel-follow-badge:hover:not(:disabled) { background: #daf57a; box-shadow: 0 5px 16px #000b; transform: translateX(-50%) scale(1.08); }
+.social-reel-card .social-reel-follow-badge:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.social-reel-card .social-reel-follow-badge.is-following { color: #fff; background: #3f9c64; }
+.social-reel-card .social-reel-follow-badge.is-following:hover:not(:disabled) { background: #4db074; }
 .social-reel-card .social-reel-follow-badge:disabled { opacity: .7; cursor: wait; }
 .social-reel-card .social-post-actions.social-reel-actions { position: static; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; color: #fff; }
 .social-reel-card .social-reel-actions button { min-width: 48px; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 1px; border: 1px solid #ffffff18; border-radius: 14px; color: #fff; background: #07120f99; backdrop-filter: blur(8px); font-size: 0.625rem; font-weight: 650; text-shadow: 0 1px 5px #000b; }
