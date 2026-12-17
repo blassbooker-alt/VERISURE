@@ -1202,6 +1202,24 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
     height: 64px;
   }
 
+  .mobile-app .nutrition-screen .nutrition-calorie-ring > div {
+    gap: 0;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-calorie-ring small {
+    display: none;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-calorie-ring strong {
+    max-width: 52px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-overview-card {
+    min-height: 112px;
+  }
+
   .mobile-app .nutrition-screen .nutrition-macro-cards {
     gap: 6px;
   }
