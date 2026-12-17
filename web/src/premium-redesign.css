@@ -3678,3 +3678,18 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   #root .shop-screen *::before,
   #root .shop-screen *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Final FortalShop empty-catalog spacing and campaign accent */
+#root .shop-screen .shop-empty-premium {
+  min-height: 150px;
+  padding-top: 16px;
+}
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy button.lime-button {
+  color: #10200e;
+  background: #c4ef77;
+  border-color: #c4ef77;
+}
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy button.lime-button:hover {
+  color: #10200e;
+  background: #d4f59d;
+}
