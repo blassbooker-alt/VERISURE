@@ -18373,6 +18373,79 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   }
 }
 
+/* Feed mobile cascade guard: prevent legacy sticky offsets and wide margins
+   from separating or overlapping the filters and publication composer. */
+@media (max-width: 760px) {
+  .community-feed-screen .social-feed-header,
+  .community-feed-screen .social-feed-authenticated .social-feed-header,
+  .community-feed-screen .social-feed-quick-actions {
+    display: none !important;
+  }
+
+  .community-feed-screen .social-feed-toolbar {
+    top: 0 !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 48px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin: 0 0 10px !important;
+    padding: 4px 0 !important;
+  }
+
+  .community-feed-screen .social-filter-tabs {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .community-feed-screen .social-refresh {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .community-feed-screen .social-feed-authenticated {
+    margin-top: 0 !important;
+  }
+
+  .community-feed-screen .social-create-post {
+    margin-top: 0 !important;
+  }
+
+  .community-feed-screen .stories-experience,
+  .community-feed-screen .mobile-app .stories-experience,
+  .community-feed-screen .social-feed-main,
+  .community-feed-screen .social-feed-center-column,
+  .community-feed-screen .social-feed-authenticated,
+  .community-feed-screen .social-create-post,
+  .community-feed-screen .social-post-card,
+  .community-feed-screen .social-feed-toolbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .community-feed-screen .stories-experience {
+    margin-inline: 0 !important;
+  }
+
+  .community-feed-screen .stories-section-heading,
+  .community-feed-screen .stories-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .community-feed-screen .stories-section-heading {
+    margin-inline: 0 !important;
+  }
+
+  .community-feed-screen .stories-row {
+    margin-inline: 0 !important;
+  }
+}
+
 /* Community publishing polish: compact, aligned, and proportional at every width. */
 .community-feed-screen .stories-experience {
   max-width: 100%;
@@ -18637,5 +18710,56 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .mobile-app .community-feed-screen .social-create-text textarea {
     height: 76px;
     min-height: 76px;
+  }
+}
+
+/* Facebook-style Feed posts: ordinary posts are continuous content, not cards.
+   Keep a contained border only around the original content of an actual share. */
+.community-feed-screen .social-post-card:not(.social-reel-card) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  margin: 0 0 14px;
+  padding: 14px 0 10px;
+  overflow: visible;
+  transform: none;
+}
+
+.community-feed-screen .social-post-card:not(.social-reel-card):hover {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.community-feed-screen .social-post-card:not(.social-reel-card) .social-post-actions {
+  margin-inline: 0;
+  border-bottom: 0;
+}
+
+.community-feed-screen .social-post-card:not(.social-reel-card) .social-original-post {
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+}
+
+.community-feed-screen .social-post-card:not(.social-reel-card) .social-shared-label {
+  margin-left: 49px;
+}
+
+@media (max-width: 760px) {
+  .community-feed-screen .social-post-card:not(.social-reel-card) {
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 12px 0 8px;
+  }
+
+  .community-feed-screen .social-post-card:not(.social-reel-card) .social-original-post {
+    margin-right: 0;
+    margin-left: 0;
   }
 }
