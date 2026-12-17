@@ -921,19 +921,7 @@
   }
 
   .mobile-app.reels-app .social-reels-page .social-refresh {
-    position: absolute;
-    top: 58px;
-    right: 12px;
-    min-height: 36px;
-    padding: 0 10px;
-    border: 1px solid rgb(255 255 255 / 22%);
-    border-radius: 999px;
-    color: #fff;
-    background: rgb(5 12 9 / 58%);
-    backdrop-filter: blur(8px);
-    font-size: .66rem;
-    text-shadow: 0 1px 5px rgb(0 0 0 / 75%);
-    pointer-events: auto;
+    display: none !important;
   }
 
   .mobile-app.reels-app .social-reel-card .social-reel-side-rail {
