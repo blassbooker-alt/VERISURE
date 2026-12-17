@@ -550,8 +550,12 @@ function FoodScreen({ client, configured, session }) {
   const [needsLogin, setNeedsLogin] = useState(false);
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedRestaurant, setSelectedRestaurant] = useState("");
+  const [deliveryArea, setDeliveryArea] = useState("");
   const [sort, setSort] = useState("recommended");
   const [menu, setMenu] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
     let active = true;
     setError("");
@@ -574,8 +578,21 @@ function FoodScreen({ client, configured, session }) {
       .catch(reason => { if (active) setError(getErrorMessage(reason, "Não foi possível carregar os cardápios.")); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [client, configured, session?.user?.id]);
+  }, [client, configured, session?.user?.id, reloadKey]);
   const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR");
+  const normalizedArea = deliveryArea.trim().toLocaleLowerCase("pt-BR");
+  const categories = [
+    { id: "all", label: "Todos" },
+    { id: "meal", label: "Pratos feitos", matches: /prato|almoço|marmita|arroz|feijão|frango|carne|peixe|bowl/iu },
+    { id: "healthy", label: "Leves e saudáveis", matches: /salada|integral|fit|leve|veg|legume|fruta|natural/iu },
+    { id: "snack", label: "Lanches", matches: /lanche|sanduíche|hambúrguer|burger|pizza|wrap|tapioca/iu },
+    { id: "drink", label: "Bebidas", matches: /suco|água|café|chá|vitamina|smoothie|bebida/iu },
+    { id: "dessert", label: "Sobremesas", matches: /sobremesa|doce|bolo|cookie|açaí|sorvete/iu },
+  ];
+  const categoryMatches = (item, categoryId) => {
+    const category = categories.find(entry => entry.id === categoryId);
+    return !category?.matches || category.matches.test(`${item.name} ${item.description} ${item.ingredients.join(" ")}`);
+  };
   const filters = [
     { id: "all", label: "Todos" },
     { id: "protein", label: "Com proteína declarada", visible: items.some(item => item.nutrition?.protein_g != null) },
@@ -586,7 +603,9 @@ function FoodScreen({ client, configured, session }) {
   const matchingItems = items.filter(item => {
     const matchesSearch = `${item.name} ${item.description} ${item.restaurant.name} ${item.ingredients.join(" ")}`
       .toLocaleLowerCase("pt-BR").includes(normalizedSearch);
-    if (!matchesSearch) return false;
+    if (!matchesSearch || (selectedRestaurant && item.restaurant.id !== selectedRestaurant)
+      || !categoryMatches(item, activeCategory)
+      || (normalizedArea && !item.restaurant.city.toLocaleLowerCase("pt-BR").includes(normalizedArea))) return false;
     if (activeFilter === "protein") return item.nutrition?.protein_g != null;
     if (activeFilter === "no-added-sugar") return item.nutrition?.sugars_added_g === 0;
     if (activeFilter === "ingredients") return item.ingredients.length > 0;
@@ -600,7 +619,13 @@ function FoodScreen({ client, configured, session }) {
   });
   const formatPrice = price => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(price);
   const formatNutrient = (value, unit) => value == null ? "Não informado" : `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(value)} ${unit}`;
-  const restaurantsCount = new Set(items.map(item => item.restaurant.id)).size;
+  const restaurantCards = [...items.reduce((grouped, item) => {
+    if (!grouped.has(item.restaurant.id)) grouped.set(item.restaurant.id, { ...item.restaurant, dishes: [] });
+    grouped.get(item.restaurant.id).dishes.push(item);
+    return grouped;
+  }, new Map()).values()]
+    .filter(restaurant => !normalizedArea || restaurant.city.toLocaleLowerCase("pt-BR").includes(normalizedArea))
+    .sort((left, right) => left.name.localeCompare(right.name, "pt-BR"));
   const nutritionLabels = [
     ["Energia", "energy_kcal", "kcal"],
     ["Proteínas", "protein_g", "g"],
@@ -614,30 +639,22 @@ function FoodScreen({ client, configured, session }) {
     ["Sódio", "sodium_mg", "mg"],
     ["Sal", "salt_g", "g"],
   ];
-  return <Screen title="FortalFood" subtitle="CARDÁPIOS DOS RESTAURANTES" className="food-screen">
-    <section className="food-promo"><img src={visualPackAsset("fortalfy-pack-food-card.jpg")} alt="" aria-hidden="true" /><div className="food-promo-copy"><span className="eyebrow">FORTALFOOD · COMIDA DE VERDADE</span><h2>Seu ritmo também se alimenta.</h2><p>Descubra pratos, ingredientes e escolhas que combinam com sua rotina.</p><button type="button" className="food-promo-cta" onClick={() => document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Explorar cardápios <ArrowRight size={15} /></button></div><div className="food-promo-mark" aria-hidden="true"><Utensils size={40} /></div></section>
-    <section className="food-demo-ads" aria-label="Anúncios demonstrativos FortalFood">
-      <div className="food-demo-ads-heading"><div><span className="eyebrow">ESPAÇO PARA PARCEIROS</span><h2>Ideias para cada momento</h2></div><span>Anúncios demonstrativos</span></div>
-      <div className="food-demo-ad-grid">{[
-        ["fortalfy-pack-food-breakfast.jpg", "Comece bem o seu dia", "Inspiração para um café da manhã com mais cor."],
-        ["fortalfy-pack-food-smoothie.jpg", "Uma pausa refrescante", "Descubra combinações para sua rotina."],
-        ["fortalfy-pack-food-dinner.jpg", "Feche o dia no seu ritmo", "Explore ideias para uma refeição tranquila."],
-      ].map(([image, title, description]) => <article className="food-demo-ad" key={image}>
-        <img src={visualPackAsset(image)} alt="" loading="lazy" />
-        <div><span>ANÚNCIO DEMONSTRATIVO</span><h3>{title}</h3><p>{description}</p><button type="button" onClick={() => document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Conhecer o FortalFood <ArrowRight size={14} /></button></div>
-      </article>)}</div>
-      <p className="food-demo-disclosure">Peças ilustrativas para demonstração. Não representam ofertas, restaurantes ou produtos disponíveis.</p>
+  return <Screen title="FortalFood" subtitle="DELIVERY FORTALFY" className="food-screen">
+    <section className="food-delivery-hero" aria-label="Descobrir restaurantes">
+      <div className="food-delivery-copy"><span className="eyebrow">BOM TE VER POR AQUI</span><h2>O que vai ser hoje?</h2><p>Encontre restaurantes e pratos publicados por parceiros Fortalfy.</p></div>
+      <label className="food-area-control"><MapPin size={18} /><span><small>BUSCAR NA REGIÃO</small><input value={deliveryArea} onChange={event => setDeliveryArea(event.target.value)} placeholder="Cidade ou bairro" aria-label="Filtrar restaurantes por cidade ou bairro" /></span>{deliveryArea && <button type="button" aria-label="Limpar região" onClick={() => setDeliveryArea("")}><X size={17}/></button>}</label>
+      <label className="search-field food-search-field"><Search size={19} /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Buscar restaurante ou prato" aria-label="Buscar restaurante ou prato" /><button type="button" aria-label="Limpar busca" onClick={() => setSearch("")}>{search && <X size={17} />}</button></label>
     </section>
-    {needsLogin && <section className="food-visual-preview" aria-label="Inspiração para sua rotina alimentar"><div><span className="eyebrow">INSPIRAÇÃO PARA SUA ROTINA</span><h2>Comida de verdade, ideias para o dia a dia.</h2><p>Crie sua conta para consultar cardápios e informações publicados pelos parceiros.</p></div><div className="food-preview-gallery"><img src={visualPackAsset("fortalfy-pack-food-breakfast.jpg")} alt="Inspiração de café da manhã" loading="lazy" /><img src={visualPackAsset("fortalfy-pack-food-smoothie.jpg")} alt="Vitamina de frutas e folhas" loading="lazy" /><img src={visualPackAsset("fortalfy-pack-food-dinner.jpg")} alt="Inspiração para jantar" loading="lazy" /></div><Link className="button primary" to="/profile?returnTo=%2Ffood">Entrar ou criar conta <ArrowRight size={16} /></Link></section>}
-    <div className="food-marketplace-intro"><div><span className="eyebrow">ESCOLHAS PARA SUA ROTINA</span><h2>Comer bem, do seu jeito.</h2><p>Pratos dos restaurantes parceiros Fortalfy.</p></div><div className="food-marketplace-count"><strong>{loading || needsLogin || error ? "—" : items.length}</strong><span>pratos disponíveis</span><small>{loading ? "Carregando parceiros" : needsLogin ? "Entre para consultar o cardápio" : error ? "Não foi possível consultar agora" : `${restaurantsCount} ${restaurantsCount === 1 ? "restaurante" : "restaurantes"} parceiros`}</small></div></div>
-    <label className="search-field food-search-field"><Search size={19} /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Busque um prato, ingrediente ou restaurante" aria-label="Buscar pratos, ingredientes ou restaurantes" /><button type="button" aria-label="Limpar busca" onClick={() => setSearch("")}>{search && <X size={17} />}</button></label>
+    <nav className="food-categories" aria-label="Categorias de comida">{categories.map((category, index) => <button type="button" key={category.id} className={activeCategory === category.id ? "active" : ""} aria-pressed={activeCategory === category.id} onClick={() => { setActiveCategory(category.id); setSelectedRestaurant(""); }}><span aria-hidden="true">{["✦", "🍽", "🥗", "🍔", "🥤", "🍰"][index]}</span>{category.label}</button>)}</nav>
+    <section className="food-partners-section" aria-labelledby="food-partners-title"><div className="food-section-heading"><div><span className="eyebrow">FEITOS PARA VOCÊ</span><h2 id="food-partners-title">Restaurantes parceiros</h2></div><span>{loading || needsLogin || error ? "" : `${restaurantCards.length} disponíveis`}</span></div>
+      {!loading && !needsLogin && !error && restaurantCards.length > 0 && <div className="food-restaurant-grid">{restaurantCards.map(restaurant => { const chosen = selectedRestaurant === restaurant.id; const image = restaurant.dishes.find(dish => dish.image)?.image; return <button type="button" key={restaurant.id} className={`food-restaurant-card${chosen ? " active" : ""}`} aria-pressed={chosen} onClick={() => { setSelectedRestaurant(chosen ? "" : restaurant.id); document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{image ? <img src={image} alt="" loading="lazy"/> : <span className="food-restaurant-placeholder"><Utensils size={24}/></span>}<span className="food-restaurant-copy"><strong>{restaurant.name}</strong><small>{[restaurant.city, `${restaurant.dishes.length} ${restaurant.dishes.length === 1 ? "prato" : "pratos"}`].filter(Boolean).join(" · ")}</small><em><BadgeCheck size={13}/> Parceiro aprovado</em></span><ArrowRight size={16}/></button>; })}</div>}
+    </section>
+    <div className="food-marketplace-intro"><div><span className="eyebrow">CARDÁPIOS PUBLICADOS</span><h2>{selectedRestaurant ? restaurantCards.find(restaurant => restaurant.id === selectedRestaurant)?.name || "Pratos do restaurante" : "Pratos para descobrir"}</h2><p>Preços e informações fornecidos pelos restaurantes.</p></div><div className="food-marketplace-count"><strong>{loading || needsLogin || error ? "—" : visible.length}</strong><span>pratos</span></div></div>
     <div className="food-discovery-controls"><div className="food-filter-row" role="group" aria-label="Filtrar pratos">{filters.map(filter => <button type="button" key={filter.id} className={`food-filter-chip${activeFilter === filter.id ? " active" : ""}`} aria-pressed={activeFilter === filter.id} onClick={() => setActiveFilter(filter.id)}>{filter.label}</button>)}</div><label className="food-sort-control">Ordenar por<select aria-label="Ordenar pratos" value={sort} onChange={event => setSort(event.target.value)}><option value="recommended">Recomendados</option><option value="price-ascending">Menor preço</option>{items.some(item => item.nutrition?.protein_g != null) && <option value="protein-descending">Mais proteína declarada</option>}</select></label></div>
-    <section className="food-data-explainer"><Info size={17} /><p><strong>Transparência no prato:</strong> ingredientes, açúcares, sódio, sal e gorduras aparecem quando informados pelo restaurante. Açúcar total e adicionado são dados distintos; óleos aparecem na lista de ingredientes quando declarados.</p></section>
-    <div className="food-menu-heading" id="food-menu"><div><span className="eyebrow">CARDÁPIO DE PARCEIROS</span><h2>Pratos para descobrir {(loading || needsLogin || error) ? "" : <span>{visible.length}</span>}</h2></div></div>
+    <div className="food-menu-heading" id="food-menu"><div><span className="eyebrow">CARDÁPIO DOS PARCEIROS</span><h2>Escolha seu prato</h2></div>{selectedRestaurant && <button type="button" className="food-clear-restaurant" onClick={() => setSelectedRestaurant("")}>Ver todos</button>}</div>
     {loading && <p className="food-status" role="status">Carregando cardápios…</p>}
     {needsLogin && <div className="empty-state"><Lock size={24} /><h3>Entre para acessar os cardápios</h3><p>Os cardápios são carregados da plataforma e exigem uma conta autenticada.</p><Link className="button primary" to="/profile?returnTo=%2Ffood">Entrar ou criar conta <ArrowRight size={16} /></Link></div>}
-    {error && <div className="social-inline-error" role="alert">{error}</div>}
-    {!loading && !error && !needsLogin && visible.length > 0 && <SponsoredCreative image="09-nutrition-food.png" alt="Parceiro em destaque FortalFood com opções para acompanhar a rotina." label="Parceiro em destaque" to="/food" className="fortalfood-creative" />}
+    {error && <div className="food-error-state" role="alert"><Info size={20}/><span><strong>Não foi possível abrir o delivery agora.</strong><small>{error}</small></span><button type="button" className="button subtle small-button" onClick={() => { setLoading(true); setReloadKey(key => key + 1); }}>Tentar novamente</button></div>}
     {!loading && !error && !needsLogin && <div className="food-card-list">{visible.map(item => <article className="food-card" key={item.id}>
       <button type="button" className="food-card-image" onClick={() => setMenu(item)} aria-label={`Ver detalhes de ${item.name}`}>{item.image ? <img className="food-item-image" src={item.image} alt="" loading="lazy" /> : <div className="food-item-placeholder" aria-hidden="true"><Utensils size={28} /></div>}<span className="food-card-image-label">CARDÁPIO PARCEIRO</span>{item.nutrition?.status === "verified" && <span className="food-verified-pill"><BadgeCheck size={13} /> Nutrição verificada</span>}</button>
       <div className="food-card-body"><div className="food-card-heading"><div><span className="food-restaurant-label">{item.restaurant.name}{item.restaurant.city ? ` · ${item.restaurant.city}` : ""}</span><h3>{item.name}</h3></div></div>
@@ -652,7 +669,7 @@ function FoodScreen({ client, configured, session }) {
       <section className="food-detail-section"><h3>Ingredientes e preparo</h3>{menu.ingredients.length > 0 ? <><ul className="food-ingredient-list">{menu.ingredients.map((ingredient, index) => <li key={`${ingredient}-${index}`}>{ingredient}</li>)}</ul><p className="food-nutrition-context">Óleos e gorduras usados no preparo aparecem aqui quando declarados pelo restaurante.</p></> : <p className="food-nutrition-context">Ingredientes e óleos usados no preparo ainda não foram informados. Consulte o restaurante antes de escolher.</p>}</section>
       {menu.allergens.length > 0 && <section className="food-allergen-notice"><strong>Alergênicos declarados pelo restaurante</strong><span>{menu.allergens.join(", ")}</span></section>}
       {menu.nutrition ? <section className="food-detail-section"><div className="food-nutrition-heading"><h3>Informação nutricional</h3>{menu.nutrition.status === "verified" && <span><BadgeCheck size={14} /> Verificada</span>}</div><p className="food-nutrition-context">Valores por porção quando informados pelo parceiro. Açúcares totais e adicionados, sódio e sal são dados separados. {menu.nutrition.status === "verified" ? "Dados verificados pela Fortalfy." : "Dados fornecidos pelo restaurante e ainda não verificados pela Fortalfy."}</p><div className="food-nutrition-grid">{nutritionLabels.filter(([, key]) => menu.nutrition[key] != null).map(([label, key, unit]) => <div key={key}><span>{label}</span><strong>{formatNutrient(menu.nutrition[key], unit)}</strong></div>)}</div>{menu.nutrition.sourceName && <small className="food-nutrition-source">Fonte: {menu.nutrition.sourceName}{menu.nutrition.sourceDate ? ` · ${menu.nutrition.sourceDate}` : ""}</small>}</section> : <p className="food-order-disclosure">A tabela nutricional não foi informada. Consulte o restaurante sobre açúcar, sal, sódio e gorduras.</p>}
-      <p className="food-order-disclosure">O app ainda não recebe pedidos nem processa pagamentos. Confirme disponibilidade, entrega e composição diretamente com o restaurante.</p><Link className="button primary wide-button" to={`/profile/${menu.restaurant.id}`} onClick={() => setMenu(null)}>Ver perfil do restaurante <ArrowRight size={16} /></Link></div></Modal>}
+      <p className="food-order-disclosure">Pedidos e pagamentos ainda não estão habilitados no FortalFood. Consulte o perfil do restaurante para confirmar disponibilidade e formas de atendimento.</p><Link className="button primary wide-button" to={`/profile/${menu.restaurant.id}`} onClick={() => setMenu(null)}>Ver perfil do restaurante <ArrowRight size={16} /></Link></div></Modal>}
   </Screen>;
 }
 
