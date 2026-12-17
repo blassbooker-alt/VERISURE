@@ -44,9 +44,9 @@ export const shopProducts = catalog.map(([id, file, name, category, price]) => (
 }));
 
 const suppliedCatalog = [
-  ["FS-WHEY-C900", "Whey Protein Concentrado 900g", "Suplementos · Proteínas", 129.9, 105, "FS-WHEY-C900.jpg", "Sabor", ["Chocolate", "Baunilha", "Morango"]],
+  ["FS-WHEY-C900", "Whey Protein Concentrado 900g", "Suplementos · Proteínas", 99.9, 105, "FS-WHEY-C900.jpg", "Sabor", ["Chocolate", "Baunilha", "Morango"]],
   ["FS-WHEY-I900", "Whey Protein Isolado 900g", "Suplementos · Proteínas", 219.9, 45, "FS-WHEY-I900.jpg", "Sabor", ["Chocolate", "Baunilha", "Cookies"]],
-  ["FS-CREA-300", "Creatina Monohidratada 300g", "Suplementos · Creatina", 89.9, 64, "FS-CREA-300.jpg", "Sabor", ["Natural (sem sabor)"]],
+  ["FS-CREA-300", "Creatina Monohidratada 300g", "Suplementos · Creatina", 39.9, 64, "FS-CREA-300.jpg", "Sabor", ["Natural (sem sabor)"]],
   ["FS-PRE-300", "Pré-Treino 300g", "Suplementos · Pré-Treino", 119.9, 57, "FS-PRE-300.jpg", "Sabor", ["Frutas Vermelhas", "Limão", "Uva"]],
   ["FS-BCAA-120", "BCAA 2:1:1 120 Cápsulas", "Suplementos · Aminoácidos", 69.9, 51, "FS-BCAA-120.jpg", "Apresentação", ["120 cápsulas"]],
   ["FS-PASTA-1KG", "Pasta de Amendoim Integral 1kg", "Suplementos · Alimentos Funcionais", 34.9, 87, "FS-PASTA-1KG.jpg", "Tipo", ["Integral"]],
@@ -90,27 +90,27 @@ const suppliedProducts = suppliedCatalog.map(([sku, name, category, price, , ima
 
 shopProducts.push(...suppliedProducts);
 
-const demoStoreDefinitions = [
-  { name: "Vitrine demonstrativa · Nutrição", products: ["FS-WHEY-C900", "FS-CREA-300"] },
-  { name: "Vitrine demonstrativa · Acessórios", products: ["FS-COQ-600", "FS-LUVA-TR"] },
-  { name: "Vitrine demonstrativa · Tecnologia", products: ["FS-WATCH-PRO", "FS-MASS-GUN"] },
+const showcaseStoreDefinitions = [
+  { name: "FortalShop · Nutrição", products: ["FS-WHEY-C900", "FS-CREA-300"] },
+  { name: "FortalShop · Acessórios", products: ["FS-COQ-600", "FS-LUVA-TR"] },
+  { name: "FortalShop · Tecnologia", products: ["FS-WATCH-PRO", "FS-MASS-GUN"] },
 ];
 
-export const demoShopStores = demoStoreDefinitions.map(store => ({
+export const showcaseShopStores = showcaseStoreDefinitions.map(store => ({
   ...store,
   products: store.products.map(id => shopProducts.find(product => product.id === id)).filter(Boolean).map(product => ({
     ...product,
-    id: `demo-${product.id}`,
-    isDemo: true,
-    demoStore: store.name,
-    description: "Item ilustrativo para demonstração da vitrine FortalShop.",
-    detail: "Esta vitrine é demonstrativa. O produto, o preço e a disponibilidade não representam uma oferta de venda ativa.",
-    specs: [...product.specs, "Demonstração: sem vendedor ou disponibilidade confirmados"],
-    tag: "DEMONSTRAÇÃO",
+    id: `showcase-${product.id}`,
+    isPreview: true,
+    showcaseStore: store.name,
+    description: "Produto de referência para apresentação da vitrine FortalShop.",
+    detail: "Preço de referência para apresentação. Estoque, vendedor, frete e oferta ativa devem ser confirmados pela loja.",
+    specs: [...product.specs, "Preço de referência; vendedor e disponibilidade a confirmar"],
+    tag: "REFERÊNCIA",
   })),
 }));
 
-const demoCatalog = [
+const showcaseCatalog = [
   ["01_garrafa_agua.jpg", "Garrafa de Água Esportiva", "Acessórios", 39.9],
   ["02_coqueteleira.jpg", "Coqueteleira com Misturador", "Acessórios", 34.9],
   ["03_toalha_treino.jpg", "Toalha de Treino", "Acessórios", 29.9],
@@ -121,7 +121,7 @@ const demoCatalog = [
   ["08_mochila_fitness.jpg", "Mochila Fitness", "Acessórios", 139.9],
   ["09_tapete_exercicios.jpg", "Tapete para Exercícios", "Acessórios", 89.9],
   ["10_munhequeiras.jpg", "Munhequeiras Esportivas", "Acessórios", 29.9],
-  ["11_whey_baunilha.jpg", "Whey Protein Sabor Baunilha", "Nutrição", 129.9],
+  ["11_whey_baunilha.jpg", "Whey Protein Sabor Baunilha", "Nutrição", 99.9],
   ["12_barra_proteica_chocolate.jpg", "Barra Proteica de Chocolate", "Nutrição", 12.9],
   ["13_barra_cereais_aveia_mel.jpg", "Barra de Cereais Aveia e Mel", "Nutrição", 8.9],
   ["14_mix_castanhas.jpg", "Mix de Castanhas", "Nutrição", 19.9],
@@ -132,19 +132,19 @@ const demoCatalog = [
   ["19_cookies_proteicos.jpg", "Cookies Proteicos", "Nutrição", 14.9],
   ["20_marmita_fitness.jpg", "Marmita Fitness com Divisórias", "Acessórios", 69.9],
 ].map(([image, name, category, price], index) => ({
-  id: `demo-gear-${index + 1}`,
+  id: `showcase-gear-${index + 1}`,
   name,
   image: fortalfyAsset("shop-demo", image),
   imageAlt: name,
   category,
   price,
-  isDemo: true,
-  demoStore: "FortalShop · Acessórios e nutrição",
-  description: "Produto demonstrativo inspirado no catálogo de acessórios e nutrição FortalShop.",
-  detail: "Este item faz parte de uma apresentação demonstrativa. Nome, preço, vendedor e disponibilidade são referências visuais e não representam uma oferta ativa.",
-  specs: [`Categoria: ${category}`, "Preço apenas para demonstração", "Venda e disponibilidade não confirmadas"],
+  isPreview: true,
+  showcaseStore: "FortalShop · Acessórios e nutrição",
+  description: "Item de catálogo para apresentar acessórios e nutrição FortalShop.",
+  detail: "Preço de referência para apresentação. Confirme vendedor, disponibilidade, frete e valor final antes de comprar.",
+  specs: [`Categoria: ${category}`, "Preço de referência", "Estoque e venda precisam de confirmação da loja"],
   variation: null,
-  tag: "DEMONSTRAÇÃO",
+  tag: "REFERÊNCIA",
 }));
 
 const apparelProducts = [
@@ -161,24 +161,37 @@ const apparelProducts = [
 ].map(([code, name, category, price]) => {
   const photo = number => fortalfyAsset("shop-demo", `produto_${code}_foto_${number}.jpg`);
   return {
-    id: `demo-apparel-${code}`,
+    id: `showcase-apparel-${code}`,
     name,
     image: photo(1),
     imageAlt: name,
     gallery: [photo(1), photo(2), photo(3)],
     category,
     price,
-    isDemo: true,
-    demoStore: "FortalShop · Vestuário",
-    description: "Peça demonstrativa da coleção de vestuário FortalShop.",
-    detail: "Este item faz parte de uma apresentação demonstrativa. Nome, preço, vendedor e disponibilidade são referências visuais e não representam uma oferta ativa.",
-    specs: ["Coleção demonstrativa FortalShop", "Preço apenas para demonstração", "Venda e disponibilidade não confirmadas"],
+    isPreview: true,
+    showcaseStore: "FortalShop · Vestuário",
+    description: "Peça da coleção de apresentação FortalShop.",
+    detail: "Preço de referência para apresentação. Confirme vendedor, disponibilidade, frete e valor final antes de comprar.",
+    specs: ["Coleção de apresentação FortalShop", "Preço de referência", "Estoque e venda precisam de confirmação da loja"],
     variation: { name: "Tamanho", values: ["P", "M", "G", "GG"] },
-    tag: "DEMONSTRAÇÃO",
+    tag: "REFERÊNCIA",
   };
 });
 
-export const demoShopProducts = [...demoCatalog, ...apparelProducts];
+export const showcaseShopProducts = [
+  ...showcaseCatalog,
+  ...apparelProducts,
+  ...suppliedProducts.map(product => ({
+    ...product,
+    id: `showcase-${product.id}`,
+    isPreview: true,
+    showcaseStore: "FortalShop · Esportes e bem-estar",
+    description: "Produto de catálogo com imagem, variação e valor de referência para apresentar a FortalShop.",
+    detail: "Preço de referência para o mercado brasileiro. Confirme estoque, vendedor, frete e valor final com a loja antes de comprar.",
+    specs: [...product.specs, "Preço de referência sujeito a variação", "Estoque e venda precisam de confirmação da loja"],
+    tag: "REFERÊNCIA",
+  })),
+];
 
 export function getShopDepartment(product) {
   return product.category.split(/[·>]/, 1)[0].trim();
