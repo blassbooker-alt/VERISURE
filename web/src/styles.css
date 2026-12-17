@@ -8903,16 +8903,8 @@ html[data-theme] .public-routine-section h2 {
 }
 
 @media (max-width: 760px) {
-  .reels-app .social-reel-card .social-reel-comments-header { top: -14px; }
-  .reels-app .social-reel-card .social-comment-form {
-    position: sticky;
-    z-index: 2;
-    bottom: -14px;
-    margin: 0 -14px -14px;
-    padding: 9px 14px 14px;
-    border-top: 1px solid #e8eee9;
-    background: #fff;
-  }
+  .reels-app .social-reel-card .social-reel-comments-header { top: 0; }
+  .reels-app .social-reel-card .social-comment-form { display: flex; }
 }
 
 /* Mobile Reels comments: bottom-sheet hierarchy with stable scroll and input areas. */

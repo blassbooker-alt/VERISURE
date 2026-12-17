@@ -295,13 +295,7 @@
   }
 
   .mobile-app.reels-app .social-reel-card .social-comment-form {
-    align-items: center;
-    gap: 8px;
-    min-height: 64px;
-    margin: 0 -14px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    border-top: 0;
-    background: #111a15;
+    display: flex !important;
   }
 
   .mobile-app.reels-app .social-reel-card .social-comment-form textarea {
@@ -1253,6 +1247,65 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
 
   .mobile-app .nutrition-screen .nutrition-history-card {
     margin-top: 2px;
+  }
+}
+
+/* Final mobile Reels composer override. This is isolated from older comment-form
+   rules so the bottom bar cannot inherit a legacy full-width white surface. */
+@media (max-width: 760px) {
+  .mobile-app.reels-app .social-reel-card .social-comment-form,
+  .reels-app.mobile-app .social-reel-card .social-comment-form {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 62px !important;
+    margin: 0 -14px !important;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #111a15 !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-comment-form textarea,
+  .reels-app.mobile-app .social-reel-card .social-comment-form textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+    resize: none !important;
+    border: 1px solid #ffffff24 !important;
+    border-radius: 21px !important;
+    color: #f2f6f3 !important;
+    background: #202a24 !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-comment-form textarea::placeholder,
+  .reels-app.mobile-app .social-reel-card .social-comment-form textarea::placeholder {
+    color: #aab4ae !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-comment-form .button,
+  .reels-app.mobile-app .social-reel-card .social-comment-form .button {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    display: grid !important;
+    flex: 0 0 42px !important;
+    place-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: #102016 !important;
+    background: #c8eb59 !important;
+  }
+
+  .mobile-app.reels-app .social-reel-card .social-comment-form .button:disabled,
+  .reels-app.mobile-app .social-reel-card .social-comment-form .button:disabled {
+    opacity: .45 !important;
   }
 }
 
