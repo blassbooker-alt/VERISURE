@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { getErrorMessage } from "./socialService.js";
 import { loadApprovedPartners } from "./partnerService.js";
+import useDialogAccessibility from "./useDialogAccessibility.js";
 
 const DEMO_PROFILES = [
   { id: "personal-demo-01", name: "Lucas Ferreira", image: "fortalfy_personal_01.jpg", focus: "Musculação e emagrecimento", tags: ["Musculação", "Emagrecimento", "Condicionamento"], bio: "Uma apresentação profissional pode explicar como o treino é adaptado à rotina e aos objetivos de cada aluno.", method: "Avaliação inicial, definição de objetivos e progressão de exercícios acompanhada ao longo do tempo.", audience: "Pessoas que buscam orientação individual para começar ou manter uma rotina de treinos.", flow: "Conversa sobre objetivos, avaliação presencial e elaboração de uma proposta de acompanhamento." },
@@ -27,7 +28,7 @@ function DemoPersonalCard({ person, onOpen }) {
   return <article className="nutritionist-card nutritionist-card-demo">
     <div className="nutritionist-card-photo"><img src={`./assets/personal-trainers/${person.image}`} alt={`Foto ilustrativa do perfil de ${person.name}`} loading="lazy" decoding="async" /></div>
     <div className="nutritionist-card-main">
-      <div className="nutritionist-card-name"><h3>{person.name}</h3><span className="nutritionist-demo-verification-mark" role="img" aria-label="Ícone ilustrativo; perfil demonstrativo não verificado" title="Ícone ilustrativo. Este perfil ainda não foi verificado pela Fortalfy."><BadgeCheck size={16} /></span></div>
+      <div className="nutritionist-card-name"><h3>{person.name}</h3><span className="nutritionist-demo-label">Perfil demonstrativo</span></div>
       <p className="nutritionist-specialty"><Dumbbell size={14} /> {person.focus}</p>
       <p className="nutritionist-bio">{person.bio}</p>
       <div className="nutritionist-tags">{person.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
@@ -57,17 +58,10 @@ function ApprovedPersonalCard({ partner }) {
 }
 
 function DemoPersonalDialog({ person, onClose }) {
-  useEffect(() => {
-    if (!person) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const closeOnEscape = event => { if (event.key === "Escape") onClose(); };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", closeOnEscape); };
-  }, [person, onClose]);
+  const dialogRef = useDialogAccessibility(onClose, { active: Boolean(person) });
   if (!person) return null;
   return createPortal(<div className="nutritionist-dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="nutritionist-dialog" role="dialog" aria-modal="true" aria-labelledby="personal-dialog-title">
+    <section ref={dialogRef} tabIndex={-1} className="nutritionist-dialog" role="dialog" aria-modal="true" aria-labelledby="personal-dialog-title">
       <button type="button" className="nutritionist-dialog-close" onClick={onClose} aria-label="Fechar perfil"><X size={19} /></button>
       <div className="nutritionist-dialog-hero"><img src={`./assets/personal-trainers/${person.image}`} alt={`Foto ilustrativa de ${person.name}`} /><div><span className="nutritionist-demo-pill">PERFIL DE DEMONSTRAÇÃO</span><h2 id="personal-dialog-title">{person.name}</h2><p><Dumbbell size={15} /> {person.focus}</p></div></div>
       <div className="nutritionist-dialog-content"><div className="nutritionist-dialog-disclosure"><CircleAlert size={17} /><p>Este perfil usa foto e conteúdo ilustrativos. Não corresponde a um profissional cadastrado ou validado pela Fortalfy e não oferece atendimento.</p></div>

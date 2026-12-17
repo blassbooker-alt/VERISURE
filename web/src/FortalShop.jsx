@@ -7,6 +7,7 @@ import BottomNav, { NavigationDrawer } from "./MobileNavigation.jsx";
 import { filterShopProducts, getShopDepartment } from "./shopData.js";
 import { addShopCartItem, getShopCartLineKey, getShopCartOptionsLabel, getShopCartProduct, getShopCartSummary, removeShopCartItem, updateShopCartQuantity } from "./shopCartService.js";
 import { loadMarketplaceProducts } from "./partnerStoreService.js";
+import useDialogAccessibility from "./useDialogAccessibility.js";
 
 const formatPrice = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 const departments = [
@@ -20,16 +21,12 @@ function ShopDialog({ product, onClose, onAddToCart }) {
   const [quantity, setQuantity] = useState(1);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(product?.image || "");
-  useEffect(() => {
-    if (!zoomOpen) return undefined;
-    const closeOnEscape = event => event.key === "Escape" && setZoomOpen(false);
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [zoomOpen]);
+  const dialogRef = useDialogAccessibility(onClose);
+  const zoomDialogRef = useDialogAccessibility(() => setZoomOpen(false), { active: zoomOpen });
   if (!product) return null;
   const add = () => onAddToCart(product, product.variation ? { [product.variation.name]: selectedOption } : {}, quantity);
   return <div className="modal-scrim shop-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-    <section className="modal-card shop-dialog shop-product-dialog" role="dialog" aria-modal="true" aria-label={"Produto " + product.name}>
+    <section ref={dialogRef} tabIndex={-1} className="modal-card shop-dialog shop-product-dialog" role="dialog" aria-modal="true" aria-label={"Produto " + product.name}>
       <div className="shop-detail-topbar"><span className="eyebrow">FORTALSHOP <i aria-hidden="true">/</i> PRODUTO</span><button className="icon-button" aria-label="Fechar produto" onClick={onClose}><X size={18} /></button></div>
       <div className="shop-product-detail-layout">
         <div className="shop-detail-gallery">
@@ -47,16 +44,17 @@ function ShopDialog({ product, onClose, onAddToCart }) {
           {product.detail && <div className="shop-detail-description"><h3>Sobre este produto</h3><p>{product.detail}</p>{product.specs?.length > 0 && <ul>{product.specs.map(spec => <li key={spec}>{spec}</li>)}</ul>}</div>}
         </div>
       </div>
-      {zoomOpen && <div className="shop-image-zoom" role="presentation" onMouseDown={event => event.target === event.currentTarget && setZoomOpen(false)}><section role="dialog" aria-modal="true" aria-label={"Imagem ampliada: " + product.name}><button type="button" aria-label="Fechar imagem ampliada" onClick={() => setZoomOpen(false)}><X size={21} /></button><img src={activeImage || product.image} alt={product.imageAlt} /><p>{product.name} · {getShopDepartment(product)}</p></section></div>}
+      {zoomOpen && <div className="shop-image-zoom" role="presentation" onMouseDown={event => event.target === event.currentTarget && setZoomOpen(false)}><section ref={zoomDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={"Imagem ampliada: " + product.name}><button type="button" aria-label="Fechar imagem ampliada" onClick={() => setZoomOpen(false)}><X size={21} /></button><img src={activeImage || product.image} alt={product.imageAlt} /><p>{product.name} · {getShopDepartment(product)}</p></section></div>}
     </section>
   </div>;
 }
 
 function ShopCartDialog({ cart, onClose, onQuantityChange, onRemove, onContinue }) {
+  const dialogRef = useDialogAccessibility(onClose);
   const lines = cart.map(line => ({ line, product: getShopCartProduct(line) })).filter(({ product }) => !product?.isDemo);
   const summary = getShopCartSummary(lines.map(({ line }) => line));
   return <div className="modal-scrim shop-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-    <section className="modal-card shop-dialog shop-cart-dialog" role="dialog" aria-modal="true" aria-label="Sacola FortalShop">
+    <section ref={dialogRef} tabIndex={-1} className="modal-card shop-dialog shop-cart-dialog" role="dialog" aria-modal="true" aria-label="Sacola FortalShop">
       <div className="shop-cart-heading"><div><span className="eyebrow">FORTALSHOP</span><h2>Sua sacola <span>{summary.itemCount}</span></h2></div><button className="icon-button" aria-label="Fechar sacola" onClick={onClose}><X size={18} /></button></div>
       {!lines.length && <div className="shop-cart-empty"><span><ShoppingBag size={25} /></span><h3>Sua sacola está vazia</h3><p>Explore as lojas parceiras e encontre algo para a sua rotina.</p><button className="button primary" onClick={onContinue}>Explorar produtos <ArrowRight size={16} /></button></div>}
       {!!lines.length && <>

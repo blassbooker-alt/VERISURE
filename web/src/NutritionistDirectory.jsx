@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getErrorMessage } from "./socialService.js";
 import { loadApprovedPartners } from "./partnerService.js";
+import useDialogAccessibility from "./useDialogAccessibility.js";
 
 const DEMO_PROFILES = [
   { id: "nutritionist-demo-01", name: "Mariana Costa", image: "nutritionist-demo-01.jpg", specialty: "Nutrição esportiva", tags: ["Nutrição esportiva", "Performance", "Hábitos saudáveis"], bio: "Exemplo de apresentação profissional para quem busca alinhar alimentação, rotina de treinos e bem-estar.", approach: "Um plano alimentar individualizado considera preferências, horários e objetivos definidos em consulta.", audience: "Pessoas fisicamente ativas e quem deseja organizar a alimentação em torno da rotina de exercícios.", consultation: "Entrevista inicial, compreensão da rotina e definição conjunta dos próximos passos." },
@@ -24,7 +25,7 @@ function DemoProfileCard({ person, onOpen }) {
   return <article className="nutritionist-card nutritionist-card-demo">
     <div className="nutritionist-card-photo"><img src={`./assets/nutritionists/${person.image}`} alt={`Foto ilustrativa do perfil de ${person.name}`} loading="lazy" decoding="async" /></div>
     <div className="nutritionist-card-main">
-      <div className="nutritionist-card-name"><h3>{person.name}</h3><span className="nutritionist-demo-verification-mark" role="img" aria-label="Ícone ilustrativo de verificação; perfil demonstrativo não verificado" title="Ícone ilustrativo. Este perfil de demonstração ainda não foi verificado pela Fortalfy."><BadgeCheck size={16} /></span></div>
+      <div className="nutritionist-card-name"><h3>{person.name}</h3><span className="nutritionist-demo-label">Perfil demonstrativo</span></div>
       <p className="nutritionist-specialty"><Apple size={14} /> {person.specialty}</p>
       <p className="nutritionist-bio">{person.bio}</p>
       <div className="nutritionist-tags">{person.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
@@ -54,17 +55,10 @@ function ApprovedNutritionistCard({ partner }) {
 }
 
 function DemoProfileDialog({ person, onClose }) {
-  useEffect(() => {
-    if (!person) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const closeOnEscape = event => { if (event.key === "Escape") onClose(); };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", closeOnEscape); };
-  }, [person, onClose]);
+  const dialogRef = useDialogAccessibility(onClose, { active: Boolean(person) });
   if (!person) return null;
   return createPortal(<div className="nutritionist-dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="nutritionist-dialog" role="dialog" aria-modal="true" aria-labelledby="nutritionist-dialog-title">
+    <section ref={dialogRef} tabIndex={-1} className="nutritionist-dialog" role="dialog" aria-modal="true" aria-labelledby="nutritionist-dialog-title">
       <button type="button" className="nutritionist-dialog-close" onClick={onClose} aria-label="Fechar perfil"><X size={19} /></button>
       <div className="nutritionist-dialog-hero"><img src={`./assets/nutritionists/${person.image}`} alt={`Foto ilustrativa de ${person.name}`} /><div><span className="nutritionist-demo-pill">PERFIL DE DEMONSTRAÇÃO</span><h2 id="nutritionist-dialog-title">{person.name}</h2><p><Apple size={15} /> {person.specialty}</p></div></div>
       <div className="nutritionist-dialog-content"><div className="nutritionist-dialog-disclosure"><CircleAlert size={17} /><p>Perfil demonstrativo criado com foto e conteúdo ilustrativos. Não corresponde a uma pessoa cadastrada ou validada pela Fortalfy e não oferece atendimento.</p></div>

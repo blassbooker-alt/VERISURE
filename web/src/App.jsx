@@ -3,7 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, use
 import {
   Activity, Apple, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Camera,
   Bell, Bike, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download,
-  CircleHelp, Clock3, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle,
+  CircleHelp, Clock3, Compass, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle,
   ImagePlus, PencilLine, Play, Plus, Search, Send, Share2, ShieldCheck,
   Globe2, Percent, Phone, Settings2, ShoppingBag, SlidersHorizontal, Sparkles, Star, Store, Tag, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
 } from "lucide-react";
@@ -19,6 +19,7 @@ import SponsoredCreative from "./SponsoredCreative.jsx";
 import { credibilityPackAsset } from "./assetPath.js";
 import BottomNav, { NavigationDrawer, NavigationProfileContext } from "./MobileNavigation.jsx";
 import { isApprovedProfessionalProfile } from "./mobileNavigationData.js";
+import useDialogAccessibility from "./useDialogAccessibility.js";
 const FortalShop = lazy(() => import("./FortalShop.jsx"));
 const FortalfyStudio = lazy(() => import("./FortalfyStudio.jsx"));
 const FortalCreator = lazy(() => import("./FortalCreator.jsx"));
@@ -140,13 +141,9 @@ function NotificationCenter({ notifications, onClose, onRead, onReadAll, onClear
 }
 
 function Modal({ title, children, onClose }) {
-  useEffect(() => {
-    const closeOnEscape = event => event.key === "Escape" && onClose();
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [onClose]);
+  const dialogRef = useDialogAccessibility(onClose);
   return <div className="modal-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-    <section className="modal-card" role="dialog" aria-modal="true" aria-label={title}>
+    <section ref={dialogRef} tabIndex={-1} className="modal-card" role="dialog" aria-modal="true" aria-label={title}>
       <div className="modal-header"><div><span className="eyebrow">FORTALFY</span><h2>{title}</h2></div><button className="icon-button" aria-label="Fechar janela" onClick={onClose}><X size={20} /></button></div>
       {children}
     </section>
@@ -155,8 +152,9 @@ function Modal({ title, children, onClose }) {
 
 
 function InstallHelpDialog({ onClose }) {
+  const dialogRef = useDialogAccessibility(onClose);
   return <div className="install-help-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}>
-    <section className="install-help-card" role="dialog" aria-modal="true" aria-labelledby="install-help-title">
+    <section ref={dialogRef} tabIndex={-1} className="install-help-card" role="dialog" aria-modal="true" aria-labelledby="install-help-title">
       <button type="button" className="install-help-close" aria-label="Fechar instru&ccedil;&otilde;es" onClick={onClose}><X size={19} /></button>
       <span className="install-help-icon"><Download size={22} /></span>
       <span className="eyebrow">FORTALFY NO SEU CELULAR</span>
@@ -258,10 +256,10 @@ function Screen({ children, title, subtitle, location = false, className = "", a
 }
 
 function PublicLanding() {
-  const journeys = [
-    { title: "Movimento", detail: "Treino", image: "fortalfy-pack-training-card.jpg", alt: "Pessoa treinando em um estúdio claro e acolhedor", to: "/workout", icon: Dumbbell },
-    { title: "Profissionais", detail: "Acompanhamento", image: "fortalfy-pack-professional-consultation.jpg", alt: "Profissional conversa com uma aluna em um ambiente iluminado", to: "/pass", icon: BadgeCheck },
-    { title: "Alimentação", detail: "Rotina", image: "fortalfy-pack-food-breakfast.jpg", alt: "Café da manhã colorido preparado com frutas e alimentos frescos", to: "/food", icon: Utensils },
+  const steps = [
+    { title: "Escolha por onde começar", description: "Explore a rotina, a comunidade ou os parceiros disponíveis.", icon: Compass },
+    { title: "Confira informações reais", description: "Veja dados publicados e identifique claramente as prévias.", icon: ShieldCheck },
+    { title: "Siga no seu ritmo", description: "Registre sua rotina e volte quando quiser para acompanhar sua jornada.", icon: Activity },
   ];
   const experiences = [
     { title: "Movimento", description: "Encontre uma forma de se movimentar que combine com seu momento.", image: "fortalfy-pack-training-pilates.jpg", alt: "Pessoa praticando pilates em um estúdio de luz natural", to: "/workout", label: "TREINO" },
@@ -286,7 +284,6 @@ function PublicLanding() {
       </nav>
       <div className="public-header-actions">
         <Link to="/profile" className="public-login-link">Entrar</Link>
-        <Link to="/profile" className="button primary public-header-start">Começar agora <ArrowRight size={16} /></Link>
       </div>
     </header>
     <section className="public-hero" aria-labelledby="public-hero-title">
@@ -310,11 +307,11 @@ function PublicLanding() {
         <p>Escolha por onde começar. O resto pode vir no seu tempo.</p>
       </div>
       <div className="public-benefit-grid">
-        {journeys.map(({ title, detail, image, alt, to, icon: Icon }, index) => <Link to={to} className="public-benefit-card" key={title}>
-          <img src={visualPackAsset(image)} alt={alt} loading="lazy" decoding="async" />
-          <span className="public-benefit-number">0{index + 1}</span>
-          <span className="public-benefit-copy"><Icon size={17} /><small>{detail}</small><strong>{title}</strong><ArrowUpRight size={17} aria-hidden="true" /></span>
-        </Link>)}
+        {steps.map(({ title, description, icon: Icon }, index) => <article className="public-benefit-step" key={title}>
+          <span className="public-benefit-step-number">0{index + 1}</span>
+          <Icon size={20} aria-hidden="true" />
+          <div><h3>{title}</h3><p>{description}</p></div>
+        </article>)}
       </div>
     </section>
     <section className="public-professional-section" id="profissionais" aria-labelledby="public-professional-title">
@@ -326,7 +323,7 @@ function PublicLanding() {
         <span className="eyebrow">CONFIANÇA EM PRIMEIRO LUGAR</span>
         <h2 id="public-professional-title">Encontre apoio para seguir no seu ritmo.</h2>
         <p>Explore academias, estúdios e profissionais parceiros. A Fortalfy analisa os cadastros antes de apresentar parceiros na plataforma.</p>
-        <Link to="/pass" className="public-professional-link">Encontrar um profissional <ArrowRight size={17} /></Link>
+        <Link to="/pass" className="public-professional-link">Conhecer o FortalPass <ArrowRight size={17} /></Link>
       </div>
     </section>
     <section className="public-experiences-section" id="experiencias" aria-labelledby="public-experiences-title">
@@ -347,8 +344,7 @@ function PublicLanding() {
         <h2 id="public-final-title">Seu próximo passo começa agora.</h2>
         <p>Pequenos passos também fazem parte de uma jornada.</p>
         <div className="public-hero-actions">
-          <Link to="/profile" className="button primary">Começar agora <ArrowRight size={17} /></Link>
-          <Link to="/pass" className="public-final-link">Encontrar um profissional</Link>
+          <Link to="/feed" className="button primary">Explorar a comunidade <ArrowRight size={17} /></Link>
         </div>
       </div>
     </section>
@@ -395,6 +391,8 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
   const metadata = session?.user?.user_metadata || {};
   const displayName = accountProfile?.display_name || metadata.display_name || metadata.full_name || metadata.name || "";
   const firstName = displayName.trim().split(/\s+/)[0];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
   const isSignedIn = Boolean(session?.user?.id);
   const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
   const routinePulse = buildRoutinePulse(activity);
@@ -439,7 +437,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
     <div className="screen-inner home-inner">
       <header className="home-welcome">
         <span className="eyebrow">SUA JORNADA FORTALFY</span>
-        <h1>{firstName ? <>Bom dia, <strong>{firstName}</strong></> : "Bem-vindo à Fortalfy"}</h1>
+        <h1>{firstName ? <>{greeting}, <strong>{firstName}</strong></> : "Bem-vindo à Fortalfy"}</h1>
         <p>Seu próximo passo começa hoje.</p>
       </header>
       <section className="home-context-card" aria-labelledby="home-context-title">
@@ -453,7 +451,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
           : metrics.length ? <><div className="home-performance-metrics">{metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div><p className="home-activity-source">{activityStatus}</p></>
             : <div className="home-empty-activity"><p>{isSignedIn ? "Seus registros aparecerão aqui quando você começar." : "Registre treinos e refeições neste aparelho para acompanhar sua rotina."}</p><small>{activityStatus}</small></div>}
       </section>
-      <section className="routine-pulse" aria-labelledby="routine-pulse-title">
+      {hasActivity && <section className="routine-pulse" aria-labelledby="routine-pulse-title">
         <div className="routine-pulse-heading">
           <div><span className="eyebrow">RITMO DOS ÚLTIMOS 7 DIAS</span><h2 id="routine-pulse-title">{routinePulse.title}</h2></div>
           <strong>{routinePulse.activeDays}<small>/7 dias</small></strong>
@@ -463,7 +461,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
           {routinePulse.days.map(day => <div className={day.recorded ? "is-recorded" : ""} key={day.key} aria-label={`${day.label}: ${day.recorded ? "atividade registrada" : "sem registros"}`}><span>{day.label}</span><i aria-hidden="true"><Check size={12} /></i>{day.today && <small>hoje</small>}</div>)}
         </div>
         <Link to={routinePulse.to} className="routine-pulse-action">{routinePulse.action} <ArrowRight size={15} /></Link>
-      </section>
+      </section>}
       <section className="home-shortcuts home-clean-shortcuts" aria-labelledby="home-shortcuts-title">
         <div className="home-section-heading"><span className="eyebrow">COMECE POR AQUI</span><h2 id="home-shortcuts-title">Acesso rápido</h2></div>
         <div className="home-shortcut-grid">
@@ -473,13 +471,13 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
           <Link to="/progress" className="home-shortcut"><Activity size={22} /><strong>Progresso</strong><span>Ver histórico</span><ArrowUpRight size={17} /></Link>
         </div>
       </section>
-      <section className="home-recent-activity" aria-labelledby="home-recent-title">
+      {hasActivity && <section className="home-recent-activity" aria-labelledby="home-recent-title">
         <div className="home-section-heading"><span className="eyebrow">SUA ROTINA</span><h2 id="home-recent-title">Atividade recente</h2>{hasActivity && <Link to="/progress" className="home-inline-link">Ver todas <ArrowRight size={14} /></Link>}</div>
         {recentActivity.length ? <div className="home-recent-list">{recentActivity.map(item => {
           const Icon = item.icon;
           return <Link to={item.to} key={item.id} className="home-recent-item"><span><Icon size={18} aria-hidden="true" /></span><span><strong>{item.title}</strong><small>{item.detail}</small></span><ChevronRight size={18} aria-hidden="true" /></Link>;
         })}</div> : <p className="home-recent-empty">Ainda não há atividade para mostrar.</p>}
-      </section>
+      </section>}
     </div>
   </Screen>;
 }

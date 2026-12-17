@@ -1,12 +1,13 @@
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import {
-  Activity, Apple, ArrowRight, BookOpen, Brush, Building2, ChevronRight, Clapperboard,
+  Activity, Apple, ArrowRight, Bell, BookOpen, Brush, Building2, ChevronRight, Clapperboard,
   Compass, Dumbbell, MessageCircle, Radio, Search, Send, ShoppingBag, Sparkles,
-  Ticket, Utensils, UserRound, BriefcaseBusiness,
+  Ticket, Utensils, UserRound, BriefcaseBusiness, Settings2, Wallet,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { visualPackAsset } from "./assetPath.js";
-import { ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups, MORE_GROUPS } from "./mobileNavigationData.js";
+import { ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups, filterNavigationGroups, MORE_GROUPS } from "./mobileNavigationData.js";
+import { NavigationProfileContext } from "./MobileNavigation.jsx";
 
 const icons = {
   activity: Activity,
@@ -25,6 +26,9 @@ const icons = {
   utensils: Utensils,
   bag: ShoppingBag,
   briefcase: BriefcaseBusiness,
+  bell: Bell,
+  settings: Settings2,
+  wallet: Wallet,
   user: UserRound,
 };
 
@@ -76,7 +80,8 @@ export function CommunityHub() {
 
 export function MoreHub() {
   const [query, setQuery] = useState("");
-  const groups = useMemo(() => filterMoreGroups(MORE_GROUPS, query), [query]);
+  const profile = useContext(NavigationProfileContext);
+  const groups = useMemo(() => filterMoreGroups(filterNavigationGroups(MORE_GROUPS, profile), query), [profile, query]);
   return <div className="mobile-hub more-hub">
     <label className="more-search">
       <Search size={20} aria-hidden="true" />

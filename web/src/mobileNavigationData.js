@@ -1,39 +1,97 @@
-export const MOBILE_PRIMARY_DESTINATIONS = [
-  { to: "/home", label: "Início", icon: "home" },
-  { to: "/workout", label: "Treinos", icon: "workout" },
-  { to: "/nutrition", label: "Nutrição", icon: "nutrition" },
-  { to: "/community", label: "Comunidade", icon: "community" },
-  { to: "/more", label: "Mais", icon: "more" },
+const navigationItems = [
+  { to: "/home", label: "Início", detail: "Seu resumo e próximo passo", icon: "home", desktopGroup: "Hoje", primaryOrder: 0 },
+  { to: "/workout", label: "Treinos", detail: "Registre suas atividades", icon: "workout", desktopGroup: "Hoje", primaryOrder: 1, activityHub: true },
+  { to: "/nutrition", label: "Diário alimentar", detail: "Acompanhe suas refeições", icon: "nutrition", desktopGroup: "Hoje", primaryOrder: 2, activityHub: true },
+  { to: "/progress", label: "Meu progresso", detail: "Veja seu histórico e suas metas", icon: "activity", desktopGroup: "Hoje", activityHub: true },
+  { to: "/community", label: "Central da comunidade", detail: "Acesse as áreas sociais", icon: "community", desktopGroup: "Comunidade", primaryOrder: 3 },
+  { to: "/feed", label: "Feed", detail: "Publicações da comunidade", icon: "message", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/reels", label: "FortalReels", detail: "Vídeos curtos de treino e bem-estar", icon: "play", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/communities", label: "Fortal Comunidades", detail: "Grupos públicos e privados", icon: "people", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/challenges", label: "Fortal Desafios", detail: "Participe e acompanhe desafios", icon: "ticket", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/people", label: "Pessoas", detail: "Encontre membros e profissionais", icon: "people", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/messages", label: "Mensagens", detail: "Suas conversas privadas", icon: "send", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/live", label: "Ao vivo", detail: "Treinos e encontros ao vivo", icon: "radio", desktopGroup: "Comunidade", communityHub: true },
+  { to: "/agenda", label: "Fortal Agenda", detail: "Suas solicitações e atendimentos", icon: "ticket", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["agenda", "agendamento", "consulta", "atendimento"] },
+  { to: "/ia", label: "Fortal IA", detail: "Orientação guiada pelas áreas do app", icon: "sparkles", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["ia", "inteligencia", "assistente", "ajuda"] },
+  { to: "/connect", label: "Fortal Connect", detail: "Consentimento e registros de atividade", icon: "activity", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["connect", "saude", "health", "relógio", "passos"] },
+  { to: "/benefits", label: "Fortal Benefícios", detail: "Saldo e regras de recompensas", icon: "sparkles", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["beneficios", "benefícios", "pontos", "recompensa", "cupons"] },
+  { to: "/partner/gym", label: "Academias parceiras", detail: "Encontre academias cadastradas", icon: "building", desktopGroup: "Descobrir", moreGroup: "Parceiros", communityHub: false, terms: ["academia", "academias", "gym"] },
+  { to: "/partner/personal", label: "Personal trainers", detail: "Profissionais de treino", icon: "workout", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["personal", "treinador", "treinadores", "coach"] },
+  { to: "/partner/nutritionist", label: "Nutricionistas", detail: "Profissionais de nutrição", icon: "nutrition", desktopGroup: "Descobrir", moreGroup: "Parceiros", terms: ["nutricionista", "nutricionistas", "nutri", "alimentação"] },
+  { to: "/creator", label: "FortalCreator", detail: "Programa de criadores", icon: "play", desktopGroup: "Descobrir", moreGroup: "Criadores e conteúdo", terms: ["creator", "criador", "criadores", "conteúdo"] },
+  { to: "/studio", label: "Fortalfy Studio", detail: "Crie artes para compartilhar", icon: "brush", desktopGroup: "Descobrir", moreGroup: "Criadores e conteúdo", terms: ["studio", "estúdio", "arte", "artes"] },
+  { to: "/academy", label: "Academia Fortalfy", detail: "Cursos e conteúdos", icon: "book", desktopGroup: "Descobrir", moreGroup: "Criadores e conteúdo", terms: ["academia", "academy", "curso", "cursos"] },
+  { to: "/campaigns", label: "Campanhas", detail: "Campanhas oficiais Fortalfy", icon: "sparkles", desktopGroup: "Descobrir", moreGroup: "Criadores e conteúdo", terms: ["campanha", "campanhas", "oficial"] },
+  { to: "/pass", label: "FortalPass", detail: "Explore academias e parceiros", icon: "ticket", desktopGroup: "Descobrir", moreGroup: "Explorar e benefícios", terms: ["pass", "passe", "benefícios", "beneficios"] },
+  { to: "/food", label: "FortalFood", detail: "Cardápios publicados por parceiros", icon: "utensils", desktopGroup: "Descobrir", moreGroup: "Explorar e benefícios", terms: ["food", "comida", "restaurante", "restaurantes"] },
+  { to: "/shop", label: "Loja", detail: "Produtos disponíveis na FortalShop", icon: "bag", desktopGroup: "Descobrir", moreGroup: "Explorar e benefícios", terms: ["loja", "shop", "compras", "produtos"] },
+  { to: "/cart", label: "Minha sacola", detail: "Itens selecionados na FortalShop", icon: "bag", desktopGroup: "Descobrir", moreGroup: "Explorar e benefícios", terms: ["sacola", "carrinho", "compras"] },
+  { to: "/profile", label: "Meu perfil", detail: "Seu perfil e suas publicações", icon: "user", desktopGroup: "Conta", moreGroup: "Conta e trabalho profissional", terms: ["conta", "perfil", "meus dados"] },
+  { to: "/notifications", label: "Notificações", detail: "Atualizações da conta", icon: "bell", desktopGroup: "Conta", terms: ["avisos", "alertas"] },
+  { to: "/settings/notifications", label: "Preferências de notificação", detail: "Escolha o que receber", icon: "bell", desktopGroup: "Conta", terms: ["notificações", "preferências"] },
+  { to: "/settings", label: "Configurações", detail: "Aparência e acessibilidade", icon: "settings", desktopGroup: "Conta", terms: ["ajustes", "tema", "acessibilidade"] },
+  { to: "/professional", label: "Área profissional", detail: "Gerencie sua presença no Fortalfy", icon: "briefcase", desktopGroup: "Conta", moreGroup: "Conta e trabalho profissional", terms: ["profissional", "profissionais", "trabalho", "painel"] },
+  { to: "/trainer", label: "Painel do personal", detail: "Agendamentos profissionais", icon: "workout", desktopGroup: "Conta" },
+  { to: "/nutritionist", label: "Painel do nutricionista", detail: "Agendamentos profissionais", icon: "nutrition", desktopGroup: "Conta" },
+  { to: "/partner/manage", label: "Gestão de parceiros", detail: "Cadastros e estabelecimentos", icon: "building", desktopGroup: "Conta" },
+  { to: "/partner/checkins", label: "Acessos FortalPass", detail: "Registros da sua academia", icon: "ticket", desktopGroup: "Conta" },
+  { to: "/earnings", label: "Ganhos", detail: "Resumo de pagamentos e repasses", icon: "wallet", desktopGroup: "Conta" },
+  { to: "/more", label: "Mais", detail: "Outras áreas do Fortalfy", icon: "more", primaryOrder: 4 },
 ];
 
-export const ACTIVITY_DESTINATIONS = [
-  { to: "/workout", label: "Treinos", description: "Registre suas atividades", icon: "dumbbell" },
-  { to: "/nutrition", label: "Diário alimentar", description: "Acompanhe suas refeições", icon: "apple" },
-  { to: "/progress", label: "Meu progresso", description: "Veja seu histórico e suas metas", icon: "activity" },
-];
+const groupBy = (items, key, labelKey = "label") => {
+  const groups = new Map();
+  for (const item of items) {
+    const name = item[key];
+    if (!name) continue;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(item);
+  }
+  return [...groups].map(([title, groupedItems]) => ({
+    title,
+    items: groupedItems.map(item => ({
+      to: item.to,
+      label: item[labelKey],
+      detail: item.detail,
+      description: item.detail,
+      icon: item.icon,
+      terms: item.terms || [],
+    })),
+  }));
+};
+
+export const NAVIGATION_GROUPS = groupBy(navigationItems, "desktopGroup");
+export const MORE_GROUPS = groupBy(navigationItems, "moreGroup");
+export const MOBILE_PRIMARY_DESTINATIONS = navigationItems
+  .filter(item => Number.isInteger(item.primaryOrder))
+  .sort((first, second) => first.primaryOrder - second.primaryOrder)
+  .map(({ to, label, icon }) => ({
+    to,
+    label: to === "/community" ? "Comunidade" : label === "Diário alimentar" ? "Nutrição" : label,
+    icon,
+  }));
+export const ACTIVITY_DESTINATIONS = navigationItems
+  .filter(item => item.activityHub)
+  .map(({ to, label, detail, icon }) => ({
+    to,
+    label: label === "Diário alimentar" ? "Diário alimentar" : label,
+    description: detail,
+    icon: icon === "workout" ? "dumbbell" : icon === "nutrition" ? "apple" : icon,
+  }));
+export const COMMUNITY_DESTINATIONS = navigationItems
+  .filter(item => item.communityHub)
+  .map(({ to, label, detail, icon }) => ({
+    to,
+    label: label === "Mensagens" ? "Mensagens" : label,
+    description: detail,
+    icon: ({ message: "message", play: "play", people: "people", ticket: "ticket", send: "send", radio: "radio" })[icon] || icon,
+  }));
 
 const PRIMARY_ROUTE_GROUPS = [
-  {
-    destination: "/workout",
-    routes: ["/workout", "/progress", "/trainer", "/checkin"],
-  },
-  {
-    destination: "/nutrition",
-    routes: ["/nutrition", "/curated"],
-  },
-  {
-    destination: "/community",
-    routes: ["/community", "/feed", "/reels", "/people", "/messages", "/live", "/stories"],
-  },
-  {
-    destination: "/more",
-    routes: [
-      "/more", "/food", "/pass", "/shop", "/cart", "/partner/gym", "/partner/personal",
-      "/partner/nutritionist", "/creator", "/campaigns", "/academy", "/studio", "/hire",
-      "/profile", "/settings", "/notifications", "/earnings", "/professional", "/partner/manage",
-      "/partner/checkins", "/admin", "/nutritionist",
-    ],
-  },
+  { destination: "/workout", routes: ["/workout", "/progress", "/trainer", "/checkin"] },
+  { destination: "/nutrition", routes: ["/nutrition", "/curated"] },
+  { destination: "/community", routes: ["/community", "/feed", "/reels", "/people", "/messages", "/live", "/stories", "/communities", "/challenges"] },
+  { destination: "/more", routes: ["/more", "/activity", "/food", "/pass", "/shop", "/cart", "/partner", "/creator", "/campaigns", "/academy", "/studio", "/hire", "/profile", "/settings", "/notifications", "/earnings", "/professional", "/admin"] },
 ];
 
 export function getMobilePrimaryDestination(pathname) {
@@ -42,55 +100,6 @@ export function getMobilePrimaryDestination(pathname) {
   ));
   return group?.destination || "/home";
 }
-
-export const COMMUNITY_DESTINATIONS = [
-  { to: "/feed", label: "Feed", description: "Publicações da comunidade", icon: "message" },
-  { to: "/reels", label: "FortalReels", description: "Vídeos curtos de treino e bem-estar", icon: "play" },
-  { to: "/communities", label: "Fortal Comunidades", description: "Grupos públicos e privados", icon: "people" },
-  { to: "/challenges", label: "Fortal Desafios", description: "Participe e acompanhe desafios", icon: "ticket" },
-  { to: "/people", label: "Pessoas", description: "Encontre membros e profissionais", icon: "people" },
-  { to: "/messages", label: "Mensagens", description: "Suas conversas", icon: "send" },
-  { to: "/live", label: "Ao vivo", description: "Treinos e encontros ao vivo", icon: "radio" },
-];
-
-export const MORE_GROUPS = [
-  {
-    title: "Parceiros",
-    items: [
-      { to: "/agenda", label: "Fortal Agenda", description: "Suas solicitações e atendimentos", icon: "ticket", terms: ["agenda", "agendamento", "consulta", "atendimento"] },
-      { to: "/ia", label: "Fortal IA", description: "Orientação guiada pelas áreas do app", icon: "sparkles", terms: ["ia", "inteligencia", "assistente", "ajuda"] },
-      { to: "/connect", label: "Fortal Connect", description: "Consentimento e registros de atividade", icon: "activity", terms: ["connect", "saude", "health", "relógio", "passos"] },
-      { to: "/benefits", label: "Fortal Benefícios", description: "Saldo e regras de recompensas", icon: "sparkles", terms: ["beneficios", "benefícios", "pontos", "recompensa", "cupons"] },
-      { to: "/partner/gym", label: "Academias parceiras", description: "Encontre academias cadastradas", icon: "building", terms: ["academia", "academias", "gym"] },
-      { to: "/partner/personal", label: "Personal trainers", description: "Profissionais de treino", icon: "dumbbell", terms: ["personal", "treinador", "treinadores", "coach"] },
-      { to: "/partner/nutritionist", label: "Nutricionistas", description: "Profissionais de nutrição", icon: "apple", terms: ["nutricionista", "nutricionistas", "nutri", "alimentação"] },
-    ],
-  },
-  {
-    title: "Criadores e conteúdo",
-    items: [
-      { to: "/creator", label: "FortalCreator", description: "Programa de criadores", icon: "play", terms: ["creator", "criador", "criadores", "conteúdo"] },
-      { to: "/studio", label: "Fortalfy Studio", description: "Crie artes para compartilhar", icon: "brush", terms: ["studio", "estúdio", "arte", "artes"] },
-      { to: "/academy", label: "Academia Fortalfy", description: "Cursos e conteúdos", icon: "book", terms: ["academia", "academy", "curso", "cursos"] },
-      { to: "/campaigns", label: "Campanhas", description: "Campanhas oficiais Fortalfy", icon: "sparkles", terms: ["campanha", "campanhas", "oficial"] },
-    ],
-  },
-  {
-    title: "Explorar e benefícios",
-    items: [
-      { to: "/pass", label: "FortalPass", description: "Explore academias e parceiros", icon: "ticket", terms: ["pass", "passe", "benefícios", "beneficios"] },
-      { to: "/food", label: "FortalFood", description: "Cardápios publicados por parceiros", icon: "utensils", terms: ["food", "comida", "restaurante", "restaurantes"] },
-      { to: "/shop", label: "Loja", description: "Produtos disponíveis na FortalShop", icon: "bag", terms: ["loja", "shop", "compras", "produtos"] },
-    ],
-  },
-  {
-    title: "Conta e trabalho profissional",
-    items: [
-      { to: "/professional", label: "Área profissional", description: "Gerencie sua presença no Fortalfy", icon: "briefcase", terms: ["profissional", "profissionais", "trabalho", "painel"] },
-      { to: "/profile", label: "Meu perfil", description: "Seu perfil e suas publicações", icon: "user", terms: ["conta", "perfil", "meus dados"] },
-    ],
-  },
-];
 
 const APPROVED_PROFESSIONAL_ROUTES = {
   personal: ["/trainer"],

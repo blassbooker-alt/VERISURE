@@ -1,54 +1,24 @@
-import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, ShoppingCart, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio } from "lucide-react";
+import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio, Wallet } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { filterNavigationGroups, getMobilePrimaryDestination, MOBILE_PRIMARY_DESTINATIONS } from "./mobileNavigationData.js";
+import { filterNavigationGroups, getMobilePrimaryDestination, MOBILE_PRIMARY_DESTINATIONS, NAVIGATION_GROUPS } from "./mobileNavigationData.js";
 
 export const NavigationProfileContext = createContext(null);
 
-const primaryTabIcons = { home: Home, workout: Dumbbell, nutrition: Apple, community: Users, more: MoreHorizontal };
-const primaryTabs = MOBILE_PRIMARY_DESTINATIONS.map(tab => ({ ...tab, icon: primaryTabIcons[tab.icon] }));
-
-const navigationGroups = [
-  { title: "Hoje", items: [
-    { to: "/home", label: "Início", detail: "Seu resumo e próximo passo", icon: Home },
-    { to: "/workout", label: "Treinos", detail: "Registre suas atividades", icon: Dumbbell },
-    { to: "/nutrition", label: "Diário alimentar", detail: "Registre suas refeições", icon: Apple },
-    { to: "/progress", label: "Meu progresso", detail: "Histórico de atividades", icon: Activity },
-  ] },
-  { title: "Comunidade", items: [
-    { to: "/community", label: "Central da comunidade", detail: "Acesse as áreas sociais", icon: Users },
-    { to: "/feed", label: "Feed", detail: "Publicações da comunidade", icon: Users },
-    { to: "/reels", label: "FortalReels", detail: "Vídeos da comunidade", icon: Clapperboard },
-    { to: "/people", label: "Pessoas", detail: "Encontre perfis", icon: Compass },
-    { to: "/messages", label: "Mensagens", detail: "Conversas privadas", icon: MessageCircle },
-    { to: "/live", label: "Ao vivo", detail: "Aulas e transmissões", icon: Radio },
-  ] },
-  { title: "Descobrir", items: [
-    { to: "/food", label: "FortalFood", detail: "Cardápios de parceiros", icon: Utensils },
-    { to: "/pass", label: "FortalPass", detail: "Academias e profissionais", icon: Ticket },
-    { to: "/partner/gym", label: "Academias parceiras", detail: "Unidades aprovadas", icon: Building2 },
-    { to: "/partner/personal", label: "Personal trainers", detail: "Profissionais aprovados", icon: Dumbbell },
-    { to: "/partner/nutritionist", label: "Nutricionistas", detail: "Profissionais aprovados", icon: Utensils },
-    { to: "/creator", label: "FortalCreator", detail: "Programa de criadores", icon: Clapperboard },
-    { to: "/campaigns", label: "Campanhas", detail: "Conteúdo visual oficial", icon: Sparkles },
-    { to: "/academy", label: "Academia Fortalfy", detail: "Conteúdos e cursos", icon: BookOpen },
-    { to: "/studio", label: "Fortalfy Studio", detail: "Criação de artes", icon: Brush },
-    { to: "/shop", label: "FortalShop", detail: "Produtos de parceiros", icon: ShoppingBag },
-    { to: "/cart", label: "Minha sacola", detail: "Itens selecionados", icon: ShoppingCart },
-  ] },
-  { title: "Conta", items: [
-    { to: "/profile", label: "Meu perfil", detail: "Dados e publicações", icon: UserRound },
-    { to: "/notifications", label: "Notificações", detail: "Atualizações da conta", icon: Bell },
-    { to: "/settings/notifications", label: "Preferências de notificação", detail: "Escolha o que receber", icon: Bell },
-    { to: "/settings", label: "Configurações", detail: "Aparência e acessibilidade", icon: Settings2 },
-    { to: "/professional", label: "Área profissional", detail: "Cadastre ou gerencie um perfil profissional", icon: Building2 },
-    { to: "/trainer", label: "Painel do personal", detail: "Agendamentos profissionais", icon: Dumbbell },
-    { to: "/nutritionist", label: "Painel do nutricionista", detail: "Agendamentos profissionais", icon: Utensils },
-    { to: "/partner/manage", label: "Gestão de parceiros", detail: "Cadastros e estabelecimentos", icon: Building2 },
-    { to: "/partner/checkins", label: "Acessos FortalPass", detail: "Registros da sua academia", icon: Ticket },
-  ] },
-];
+const navigationIcons = {
+  home: Home, workout: Dumbbell, nutrition: Apple, community: Users, more: MoreHorizontal,
+  activity: Activity, message: MessageCircle, play: Clapperboard, people: Compass,
+  send: MessageCircle, radio: Radio, ticket: Ticket, building: Building2,
+  sparkles: Sparkles, apple: Apple, brush: Brush, book: BookOpen, utensils: Utensils,
+  bag: ShoppingBag, user: UserRound, bell: Bell, settings: Settings2, wallet: Wallet,
+  briefcase: Building2,
+};
+const primaryTabs = MOBILE_PRIMARY_DESTINATIONS.map(tab => ({ ...tab, icon: navigationIcons[tab.icon] }));
+const navigationGroups = NAVIGATION_GROUPS.map(group => ({
+  ...group,
+  items: group.items.map(item => ({ ...item, icon: navigationIcons[item.icon] })),
+}));
 
 export function NavigationDrawer({ desktopOpen = false, onDesktopOpenChange }) {
   const [mobileOpen, setMobileOpen] = useState(false);
