@@ -1034,6 +1034,192 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   }
 }
 
+/* Nutrition diary: compact, mobile-first hierarchy with fewer repeating surfaces. */
+.mobile-app .nutrition-screen .nutrition-toolbar {
+  align-items: stretch;
+}
+
+.mobile-app .nutrition-screen .nutrition-add-main {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .mobile-app .nutrition-screen {
+    gap: 14px !important;
+  }
+
+  .mobile-app .nutrition-screen > .screen-heading {
+    margin-bottom: 2px !important;
+  }
+
+  .mobile-app .nutrition-screen > .nutrition-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-app .nutrition-screen > .nutrition-toolbar .nutrition-date-picker {
+    min-width: 0;
+    height: 46px;
+  }
+
+  .mobile-app .nutrition-screen > .nutrition-toolbar .nutrition-add-main {
+    width: auto;
+    min-height: 46px !important;
+    padding-inline: 13px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-date-heading {
+    align-items: end;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-record-count {
+    border: 0;
+    background: transparent;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-overview-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-overview-copy p {
+    margin: 4px 0 0;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-no-goal {
+    margin-top: 8px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-macro-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-app .nutrition-screen .nutrition-macro-card {
+    min-height: 82px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meals-heading {
+    align-items: end;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-card > header {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-photo {
+    display: none;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-empty,
+  .mobile-app .nutrition-screen .nutrition-food-list {
+    grid-column: 1;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-meal-empty {
+    min-height: 46px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-add-food {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    overflow: hidden;
+    gap: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-add-food svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-food-list {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-entry-form {
+    position: relative;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-side-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-app .nutrition-screen .nutrition-week-card,
+  .mobile-app .nutrition-screen .nutrition-curation,
+  .mobile-app .nutrition-screen .nutrition-tip-card {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-history-card {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-app .nutrition-screen > .nutrition-toolbar {
+    grid-template-columns: minmax(0, 1fr) 46px;
+  }
+
+  .mobile-app .nutrition-screen > .nutrition-toolbar .nutrition-add-main {
+    width: 46px;
+    min-width: 46px;
+    padding: 0;
+    overflow: hidden;
+    gap: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  .mobile-app .nutrition-screen > .nutrition-toolbar .nutrition-add-main svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-overview-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .mobile-app .nutrition-screen .nutrition-calorie-ring {
+    width: 64px;
+    height: 64px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-macro-cards {
+    gap: 6px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-macro-card {
+    padding: 8px 6px;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-macro-card > span:nth-child(2),
+  .mobile-app .nutrition-screen .nutrition-macro-card > small {
+    font-size: .66rem;
+  }
+
+  .mobile-app .nutrition-screen .nutrition-side-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* FortalFood marketplace — modern delivery discovery inspired by mature food apps. */
 .mobile-app .food-screen .screen-content {
   width: 100%;
