@@ -919,6 +919,58 @@
   }
 }
 
+/* Keep inline Feed comments on the dark canvas instead of mixing in a white panel. */
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comments {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-reel-comments-header {
+  margin: -12px -12px 3px;
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-reel-comments-header > span,
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-meta,
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-empty-comments {
+  color: var(--color-text-secondary);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-reel-comments-header button {
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-bubble {
+  background: var(--color-surface-elevated);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-bubble p,
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-author {
+  color: var(--color-text-primary);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-form {
+  margin-bottom: -12px;
+  padding: 9px 0 0;
+  background: var(--color-surface);
+}
+
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-comment-form textarea,
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-reply-form textarea,
+html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not(.social-reel-card) .social-inline-edit textarea {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  background: var(--color-surface-elevated);
+}
+
 @media (min-width: 761px) {
   .reels-screen .social-reels-page .social-reels-list .social-post-card {
     border: 0;
