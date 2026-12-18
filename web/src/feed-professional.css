@@ -945,3 +945,91 @@
   }
 }
 
+/* Keep Stories, navigation and post creation together as one Feed panel. */
+.mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 18px;
+  padding: 14px 16px 13px;
+  border-color: var(--feed-line);
+  border-radius: 20px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-surface) 96%, var(--color-primary) 4%), var(--color-surface));
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell > .social-create-post {
+  margin: 8px 0 0;
+  padding: 9px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell > .social-create-post::before {
+  content: "Compartilhe com a comunidade";
+  display: block;
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+  font-size: .84rem;
+  font-weight: 800;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .story-ring.own i,
+.mobile-app .app-screen .screen-content.community-feed-screen .stories-row .story-add-own {
+  width: 21px;
+  height: 21px;
+  color: #073428;
+  background: #a8ef32;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 28%);
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .story-ring.own i {
+  right: -4px;
+  bottom: -3px;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .stories-row .story-add-own {
+  top: 38px;
+  right: 4px;
+  bottom: auto;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .story-ring.own i svg,
+.mobile-app .app-screen .screen-content.community-feed-screen .stories-row .story-add-own svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .social-filter-tabs button.active {
+  color: #08261d;
+  background: #a8ef32;
+  border: 1px solid #a8ef32;
+  border-radius: 10px;
+  box-shadow: none;
+  outline: none;
+  text-decoration: none;
+  transform: none;
+}
+
+.mobile-app .app-screen .screen-content.community-feed-screen .social-filter-tabs button.active::before,
+.mobile-app .app-screen .screen-content.community-feed-screen .social-filter-tabs button.active::after {
+  content: none !important;
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell {
+    margin-bottom: 14px;
+    padding: 12px 13px 11px;
+    border-radius: 18px;
+  }
+
+  .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell > .social-create-post {
+    margin-top: 6px;
+    padding-top: 7px;
+  }
+}
