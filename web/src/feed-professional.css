@@ -1,0 +1,237 @@
+/* Feed refresh: refined community timeline, scoped exclusively to /feed. */
+.mobile-app .community-feed-screen {
+  --feed-ink: var(--color-text-primary);
+  --feed-muted: var(--color-text-secondary);
+  --feed-line: color-mix(in srgb, var(--color-text-primary) 13%, transparent);
+}
+
+.mobile-app .community-feed-screen .social-feed-authenticated {
+  align-items: start;
+  gap: clamp(20px, 3vw, 34px);
+}
+
+.mobile-app .community-feed-screen .social-feed-main {
+  min-width: 0;
+}
+
+.mobile-app .community-feed-screen .stories-experience,
+.mobile-app .community-feed-screen .social-create-post,
+.mobile-app .community-feed-screen .social-post-card,
+.mobile-app .community-feed-screen .social-feed-side-panel section {
+  border-color: var(--feed-line);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 13%);
+}
+
+.mobile-app .community-feed-screen .stories-experience {
+  padding: 18px 20px 12px;
+  background: color-mix(in srgb, var(--color-surface) 97%, var(--color-primary) 3%);
+}
+
+.mobile-app .community-feed-screen .stories-row {
+  min-height: 112px;
+  padding-bottom: 7px;
+}
+
+.mobile-app .community-feed-screen .social-feed-header {
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 14px;
+}
+
+.mobile-app .community-feed-screen .social-feed-header h1 {
+  letter-spacing: -.045em;
+}
+
+.mobile-app .community-feed-screen .social-feed-header p {
+  max-width: 56ch;
+}
+
+.mobile-app .community-feed-screen .social-feed-toolbar {
+  position: sticky;
+  top: calc(var(--premium-header-height, 64px) + 8px);
+  z-index: 4;
+  gap: 10px;
+  border-color: var(--feed-line);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(16px);
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button {
+  min-height: 40px;
+  border-radius: 11px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button:hover {
+  transform: translateY(-1px);
+}
+
+.mobile-app .community-feed-screen .social-create-post {
+  margin-bottom: 18px;
+  padding: 16px 18px 12px;
+  background: color-mix(in srgb, var(--color-surface) 98%, var(--color-primary) 2%);
+}
+
+.mobile-app .community-feed-screen .social-create-post::before {
+  content: none;
+}
+
+.mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
+  min-height: 58px;
+  padding-block: 12px;
+  border-radius: 13px;
+}
+
+.mobile-app .community-feed-screen .social-create-footer {
+  padding-top: 11px;
+}
+
+.mobile-app .community-feed-screen .social-post-card {
+  overflow: hidden;
+  padding: 18px 20px 10px;
+  background: color-mix(in srgb, var(--color-surface) 98%, var(--color-primary) 2%);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.mobile-app .community-feed-screen .social-post-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--feed-line));
+  box-shadow: 0 15px 36px rgb(0 0 0 / 18%);
+}
+
+.mobile-app .community-feed-screen .social-post-text {
+  overflow-wrap: anywhere;
+}
+
+.mobile-app .community-feed-screen .social-post-actions {
+  border-top: 1px solid var(--feed-line);
+}
+
+.mobile-app .community-feed-screen .social-post-actions button {
+  transition: color .18s ease, background .18s ease;
+}
+
+.mobile-app .community-feed-screen .social-feed-side-panel section {
+  background: color-mix(in srgb, var(--color-surface) 97%, var(--color-primary) 3%);
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    grid-template-columns: minmax(420px, 700px) minmax(260px, 320px);
+    justify-content: center;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-side-panel {
+    position: sticky;
+    top: calc(var(--premium-header-height, 64px) + 18px);
+    max-height: calc(100dvh - var(--premium-header-height, 64px) - 36px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-app .community-feed-screen .stories-experience {
+    margin-bottom: 12px;
+    padding: 14px 13px 9px;
+    border-radius: 17px;
+  }
+
+  .mobile-app .community-feed-screen .stories-section-heading {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .mobile-app .community-feed-screen .stories-row {
+    min-height: 96px;
+    gap: 10px;
+  }
+
+  .mobile-app .community-feed-screen .story-item-wrap {
+    flex-basis: 68px;
+  }
+
+  .mobile-app .community-feed-screen .story-ring {
+    width: 58px;
+    height: 58px;
+  }
+
+  .mobile-app .community-feed-screen .story-add-own {
+    top: 42px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-header {
+    padding: 2px 0 12px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-quick-actions {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-toolbar {
+    top: calc(var(--premium-header-height, 56px) + 4px);
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 4px;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs {
+    flex: 1 1 auto;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs button {
+    min-height: 38px;
+    padding-inline: 11px;
+    font-size: .7rem;
+  }
+
+  .mobile-app .community-feed-screen .social-refresh {
+    width: auto;
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: .68rem;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post {
+    margin-bottom: 12px;
+    padding: 12px 13px 9px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
+    min-height: 48px;
+    padding: 11px 12px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-footer {
+    gap: 7px;
+    padding-top: 9px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-footer > .button.primary {
+    width: auto;
+    min-height: 38px;
+    margin-left: auto;
+    padding-inline: 13px;
+  }
+
+  .mobile-app .community-feed-screen .social-post-card {
+    margin-bottom: 12px;
+    padding: 14px 14px 8px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .mobile-app .community-feed-screen .social-feed-quick-actions a {
+    padding-inline: 8px;
+    font-size: .62rem;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs button {
+    padding-inline: 8px;
+    font-size: .65rem;
+  }
+}
+
