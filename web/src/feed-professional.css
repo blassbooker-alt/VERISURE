@@ -3,6 +3,7 @@
   --feed-ink: var(--color-text-primary);
   --feed-muted: var(--color-text-secondary);
   --feed-line: color-mix(in srgb, var(--color-text-primary) 13%, transparent);
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
 }
 
 .mobile-app .community-feed-screen .social-feed-authenticated {
@@ -23,13 +24,152 @@
 }
 
 .mobile-app .community-feed-screen .stories-experience {
+  min-height: 0;
   padding: 18px 20px 12px;
   background: color-mix(in srgb, var(--color-surface) 97%, var(--color-primary) 3%);
 }
 
 .mobile-app .community-feed-screen .stories-row {
-  min-height: 112px;
-  padding-bottom: 7px;
+  align-items: center;
+  min-height: 0;
+  padding-block: 2px 5px;
+}
+
+.mobile-app .community-feed-screen .stories-section-heading {
+  margin-bottom: 10px;
+}
+
+.mobile-app .community-feed-screen .social-feed-toolbar {
+  justify-content: flex-start;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button.active {
+  border-radius: 999px;
+  color: #06271d;
+  background: #a8e96b;
+  box-shadow: 0 5px 15px rgb(112 194 66 / 20%);
+}
+
+.mobile-app .community-feed-screen .social-refresh {
+  border: 1px solid var(--feed-line);
+  border-radius: 999px;
+}
+
+.mobile-app .community-feed-screen .social-create-post {
+  border-radius: 20px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-surface) 98%, var(--color-primary) 2%), var(--color-surface));
+}
+
+.mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
+  min-height: 54px;
+  max-height: 112px;
+  resize: vertical;
+}
+
+.mobile-app .community-feed-screen .social-create-footer > .button.primary {
+  min-height: 40px;
+  padding-inline: 18px;
+  border-radius: 999px;
+}
+
+.mobile-app .community-feed-screen .social-post-card {
+  border-radius: 20px;
+}
+
+.mobile-app .community-feed-screen .social-post-stats {
+  display: flex;
+  align-items: center;
+}
+
+.mobile-app .community-feed-screen .social-post-actions button:focus-visible,
+.mobile-app .community-feed-screen .social-filter-tabs button:focus-visible,
+.mobile-app .community-feed-screen .social-refresh:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .mobile-app .community-feed-screen {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-app .community-feed-screen .stories-experience {
+    padding: 12px 13px 7px;
+  }
+
+  .mobile-app .community-feed-screen .stories-row {
+    min-height: 0;
+    padding-block: 0 3px;
+  }
+
+  .mobile-app .community-feed-screen .story-item {
+    gap: 5px;
+  }
+
+  .mobile-app .community-feed-screen .social-feed-toolbar {
+    justify-content: space-between;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs {
+    gap: 2px;
+  }
+
+  .mobile-app .community-feed-screen .social-filter-tabs button {
+    padding-inline: 10px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post {
+    padding: 11px 12px 9px;
+    border-radius: 17px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post::before {
+    display: none;
+  }
+
+  .mobile-app .community-feed-screen .social-create-footer > .button.primary {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .mobile-app .community-feed-screen .social-post-actions {
+    flex-wrap: nowrap;
+  }
+
+  .mobile-app .community-feed-screen .social-post-actions button {
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mobile-app .community-feed-screen .social-feed-authenticated {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app .community-feed-screen *,
+  .mobile-app .community-feed-screen *::before,
+  .mobile-app .community-feed-screen *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
 }
 
 .mobile-app .community-feed-screen .social-feed-header {
@@ -232,6 +372,97 @@
   .mobile-app .community-feed-screen .social-filter-tabs button {
     padding-inline: 8px;
     font-size: .65rem;
+  }
+}
+
+/* Final cascade: keep mobile content compact and controls visually balanced. */
+.mobile-app .community-feed-screen {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-app .community-feed-screen .stories-experience {
+  min-height: 0;
+  padding-bottom: 8px;
+}
+
+.mobile-app .community-feed-screen .stories-section-heading {
+  margin-bottom: 9px;
+}
+
+.mobile-app .community-feed-screen .stories-row {
+  align-items: center;
+  min-height: 0;
+  padding-block: 0 4px;
+}
+
+.mobile-app .community-feed-screen .social-feed-toolbar {
+  justify-content: space-between;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  gap: 3px;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button {
+  flex: 0 0 auto;
+  min-height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.mobile-app .community-feed-screen .social-filter-tabs button.active {
+  border-radius: 999px;
+  color: #06271d;
+  background: #a8e96b;
+}
+
+.mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
+  min-height: 52px;
+}
+
+@media (max-width: 760px) {
+  .mobile-app .community-feed-screen .stories-experience {
+    padding: 11px 13px 6px;
+  }
+
+  .mobile-app .community-feed-screen .stories-row {
+    min-height: 0;
+    padding-block: 0 2px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post {
+    padding: 10px 12px 8px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
+    min-height: 48px;
+  }
+
+  .mobile-app .community-feed-screen .social-create-footer > .button.primary {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .mobile-app .community-feed-screen .social-post-actions {
+    flex-wrap: nowrap;
+  }
+
+  .mobile-app .community-feed-screen .social-post-actions button {
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app .community-feed-screen *,
+  .mobile-app .community-feed-screen *::before,
+  .mobile-app .community-feed-screen *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
 
