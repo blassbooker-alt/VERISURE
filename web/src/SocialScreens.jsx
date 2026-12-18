@@ -2714,10 +2714,29 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   const reelMode = mediaType === "video";
   if (recovery) return <SocialAuth client={client} configured={configured} notify={notify} recovery onRecovered={onRecovered} />;
   if (!session && !authReady && !reelMode) return <div className="social-feed-skeleton" role="status" aria-label="Preparando sua comunidade"><span /><span /><span /></div>;
-  if (!session && !reelMode) return <div className="social-guest-feed">
-    <header className="social-guest-feed-header"><span className="eyebrow">FORTALFY · COMUNIDADE & BEM-ESTAR</span><h1>Feed da comunidade</h1><p>Inspiração, rotina e bem-estar no seu ritmo.</p><div className="social-guest-feed-actions"><button type="button" className="button social-feed-primary" onClick={() => openAuth("signup")}>Criar conta</button><button type="button" className="button social-feed-secondary" onClick={() => openAuth("login")}>Entrar</button></div></header>
-    <section className="social-guest-empty"><span className="social-guest-empty-icon"><Users size={25} /></span><div className="social-guest-empty-copy"><span className="eyebrow">UM ESPAÇO PARA A COMUNIDADE</span><h2>Seu Feed começa com uma conexão.</h2><p>Encontre pessoas e parceiros para acompanhar conteúdos no seu ritmo.</p></div><div className="social-guest-empty-actions"><Link to="/people" className="button social-feed-primary">Encontrar pessoas</Link><button type="button" className="social-feed-text-action" onClick={() => openAuth("signup")}>Criar publicação <ArrowRight size={15} /></button></div></section>
-    <p className="social-guest-honesty-note">As publicações da comunidade aparecem aqui quando você entra. Nenhum conteúdo de demonstração é apresentado como atividade real.</p>
+  if (!session && !reelMode) return <div className="social-guest-feed feed-guest-community">
+    <h1 className="sr-only">Feed da comunidade</h1>
+    <section className="feed-guest-stories" aria-label="Stories e navegação">
+      <nav className="feed-guest-tabs" aria-label="Conteúdo da comunidade">
+        <span aria-current="page">Stories</span><Link to="/reels">Reels</Link><Link to="/live">Ao vivo</Link>
+      </nav>
+      <button type="button" className="feed-guest-story" onClick={() => openAuth("login")}>
+        <span><Plus size={27} /></span><small>Seu Story</small>
+      </button>
+    </section>
+    <section className="feed-guest-write">
+      <button type="button" className="feed-guest-prompt" onClick={() => openAuth("login")}>No que você está pensando?</button>
+      <div className="feed-guest-actions">
+        <button type="button" onClick={() => openAuth("login")}><ImagePlus size={20} /> Foto ou vídeo</button>
+        <button type="button" onClick={() => openAuth("signup")}><UserPlus size={20} /> Criar conta</button>
+      </div>
+    </section>
+    <section className="feed-guest-welcome">
+      <span className="eyebrow">COMUNIDADE FORTALFY</span>
+      <h2>Entre para acompanhar seu Feed</h2>
+      <p>Veja as publicações da comunidade e compartilhe seus próprios momentos.</p>
+      <button type="button" className="button primary" onClick={() => openAuth("login")}>Entrar na conta <ArrowRight size={17} /></button>
+    </section>
     {authOpen && createPortal(<div className="social-auth-feed-backdrop" role="presentation" onMouseDown={event => event.target === event.currentTarget && setAuthOpen(false)}><section ref={authDialogRef} className="social-auth-feed-dialog" role="dialog" aria-modal="true" aria-label={authMode === "signup" ? "Criar conta na Fortalfy" : "Entrar na Fortalfy"}><button className="social-auth-feed-close" type="button" aria-label="Fechar janela de acesso" onClick={() => setAuthOpen(false)}><X size={20} /></button><SocialAuth client={client} configured={configured} notify={notify} variant="social-auth-feed-modal" initialMode={authMode} /></section></div>, document.body)}
   </div>;
   if (!session) return <>{!reelMode && <CommunityNavigation active="feed" />}<SocialAuth client={client} configured={configured} notify={notify} /></>;
@@ -2727,6 +2746,11 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
     <main className="social-feed-main">
       <div className={`social-feed-center-column${reelMode ? " is-reel-column" : ""}`}>
     {!reelMode && <><h1 className="sr-only">Feed da comunidade</h1><section className="social-feed-community-shell" aria-label="Stories e navegação da comunidade">{storyExperience}</section>
+      <section className="feed-write-bar" aria-label="Criar publicação">
+        <span className="feed-write-avatar">{profile.avatar ? <img src={mediaUrl(profile.avatar)} alt="" /> : (profile.name || "F").slice(0, 1).toUpperCase()}</span>
+        <button type="button" className="feed-write-prompt" onClick={() => setFeedComposerOpen(true)}>No que você está pensando?</button>
+        <button type="button" className="feed-write-media" aria-label="Criar publicação com foto ou vídeo" title="Foto ou vídeo" onClick={() => setFeedComposerOpen(true)}><ImagePlus size={21} /></button>
+      </section>
       <button type="button" className="feed-create-fab" aria-label="Criar publicação" title="Criar publicação" onClick={() => setFeedComposerOpen(true)}><Plus size={27} strokeWidth={2.4} /></button>
       {feedComposerOpen && <FeedComposerDialog client={client} userId={userId} profile={profile} notify={notify} onClose={() => setFeedComposerOpen(false)} onPublished={async () => { setFeedComposerOpen(false); await refresh(); }} />}</>}
     

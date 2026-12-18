@@ -11,6 +11,7 @@ import "./feed-professional.css";
 import "./food-delivery.css";
 import "./fortalfy-experience.css";
 import "./feed-timeline.css";
+import "./feed-refinement.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();

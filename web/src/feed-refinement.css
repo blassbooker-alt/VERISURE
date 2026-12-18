@@ -1,0 +1,129 @@
+/* Feed creation controls */
+.mobile-app .community-feed-screen .feed-write-bar,
+.mobile-app .community-feed-screen .feed-guest-write {
+  margin: 8px 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+}
+.mobile-app .community-feed-screen .feed-write-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.mobile-app .community-feed-screen .feed-write-avatar {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: var(--color-surface-secondary);
+  font-weight: 800;
+}
+.mobile-app .feed-write-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.mobile-app .community-feed-screen .feed-write-prompt,
+.mobile-app .community-feed-screen .feed-guest-prompt {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  color: var(--color-text-secondary);
+  background: var(--color-background);
+  font: inherit;
+  text-align: left;
+}
+.mobile-app .community-feed-screen .feed-write-prompt { flex: 1; }
+.mobile-app .community-feed-screen .feed-write-media {
+  display: grid;
+  flex: 0 0 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-surface-secondary);
+}
+.mobile-app .community-feed-screen .feed-guest-community {
+  width: min(100%, 740px);
+  margin: 0 auto;
+}
+.mobile-app .community-feed-screen .feed-guest-stories {
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.mobile-app .community-feed-screen .feed-guest-tabs {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+.mobile-app .community-feed-screen .feed-guest-tabs > * {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: .95rem;
+}
+.mobile-app .community-feed-screen .feed-guest-tabs [aria-current] {
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -3px var(--color-primary);
+  font-weight: 800;
+}
+.mobile-app .community-feed-screen .feed-guest-story {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+.mobile-app .feed-guest-story > span {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+.mobile-app .feed-guest-story small { font-size: .72rem; }
+.mobile-app .community-feed-screen .feed-guest-write { display: grid; gap: 12px; padding: 14px; }
+.mobile-app .feed-guest-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.mobile-app .feed-guest-actions button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-secondary);
+}
+.mobile-app .feed-guest-actions svg { color: var(--color-primary); }
+.mobile-app .community-feed-screen .feed-guest-welcome {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 24px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(120deg, var(--color-surface), var(--color-background));
+}
+.mobile-app .feed-guest-welcome h2, .mobile-app .feed-guest-welcome p { margin: 0; }
+.mobile-app .feed-guest-welcome p { color: var(--color-text-secondary); }
+.mobile-app .feed-guest-welcome .button { margin-top: 8px; }
+@media (max-width: 480px) {
+  .mobile-app .community-feed-screen .feed-write-bar { gap: 8px; padding: 10px; }
+  .mobile-app .community-feed-screen .feed-write-prompt { padding-inline: 10px; font-size: .86rem; }
+  .mobile-app .community-feed-screen .feed-write-avatar { flex-basis: 36px; width: 36px; height: 36px; }
+}
