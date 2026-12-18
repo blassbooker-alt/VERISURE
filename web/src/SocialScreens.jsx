@@ -1606,8 +1606,16 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
   const [busy, setBusy] = useState(false);
   const [videoEditorFile, setVideoEditorFile] = useState(null);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const submitLockRef = useRef(false);
   const reelPostId = useRef("");
+  const [mediaPreviews, setMediaPreviews] = useState([]);
   if (!reelPostId.current) reelPostId.current = createSecureId();
+
+  useEffect(() => {
+    const previews = videosOnly ? [] : files.map(file => ({ file, url: URL.createObjectURL(file) }));
+    setMediaPreviews(previews);
+    return () => previews.forEach(item => URL.revokeObjectURL(item.url));
+  }, [files, videosOnly]);
 
   const chooseFiles = event => {
     const selected = Array.from(event.target.files || []);
@@ -1648,10 +1656,16 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
 
   const submit = async event => {
     event.preventDefault();
-    if (!body.trim() && !files.length) {
-      notify("Escreva uma mensagem ou adicione uma foto ou vídeo.");
+    if (submitLockRef.current) return;
+    if (videosOnly && !files.length) {
+      notify("Escolha um vídeo para seu Reel antes de publicar.");
       return;
     }
+    if (!videosOnly && !body.trim()) {
+      notify("Escreva uma descrição para sua publicação.");
+      return;
+    }
+    submitLockRef.current = true;
     setBusy(true);
     try {
       if (videosOnly) {
@@ -1687,25 +1701,55 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
       console.error("Falha ao publicar no Feed.", error);
       notify(getErrorMessage(error, "Não foi possível publicar. Sua publicação não foi enviada."));
     } finally {
+      submitLockRef.current = false;
       setBusy(false);
     }
   };
 
   return <>
   <form id={videosOnly ? undefined : "social-create-post"} className={`social-create-post${videosOnly ? " social-reel-create-post" : ""}`} onSubmit={submit}>
-    {!videosOnly && <div className="social-composer-prompt">
-      <span className="social-avatar" aria-hidden="true">{profile?.avatar ? <img src={profile.avatar} alt="" /> : (profile?.name || "F").slice(0, 1).toUpperCase()}</span>
-      <span>Compartilhe com a comunidade</span>
-    </div>}
-    <label className="social-create-text"><span className="sr-only">{videosOnly ? "Legenda do Reel" : "Texto da publicação"}</span><textarea value={body} maxLength={5000} rows={3} onChange={event => setBody(event.target.value)} placeholder={videosOnly ? "Escreva uma legenda para seu Reel..." : "Compartilhe uma conquista, dica de treino ou novidade do esporte..."} /><small>{body.length}/5.000</small></label>
-    {!!files.length && <div className="social-file-list">{files.map((file, index) => <span key={`${file.name}-${index}`}>{file.type.startsWith("video/") ? <Video size={14} /> : <ImagePlus size={14} />}{file.name}<button type="button" aria-label={`Remover ${file.name}`} onClick={() => setFiles(current => current.filter((_, itemIndex) => itemIndex !== index))}><X size={14} /></button></span>)}</div>}
-    <div className="social-create-footer">
-      {videosOnly && <button className="button subtle small-button" type="button" onClick={() => setCameraOpen(true)}><Camera size={16} /> Gravar vertical</button>}
-      <label className="button subtle small-button social-file-picker">{videosOnly ? <Clapperboard size={16} /> : <ImagePlus size={16} />}{videosOnly ? " Escolher vídeo" : " Foto/vídeo esportivo"}<input type="file" accept={videosOnly ? "video/mp4,video/webm,video/quicktime" : "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"} multiple={!videosOnly} onChange={chooseFiles} /></label>
-      <label className="social-visibility"><input type="checkbox" checked={commercialContent} onChange={event => setCommercialContent(event.target.checked)} /><span>Conteúdo comercial</span></label>
-      <label className="social-visibility"><ShieldCheck size={14} /><select value={visibility} onChange={event => setVisibility(event.target.value)}><option value="public">Público</option><option value="followers">Seguidores</option></select><ChevronDown size={13} /></label>
-      <button className="button primary small-button" type="submit" disabled={busy}>{busy ? <LoaderCircle className="spin" size={15} /> : <Send size={15} />} {videosOnly ? "Publicar Reel" : "Publicar"}</button>
-    </div>
+    {!videosOnly
+      ? <>
+        <div className="social-composer-input-row">
+          <span className="social-avatar" aria-hidden="true">{profile?.avatar ? <img src={profile.avatar} alt="" /> : (profile?.name || "F").slice(0, 1).toUpperCase()}</span>
+          <label className="social-create-text"><span className="sr-only">Descrição da publicação</span><textarea value={body} maxLength={5000} rows={3} onChange={event => setBody(event.target.value)} placeholder="No que você está pensando?" aria-describedby="social-post-character-count" /><small id="social-post-character-count">{body.length}/5.000</small></label>
+        </div>
+        {!!mediaPreviews.length && <div className="social-post-media-preview" aria-label="Prévia das mídias selecionadas">
+          {mediaPreviews.map(({ file, url }, index) => <figure key={`${file.name}-${index}`}>
+            {file.type.startsWith("video/")
+              ? <video src={url} controls muted playsInline preload="none" aria-label={`Prévia de ${file.name}`} />
+              : <img src={url} alt={`Prévia de ${file.name}`} />}
+            <figcaption title={file.name}>{file.name}</figcaption>
+            <button type="button" aria-label={`Remover ${file.name}`} onClick={() => setFiles(current => current.filter((_, itemIndex) => itemIndex !== index))}><X size={15} /></button>
+          </figure>)}
+        </div>}
+        <div className="social-composer-quick-actions" aria-label="Adicionar conteúdo">
+          <label className="social-composer-quick-action social-file-picker"><ImagePlus size={19} /><span>Foto/vídeo</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple onChange={chooseFiles} /></label>
+          <Link className="social-composer-quick-action" to="/reels"><Clapperboard size={19} /><span>Reels</span></Link>
+        </div>
+        <div className="social-composer-settings">
+          <label className="social-post-audience-setting"><span className="social-post-setting-icon"><ShieldCheck size={18} /></span><span className="social-post-setting-copy"><strong>Quem pode ver sua publicação?</strong><small>{visibility === "public" ? "Visível para a comunidade" : "Visível para seus seguidores"}</small></span><select aria-label="Quem pode ver sua publicação?" value={visibility} onChange={event => setVisibility(event.target.value)}><option value="public">Público</option><option value="followers">Seguidores</option></select><ChevronDown size={15} aria-hidden="true" /></label>
+          <label className="social-post-commercial-setting"><input type="checkbox" checked={commercialContent} onChange={event => setCommercialContent(event.target.checked)} /><span><strong>Conteúdo comercial</strong><small>Marque se a publicação tiver parceria</small></span></label>
+        </div>
+        <footer className="social-create-footer">
+          <button className="button primary small-button" type="submit" disabled={busy || !body.trim()}>{busy ? <LoaderCircle className="spin" size={16} /> : <Send size={16} />} Publicar</button>
+        </footer>
+      </>
+      : <>
+        <div className="social-composer-prompt">
+          <span className="social-avatar" aria-hidden="true">{profile?.avatar ? <img src={profile.avatar} alt="" /> : (profile?.name || "F").slice(0, 1).toUpperCase()}</span>
+          <span>Criar um Reel para a comunidade</span>
+        </div>
+        <label className="social-create-text"><span className="sr-only">Legenda do Reel</span><textarea value={body} maxLength={5000} rows={3} onChange={event => setBody(event.target.value)} placeholder="Escreva uma legenda para seu Reel..." /><small>{body.length}/5.000</small></label>
+        {!!files.length && <div className="social-file-list">{files.map((file, index) => <span key={`${file.name}-${index}`}>{file.type.startsWith("video/") ? <Video size={14} /> : <ImagePlus size={14} />}{file.name}<button type="button" aria-label={`Remover ${file.name}`} onClick={() => setFiles(current => current.filter((_, itemIndex) => itemIndex !== index))}><X size={14} /></button></span>)}</div>}
+        <div className="social-create-footer">
+          <button className="button subtle small-button" type="button" onClick={() => setCameraOpen(true)}><Camera size={16} /> Gravar vertical</button>
+          <label className="button subtle small-button social-file-picker"><Clapperboard size={16} /> Escolher vídeo<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={chooseFiles} /></label>
+          <label className="social-visibility"><input type="checkbox" checked={commercialContent} onChange={event => setCommercialContent(event.target.checked)} /><span>Conteúdo comercial</span></label>
+          <label className="social-visibility"><ShieldCheck size={14} /><select value={visibility} onChange={event => setVisibility(event.target.value)}><option value="public">Público</option><option value="followers">Seguidores</option></select><ChevronDown size={13} /></label>
+          <button className="button primary small-button" type="submit" disabled={busy || !files.length}>{busy ? <LoaderCircle className="spin" size={15} /> : <Send size={15} />} Publicar Reel</button>
+        </div>
+      </>}
     {commercialContent && <p className="professional-inline-status">O backend só publica conteúdo comercial vinculado a uma empresa aprovada com permissão de publicidade.</p>}
   </form>
   {videoEditorFile && <ReelVideoEditor file={videoEditorFile} soundtrackByDefault={soundtrackByDefault} onCancel={() => setVideoEditorFile(null)} onReady={async file => {

@@ -3492,3 +3492,607 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
     height: 16px;
   }
 }
+
+/* Stories and post composition: distinct, responsive Fortalfy surfaces. */
+.community-feed-screen .social-feed-community-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.community-feed-screen .social-feed-community-shell > .social-create-post::before {
+  display: none !important;
+  content: none !important;
+}
+
+.community-feed-screen .stories-experience {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 20px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--color-surface) 97%, var(--color-primary) 3%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
+}
+
+.community-feed-screen .social-story-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 17%, var(--color-border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-background) 86%, var(--color-surface));
+}
+
+.community-feed-screen .social-story-mode-tabs > :is(span, a) {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-text-secondary);
+  background: transparent;
+  font-size: .82rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.community-feed-screen .social-story-mode-tabs > .active {
+  color: var(--color-primary-foreground);
+  background: var(--color-primary);
+}
+
+.community-feed-screen .social-story-mode-tabs > a:hover {
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.community-feed-screen .stories-section-heading {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 10px;
+}
+
+.community-feed-screen .stories-section-heading > div {
+  min-width: 0;
+}
+
+.community-feed-screen .stories-section-heading .eyebrow {
+  color: var(--color-primary);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.community-feed-screen .stories-section-heading h2 {
+  margin: 4px 0 0;
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.community-feed-screen .stories-expiry-note {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: .72rem;
+}
+
+.community-feed-screen .stories-row {
+  min-height: 92px;
+  gap: 12px;
+  margin: 0 -3px;
+  padding: 4px 3px 8px;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+}
+
+.community-feed-screen .story-item-wrap {
+  position: relative;
+  width: 72px;
+  flex: 0 0 72px;
+}
+
+.community-feed-screen .story-item {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-secondary);
+  background: transparent;
+  font-size: .7rem;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+  transition: color .18s ease, transform .18s ease;
+}
+
+.community-feed-screen .story-item > span:last-child {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.community-feed-screen .story-item:hover,
+.community-feed-screen .story-item:focus-visible {
+  color: var(--color-text-primary);
+  transform: translateY(-2px);
+}
+
+.community-feed-screen .story-item:active {
+  transform: scale(.96);
+}
+
+.community-feed-screen .story-ring {
+  width: 60px;
+  height: 60px;
+  padding: 3px;
+  background: conic-gradient(from 25deg, var(--color-primary), #1f8d60, #c8f52e, var(--color-primary));
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.community-feed-screen .story-ring.seen {
+  background: color-mix(in srgb, var(--color-text-secondary) 42%, var(--color-surface));
+}
+
+.community-feed-screen .story-ring.unseen {
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px color-mix(in srgb, var(--color-primary) 65%, transparent);
+}
+
+.community-feed-screen .story-item.has-new-story::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  animation: social-story-new-pulse 2.4s ease-out infinite;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+  border-radius: 20px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-surface) 97%, var(--color-primary) 3%), var(--color-surface));
+  box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
+}
+
+.community-feed-screen .social-composer-input-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.community-feed-screen .social-composer-input-row > .social-avatar {
+  width: 46px;
+  height: 46px;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-text textarea {
+  min-width: 0;
+  min-height: 92px;
+  max-height: 220px;
+  padding: 14px 15px 28px;
+  resize: vertical;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 17%, var(--color-border));
+  border-radius: 14px;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-background) 78%, var(--color-surface));
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-text textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: .9;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-text small {
+  right: 12px;
+  bottom: 8px;
+}
+
+.community-feed-screen .social-post-media-preview {
+  max-height: 360px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+  overflow: auto;
+  margin: 12px 0 0 58px;
+  padding: 2px;
+}
+
+.community-feed-screen .social-post-media-preview figure {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--feed-line, var(--color-border));
+  border-radius: 13px;
+  background: var(--color-background);
+}
+
+.community-feed-screen .social-post-media-preview :is(img, video) {
+  width: 100%;
+  max-height: 230px;
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--color-background);
+}
+
+.community-feed-screen .social-post-media-preview figcaption {
+  overflow: hidden;
+  padding: 7px 34px 7px 9px;
+  color: var(--color-text-secondary);
+  font-size: .7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.community-feed-screen .social-post-media-preview figure > button {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--feed-line, var(--color-border));
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-background) 82%, transparent);
+  cursor: pointer;
+}
+
+.community-feed-screen .social-composer-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px 0;
+  border-block: 1px solid var(--feed-line, var(--color-border));
+}
+
+.community-feed-screen .social-composer-quick-action {
+  min-width: 0;
+  min-height: 44px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 17%, var(--color-border));
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+  font-size: .84rem;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.community-feed-screen .social-composer-quick-action:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+}
+
+.community-feed-screen .social-composer-quick-action:active {
+  transform: scale(.98);
+}
+
+.community-feed-screen .social-composer-quick-action > svg {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}
+
+.community-feed-screen .social-composer-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+  align-items: center;
+  gap: 10px;
+  padding-top: 13px;
+}
+
+.community-feed-screen .social-post-audience-setting,
+.community-feed-screen .social-post-commercial-setting {
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--feed-line, var(--color-border));
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--color-background) 62%, var(--color-surface));
+}
+
+.community-feed-screen .social-post-setting-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.community-feed-screen .social-post-setting-copy,
+.community-feed-screen .social-post-commercial-setting > span {
+  min-width: 0;
+  display: grid;
+  flex: 1 1 auto;
+  gap: 3px;
+}
+
+.community-feed-screen .social-post-setting-copy strong,
+.community-feed-screen .social-post-commercial-setting strong {
+  color: var(--color-text-primary);
+  font-size: .78rem;
+  line-height: 1.3;
+}
+
+.community-feed-screen .social-post-setting-copy small,
+.community-feed-screen .social-post-commercial-setting small {
+  color: var(--color-text-secondary);
+  font-size: .68rem;
+  line-height: 1.35;
+}
+
+.community-feed-screen .social-post-audience-setting select {
+  max-width: 120px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--color-primary);
+  background: transparent;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.community-feed-screen .social-post-commercial-setting {
+  cursor: pointer;
+}
+
+.community-feed-screen .social-post-commercial-setting input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: var(--color-primary);
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 13px;
+  padding: 0;
+  border: 0;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-footer > button[type="submit"] {
+  min-width: 150px;
+  min-height: 44px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 800;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-footer > button[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.community-feed-screen .social-create-post:not(.social-reel-create-post) .social-file-picker input {
+  cursor: pointer;
+}
+
+.community-feed-screen :is(.social-story-mode-tabs a, .social-composer-quick-action, .social-post-audience-setting select, .social-post-commercial-setting input, .social-post-media-preview figure > button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@keyframes social-story-new-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-primary) 9%, transparent); }
+}
+
+@media (max-width: 760px) {
+  .community-feed-screen .social-feed-community-shell {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .community-feed-screen .stories-experience {
+    padding: 13px 13px 9px;
+    border-radius: 17px;
+  }
+
+  .community-feed-screen .social-story-mode-tabs > :is(span, a) {
+    min-height: 34px;
+    padding-inline: 13px;
+    font-size: .77rem;
+  }
+
+  .community-feed-screen .stories-section-heading {
+    margin: 12px 0 9px;
+  }
+
+  .community-feed-screen .stories-section-heading .eyebrow {
+    font-size: .58rem;
+  }
+
+  .community-feed-screen .stories-section-heading h2 {
+    font-size: .96rem;
+  }
+
+  .community-feed-screen .stories-row {
+    min-height: 84px;
+    gap: 9px;
+    margin-inline: -2px;
+    padding: 4px 2px 6px;
+  }
+
+  .community-feed-screen .story-item-wrap {
+    width: 64px;
+    flex-basis: 64px;
+  }
+
+  .community-feed-screen .story-ring {
+    width: 52px;
+    height: 52px;
+  }
+
+  .community-feed-screen .story-item {
+    gap: 6px;
+    font-size: .64rem;
+  }
+
+  .community-feed-screen .social-create-post:not(.social-reel-create-post) {
+    padding: 14px;
+    border-radius: 17px;
+  }
+
+  .community-feed-screen .social-composer-input-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .community-feed-screen .social-composer-input-row > .social-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-text textarea {
+    min-height: 78px;
+    max-height: 180px;
+    padding: 11px 12px 25px;
+    border-radius: 12px;
+    font-size: .88rem;
+  }
+
+  .community-feed-screen .social-post-media-preview {
+    max-height: 300px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+    gap: 7px;
+    margin-left: 49px;
+  }
+
+  .community-feed-screen .social-post-media-preview :is(img, video) {
+    max-height: 180px;
+  }
+
+  .community-feed-screen .social-composer-quick-actions {
+    gap: 8px;
+    margin-top: 11px;
+    padding: 10px 0;
+  }
+
+  .community-feed-screen .social-composer-quick-action {
+    min-height: 42px;
+    gap: 7px;
+    padding-inline: 8px;
+    border-radius: 11px;
+    font-size: .76rem;
+  }
+
+  .community-feed-screen .social-composer-settings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding-top: 10px;
+  }
+
+  .community-feed-screen .social-post-audience-setting,
+  .community-feed-screen .social-post-commercial-setting {
+    min-height: 52px;
+    padding: 7px 9px;
+  }
+
+  .community-feed-screen .social-post-setting-copy strong,
+  .community-feed-screen .social-post-commercial-setting strong {
+    font-size: .74rem;
+  }
+
+  .community-feed-screen .social-post-setting-copy small,
+  .community-feed-screen .social-post-commercial-setting small {
+    font-size: .65rem;
+  }
+
+  .community-feed-screen .social-post-audience-setting select {
+    max-width: 110px;
+    font-size: .72rem;
+  }
+
+  .community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-footer {
+    margin-top: 10px;
+  }
+
+  .community-feed-screen .social-create-post:not(.social-reel-create-post) .social-create-footer > button[type="submit"] {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .community-feed-screen .social-post-audience-setting,
+  .community-feed-screen .social-post-commercial-setting {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+
+  .community-feed-screen .social-post-setting-copy strong,
+  .community-feed-screen .social-post-commercial-setting strong {
+    font-size: .72rem;
+  }
+
+  .community-feed-screen .social-post-audience-setting select {
+    max-width: 100px;
+    font-size: .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-feed-screen .story-item.has-new-story::after {
+    animation: none;
+  }
+
+  .community-feed-screen :is(.social-story-mode-tabs > :is(span, a), .story-item, .story-ring, .social-composer-quick-action) {
+    transition-duration: .01ms;
+  }
+}

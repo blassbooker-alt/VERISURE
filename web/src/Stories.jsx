@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import {
-  Camera, Check, Clock3, Eye, Heart, ImagePlus, LoaderCircle, Pause,
+  Camera, Check, Clapperboard, Clock3, Eye, Heart, ImagePlus, LoaderCircle, Pause,
   Play, Plus, Trash2, Volume2, VolumeX, X,
 } from "lucide-react";
 import { isValidVideoDuration } from "./appLogic.js";
@@ -465,12 +466,19 @@ export default function StoryExperience({ client, configured, session, user, not
 
   return <>
     <section className="stories-experience" aria-label="Stories da comunidade">
-      <div className="stories-section-heading"><div><span className="eyebrow">MOMENTOS DA COMUNIDADE</span><h2>Histórias que inspiram</h2></div><button className="button subtle small-button" onClick={() => setComposerOpen(true)}><Plus size={16} /> Criar Story</button></div>
+      <nav className="social-story-mode-tabs" aria-label="Formatos da comunidade">
+        <span className="active" aria-current="page">Stories</span>
+        <Link to="/reels"><Clapperboard size={15} /> Reels</Link>
+      </nav>
+      <div className="stories-section-heading"><div><span className="eyebrow">MOMENTOS DA COMUNIDADE</span><h2>Stories que inspiram</h2></div><span className="stories-expiry-note"><Clock3 size={13} /> 24 horas</span></div>
       <div className="stories-row" role="list" aria-label="Perfis com Stories disponíveis">
         {viewableGroups.map(profile => <div className="story-item-wrap" key={profile.id}>
-          <button className={`story-item ${profile.id === userId ? "own-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}`}>
-            <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? "has-story" : ""}`}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span>{profile.id === userId && !profile.items.length && <i><Plus size={13} /></i>}</span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
-          </button>
+          {(() => {
+            const hasNewStories = profile.id !== userId && profile.items.some(story => !story.viewedByMe);
+            return <button className={`story-item ${profile.id === userId ? "own-story" : ""}${hasNewStories ? " has-new-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}${hasNewStories ? ", novos" : ""}`}>
+              <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? `has-story ${hasNewStories ? "unseen" : "seen"}` : ""}`}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span>{profile.id === userId && !profile.items.length && <i><Plus size={13} /></i>}</span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
+            </button>;
+          })()}
           {profile.id === userId && profile.items.length > 0 && <button type="button" className="story-add-own" aria-label="Adicionar outro Story" onClick={() => setComposerOpen(true)}><Plus size={14} /></button>}
         </div>)}
         {!loading && !storageError && !stories.length && <p className="stories-filter-empty">Ainda não há Stories publicados pela comunidade.</p>}
