@@ -1767,6 +1767,16 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
   </>;
 }
 
+function FeedComposerDialog({ client, userId, profile, notify, onClose, onPublished }) {
+  const dialogRef = useDialogAccessibility(onClose);
+  return createPortal(<div className="feed-composer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <section ref={dialogRef} className="feed-composer-dialog" role="dialog" aria-modal="true" aria-label="Criar publicação" tabIndex={-1}>
+      <header><button type="button" onClick={onClose} aria-label="Fechar criação"><X size={21} /></button><h2>Criar publicação</h2><span aria-hidden="true" /></header>
+      <CreatePost client={client} userId={userId} profile={profile} notify={notify} onPublished={onPublished} />
+    </section>
+  </div>, document.querySelector(".mobile-app") || document.body);
+}
+
 function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false, reelActive = true, reelIndex = 0, onCreateReel }) {
   const [comments, setComments] = useState([]);
   const [commentsOpen, setCommentsOpen] = useState(false);
@@ -2525,6 +2535,7 @@ export function SocialMessages({ client, session, configured, notify, onNotifica
 }
 
 export function SocialFeed({ client, configured, session, authReady = true, profile, profileError = "", feedArts = [], notify, recovery = false, onRecovered, onRetryProfile, mediaType = "", storyExperience = null }) {
+  const [feedComposerOpen, setFeedComposerOpen] = useState(false);
   const [filter, setFilter] = useState("latest");
   const [posts, setPosts] = useState([]);
   const [hasMore, setHasMore] = useState(false);
@@ -2715,7 +2726,10 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   return <div className={`social-feed${reelMode ? ` social-reels-page${composerOpen ? " is-composing" : ""}` : " social-feed-authenticated"}`}>
     <main className="social-feed-main">
       <div className={`social-feed-center-column${reelMode ? " is-reel-column" : ""}`}>
-    {!reelMode && <><section className="social-feed-community-shell" aria-label="Publicar e acompanhar a comunidade">{storyExperience}<CommunityNavigation active="feed" /><CreatePost client={client} userId={userId} profile={profile} onPublished={async () => { setComposerOpen(false); await refresh(); }} notify={notify} /></section><header className="social-feed-header"><div><span className="eyebrow">SUA COMUNIDADE FORTALFY</span><h1>Feed da comunidade</h1><p>Inspiração, rotina e bem-estar no seu ritmo.</p></div><nav className="social-feed-quick-actions" aria-label="Ações rápidas"><Link to="/workout"><Dumbbell size={16} /> Registrar treino</Link><Link to="/nutrition"><Activity size={16} /> Registrar alimentação</Link></nav></header></>}
+    {!reelMode && <><h1 className="sr-only">Feed da comunidade</h1><section className="social-feed-community-shell" aria-label="Stories e navegação da comunidade">{storyExperience}</section>
+      <button type="button" className="feed-create-fab" aria-label="Criar publicação" title="Criar publicação" onClick={() => setFeedComposerOpen(true)}><Plus size={27} strokeWidth={2.4} /></button>
+      {feedComposerOpen && <FeedComposerDialog client={client} userId={userId} profile={profile} notify={notify} onClose={() => setFeedComposerOpen(false)} onPublished={async () => { setFeedComposerOpen(false); await refresh(); }} />}</>}
+    
     {reelMode && <div className="social-reels-intro"><Link className="social-reels-back" to="/feed" aria-label="Voltar ao Feed"><ArrowLeft size={20} /></Link><Clapperboard size={19} /><span><strong>FortalReels</strong><small>Vídeos verticais 9:16 · até {FORTALREEL_MAX_DURATION_SECONDS / 60} minutos</small></span><button type="button" className="button primary small-button" onClick={() => {
       if (!canPublishReels) {
         notify("A publicação no FortalReels é exclusiva de criadores e parceiros aprovados.");

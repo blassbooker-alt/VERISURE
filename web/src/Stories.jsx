@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   Camera, Check, Clapperboard, Clock3, Eye, Heart, ImagePlus, LoaderCircle, Pause,
-  Play, Plus, Trash2, Volume2, VolumeX, X,
+  Play, Plus, Radio, Trash2, Volume2, VolumeX, X,
 } from "lucide-react";
 import { isValidVideoDuration } from "./appLogic.js";
 import { deleteStory, loadStories, loadStoryViewers, publishStory as createStory, recordStoryView, setStoryLike } from "./storyService.js";
@@ -465,22 +465,26 @@ export default function StoryExperience({ client, configured, session, user, not
   };
 
   return <>
-    <section className="stories-experience" aria-label="Stories da comunidade">
-      <nav className="social-story-mode-tabs" aria-label="Formatos da comunidade">
-        <span className="active" aria-current="page">Stories</span>
-        <Link to="/reels"><Clapperboard size={15} /> Reels</Link>
-      </nav>
-      <div className="stories-section-heading"><div><span className="eyebrow">MOMENTOS DA COMUNIDADE</span><h2>Stories que inspiram</h2></div><span className="stories-expiry-note"><Clock3 size={13} /> 24 horas</span></div>
+    <section id="community-stories" className="stories-experience" aria-label="Stories da comunidade">
+      <div className="stories-section-heading">
+        <div><span className="eyebrow">MOMENTOS DA COMUNIDADE</span><h2>Stories</h2></div>
+        <nav className="stories-media-nav" aria-label="Conteúdo da comunidade">
+          <span className="active" aria-current="page">Stories</span>
+          <Link to="/reels"><Clapperboard size={14} /> Reels</Link>
+          <Link to="/live"><Radio size={14} /> Ao vivo</Link>
+        </nav>
+      </div>
       <div className="stories-row" role="list" aria-label="Perfis com Stories disponíveis">
-        {viewableGroups.map(profile => <div className="story-item-wrap" key={profile.id}>
-          {(() => {
-            const hasNewStories = profile.id !== userId && profile.items.some(story => !story.viewedByMe);
-            return <button className={`story-item ${profile.id === userId ? "own-story" : ""}${hasNewStories ? " has-new-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}${hasNewStories ? ", novos" : ""}`}>
-              <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? `has-story ${hasNewStories ? "unseen" : "seen"}` : ""}`}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span>{profile.id === userId && !profile.items.length && <i><Plus size={13} /></i>}</span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
-            </button>;
-          })()}
-          {profile.id === userId && profile.items.length > 0 && <button type="button" className="story-add-own" aria-label="Adicionar outro Story" onClick={() => setComposerOpen(true)}><Plus size={14} /></button>}
-        </div>)}
+        {viewableGroups.map(profile => {
+          const hasUnseenStory = profile.items.some(story => !story.viewedByMe);
+          const ringState = profile.items.length ? (hasUnseenStory ? "has-unseen-story" : "all-stories-seen") : "";
+          return <div className="story-item-wrap" key={profile.id}>
+          <button className={`story-item ${profile.id === userId ? "own-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}`}>
+            <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? "has-story" : ""} ${ringState}`}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span></span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
+          </button>
+          {profile.id === userId && <button type="button" className="story-add-own" aria-label={profile.items.length ? "Adicionar outro Story" : "Criar seu primeiro Story"} title="Criar Story" onClick={() => setComposerOpen(true)}><Plus size={15} strokeWidth={2.5} /></button>}
+        </div>;
+        })}
         {!loading && !storageError && !stories.length && <p className="stories-filter-empty">Ainda não há Stories publicados pela comunidade.</p>}
       </div>
       {loading && <p className="stories-status" role="status"><LoaderCircle className="story-spinner" size={15} /> Carregando Stories…</p>}
