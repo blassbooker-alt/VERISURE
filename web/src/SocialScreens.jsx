@@ -2480,7 +2480,7 @@ export function SocialMessages({ client, session, configured, notify, onNotifica
   </div>;
 }
 
-export function SocialFeed({ client, configured, session, authReady = true, profile, profileError = "", feedArts = [], notify, recovery = false, onRecovered, onRetryProfile, mediaType = "" }) {
+export function SocialFeed({ client, configured, session, authReady = true, profile, profileError = "", feedArts = [], notify, recovery = false, onRecovered, onRetryProfile, mediaType = "", storyExperience = null }) {
   const [filter, setFilter] = useState("latest");
   const [posts, setPosts] = useState([]);
   const [hasMore, setHasMore] = useState(false);
@@ -2671,7 +2671,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   return <div className={`social-feed${reelMode ? ` social-reels-page${composerOpen ? " is-composing" : ""}` : " social-feed-authenticated"}`}>
     <main className="social-feed-main">
       <div className={`social-feed-center-column${reelMode ? " is-reel-column" : ""}`}>
-    {!reelMode && <><CommunityNavigation active="feed" /><header className="social-feed-header"><div><span className="eyebrow">SUA COMUNIDADE FORTALFY</span><h1>Feed da comunidade</h1><p>Inspiração, rotina e bem-estar no seu ritmo.</p></div><nav className="social-feed-quick-actions" aria-label="Ações rápidas"><Link to="/workout"><Dumbbell size={16} /> Registrar treino</Link><Link to="/nutrition"><Activity size={16} /> Registrar alimentação</Link></nav></header></>}
+    {!reelMode && <><CommunityNavigation active="feed" /><header className="social-feed-header"><div><span className="eyebrow">SUA COMUNIDADE FORTALFY</span><h1>Feed da comunidade</h1><p>Inspiração, rotina e bem-estar no seu ritmo.</p></div><nav className="social-feed-quick-actions" aria-label="Ações rápidas"><Link to="/workout"><Dumbbell size={16} /> Registrar treino</Link><Link to="/nutrition"><Activity size={16} /> Registrar alimentação</Link></nav></header></>}{!reelMode && storyExperience}
     {reelMode && <div className="social-reels-intro"><Link className="social-reels-back" to="/feed" aria-label="Voltar ao Feed"><ArrowLeft size={20} /></Link><Clapperboard size={19} /><span><strong>FortalReels</strong><small>Vídeos verticais 9:16 · até {FORTALREEL_MAX_DURATION_SECONDS / 60} minutos</small></span><button type="button" className="button primary small-button" onClick={() => {
       if (!canPublishReels) {
         notify("A publicação no FortalReels é exclusiva de criadores e parceiros aprovados.");
