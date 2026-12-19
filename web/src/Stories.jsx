@@ -465,22 +465,19 @@ export default function StoryExperience({ client, configured, session, user, not
   };
 
   return <>
-    <section id="community-stories" className="stories-experience" aria-label="Stories da comunidade">
-      <div className="stories-section-heading">
-        <div><span className="eyebrow">MOMENTOS DA COMUNIDADE</span><h2>Stories</h2></div>
-        <nav className="stories-media-nav" aria-label="Conteúdo da comunidade">
-          <span className="active" aria-current="page">Stories</span>
-          <Link to="/reels"><Clapperboard size={14} /> Reels</Link>
-          <Link to="/live"><Radio size={14} /> Ao vivo</Link>
-        </nav>
-      </div>
-      <div className="stories-row" role="list" aria-label="Perfis com Stories disponíveis">
+    <section id="community-stories" className="stories-experience" aria-label="Stories da comunidade" style={{width:"100%",minHeight:112,height:112,margin:0,padding:"0 0 5px",border:0,borderBottom:"1px solid var(--feed-line)",borderRadius:0,background:"transparent",overflow:"hidden"}}>
+      <nav className="stories-media-nav" aria-label="Conteúdo da comunidade" style={{width:"100%",height:42,minHeight:42,display:"flex",alignItems:"center",gap:22,margin:0,borderBottom:"1px solid var(--feed-line)",background:"transparent"}}>
+        <span className="active" aria-current="page" style={{height:42,minHeight:42,display:"flex",alignItems:"center",color:"var(--color-primary)",fontSize:".82rem",fontWeight:750}}>Stories</span>
+        <Link to="/reels" style={{height:42,minHeight:42,display:"flex",alignItems:"center",color:"var(--color-text-secondary)",fontSize:".82rem",fontWeight:750,textDecoration:"none"}}><Clapperboard size={14} /> Reels</Link>
+        <Link to="/live" style={{height:42,minHeight:42,display:"flex",alignItems:"center",color:"var(--color-text-secondary)",fontSize:".82rem",fontWeight:750,textDecoration:"none"}}><Radio size={14} /> Ao vivo</Link>
+      </nav>
+      <div className="stories-row" role="list" aria-label="Perfis com Stories disponíveis" style={{height:70,minHeight:70,display:"flex",alignItems:"flex-start",gap:10,margin:0,padding:"5px 0 2px",overflowX:"auto",scrollbarWidth:"none"}}>
         {viewableGroups.map(profile => {
           const hasUnseenStory = profile.items.some(story => !story.viewedByMe);
           const ringState = profile.items.length ? (hasUnseenStory ? "has-unseen-story" : "all-stories-seen") : "";
-          return <div className="story-item-wrap" key={profile.id}>
-          <button className={`story-item ${profile.id === userId ? "own-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}`}>
-            <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? "has-story" : ""} ${ringState}`}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span></span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
+          return <div className="story-item-wrap" key={profile.id} style={{width:58,flexBasis:58}}>
+          <button className={`story-item ${profile.id === userId ? "own-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}`} style={{width:58,gap:4,fontSize:".62rem"}}>
+            <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? "has-story" : ""} ${ringState}`} style={{width:52,height:52,padding:2}}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span></span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
           </button>
           {profile.id === userId && <button type="button" className="story-add-own" aria-label={profile.items.length ? "Adicionar outro Story" : "Criar seu primeiro Story"} title="Criar Story" onClick={() => setComposerOpen(true)}><Plus size={15} strokeWidth={2.5} /></button>}
         </div>;
@@ -489,7 +486,7 @@ export default function StoryExperience({ client, configured, session, user, not
       </div>
       {loading && <p className="stories-status" role="status"><LoaderCircle className="story-spinner" size={15} /> Carregando Stories…</p>}
       {storageError && <div className="stories-status error" role="alert">{storageError}<button type="button" className="button subtle small-button" onClick={() => setReloadKey(value => value + 1)}>Tentar novamente</button></div>}
-      <p className="stories-filter-disclosure">Os Stories publicados ficam visíveis para as contas autorizadas e expiram após 24 horas.</p>
+      <p className="stories-filter-disclosure" style={{display:"none"}}>Os Stories publicados ficam visíveis para as contas autorizadas e expiram após 24 horas.</p>
     </section>
     {composerOpen && <StoryComposer onClose={closeComposer} onPublish={publishStory} notify={notify} />}
     {viewerSelection && <StoryViewer groups={viewableGroups} userId={userId} initialProfileId={viewerSelection.profileId} initialStoryId={viewerSelection.storyId} onClose={() => setViewerSelection(null)} onView={markViewed} onLoadViewers={storyId => loadStoryViewers(client, userId, storyId)} onLike={toggleLike} onDelete={removeStory} notify={notify} />}

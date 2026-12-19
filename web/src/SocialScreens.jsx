@@ -1769,8 +1769,9 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
 
 function FeedComposerDialog({ client, userId, profile, notify, onClose, onPublished }) {
   const dialogRef = useDialogAccessibility(onClose);
-  return createPortal(<div className="feed-composer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <section ref={dialogRef} className="feed-composer-dialog" role="dialog" aria-modal="true" aria-label="Criar publicação" tabIndex={-1}>
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width:760px)").matches;
+  return createPortal(<div className="feed-composer-backdrop" style={{position:"fixed",inset:0,zIndex:100,display:"grid",placeItems:isMobile?"end center":"center",padding:isMobile?0:16,background:"rgba(2,12,8,.52)",backdropFilter:"none"}} onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <section ref={dialogRef} className="feed-composer-dialog" style={{width:isMobile?"100%":"min(560px, calc(100vw - 32px))",maxHeight:isMobile?"92dvh":"82dvh",overflowY:"auto",border:"1px solid var(--color-border)",borderRadius:isMobile?"18px 18px 0 0":"18px",background:"var(--color-surface)",boxShadow:"0 18px 50px rgba(0,0,0,.42)"}} role="dialog" aria-modal="true" aria-label="Criar publicação" tabIndex={-1}>
       <header><button type="button" onClick={onClose} aria-label="Fechar criação"><X size={21} /></button><h2>Criar publicação</h2><span aria-hidden="true" /></header>
       <CreatePost client={client} userId={userId} profile={profile} notify={notify} onPublished={onPublished} />
     </section>
@@ -2098,7 +2099,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
       {!own && <><button onClick={toggleFollow}>{followingAuthor ? <UserMinus size={14} /> : <UserPlus size={14} />}{authorFollowRequest === "pending" ? "Cancelar solicitação" : followingAuthor ? "Deixar de seguir" : post.author?.isPrivate ? "Solicitar para seguir" : "Seguir autor"}</button><button className="danger-action" onClick={report}><CircleAlert size={14} /> Denunciar</button></>}
     </div>}
   </div>;
-  const authorHeader = <header className={`social-post-header${reelMode ? " social-reel-author-header" : ""}`}>
+  const authorHeader = <header className={`social-post-header${reelMode ? " social-reel-author-header" : ""}`} style={reelMode ? undefined : {height:40,minHeight:40,maxHeight:40,alignItems:"center",gap:8,margin:0}}>
     <AuthorLink author={post.author} ownId={userId} fallbackId={post.author_id} />
     <div className="social-post-author">
       {profileLink(post.author, userId, post.author_id)
@@ -2112,11 +2113,12 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     {reelMode && !own && <button type="button" className={`social-reel-follow-inline${followingAuthor || authorFollowRequest === "pending" ? " is-following" : ""}`} onClick={toggleFollow} disabled={busy || !followStateLoaded} aria-label={authorFollowRequest === "pending" ? "Cancelar solicitação para seguir" : followingAuthor ? "Deixar de seguir criador" : "Seguir criador"}>{authorFollowRequest === "pending" ? "Solicitado" : followingAuthor ? "Seguindo" : "+ Seguir"}</button>}
     {!reelMode && postMenu}
   </header>;
-  const postDescription = !!post.body && <div className={`social-post-text${expanded ? " is-expanded" : " is-collapsed"}`}><LinkifiedText text={displayBody} />{longBody && <button className="social-text-toggle" onClick={() => setExpanded(value => !value)}>{expanded ? "menos" : "mais"}</button>}</div>;
-  const postActions = <div className={`social-post-actions${reelMode ? " social-reel-actions" : ""}`}>
+  const postDescription = !!post.body && <div className={`social-post-text${expanded ? " is-expanded" : " is-collapsed"}`} style={reelMode ? undefined : {height:"auto",minHeight:0,margin:"3px 0 5px",fontSize:".82rem",lineHeight:"1.42"}}><LinkifiedText text={displayBody} />{longBody && <button className="social-text-toggle" onClick={() => setExpanded(value => !value)}>{expanded ? "menos" : "mais"}</button>}</div>;
+  const postActions = <div className={`social-post-actions${reelMode ? " social-reel-actions" : ""}`} style={reelMode ? undefined : {height:40,minHeight:40,maxHeight:40,display:"grid",gridTemplateColumns:"repeat(4, minmax(0, 1fr))",alignItems:"center",margin:0,padding:0,borderTop:"1px solid var(--feed-line)",borderLeft:0,borderRight:0,borderBottom:0}}>
     <button className={liked ? "is-liked" : ""} aria-pressed={liked} aria-label={reelMode ? `${liked ? "Descurtir" : "Curtir"} · ${formatCompactCount(likeCount)} curtidas` : undefined} onClick={toggleLike} disabled={busy}><Heart size={reelMode ? 25 : 18} fill={liked ? "currentColor" : "none"} /><span>{reelMode ? formatCompactCount(likeCount) : "Curtir"}</span></button>
     <button aria-label={reelMode ? `Comentar · ${formatCompactCount(post.commentCount)} comentários` : undefined} onClick={openComments}><MessageCircle size={reelMode ? 25 : 18} /><span>{reelMode ? formatCompactCount(post.commentCount) : "Comentar"}</span></button>
     <button aria-label={reelMode ? `Compartilhar · ${formatCompactCount(post.shareCount)} compartilhamentos` : undefined} onClick={() => setShareOpen(true)}><Share2 size={reelMode ? 24 : 18} /><span>{reelMode ? formatCompactCount(post.shareCount) : "Compartilhar"}</span></button>
+    {!reelMode && <button className={saved ? "is-saved" : ""} aria-pressed={saved} aria-label={saved ? "Remover publicação dos salvos" : "Salvar publicação"} onClick={bookmark} disabled={busy}><Bookmark size={18} fill={saved ? "currentColor" : "none"} /><span>Salvar</span></button>}
     {reelMode && <button className={saved ? "is-liked" : ""} aria-pressed={saved} aria-label={saved ? "Remover Reel dos salvos" : "Salvar Reel"} onClick={bookmark} disabled={busy}><Bookmark size={23} fill={saved ? "currentColor" : "none"} /><span>{saved ? "Salvo" : "Salvar"}</span></button>}
   </div>;
   const reelFollowLabel = authorFollowRequest === "pending"
@@ -2137,7 +2139,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     <div className="social-reel-view-count"><Eye size={15} /> {formatCompactCount(reelViewCount)} {"visualiza\u00e7\u00f5es"}</div>
   </aside>;
 
-  return <article className={`social-post-card${reelMode ? " social-reel-card" : ""}${reelActive ? " is-active-reel" : " is-inactive-reel"}`} data-reel-index={reelIndex} id={`post-${post.id}`}>
+  return <article className={`social-post-card${reelMode ? " social-reel-card" : ""}${reelActive ? " is-active-reel" : " is-inactive-reel"}`} data-reel-index={reelIndex} id={`post-${post.id}`} style={reelMode ? undefined : {height:"auto",minHeight:0,margin:"0 0 4px",padding:"5px 0 3px",border:0,borderBottom:"1px solid var(--feed-line)",borderRadius:0,background:"transparent",boxShadow:"none"}}>
     {post.shared_post_id && <div className="social-shared-label"><Share2 size={14} /> {post.author?.name || "Uma pessoa"} compartilhou</div>}
     {reelMode
       ? reelInfo
@@ -2145,7 +2147,7 @@ function SocialPost({ post, userId, client, onRefresh, notify, reelMode = false,
     {reelMode && <div className="social-reel-top-menu">{postMenu}</div>}
     {post.media?.length > 0 && <PostMedia media={post.media} reelMode={reelMode} reelActive={reelActive} onReelWatch={registerReelView} autoAdvance={autoAdvance} playbackRate={playbackRate} onCaptionsAvailable={setCaptionsAvailable} onRetry={reelMode ? onRefresh : undefined} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} />}
     {post.original && <div className="social-original-post"><div className="social-original-author"><AuthorLink author={post.original.author} ownId={userId} fallbackId={post.original.author_id} /><span>{profileLink(post.original.author, userId, post.original.author_id) ? <Link to={profileLink(post.original.author, userId, post.original.author_id)}><strong>{post.original.author?.name}</strong></Link> : <strong>{post.original.author?.name}</strong>}<small>{formatDate(post.original.published_at)}</small></span></div><LinkifiedText text={post.original.body} /><PostMedia media={post.original.media} reelMode={reelMode} onReelWatch={registerReelView} onOpen={(media, index) => { setLightboxMedia(media); setLightboxIndex(index); }} /></div>}
-    <div className="social-post-stats"><span>{likeCount > 0 && <><Heart size={14} fill="currentColor" /> {likeCount} curtida{likeCount === 1 ? "" : "s"}</>}</span><span>{reelMode && <><Eye size={14} /> {reelViewCount} visualizaç{reelViewCount === 1 ? "ão" : "ões"} · </>}{post.commentCount} comentário{post.commentCount === 1 ? "" : "s"} · {post.shareCount} compartilhamento{post.shareCount === 1 ? "" : "s"}</span></div>
+    <div className="social-post-stats" style={reelMode ? undefined : {height:28,minHeight:28,maxHeight:28,margin:0,padding:"2px 0",border:0,fontSize:".61rem"}}><span>{likeCount > 0 && <><Heart size={14} fill="currentColor" /> {likeCount} curtida{likeCount === 1 ? "" : "s"}</>}</span><span>{reelMode && <><Eye size={14} /> {reelViewCount} visualizaç{reelViewCount === 1 ? "ão" : "ões"} · </>}{post.commentCount} comentário{post.commentCount === 1 ? "" : "s"} · {post.shareCount} compartilhamento{post.shareCount === 1 ? "" : "s"}</span></div>
     {!reelMode && postActions}
     {commentsOpen && <section className="social-comments" ref={commentsPanelRef}><header className="social-reel-comments-header"><strong>Comentários</strong><span>{formatCompactCount(post.commentCount)}</span><button type="button" onClick={() => setCommentsOpen(false)} aria-label="Fechar comentários"><X size={18} /></button></header>
       {commentsLoading ? <p className="social-inline-status"><LoaderCircle className="spin" size={16} /> Carregando comentários…</p>
@@ -2536,6 +2538,7 @@ export function SocialMessages({ client, session, configured, notify, onNotifica
 
 export function SocialFeed({ client, configured, session, authReady = true, profile, profileError = "", feedArts = [], notify, recovery = false, onRecovered, onRetryProfile, mediaType = "", storyExperience = null }) {
   const [feedComposerOpen, setFeedComposerOpen] = useState(false);
+  const [feedCreateMenuOpen, setFeedCreateMenuOpen] = useState(false);
   const [filter, setFilter] = useState("latest");
   const [posts, setPosts] = useState([]);
   const [hasMore, setHasMore] = useState(false);
@@ -2552,6 +2555,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
   const reelListRef = useRef(null);
   const loadingMoreRef = useRef(false);
   const reelTouchStartRef = useRef(0);
+  const navigate = useNavigate();
   const userId = session?.user?.id;
   const canPublishReels = Boolean(profile?.partnerApproved
     && ["personal", "nutricionista", "academia", "marca"].includes(profile.kind));
@@ -2571,6 +2575,15 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
     }
     window.setTimeout(() => document.getElementById("social-create-post")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   }, [searchParams, userId]);
+
+  useEffect(() => {
+    if (!feedCreateMenuOpen) return undefined;
+    const closeMenu = event => {
+      if (event.key === "Escape") setFeedCreateMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeMenu);
+    return () => window.removeEventListener("keydown", closeMenu);
+  }, [feedCreateMenuOpen]);
 
   useEffect(() => {
     if (!authOpen) return undefined;
@@ -2751,7 +2764,19 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
         <button type="button" className="feed-write-prompt" onClick={() => setFeedComposerOpen(true)}>No que você está pensando?</button>
         <button type="button" className="feed-write-media" aria-label="Criar publicação com foto ou vídeo" title="Foto ou vídeo" onClick={() => setFeedComposerOpen(true)}><ImagePlus size={21} /></button>
       </section>
-      <button type="button" className="feed-create-fab" aria-label="Criar publicação" title="Criar publicação" onClick={() => setFeedComposerOpen(true)}><Plus size={27} strokeWidth={2.4} /></button>
+      {createPortal(<>
+        {feedCreateMenuOpen && <div className="feed-create-menu-backdrop" role="presentation" onMouseDown={event => event.target === event.currentTarget && setFeedCreateMenuOpen(false)} />}
+        <aside className={`feed-create-menu${feedCreateMenuOpen ? " is-open" : ""}`} role={feedCreateMenuOpen ? "menu" : undefined} aria-label="Opções de criação" style={{width:"292px",position:"fixed",zIndex:119,right:12,bottom:"calc(152px + env(safe-area-inset-bottom))",display:"grid",opacity:feedCreateMenuOpen?1:0,pointerEvents:feedCreateMenuOpen?"auto":"none",transform:feedCreateMenuOpen?"translateY(0)":"translateY(8px)",border:"1px solid var(--color-border)",borderRadius:14,background:"var(--color-surface)",boxShadow:"0 12px 34px rgba(0,0,0,.38)"}}>
+          {feedCreateMenuOpen && <>
+            <header><strong>Criar no Fortalfy</strong><button type="button" aria-label="Fechar opções de criação" onClick={() => setFeedCreateMenuOpen(false)}><X size={16} /></button></header>
+            <button type="button" role="menuitem" onClick={() => { setFeedCreateMenuOpen(false); setFeedComposerOpen(true); }}><span><Send size={18} /></span><span><strong>Publicação no Feed</strong><small>Texto, fotos ou vídeos</small></span><ChevronRight size={16} /></button>
+            <button type="button" role="menuitem" onClick={() => { setFeedCreateMenuOpen(false); navigate("/stories?compose=story"); }}><span><Camera size={18} /></span><span><strong>Criar Story</strong><small>Compartilhe um momento por 24h</small></span><ChevronRight size={16} /></button>
+            <button type="button" role="menuitem" onClick={() => { setFeedCreateMenuOpen(false); navigate("/reels"); }}><span><Clapperboard size={18} /></span><span><strong>Criar Reel</strong><small>Vídeo vertical da comunidade</small></span><ChevronRight size={16} /></button>
+            <button type="button" role="menuitem" onClick={() => { setFeedCreateMenuOpen(false); setFeedComposerOpen(true); }}><span><ImagePlus size={18} /></span><span><strong>Adicionar Foto/Vídeo</strong><small>Pré-visualize antes de publicar</small></span><ChevronRight size={16} /></button>
+          </>}
+        </aside>
+        <button type="button" className={`feed-create-fab${feedCreateMenuOpen ? " is-open" : ""}`} style={{width:46,height:46,position:"fixed",zIndex:120,right:14,bottom:"calc(94px + env(safe-area-inset-bottom))",display:"grid",placeItems:"center",border:"1px solid var(--color-primary)",borderRadius:"50%",color:"var(--color-primary-foreground)",background:"var(--color-primary)",boxShadow:"0 8px 18px rgba(0,0,0,.34)"}} aria-label={feedCreateMenuOpen ? "Fechar opções de criação" : "Criar conteúdo"} aria-expanded={feedCreateMenuOpen} onClick={() => setFeedCreateMenuOpen(value => !value)}><Plus size={22} strokeWidth={2.5} /></button>
+      </>, document.body)}
       {feedComposerOpen && <FeedComposerDialog client={client} userId={userId} profile={profile} notify={notify} onClose={() => setFeedComposerOpen(false)} onPublished={async () => { setFeedComposerOpen(false); await refresh(); }} />}</>}
     
     {reelMode && <div className="social-reels-intro"><Link className="social-reels-back" to="/feed" aria-label="Voltar ao Feed"><ArrowLeft size={20} /></Link><Clapperboard size={19} /><span><strong>FortalReels</strong><small>Vídeos verticais 9:16 · até {FORTALREEL_MAX_DURATION_SECONDS / 60} minutos</small></span><button type="button" className="button primary small-button" onClick={() => {
@@ -2761,7 +2786,6 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
       }
       setComposerOpen(value => !value);
     }}><Video size={15} />{composerOpen ? "Fechar criação" : "Criar Reel"}</button></div>}
-    {!reelMode && <div className="social-feed-toolbar"><div className="social-filter-tabs">{filters.map(([value, label]) => <button key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>{label}</button>)}</div><button className="social-refresh" onClick={refresh} disabled={refreshing}>{refreshing ? <LoaderCircle className="spin" size={15} /> : "Atualizar"}</button></div>}
     {reelMode && <div className="social-feed-toolbar social-reels-toolbar" role="group" aria-label="Escolher vídeos do FortalReels"><div className="social-filter-tabs">{[["latest", "Recentes"], ["following", "Seguindo"]].map(([value, label]) => <button key={value} type="button" className={filter === value ? "active" : ""} aria-pressed={filter === value} onClick={() => changeFeedFilter(value)}>{label}</button>)}</div><button className="social-refresh" type="button" onClick={refresh} disabled={refreshing} aria-label={refreshing ? "Atualizando vídeos" : "Atualizar vídeos"} title={refreshing ? "Atualizando vídeos" : "Atualizar vídeos"}>{refreshing ? <LoaderCircle className="spin" size={15} /> : <RefreshCw size={15} />}<span className="social-refresh-label">{refreshing ? "Atualizando" : "Atualizar"}</span></button></div>}
     {reelMode && composerOpen && <CreatePost client={client} userId={userId} profile={profile} onPublished={async () => { setComposerOpen(false); await refresh(); }} notify={notify} videosOnly soundtrackByDefault={profile.username?.toLowerCase() === "fortalfy"} />}
     {!reelMode && feedArts.length > 0 && <section className="social-local-creations"><h3>Criações deste aparelho</h3><p>Essas peças ainda não foram publicadas para outras contas.</p><div>{feedArts.map(art => <article key={art.id}><img src={art.dataUrl} alt={`Criação local: ${art.title}`} /><span>SOMENTE NESTE APARELHO</span><strong>{art.title}</strong></article>)}</div></section>}

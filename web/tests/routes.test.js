@@ -132,12 +132,13 @@ test("remote reel and lightbox video elements do not preload implicitly", () => 
 test("community Feed exposes a scoped creation FAB without changing bottom navigation destinations", () => {
   const socialScreens = readFileSync(path.join(sourceDirectory, "SocialScreens.jsx"), "utf8");
   const mobileNavigation = readFileSync(path.join(sourceDirectory, "MobileNavigation.jsx"), "utf8");
-  assert.match(socialScreens, /className=\{`social-create-fab\$\{createMenuOpen/);
+  assert.match(socialScreens, /feed-create-fab/);
+  assert.match(socialScreens, /feed-create-menu/);
   assert.match(socialScreens, /Publicação no Feed/);
   assert.match(socialScreens, /Criar Story/);
   assert.match(socialScreens, /Criar Reel/);
   assert.match(socialScreens, /Adicionar Foto\/Vídeo/);
-  assert.match(socialScreens, /social-create-modal/);
+  assert.match(socialScreens, /FeedComposerDialog/);
   assert.match(mobileNavigation, /MOBILE_PRIMARY_DESTINATIONS/);
   assert.doesNotMatch(socialScreens, /bottom-nav-item/);
 });
