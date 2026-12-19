@@ -2762,7 +2762,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
       <section className="feed-write-bar" aria-label="Criar publicação">
         <span className="feed-write-avatar">{profile.avatar ? <img src={mediaUrl(profile.avatar)} alt="" /> : (profile.name || "F").slice(0, 1).toUpperCase()}</span>
         <button type="button" className="feed-write-prompt" onClick={() => setFeedComposerOpen(true)}>No que você está pensando?</button>
-        <button type="button" className="feed-write-media" aria-label="Criar publicação com foto ou vídeo" title="Foto ou vídeo" onClick={() => setFeedComposerOpen(true)}><ImagePlus size={21} /></button>
+        <button type="button" className="feed-write-media" aria-label="Criar Story" title="Criar Story" onClick={() => navigate("/stories?compose=story")}><ImagePlus size={21} /></button>
       </section>
       {createPortal(<>
         {feedCreateMenuOpen && <div className="feed-create-menu-backdrop" role="presentation" onMouseDown={event => event.target === event.currentTarget && setFeedCreateMenuOpen(false)} />}

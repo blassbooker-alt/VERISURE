@@ -127,3 +127,38 @@
   .mobile-app .community-feed-screen .feed-write-prompt { padding-inline: 10px; font-size: .86rem; }
   .mobile-app .community-feed-screen .feed-write-avatar { flex-basis: 36px; width: 36px; height: 36px; }
 }
+
+@media (max-width: 760px) {
+  .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-center-column:not(.is-reel-column) {
+    row-gap: 8px;
+  }
+
+  .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell {
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-community-shell .stories-experience {
+    margin: 0;
+    padding: 0 0 4px;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+  }
+
+  .mobile-app .app-screen .screen-content.community-feed-screen .feed-write-bar {
+    gap: 9px;
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

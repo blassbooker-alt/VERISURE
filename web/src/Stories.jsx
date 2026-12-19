@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Camera, Check, Clapperboard, Clock3, Eye, Heart, ImagePlus, LoaderCircle, Pause,
   Play, Plus, Radio, Trash2, Volume2, VolumeX, X,
@@ -374,6 +374,15 @@ export default function StoryExperience({ client, configured, session, user, not
   const [reloadKey, setReloadKey] = useState(0);
   const [now, setNow] = useState(Date.now());
   const userId = session?.user?.id;
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("compose") !== "story") return;
+    setComposerOpen(true);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("compose");
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     let active = true;
@@ -479,7 +488,6 @@ export default function StoryExperience({ client, configured, session, user, not
           <button className={`story-item ${profile.id === userId ? "own-story" : ""}`} role="listitem" onClick={() => openGroup(profile)} aria-label={profile.id === userId ? profile.items.length ? `Ver seu Story, ${profile.items.length} itens` : "Adicionar seu primeiro Story" : `Ver Story de ${profile.name}`} style={{width:58,gap:4,fontSize:".62rem"}}>
             <span className={`story-ring ${profile.id === userId ? "own" : ""} ${profile.items.length ? "has-story" : ""} ${ringState}`} style={{width:52,height:52,padding:2}}><span className="story-avatar">{profile.avatar ? <img src={profile.avatar} alt="" /> : profile.name.slice(0, 1).toUpperCase()}</span></span><span>{profile.id === userId ? "Seu Story" : profile.name}</span>
           </button>
-          {profile.id === userId && <button type="button" className="story-add-own" aria-label={profile.items.length ? "Adicionar outro Story" : "Criar seu primeiro Story"} title="Criar Story" onClick={() => setComposerOpen(true)}><Plus size={15} strokeWidth={2.5} /></button>}
         </div>;
         })}
         {!loading && !storageError && !stories.length && <p className="stories-filter-empty">Ainda não há Stories publicados pela comunidade.</p>}
