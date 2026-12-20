@@ -28,6 +28,34 @@ test("landing page stays within common mobile and desktop widths", async ({ page
   }
 });
 
+test("public landing keeps the hero image clear of tinted overlays", async ({ page }) => {
+  await page.goto("/");
+
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heroStyles = await page.locator(".public-hero").evaluate(hero => ({
+      before: getComputedStyle(hero, "::before").backgroundImage,
+      after: getComputedStyle(hero, "::after").backgroundImage,
+      imageFilter: getComputedStyle(hero.querySelector(".public-hero-image")).filter,
+    }));
+
+    expect(heroStyles.before).toBe("none");
+    expect(heroStyles.after).toBe("none");
+    expect(heroStyles.imageFilter).toBe("none");
+  }
+});
+
+test("public landing wordmark keeps Fortal white and fy lime", async ({ page }) => {
+  await page.goto("/");
+  const logoColors = await page.locator(".public-header .logo-word").evaluate(logo => ({
+    main: getComputedStyle(logo.querySelector(".logo-word-main")).color,
+    accent: getComputedStyle(logo.querySelector(".logo-accent")).color,
+  }));
+
+  expect(logoColors.main).toBe("rgb(255, 255, 255)");
+  expect(logoColors.accent).toBe("rgb(168, 239, 50)");
+});
+
 test("landing page links visitors to the FortalPass discovery screen", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Encontrar um profissional" }).click();

@@ -1,0 +1,402 @@
+html[data-theme]:not([data-high-contrast="true"]) .public-landing {
+  --public-forest: #031b16;
+  --public-green: #06d6a0;
+  --public-lime: #a8ef32;
+  --public-off-white: #031b16;
+  --public-ink: #e6fbf6;
+  --public-sand: #0c4137;
+  color: #e6fbf6 !important;
+  background: #031b16 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header {
+  min-height: 74px;
+  background: #031b16ed !important;
+  border-color: #e6fbf61c !important;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 12%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header .logo-mark {
+  color: #fff;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .logo-word-main {
+  color: #fff !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .logo-mark .logo-accent {
+  color: #a8ef32 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .logo-symbol {
+  filter: none !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header > nav {
+  color: #bedbd1;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header > nav a,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-login-link {
+  color: #d3e6df;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header > nav a:hover,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-login-link:hover {
+  color: #06d6a0;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero {
+  width: min(1280px, calc(100% - 64px));
+  min-height: clamp(530px, calc(100svh - 104px), 650px);
+  display: flex;
+  align-items: center;
+  margin: 22px auto 0;
+  padding: clamp(38px, 6vw, 82px);
+  background-color: #031b16 !important;
+  background-image:
+    radial-gradient(ellipse at 82% 0%, #06d6a025, transparent 48%),
+    linear-gradient(125deg, #031b16 0%, #064c3b 52%, #087b5b 100%) !important;
+  border: 1px solid #06d6a04d;
+  border-radius: 28px;
+  box-shadow: 0 22px 64px rgb(0 0 0 / 20%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero::before,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero::after {
+  background: none !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-image {
+  width: 48%;
+  height: calc(100% - 64px);
+  position: absolute;
+  z-index: 0;
+  inset: 32px 32px 32px auto;
+  object-position: center;
+  filter: none !important;
+  border-radius: 20px;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy {
+  width: 47%;
+  max-width: 550px;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-kicker {
+  color: #bedbd1;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-kicker svg,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-value-points svg {
+  color: #06d6a0;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy h1 {
+  max-width: 12ch;
+  color: #e6fbf6 !important;
+  font-size: clamp(2.8rem, 5vw, 4.35rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy h1 span {
+  color: #06d6a0 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy > p,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-value-points {
+  color: #bedbd1 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-photo-note {
+  z-index: 2;
+  right: 48px;
+  bottom: 46px;
+  color: #e6fbf6;
+  background: #031b16e8;
+  border-color: #e6fbf633;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-photo-note > span:first-child {
+  background: #a8ef32;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .button.primary {
+  color: #031b16 !important;
+  background: #06d6a0 !important;
+  border-color: #06d6a0 !important;
+  border-radius: 11px;
+  box-shadow: 0 8px 22px rgb(3 27 22 / 28%) !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .button.primary:hover {
+  background: #25e3b2 !important;
+  border-color: #25e3b2 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .button.subtle {
+  color: #e6fbf6 !important;
+  background: #031b1666 !important;
+  border-color: #e6fbf64a !important;
+  border-radius: 11px;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing :is(h1, h2, h3) {
+  color: #e6fbf6;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing :is(.public-section-heading p, .public-professional-copy p, .public-final-copy p) {
+  color: #bedbd1 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-how-section {
+  background: #031b16 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step {
+  padding: 21px;
+  color: #e6fbf6;
+  background: #05251c;
+  border: 1px solid #0c4137;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step h3 {
+  color: #e6fbf6 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step p {
+  color: #bedbd1 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step > svg,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step-number {
+  color: #06d6a0;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-section {
+  background: #0c4137 !important;
+  border: 1px solid #06d6a04d;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-photo > span {
+  color: #e6fbf6 !important;
+  background: #031b16e8 !important;
+  border-color: #e6fbf633 !important;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-photo > span svg,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-link svg {
+  color: #06d6a0;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-cta {
+  background: #031b16;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 20%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-cta::after {
+  background: linear-gradient(90deg, #031b16f5 0%, #031b16d9 45%, #031b162e 100%);
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-copy h2,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-copy p {
+  color: #e6fbf6 !important;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-footer {
+  color: #e6fbf6;
+  background: #031b16;
+  border-color: #e6fbf61a;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-footer .logo-mark,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-footer > nav a {
+  color: #e6fbf6;
+}
+
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-footer > span,
+html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-footer > small {
+  color: #bedbd1;
+}
+
+@media (max-width: 900px) {
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero {
+    min-height: 580px;
+    padding: 44px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-image {
+    width: 46%;
+    height: calc(100% - 48px);
+    inset: 24px 24px 24px auto;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy {
+    width: 49%;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy h1 {
+    font-size: clamp(2.4rem, 6vw, 3.2rem);
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-photo-note {
+    right: 36px;
+    bottom: 36px;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header {
+    min-height: 64px;
+    grid-template-columns: 1fr auto;
+    padding: 9px 16px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-header > nav {
+    display: none;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero {
+    width: calc(100% - 24px);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 12px;
+    padding: 25px 20px 20px;
+    border-radius: 20px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy {
+    width: 100%;
+    max-width: none;
+    order: 1;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-kicker {
+    font-size: .625rem;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy h1 {
+    max-width: 16ch;
+    margin: 14px 0 12px;
+    font-size: clamp(2rem, 9.5vw, 3.1rem);
+    line-height: 1.06;
+    letter-spacing: -.055em;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-copy > p {
+    max-width: 42ch;
+    font-size: .875rem;
+    line-height: 1.65;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 19px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-actions .button {
+    min-height: 46px;
+    justify-content: center;
+    padding-inline: 14px;
+    font-size: .75rem;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-value-points {
+    align-items: flex-start;
+    margin-top: 16px;
+    font-size: .6875rem;
+    line-height: 1.5;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-image {
+    width: 100%;
+    height: clamp(190px, 58vw, 250px);
+    position: relative;
+    inset: auto;
+    order: 2;
+    margin-top: 20px;
+    object-position: center 54%;
+    border-radius: 15px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-hero-photo-note {
+    right: 30px;
+    bottom: 30px;
+    padding: 9px 12px;
+    font-size: .625rem;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-how-section,
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-experiences-section {
+    padding: 64px 16px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-benefit-step {
+    padding: 16px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-section {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-photo {
+    min-height: 250px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-professional-copy {
+    padding: 7px 6px 12px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-experience-card {
+    min-height: 240px;
+    border-radius: 14px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-experience-card::after {
+    background: linear-gradient(0deg, #031b16f2 0%, #031b1610 100%);
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-experience-card small {
+    color: #a8ef32;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-cta {
+    width: calc(100% - 24px);
+    min-height: 430px;
+    align-items: flex-end;
+    margin-bottom: 52px;
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  html[data-theme]:not([data-high-contrast="true"]) .public-landing .public-final-cta::after {
+    background: linear-gradient(0deg, #031b16f5 0%, #031b16c9 48%, #031b161a 100%);
+  }
+}
