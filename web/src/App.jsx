@@ -2964,7 +2964,7 @@ function AppContent() {
       <Route path="/" element={authSession?.user?.id ? <Navigate to={authReturnPath} replace /> : <PublicLanding />} />
       <Route path="/home" element={<HomeScreen activity={activity} session={authSession} profile={socialProfile} activityError={activityError} activityStatus={activityStatus} />} />
       <Route path="/activity" element={<Screen title="Atividade" subtitle="SUA ROTINA EM MOVIMENTO" className="activity-hub-screen"><ActivityHub /></Screen>} />
-      <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub /></Screen>} />
+      <Route path="/community" element={<Screen title="Comunidade" subtitle="CONECTE-SE, COMPARTILHE E EVOLUA" className="community-hub-screen"><CommunityHub client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/communities" element={<Screen title="Fortal Comunidades" subtitle="GRUPOS PÚBLICOS E PRIVADOS" className="communities-screen"><FortalCommunities client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/agenda" element={<Screen title="Fortal Agenda" subtitle="SEUS ATENDIMENTOS" className="agenda-screen"><FortalAgenda client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/ia" element={<Screen title="Fortal IA" subtitle="ORIENTAÇÃO GUIADA" className="ia-screen"><FortalIA notify={notify} /></Screen>} />

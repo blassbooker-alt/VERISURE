@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { visualPackAsset } from "./assetPath.js";
 import { ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups, filterNavigationGroups, MORE_GROUPS } from "./mobileNavigationData.js";
 import { NavigationProfileContext } from "./MobileNavigation.jsx";
+import CommunityArena from "./CommunityArena.jsx";
 
 const icons = {
   activity: Activity,
@@ -53,29 +54,51 @@ export function ActivityHub() {
   </div>;
 }
 
-export function CommunityHub() {
+export function CommunityHub({ client, configured, session, notify }) {
+  const featuredDestinations = [
+    { to: "/challenges", label: "Fortal Desafios", description: "Transforme constância em progresso.", icon: "ticket", variant: "challenge" },
+    { to: "/communities", label: "Comunidades e equipes", description: "Encontre pessoas com objetivos em comum.", icon: "people", variant: "teams" },
+    { to: "/partner/gym", label: "Academias e eventos", description: "Descubra experiências perto de você.", icon: "building", variant: "arena" },
+    { to: "/benefits", label: "Fortal Benefícios", description: "Consulte saldo, regras e elegibilidade.", icon: "sparkles", variant: "benefits" },
+  ];
+  const socialDestinations = COMMUNITY_DESTINATIONS.filter(item => !["/communities", "/challenges"].includes(item.to));
   return <div className="mobile-hub community-hub">
+    <CommunityArena client={client} configured={configured} session={session} notify={notify} />
     <Link to="/feed" className="community-hub-feature">
       <img src={visualPackAsset("fortalfy-pack-community-card.jpg")} alt="" loading="lazy" />
       <span className="community-hub-feature-shade" />
       <span className="community-hub-feature-copy">
+        <span className="community-hub-feature-eyebrow">CENTRAL DA COMUNIDADE</span>
         <strong>Seu espaço com pessoas que inspiram.</strong>
-        <span className="button lime-button">Ver o Feed <ArrowRight size={17} /></span>
+        <span className="community-hub-feature-footer"><span>Histórias, conversas e movimento compartilhado.</span><span className="button lime-button">Explorar o Feed <ArrowRight size={17} /></span></span>
       </span>
       <span className="sr-only">Conheça publicações e histórias da comunidade Fortalfy.</span>
     </Link>
     <section className="hub-section" aria-labelledby="community-hub-title">
-      <h2 id="community-hub-title">Explore a comunidade</h2>
-      <nav className="hub-link-list" aria-label="Áreas da comunidade">
-        {COMMUNITY_DESTINATIONS.map(item => {
+      <header className="community-hub-section-heading">
+        <div><span className="community-arena-eyebrow">SEU PRÓXIMO PASSO</span><h2 id="community-hub-title">Encontre seu lugar na comunidade.</h2><p>Desafios, equipes, academias e benefícios reunidos em um só espaço.</p></div>
+      </header>
+      <nav className="community-hub-focus-grid" aria-label="Acessos em destaque">
+        {featuredDestinations.map(item => {
           const Icon = icons[item.icon];
-          return <Link className="hub-link-card" key={item.to} to={item.to}>
-            <span className="hub-link-icon"><Icon size={25} aria-hidden="true" /></span>
-            <span className="hub-link-copy"><strong>{item.label}</strong><small>{item.description}</small></span>
-            <ChevronRight size={20} aria-hidden="true" />
+          return <Link className={`community-hub-focus-link ${item.variant}`} key={item.to} to={item.to}>
+            <span className="community-hub-focus-icon"><Icon size={21} aria-hidden="true" /></span>
+            <span><strong>{item.label}</strong><small>{item.description}</small></span>
+            <ArrowRight size={17} aria-hidden="true" />
           </Link>;
         })}
       </nav>
+      <div className="community-hub-social-nav">
+        <h3>Continue conectado</h3>
+        <nav className="community-hub-social-links" aria-label="Outras áreas da comunidade">
+          {socialDestinations.map(item => {
+            const Icon = icons[item.icon];
+            return <Link className="community-hub-social-link" key={item.to} to={item.to}>
+              <span><Icon size={17} aria-hidden="true" /></span><strong>{item.label}</strong><ChevronRight size={16} aria-hidden="true" />
+            </Link>;
+          })}
+        </nav>
+      </div>
     </section>
   </div>;
 }
