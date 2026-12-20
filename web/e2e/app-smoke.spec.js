@@ -35,3 +35,22 @@ test("landing page links visitors to the FortalPass discovery screen", async ({ 
   await expect(page).toHaveURL(/#\/pass$/);
   await expect(page.getByRole("heading", { name: "Sua rede de academias" })).toBeVisible();
 });
+
+test("More hub renders professional categories without crashing", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error));
+
+  await page.goto("/#/more");
+
+  await expect(page.getByRole("heading", { name: "Descobrir" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Personal trainers/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Nutricionistas/ })).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
+
+test("unauthenticated visitors are sent to sign in before opening an admin route", async ({ page }) => {
+  await page.goto("/#/admin/gym-plates");
+
+  await expect(page).toHaveURL(/#\/profile\?returnTo=%2Fadmin%2Fgym-plates$/);
+  await expect(page.getByRole("heading", { name: "Acesse sua conta" })).toBeVisible();
+});

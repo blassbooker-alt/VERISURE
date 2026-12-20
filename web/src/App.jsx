@@ -19,6 +19,7 @@ import SponsoredCreative from "./SponsoredCreative.jsx";
 import { credibilityPackAsset } from "./assetPath.js";
 import BottomNav, { NavigationDrawer, NavigationProfileContext } from "./MobileNavigation.jsx";
 import { isApprovedProfessionalProfile } from "./mobileNavigationData.js";
+import { getRouteAccessStatus } from "./routeAccess.js";
 import useDialogAccessibility from "./useDialogAccessibility.js";
 const FortalShop = lazy(() => import("./FortalShop.jsx"));
 const FortalfyStudio = lazy(() => import("./FortalfyStudio.jsx"));
@@ -254,6 +255,42 @@ function Screen({ children, title, subtitle, location = false, className = "", a
     </main>
     {!immersive && <BottomNav desktopExpanded={desktopMenuOpen} onNotificationsOpen={notifications.open} />}
   </div>;
+}
+
+function RouteAccess({ children, authReady, session, profile, profileError, onRetryProfile, requiredRole, allowedKinds, requireApproved = false }) {
+  const location = useLocation();
+  const status = getRouteAccessStatus({
+    authReady,
+    session,
+    profile,
+    profileError,
+    requiredRole,
+    allowedKinds,
+    requireApproved,
+  });
+  if (status === "allowed") return children;
+  if (status === "unauthenticated") {
+    const returnTo = `${location.pathname}${location.search}`;
+    return <Navigate to={`/profile?returnTo=${encodeURIComponent(returnTo)}`} replace />;
+  }
+  if (status === "loading-session" || status === "loading-profile") {
+    return <div className="app-loading" role="status">{status === "loading-session" ? "Validando sua sessão…" : "Validando as permissões da sua conta…"}</div>;
+  }
+  if (status === "profile-error") {
+    return <Screen title="Não foi possível validar seu perfil" subtitle="ACESSO SEGURO">
+      <div className="empty-state" role="alert">
+        <p>{profileError}</p>
+        <button type="button" className="button primary" onClick={onRetryProfile}>Tentar novamente</button>
+      </div>
+    </Screen>;
+  }
+  return <Screen title="Acesso restrito" subtitle="ACESSO SEGURO">
+    <div className="empty-state" role="alert">
+      <ShieldCheck size={24} aria-hidden="true" />
+      <p>Esta área exige uma conta com o perfil e as permissões correspondentes.</p>
+      <Link className="button subtle" to="/home">Voltar ao início <ArrowRight size={16} /></Link>
+    </div>
+  </Screen>;
 }
 
 function PublicLanding() {
@@ -2683,10 +2720,10 @@ function AppContent() {
       <Route path="/food" element={<FoodScreen client={supabase} configured={isSupabaseConfigured} session={authSession} />} />
       <Route path="/partner/gym" element={<Screen title="Academias parceiras" subtitle="REDE DE PARCERIAS FORTALFY" className="gym-partnership-screen"><GymPartnershipsPage client={supabase} session={authSession} notify={notify} /></Screen>} />
       <Route path="/partner/gym/:partnershipId" element={<Screen title="Academias parceiras" subtitle="REDE DE PARCERIAS FORTALFY" className="gym-partnership-screen"><GymPartnershipDetailPage client={supabase} session={authSession} notify={notify} /></Screen>} />
-      <Route path="/admin/gym-partnerships" element={<Screen title="Academias parceiras" subtitle="GESTÃO DE PARCERIAS FORTALFY" className="gym-admin-screen"><GymPartnershipAdminPage client={supabase} session={authSession} notify={notify} admin /></Screen>} />
+      <Route path="/admin/gym-partnerships" element={<RouteAccess authReady={authReady} session={authSession} requiredRole="admin"><Screen title="Academias parceiras" subtitle="GESTÃO DE PARCERIAS FORTALFY" className="gym-admin-screen"><GymPartnershipAdminPage client={supabase} session={authSession} notify={notify} admin /></Screen></RouteAccess>} />
       <Route path="/checkin/:publicId" element={<Screen title="Validar presença" subtitle="FORTALPASS · ACESSO SEGURO" className="gym-access-screen"><GymCheckInPage client={supabase} session={authSession} /></Screen>} />
-      <Route path="/partner/checkins" element={<Screen title="Acessos FortalPass" subtitle="PAINEL DA ACADEMIA" className="gym-admin-screen"><GymPartnerCheckinsPage client={supabase} session={authSession} /></Screen>} />
-      <Route path="/admin/gym-plates" element={<Screen title="Placas oficiais" subtitle="ADMINISTRAÇÃO FORTALFY" className="gym-admin-screen"><GymPlateAdminPage client={supabase} session={authSession} /></Screen>} />
+      <Route path="/partner/checkins" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["academia"]} requireApproved><Screen title="Acessos FortalPass" subtitle="PAINEL DA ACADEMIA" className="gym-admin-screen"><GymPartnerCheckinsPage client={supabase} session={authSession} /></Screen></RouteAccess>} />
+      <Route path="/admin/gym-plates" element={<RouteAccess authReady={authReady} session={authSession} requiredRole="admin"><Screen title="Placas oficiais" subtitle="ADMINISTRAÇÃO FORTALFY" className="gym-admin-screen"><GymPlateAdminPage client={supabase} session={authSession} /></Screen></RouteAccess>} />
       <Route path="/profile" element={!AUTH_SCREEN_ENABLED && authReady && !authSession?.user?.id
         ? <Navigate to="/home" replace />
         : <Screen title="Meu perfil" subtitle="SUA JORNADA NA COMUNIDADE" className="social-profile-screen"><SocialProfile client={supabase} session={authSession} profile={socialProfile} profileError={socialProfileError} configured={isSupabaseConfigured} notify={notify} onProfileUpdated={refreshSocialProfile} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} onSignOut={handleSignOut} /></Screen>} />
@@ -2713,7 +2750,7 @@ function AppContent() {
       <Route path="/settings" element={<Screen className="settings-screen" title="Configurações" subtitle="SUA EXPERIÊNCIA FORTALFY"><ThemeSettings value={themePreference} onChange={changeThemePreference} /><AccessibilitySettings preferences={accessibilityPreferences} onChange={changeAccessibilityPreferences} onReset={() => changeAccessibilityPreferences(DEFAULT_ACCESSIBILITY_PREFERENCES)} /><Link className="button subtle notification-settings-link" to="/settings/notifications"><Bell size={17} /> Preferências de notificação <ArrowRight size={16} /></Link>{!isAppInstalled && <section className="install-settings-card"><span className="install-settings-icon"><Download size={20} /></span><div className="install-settings-copy"><h2>Baixe o app Fortalfy</h2><p>Tenha acesso rápido à Fortalfy direto pela tela inicial do seu celular.</p></div><button type="button" className="button primary install-settings-button" onClick={startInstall}>Baixar app <ArrowRight size={16} /></button></section>}</Screen>} />
       <Route path="/settings/notifications" element={<Screen className="settings-screen notification-settings-screen" title="Notificações" subtitle="SUA EXPERIÊNCIA FORTALFY"><NotificationSettings client={supabase} userId={accountUserId} /></Screen>} />
       <Route path="/notifications" element={<Screen className="notification-screen"><NotificationCenter page notifications={notifications} loading={notificationLoading} error={notificationError} onRetry={refreshNotifications} onClose={() => navigate(-1)} onRead={markNotificationRead} onReadAll={markAllNotificationsRead} onNavigate={openNotificationTarget} /></Screen>} />
-      <Route path="/partner/manage" element={<PartnerListingManager client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
+      <Route path="/partner/manage" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["personal", "nutricionista", "academia"]}><PartnerListingManager client={supabase} session={authSession} profile={socialProfile} notify={notify} /></RouteAccess>} />
       <Route path="/professional" element={<ProfessionalPortal client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
       <Route path="/professional/manage" element={<ProfessionalPortal client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
       <Route path="/partner/personal/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="personal" /></Screen>} />
@@ -2725,8 +2762,8 @@ function AppContent() {
       <Route path="/shop" element={<FortalShop client={supabase} cart={shopCart} setCart={setShopCart} notify={notify} />} />
       <Route path="/cart" element={<FortalShop client={supabase} cart={shopCart} setCart={setShopCart} initialDialog="cart" notify={notify} />} />
       <Route path="/studio" element={<FortalfyStudio artwork={studioArtwork} setArtwork={setStudioArtwork} savedArts={savedArts} setSavedArts={setSavedArts} setFeedArts={setFeedArts} notify={notify} />} />
-      <Route path="/trainer" element={<Dashboard key="trainer" role="trainer" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} />} />
-      <Route path="/nutritionist" element={<Dashboard key="nutritionist" role="nutritionist" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} />} />
+      <Route path="/trainer" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["personal"]} requireApproved><Dashboard key="trainer" role="trainer" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} /></RouteAccess>} />
+      <Route path="/nutritionist" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["nutricionista"]} requireApproved><Dashboard key="nutritionist" role="nutritionist" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} /></RouteAccess>} />
       <Route path="*" element={<Screen title="Página não encontrada" subtitle="FORTALFY"><div className="empty-state"><CircleHelp size={24} /><h3>Este endereço não existe</h3><p>Escolha uma área disponível para continuar.</p><Link className="button subtle" to="/home">Voltar ao início <ArrowRight size={16} /></Link></div></Screen>} />
     </Routes>
     </NavigationProfileContext.Provider>
