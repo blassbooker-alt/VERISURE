@@ -98,6 +98,12 @@ export function getErrorMessage(error, fallback = "Não foi possível concluir e
   if (error.code === "PGRST204" && /commercial_content|commercial_profile_id/i.test(error.message || "")) {
     return "O Supabase ainda não reconhece as colunas comerciais no schema da API. Confirme que a migração foi aplicada no projeto conectado e recarregue o schema do PostgREST antes de tentar novamente.";
   }
+  if (error.code === "42501" && /restaurant_review_stats|restaurant_review_star_distribution/i.test(`${error.message || ""} ${error.details || ""}`)) {
+    return "O banco ainda não liberou a leitura das estatísticas de avaliações. Aplique a concessão de acesso ao final de FORTALFY_FOOD_SOCIAL_SUPABASE.sql.";
+  }
+  if (error.code === "PGRST205" && /restaurant_review_stats|restaurant_review_star_distribution|restaurant_reviews|food_orders/i.test(error.message || "")) {
+    return "As avaliações de restaurantes ainda não estão habilitadas no banco. Aplique FORTALFY_FOOD_SOCIAL_SUPABASE.sql no projeto Supabase conectado.";
+  }
   if (error.code === "PGRST205") return "Esta área ainda não está habilitada no banco. A equipe precisa aplicar as migrações do Fortalfy no Supabase.";
   return error.message || fallback;
 }

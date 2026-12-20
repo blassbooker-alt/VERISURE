@@ -424,3 +424,5 @@ with (security_invoker = true) as
 select restaurant_id, stars, count(*)::bigint as review_count
 from public.restaurant_reviews
 group by restaurant_id, stars;
+
+grant select on public.restaurant_review_stats, public.restaurant_review_star_distribution to authenticated;

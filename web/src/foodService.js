@@ -1,14 +1,16 @@
 import { signMedia } from "./socialService.js";
 
-export async function loadAvailableFoodMenu(client) {
+async function loadFoodMenu(client, restaurantId = "") {
   if (!client) throw new Error("O serviço de cardápios está indisponível.");
 
-  const { data: menuItems, error: menuError } = await client
+  let menuQuery = client
     .from("food_menu_items")
     .select("id,restaurant_id,name,description,price,currency,image_paths,ingredients,portion_label,portion_weight_g,allergens,available,stock,created_at")
     .eq("available", true)
     .order("updated_at", { ascending: false })
     .limit(100);
+  if (restaurantId) menuQuery = menuQuery.eq("restaurant_id", restaurantId);
+  const { data: menuItems, error: menuError } = await menuQuery;
   if (menuError) throw menuError;
 
   const items = menuItems || [];
@@ -78,4 +80,13 @@ export async function loadAvailableFoodMenu(client) {
       };
     }));
   return mappedItems.filter(Boolean);
+}
+
+export async function loadAvailableFoodMenu(client) {
+  return loadFoodMenu(client);
+}
+
+export async function loadRestaurantFoodMenu(client, restaurantId) {
+  if (!restaurantId) throw new Error("Não foi informado o restaurante do cardápio.");
+  return loadFoodMenu(client, restaurantId);
 }

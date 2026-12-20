@@ -35,6 +35,14 @@ create table if not exists public.shop_orders (
   paid_at timestamptz,
   unique (customer_id, idempotency_key)
 );
+alter table public.shop_orders
+  drop constraint if exists shop_orders_status_check,
+  drop constraint if exists shop_orders_payment_status_check;
+alter table public.shop_orders
+  add constraint shop_orders_status_check
+    check (status in ('awaiting_payment', 'approved', 'cancelled', 'refunded', 'charged_back')),
+  add constraint shop_orders_payment_status_check
+    check (payment_status in ('pending', 'approved', 'rejected', 'cancelled', 'refunded', 'charged_back'));
 create index if not exists shop_orders_customer_created_idx
   on public.shop_orders(customer_id, created_at desc);
 
@@ -280,7 +288,7 @@ as $$
 declare
   order_row public.shop_orders%rowtype;
 begin
-  if p_status not in ('pending', 'approved', 'rejected', 'cancelled', 'refunded')
+  if p_status not in ('pending', 'approved', 'rejected', 'cancelled', 'refunded', 'charged_back')
      or p_payment_id is null or p_payment_id = ''
      or p_currency <> 'BRL' then
     raise exception 'Invalid sandbox payment event';
@@ -296,15 +304,15 @@ begin
   if p_amount is null or p_amount <= 0 or abs(order_row.total - p_amount) > 0.01 then
     raise exception 'Sandbox payment amount does not match the order';
   end if;
-  if order_row.status in ('cancelled', 'refunded') and p_status = 'approved' then
+  if order_row.status in ('cancelled', 'refunded', 'charged_back') and p_status = 'approved' then
     raise exception 'Cancelled sandbox order cannot be approved';
   end if;
-  if p_status = 'refunded' and order_row.status not in ('approved', 'refunded') then
-    raise exception 'Only an approved sandbox order can be refunded';
+  if p_status in ('refunded', 'charged_back')
+     and order_row.status not in ('approved', 'refunded', 'charged_back') then
+    raise exception 'Only an approved sandbox order can be refunded or charged back';
   end if;
-  if order_row.status = 'approved' and p_status = 'approved'
-     and order_row.payment_id is distinct from p_payment_id then
-    raise exception 'Sandbox order already has a different approved payment';
+  if order_row.payment_id is not null and order_row.payment_id is distinct from p_payment_id then
+    raise exception 'Sandbox order already has a different payment';
   end if;
 
   insert into public.shop_payment_events (
@@ -319,19 +327,18 @@ begin
   update public.shop_orders
   set payment_id = p_payment_id,
       payment_status = case
-        when p_status = 'refunded' and status = 'approved' then 'refunded'
+        when p_status in ('refunded', 'charged_back') then p_status
         when status = 'approved' then 'approved'
         when p_status = 'approved' then 'approved'
         when p_status = 'cancelled' then 'cancelled'
-        when p_status = 'refunded' then 'refunded'
         when p_status = 'rejected' then 'rejected'
         else 'pending'
       end,
       status = case
-        when status = 'approved' and p_status <> 'refunded' then 'approved'
+        when p_status in ('refunded', 'charged_back') then p_status
+        when status = 'approved' then 'approved'
         when p_status = 'approved' then 'approved'
         when p_status = 'cancelled' then 'cancelled'
-        when p_status = 'refunded' and status = 'approved' then 'refunded'
         else status
       end,
       paid_at = case when p_status = 'approved' then coalesce(paid_at, now()) else paid_at end,

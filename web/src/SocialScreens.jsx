@@ -36,6 +36,7 @@ import {
   saveSocialProfile, validateProfileLinks,
 } from "./professionalService.js";
 import { reportCommercialContent } from "./commercialService.js";
+import RestaurantPublicProfile from "./RestaurantPublicProfile.jsx";
 import useDialogAccessibility from "./useDialogAccessibility.js";
 
 const mediaUrl = path => path || "";
@@ -3312,6 +3313,15 @@ export function SocialProfile({ client, session, profile, profileError = "", con
     </section>
     {detailsError && <p className="social-inline-error" role="alert">{detailsError}</p>}
     {isOwn && requests.length > 0 && <section className="social-follow-requests"><h3>Solicitações para seguir <span>{requests.length}</span></h3>{requests.map(request => <div className="social-follow-request" key={request.follower_id}><AuthorLink author={request.follower} ownId={userId} /><Link to={`/profile/${request.follower_id}`}><strong>{request.follower?.name || "Pessoa Fortalfy"}</strong><small>{formatDate(request.created_at)}</small></Link><button className="button primary small-button" disabled={busy} onClick={() => handleFollowRequest(request, true)}>Aceitar</button><button className="button subtle small-button" disabled={busy} onClick={() => handleFollowRequest(request, false)}>Recusar</button></div>)}</section>}
+    {person.kind === "restaurante" && <RestaurantPublicProfile
+      client={client}
+      profile={person}
+      userId={userId}
+      isOwn={isOwn}
+      canViewPrivate={isOwn || follow.isFollowing}
+      onMessage={() => navigate(`/messages?to=${encodeURIComponent(targetId)}`)}
+      notify={notify}
+    />}
     {(person.kind === "marca" || person.kind === "academia" || approvedProfessionalProfiles.some(application => application.kind === "vendedor")) && <PartnerStorefront
       client={client}
       profile={approvedProfessionalProfiles.some(application => application.kind === "vendedor") ? { ...person, kind: "vendedor" } : person}
@@ -3319,7 +3329,7 @@ export function SocialProfile({ client, session, profile, profileError = "", con
       isOwn={isOwn}
       notify={notify}
     />}
-    <h3 className="social-profile-posts-title">Publicações</h3>
+    <h3 className="social-profile-posts-title" id={person.kind === "restaurante" ? "restaurant-news" : undefined}>Publicações</h3>
     {postsError && <div className="social-feed-error" role="alert"><CircleAlert size={17} /><span>{postsError}</span><button onClick={retryProfilePosts} disabled={postsLoading}>{postsLoading ? "Tentando…" : "Tentar novamente"}</button></div>}
     {person.isPrivate && !isOwn && !follow.isFollowing ? <div className="social-empty-feed"><ShieldCheck size={23} /><h3>Este perfil é privado</h3><p>Envie uma solicitação para ver suas publicações.</p></div>
       : postsError ? null

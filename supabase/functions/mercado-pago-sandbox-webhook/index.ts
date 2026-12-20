@@ -84,7 +84,7 @@ Deno.serve(async request => {
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const { data: order, error: orderError } = await serviceClient.from("shop_orders")
-    .select("id,total,test_mode,preference_id")
+    .select("id,customer_id,total,test_mode,preference_id")
     .eq("id", orderId)
     .single();
   if (orderError || !order?.test_mode || Math.abs(Number(order.total) - payment.transaction_amount) > 0.01) {
@@ -103,10 +103,14 @@ Deno.serve(async request => {
     rejected: "rejected",
     cancelled: "cancelled",
     refunded: "refunded",
-    charged_back: "refunded",
+    charged_back: "charged_back",
   };
   const paymentStatus = statusMap[payment.status];
   if (!paymentStatus) return json({ error: "Unsupported payment status" }, 422);
+  const amountCents = Math.round(Number(payment.transaction_amount) * 100);
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
+    return json({ error: "Payment amount is invalid" }, 422);
+  }
   const { error: recordError } = await serviceClient.rpc("record_mp_sandbox_shop_payment", {
     p_order_id: orderId,
     p_payment_id: String(payment.id),
@@ -125,6 +129,28 @@ Deno.serve(async request => {
   if (recordError) {
     console.error("Sandbox payment status could not be stored.", recordError.code || "database_error");
     return json({ error: "Could not persist sandbox payment status" }, 500);
+  }
+
+  const { error: ledgerError } = await serviceClient.rpc("record_sandbox_marketplace_payment_event", {
+    p_platform: "fortalshop",
+    p_order_id: orderId,
+    p_customer_id: order.customer_id,
+    p_provider_payment_id: String(payment.id),
+    p_status: paymentStatus,
+    p_amount_cents: amountCents,
+    p_currency: payment.currency_id,
+    p_payload: {
+      id: String(payment.id),
+      status: payment.status,
+      status_detail: payment.status_detail || null,
+      transaction_amount: payment.transaction_amount,
+      currency_id: payment.currency_id,
+      external_reference: payment.external_reference,
+    },
+  });
+  if (ledgerError) {
+    console.error("Sandbox marketplace ledger event could not be stored.", ledgerError.code || "database_error");
+    return json({ error: "Could not persist sandbox marketplace ledger event" }, 500);
   }
   return json({ received: true });
 });
