@@ -73,6 +73,27 @@ test("app mobile header centers the symbol-only logo with navigation actions", a
   }
 });
 
+test("nutrition diary keeps meal photos and actions readable on mobile and tablet", async ({ page }) => {
+  await page.goto("/#/nutrition");
+  await expect(page.getByRole("heading", { name: "Diário alimentar" })).toBeVisible();
+
+  for (const width of [390, 700]) {
+    await page.setViewportSize({ width, height: 844 });
+    const firstMeal = page.locator(".nutrition-meal-card").first();
+    await expect(firstMeal.locator(".nutrition-meal-photo")).toBeVisible();
+    await expect(firstMeal.getByRole("button", { name: "Adicionar alimento em Café da manhã" }).locator("span")).toBeVisible();
+
+    const titleSize = await firstMeal.locator("header h3").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
+    expect(titleSize).toBeGreaterThanOrEqual(14);
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  }
+});
+
 test("landing page links visitors to the FortalPass discovery screen", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Encontrar um profissional" }).click();
