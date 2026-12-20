@@ -83,7 +83,9 @@ test("cardápio presents professional plan, hydration, and a readable consumptio
   for (const width of [390, 700]) {
     await page.setViewportSize({ width, height: 844 });
     const firstMeal = page.locator(".nutrition-meal-card").first();
-    await expect(firstMeal.locator(".nutrition-meal-photo")).toBeVisible();
+    await expect(firstMeal.locator(".nutrition-meal-photo")).toHaveCount(0);
+    await expect(firstMeal.locator(".nutrition-meal-empty-copy")).toBeVisible();
+    await expect(firstMeal.locator("header > strong")).toHaveText("Sem dados");
     await expect(firstMeal.getByRole("button", { name: "Adicionar alimento em Café da manhã" }).locator("span")).toBeVisible();
 
     const titleSize = await firstMeal.locator("header h3").evaluate(element => parseFloat(getComputedStyle(element).fontSize));
@@ -115,6 +117,58 @@ test("More hub renders professional categories without crashing", async ({ page 
   await expect(page.getByRole("link", { name: /Personal trainers/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Nutricionistas/ })).toBeVisible();
   expect(pageErrors).toEqual([]);
+});
+
+test("community guest welcome uses a loaded Fortalfy illustration and stays responsive", async ({ page }) => {
+  await page.goto("/#/feed");
+
+  const illustration = page.locator(".feed-guest-welcome-art");
+  await expect(illustration).toBeVisible();
+  await expect(illustration).toHaveAttribute("alt", /Ilustração/);
+  await expect.poll(() => illustration.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(page.getByRole("button", { name: "Entrar na conta" })).toBeVisible();
+
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
+  }
+});
+
+test("workout experience shows local photography and real destinations without overflow", async ({ page }) => {
+  await page.goto("/#/workout");
+  const heroImage = page.locator(".workout-hero-image");
+
+  await expect(heroImage).toBeVisible();
+  await expect(heroImage).toHaveAttribute("width", /^\d+$/);
+  await expect(heroImage).toHaveAttribute("height", /^\d+$/);
+  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(page.getByRole("heading", { name: "Treinos", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Seu próximo passo começa aqui." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Modalidades para sua rotina" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explorar academias/ })).toHaveAttribute("href", "#/partner/gym");
+  await expect(page.getByRole("link", { name: /Explorar FortalFood/ })).toHaveAttribute("href", "#/food");
+
+  const discoveryImages = page.locator(".workout-category-art img, .workout-destination-art img");
+  await expect(discoveryImages).toHaveCount(7);
+  await expect.poll(() => discoveryImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+
+  const strengthCard = page.locator(".workout-category-card").filter({ hasText: "Força" });
+  await strengthCard.getByRole("button", { name: /Registrar atividade/ }).click();
+  await expect(page.locator("#workout-log")).toHaveAttribute("open", "");
+  await expect(page.getByLabel("Tipo ou nome do treino")).toHaveValue("Força");
+
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.documentWidth, `horizontal overflow on workout at ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
+  }
 });
 
 test("unauthenticated visitors are sent to sign in before opening an admin route", async ({ page }) => {

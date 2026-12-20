@@ -61,6 +61,7 @@ import {
   orderPartnersByDistance, savePartnerListing,
 } from "./partnerService.js";
 import { brandCampaignAsset, fortalfyAsset, publicAsset, visualPackAsset } from "./assetPath.js";
+import { FORTALFY_VISUAL_ASSETS, FORTALFY_WORKOUT_ASSETS } from "./visualAssets.js";
 import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 import { gyms, profile } from "./data.js";
 import { buildRoutinePulse, countWorkoutsThisWeek, groupNotificationsByPeriod, isValidWorkoutDate, localDateKey, mealsForDate, normalizeMealEntries, sumMealCalories } from "./appLogic.js";
@@ -479,7 +480,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
         <p>Seu próximo passo começa hoje.</p>
       </header>
       <section className="home-context-card" aria-labelledby="home-context-title">
-        <img src={visualPackAsset("fortalfy-pack-hero-training.jpg")} alt="" fetchpriority="high" decoding="async" />
+        <img src={FORTALFY_VISUAL_ASSETS.homeWellness.src} alt={FORTALFY_VISUAL_ASSETS.homeWellness.alt} aria-hidden="true" width={FORTALFY_VISUAL_ASSETS.homeWellness.width} height={FORTALFY_VISUAL_ASSETS.homeWellness.height} fetchpriority="high" decoding="async" />
         <span className="home-context-shade" />
         <div className="home-context-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-context-title">{nextStep.title}</h2><p>{nextStep.description}</p><Link to={nextStep.to} className="button lime-button">{nextStep.label} <ArrowRight size={16} /></Link></div>
       </section>
@@ -1145,15 +1146,67 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
   </Screen>;
 }
 
+function WorkoutExperienceImage({ asset, className = "", priority = false }) {
+  const [unavailable, setUnavailable] = useState(false);
+  if (unavailable) {
+    return <div className={`workout-image-fallback ${className}`} role="img" aria-label={`Imagem ilustrativa indisponível: ${asset.alt}`}><Activity size={20} /><span>Imagem indisponível</span></div>;
+  }
+  return <img className={className} src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} decoding="async" onError={() => setUnavailable(true)} />;
+}
+
+const workoutCategories = [
+  { title: "Força", description: "Registre sessões de musculação e exercícios com resistência.", asset: FORTALFY_WORKOUT_ASSETS.strength, icon: Dumbbell },
+  { title: "Cardio", description: "Acompanhe atividades aeróbicas no seu histórico.", asset: FORTALFY_WORKOUT_ASSETS.cardio, icon: Bike },
+  { title: "Yoga e mobilidade", description: "Inclua práticas de flexibilidade e movimento na sua rotina.", asset: FORTALFY_WORKOUT_ASSETS.mobility, icon: Heart },
+  { title: "Academias parceiras", description: "Consulte as unidades cadastradas na rede Fortalfy.", asset: FORTALFY_WORKOUT_ASSETS.gym, icon: MapPin, to: "/partner/gym" },
+];
+
+const workoutDestinations = [
+  {
+    title: "Profissionais e consultas",
+    description: "Encontre profissionais cadastrados e acompanhe seus atendimentos.",
+    asset: FORTALFY_WORKOUT_ASSETS.professional,
+    links: [
+      { to: "/partner/personal", label: "Encontrar personal" },
+      { to: "/partner/nutritionist", label: "Encontrar nutricionista" },
+      { to: "/agenda", label: "Abrir agenda" },
+    ],
+  },
+  {
+    title: "FortalFood e produtos",
+    description: "Explore as opções disponíveis no FortalFood e na loja Fortalfy.",
+    asset: FORTALFY_WORKOUT_ASSETS.nutrition,
+    links: [
+      { to: "/food", label: "Explorar FortalFood" },
+      { to: "/shop", label: "Visitar loja" },
+    ],
+  },
+  {
+    title: "Comunidade em movimento",
+    description: "Compartilhe sua jornada e descubra atividades com outras pessoas.",
+    asset: FORTALFY_WORKOUT_ASSETS.community,
+    links: [
+      { to: "/community", label: "Explorar comunidade" },
+    ],
+  },
+];
+
 function WorkoutScreen({ notify, onActivity, activity, client, session, activityStatus, activityError }) {
   const [name, setName] = useState("");
   const [minutes, setMinutes] = useState("");
   const [workoutDate, setWorkoutDate] = useState(localDateKey());
   const [error, setError] = useState("");
+  const [logOpen, setLogOpen] = useState(false);
+  const workoutLogRef = useRef(null);
   const today = localDateKey();
   const oldestAllowedDate = new Date();
   oldestAllowedDate.setDate(oldestAllowedDate.getDate() - 365);
   const workoutsThisWeek = countWorkoutsThisWeek(activity.workoutEntries);
+  const openWorkoutLog = category => {
+    if (category) setName(category);
+    setLogOpen(true);
+    window.requestAnimationFrame(() => workoutLogRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  };
   const saveWorkout = async event => {
     event.preventDefault();
     const workoutName = name.trim();
@@ -1181,11 +1234,12 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
   };
   return <Screen title="Treinos" subtitle="MOVIMENTO COM ACOMPANHAMENTO" className="workout-screen">
     <header className="workout-hero">
-      <img src="/assets/visual-pack/fortalfy-pack-hero-training.jpg" alt="Atleta treinando em uma academia" />
+      <WorkoutExperienceImage asset={FORTALFY_WORKOUT_ASSETS.hero} className="workout-hero-image" priority />
       <div className="workout-hero-shade" />
-      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Organize seus treinos com clareza.</h2><p>Registre suas sessões, acompanhe seu histórico e encontre orientação profissional.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Profissionais cadastrados no Fortalfy</small></span><ArrowRight size={16} /></Link></div>
+      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Seu próximo passo começa aqui.</h2><p>Registre suas sessões, acompanhe seu histórico e conecte-se a profissionais e parceiros.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Consulte profissionais cadastrados</small></span><ArrowRight size={16} /></Link></div>
+      <span className="workout-image-disclosure">Imagem ilustrativa</span>
     </header>
-    <details className="workout-log-details"><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label><label>Data do treino<input required type="date" min={localDateKey(oldestAllowedDate)} max={today} value={workoutDate} onChange={event => setWorkoutDate(event.target.value)} /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
+    <details ref={workoutLogRef} id="workout-log" className="workout-log-details" open={logOpen} onToggle={event => setLogOpen(event.currentTarget.open)}><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label><label>Data do treino<input required type="date" min={localDateKey(oldestAllowedDate)} max={today} value={workoutDate} onChange={event => setWorkoutDate(event.target.value)} /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
     <div className="workout-dashboard">
       <aside className="workout-rail workout-summary-rail">
         <section className="workout-panel workout-summary-panel"><span className="eyebrow">RESUMO DA ROTINA</span><h2>{activity.workoutsLogged}</h2><p>{activity.workoutsLogged === 1 ? "treino registrado" : "treinos registrados"}</p><small className="workout-weekly-summary">{workoutsThisWeek ? `${workoutsThisWeek} ${workoutsThisWeek === 1 ? "treino" : "treinos"} nesta semana` : "Sem treinos registrados nesta semana"}</small><div className="workout-summary-foot"><CheckCircle2 size={15} /><span>{activityStatus}</span></div></section>
@@ -1199,6 +1253,25 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
         <section className="workout-panel workout-safety"><ShieldCheck size={18} /><div><strong>Orientação responsável</strong><p>Os planos publicados pelo seu profissional aparecem aqui após o vínculo com sua conta.</p></div></section>
       </aside>
     </div>
+    <section className="workout-experience-section" aria-labelledby="workout-categories-heading">
+      <div className="workout-experience-heading"><div><span className="eyebrow">ESCOLHA SEU RITMO</span><h2 id="workout-categories-heading">Modalidades para sua rotina</h2><p>Registre o que você praticou ou explore as academias parceiras.</p></div><button type="button" className="button primary small-button" onClick={() => openWorkoutLog()}><Plus size={15} /> Registrar atividade</button></div>
+      <div className="workout-category-grid">
+        {workoutCategories.map(({ title, description, asset, icon: Icon, to }) => <article className="workout-category-card" key={title}>
+          <div className="workout-category-art"><WorkoutExperienceImage asset={asset} /><span className="workout-image-disclosure">Ilustrativa</span></div>
+          <div className="workout-category-content"><span className="workout-category-icon"><Icon size={16} /></span><h3>{title}</h3><p>{description}</p>{to ? <Link className="button subtle small-button" to={to}>Explorar academias <ArrowRight size={14} /></Link> : <button type="button" className="button subtle small-button" onClick={() => openWorkoutLog(title)}>Registrar atividade <ArrowRight size={14} /></button>}</div>
+        </article>)}
+      </div>
+    </section>
+    <section className="workout-experience-section" aria-labelledby="workout-destinations-heading">
+      <div className="workout-experience-heading"><div><span className="eyebrow">FORTALFY EM MOVIMENTO</span><h2 id="workout-destinations-heading">Mais caminhos para seguir</h2><p>Conheça recursos conectados à sua rotina de bem-estar.</p></div></div>
+      <div className="workout-destination-grid">
+        {workoutDestinations.map(({ title, description, asset, links }) => <article className="workout-destination-card" key={title}>
+          <div className="workout-destination-art"><WorkoutExperienceImage asset={asset} /><span className="workout-image-disclosure">Imagem ilustrativa</span></div>
+          <div className="workout-destination-content"><h3>{title}</h3><p>{description}</p><div className="workout-destination-links">{links.map(link => <Link key={link.to} to={link.to}>{link.label}<ArrowRight size={14} /></Link>)}</div></div>
+        </article>)}
+      </div>
+      <p className="workout-experience-disclosure">As imagens são ilustrativas. Profissionais, academias, cardápios e produtos dependem dos cadastros disponíveis na plataforma.</p>
+    </section>
     <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
   </Screen>;
 }
@@ -1295,11 +1368,11 @@ function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, clie
     finally { setRefreshing(false); }
   };
   const mealGroups = [
-    { key: "breakfast", title: "Café da manhã", icon: "☼", image: "pan-ca-proteica.jpg", imageAlt: "Panquecas com frutas para inspirar o café da manhã" },
-    { key: "lunch", title: "Almoço", icon: "◒", image: "frango-grelhado.jpg", imageAlt: "Prato de frango grelhado para inspirar o almoço" },
-    { key: "snack", title: "Lanche", icon: "✳", image: "snack-frutas-castanhas.jpg", imageAlt: "Frutas e castanhas para inspirar um lanche" },
-    { key: "dinner", title: "Jantar", icon: "☾", image: "bowl-salmao.jpg", imageAlt: "Bowl de salmão para inspirar o jantar" },
-    ...(todaysMeals.some(meal => meal.mealType === "other") ? [{ key: "other", title: "Outros registros", icon: "•", image: "marmita-low-carb.jpg", imageAlt: "Refeição equilibrada para inspirar outros registros" }] : []),
+    { key: "breakfast", title: "Café da manhã", icon: "☼" },
+    { key: "lunch", title: "Almoço", icon: "◒" },
+    { key: "snack", title: "Lanche", icon: "✳" },
+    { key: "dinner", title: "Jantar", icon: "☾" },
+    ...(todaysMeals.some(meal => meal.mealType === "other") ? [{ key: "other", title: "Outros registros", icon: "•" }] : []),
   ];
   const resetMealForm = () => { setMealName(""); setMealCalories(""); setMealPortion(""); setMealProtein(""); setMealCarbs(""); setMealFat(""); setFoodGroup("other"); setEditingMeal(null); };
   const openMealForm = (type = "breakfast", meal = null) => {
@@ -1362,7 +1435,38 @@ function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, clie
         <div className="nutrition-meal-grid">{mealGroups.map((group, index) => {
           const entries = todaysMeals.filter(meal => meal.mealType === group.key).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
           const groupCalories = sumMealCalories(entries);
-          return <section className="nutrition-meal-card" key={group.key}><header><span className={`nutrition-meal-icon nutrition-meal-${index}`}>{group.icon}</span><div><h3>{group.title}</h3><small>{entries.length ? entries.map(meal => meal.time).filter(Boolean).join(" · ") || "Horário não informado" : "Sem registros"}</small></div><strong>{entries.length ? `${groupCalories.toLocaleString("pt-BR")} kcal` : "—"}</strong></header><figure className="nutrition-meal-photo"><img src={fortalfyAsset("food", group.image)} alt={group.imageAlt} loading="lazy" decoding="async" /><figcaption>Imagem ilustrativa</figcaption></figure>{entries.length ? <div className="nutrition-food-list">{entries.map(meal => <article className="nutrition-food-row" key={meal.id}><div className="nutrition-food-copy"><strong>{meal.name}</strong><small>{meal.portion || "Porção não informada"}{meal.time ? ` · ${meal.time}` : ""}</small><span>{meal.calories.toLocaleString("pt-BR")} kcal{meal.protein != null ? ` · ${meal.protein} g proteína` : ""}</span></div><button type="button" className="nutrition-edit-action" aria-label={`Editar ${meal.name}`} onClick={() => openMealForm(group.key, meal)}><PencilLine size={15} /></button><button type="button" className="nutrition-delete-action" aria-label={`Remover ${meal.name}`} onClick={() => onActivity("removeMeal", meal.id)}><Trash2 size={15} /></button></article>)}</div> : <div className="nutrition-meal-empty"><span className="nutrition-empty-icon"><Utensils size={19} /></span><span>{group.title === "Café da manhã" ? "Registre sua primeira refeição" : "Adicione alimentos consumidos"}</span></div>}<button type="button" className="nutrition-add-food" aria-label={`Adicionar alimento em ${group.title}`} title={`Adicionar alimento em ${group.title}`} onClick={() => openMealForm(group.key)}><Plus size={14} /><span>Adicionar alimento</span></button></section>;
+          return (
+            <section className="nutrition-meal-card" key={group.key}>
+              <header>
+                <span className={`nutrition-meal-icon nutrition-meal-${index}`}>{group.icon}</span>
+                <div>
+                  <h3>{group.title}</h3>
+                  {entries.length > 0 && <small>{entries.map(meal => meal.time).filter(Boolean).join(" · ") || "Horário não informado"}</small>}
+                </div>
+                <strong>{entries.length ? `${groupCalories.toLocaleString("pt-BR")} kcal` : "Sem dados"}</strong>
+              </header>
+              {entries.length ? <div className="nutrition-food-list">{entries.map(meal => (
+                <article className="nutrition-food-row" key={meal.id}>
+                  <div className="nutrition-food-copy">
+                    <strong>{meal.name}</strong>
+                    <small>{meal.portion || "Porção não informada"}{meal.time ? ` · ${meal.time}` : ""}</small>
+                    <span>{meal.calories.toLocaleString("pt-BR")} kcal{meal.protein != null ? ` · ${meal.protein} g proteína` : ""}</span>
+                  </div>
+                  <button type="button" className="nutrition-edit-action" aria-label={`Editar ${meal.name}`} onClick={() => openMealForm(group.key, meal)}><PencilLine size={15} /></button>
+                  <button type="button" className="nutrition-delete-action" aria-label={`Remover ${meal.name}`} onClick={() => onActivity("removeMeal", meal.id)}><Trash2 size={15} /></button>
+                </article>
+              ))}</div> : (
+                <div className="nutrition-meal-empty">
+                  <span className="nutrition-empty-icon"><Utensils size={19} /></span>
+                  <span className="nutrition-meal-empty-copy">
+                    <strong>{group.title === "Café da manhã" ? "Comece pelo café da manhã" : `Nenhum alimento no ${group.title.toLowerCase()}`}</strong>
+                    <small>Registre o que você consumiu para atualizar seu resumo.</small>
+                  </span>
+                </div>
+              )}
+              <button type="button" className="nutrition-add-food" aria-label={`Adicionar alimento em ${group.title}`} title={`Adicionar alimento em ${group.title}`} onClick={() => openMealForm(group.key)}><Plus size={14} /><span>Adicionar alimento</span></button>
+            </section>
+          );
         })}</div>
         {todaysFoodOrders.length > 0 && <section className="nutrition-orders-card"><header><span className="eyebrow">FORTALFOOD · PEDIDOS ENTREGUES</span><strong>{todaysFoodOrders.length} {todaysFoodOrders.length === 1 ? "item" : "itens"}</strong></header>{todaysFoodOrders.map(order => <article key={order.id}><div><strong>{order.name}</strong><small>{order.quantity} un. · Entregue às {order.time || "horário não informado"}</small></div><span>Consumo registrado</span></article>)}</section>}
         {addingMeal && <form className="meal-entry-form nutrition-entry-form" onSubmit={registerMeal}><div className="nutrition-form-heading"><div><span className="eyebrow">REGISTRO DO DIA</span><h2>{editingMeal ? "Editar alimento" : "Adicionar alimento"}</h2></div><button type="button" aria-label="Fechar formulário" onClick={() => { setAddingMeal(false); resetMealForm(); }}><X size={18} /></button></div><div className="nutrition-form-fields"><label>Alimento<input required maxLength={60} value={mealName} onChange={event => setMealName(event.target.value)} placeholder="Ex.: arroz integral" /></label><label>Refeição<select value={mealType} onChange={event => setMealType(event.target.value)}><option value="breakfast">Café da manhã</option><option value="lunch">Almoço</option><option value="snack">Lanche</option><option value="dinner">Jantar</option></select></label><label>Porção ou quantidade<input maxLength={40} value={mealPortion} onChange={event => setMealPortion(event.target.value)} placeholder="Ex.: 1 xícara (160 g)" /></label><label>Horário<input type="time" value={mealTime} onChange={event => setMealTime(event.target.value)} /></label><label>Calorias (kcal)<input required type="number" min="0" max="10000" step="1" value={mealCalories} onChange={event => setMealCalories(event.target.value)} placeholder="Informe o rótulo ou fonte" /></label><label>Proteínas (g)<input type="number" min="0" max="1000" step="0.1" value={mealProtein} onChange={event => setMealProtein(event.target.value)} placeholder="Opcional" /></label><label>Carboidratos (g)<input type="number" min="0" max="1000" step="0.1" value={mealCarbs} onChange={event => setMealCarbs(event.target.value)} placeholder="Opcional" /></label><label>Gorduras (g)<input type="number" min="0" max="1000" step="0.1" value={mealFat} onChange={event => setMealFat(event.target.value)} placeholder="Opcional" /></label><label>Grupo alimentar<select value={foodGroup} onChange={event => setFoodGroup(event.target.value)}><option value="other">Outro</option><option value="fruit">Fruta</option><option value="vegetable">Vegetal</option></select></label></div><p className="nutrition-form-note">Use as informações do rótulo ou de uma fonte confiável. Os valores não são estimados pelo aplicativo. <Link to="/food">Consultar cardápios publicados no FortalFood</Link></p><button className="button primary wide-button" type="submit">{editingMeal ? "Salvar alterações" : "Salvar alimento"}</button></form>}

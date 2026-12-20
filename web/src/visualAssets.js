@@ -1,0 +1,91 @@
+import { credibilityPackAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
+
+export const FORTALFY_VISUAL_ASSETS = Object.freeze({
+  homeWellness: Object.freeze({
+    src: visualPackAsset("fortalfy-pack-wellness-morning.jpg"),
+    alt: "",
+    width: 1184,
+    height: 864,
+  }),
+  communityJourney: Object.freeze({
+    src: credibilityPackAsset("21-empty-feed-illustration.png"),
+    alt: "Ilustração da jornada de bem-estar Fortalfy, com trilha e equipamentos esportivos.",
+    width: 2176,
+    height: 1632,
+  }),
+});
+
+export const FORTALFY_WORKOUT_ASSETS = Object.freeze({
+  hero: Object.freeze({
+    src: fortalfyAsset("workout", "workout-hero.webp"),
+    alt: "Mulher treinando levantamento de peso enquanto um personal a acompanha.",
+    width: 1400,
+    height: 720,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://unsplash.com/photos/woman-lifting-weights-with-trainer-watching-rD0poLlu57M",
+  }),
+  strength: Object.freeze({
+    src: fortalfyAsset("workout", "strength.webp"),
+    alt: "Atleta se preparando para levantar uma barra com pesos.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://unsplash.com/photos/person-about-to-lift-the-barbel-WvDYdXDzkhs",
+  }),
+  cardio: Object.freeze({
+    src: fortalfyAsset("workout", "cardio.webp"),
+    alt: "Pessoa treinando com cordas funcionais em um espaço de exercício.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://images.unsplash.com/photo-1599058917212-d750089bc07e",
+  }),
+  mobility: Object.freeze({
+    src: fortalfyAsset("workout", "mobility.webp"),
+    alt: "Atleta praticando uma postura de yoga em um estúdio.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://unsplash.com/photos/woman-doing-yoga-nqUHQkuVj3c",
+  }),
+  gym: Object.freeze({
+    src: fortalfyAsset("workout", "gym.webp"),
+    alt: "Interior de uma academia com equipamentos e pesos.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://unsplash.com/photos/a-gym-filled-with-lots-of-machines-and-weights-1RNQ11ZODJM",
+  }),
+  professional: Object.freeze({
+    src: fortalfyAsset("workout", "professional.webp"),
+    alt: "Personal e cliente conversando sobre o acompanhamento do treino.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://images.unsplash.com/photo-1758875569399-99a7d80ace43",
+  }),
+  community: Object.freeze({
+    src: fortalfyAsset("workout", "community.webp"),
+    alt: "Duas atletas comemorando juntas depois de uma atividade física.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://unsplash.com/photos/two-women-high-fiving-after-rock-climbing-2qK9YbtIrc8",
+  }),
+  nutrition: Object.freeze({
+    src: fortalfyAsset("workout", "nutrition.webp"),
+    alt: "Refeição colorida com vegetais, ovos e folhas servida em um prato.",
+    width: 720,
+    height: 500,
+    source: "Unsplash",
+    license: "Unsplash License",
+    sourceUrl: "https://images.unsplash.com/photo-1490645935967-10de6ba17061",
+  }),
+});

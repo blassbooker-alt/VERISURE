@@ -13,6 +13,7 @@ import "./fortalfy-experience.css";
 import "./feed-timeline.css";
 import "./feed-refinement.css";
 import "./public-landing.css";
+import "./visual-refinements.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();

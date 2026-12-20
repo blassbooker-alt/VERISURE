@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Brand from "./Brand.jsx";
 import { credibilityPackAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
+import { FORTALFY_VISUAL_ASSETS } from "./visualAssets.js";
 import { playNotificationSound } from "./notificationService.js";
 import PartnerStorefront from "./PartnerStorefront.jsx";
 import { ReelCameraRecorder, ReelVideoEditor } from "./ReelVideoEditor.jsx";
@@ -2745,10 +2746,13 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
       </div>
     </section>
     <section className="feed-guest-welcome">
-      <span className="eyebrow">COMUNIDADE FORTALFY</span>
-      <h2>Entre para acompanhar seu Feed</h2>
-      <p>Veja as publicações da comunidade e compartilhe seus próprios momentos.</p>
-      <button type="button" className="button primary" onClick={() => openAuth("login")}>Entrar na conta <ArrowRight size={17} /></button>
+      <img className="feed-guest-welcome-art" src={FORTALFY_VISUAL_ASSETS.communityJourney.src} alt={FORTALFY_VISUAL_ASSETS.communityJourney.alt} width={FORTALFY_VISUAL_ASSETS.communityJourney.width} height={FORTALFY_VISUAL_ASSETS.communityJourney.height} loading="lazy" decoding="async" />
+      <div className="feed-guest-welcome-copy">
+        <span className="eyebrow">COMUNIDADE FORTALFY</span>
+        <h2>Entre para acompanhar seu Feed</h2>
+        <p>Veja as publicações da comunidade e compartilhe seus próprios momentos.</p>
+        <button type="button" className="button primary" onClick={() => openAuth("login")}>Entrar na conta <ArrowRight size={17} /></button>
+      </div>
     </section>
     {authOpen && createPortal(<div className="social-auth-feed-backdrop" role="presentation" onMouseDown={event => event.target === event.currentTarget && setAuthOpen(false)}><section ref={authDialogRef} className="social-auth-feed-dialog" role="dialog" aria-modal="true" aria-label={authMode === "signup" ? "Criar conta na Fortalfy" : "Entrar na Fortalfy"}><button className="social-auth-feed-close" type="button" aria-label="Fechar janela de acesso" onClick={() => setAuthOpen(false)}><X size={20} /></button><SocialAuth client={client} configured={configured} notify={notify} variant="social-auth-feed-modal" initialMode={authMode} /></section></div>, document.body)}
   </div>;
@@ -2830,7 +2834,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
       : <>
         {error && <div className="social-feed-error" role="alert"><CircleAlert size={17} /><span>{error}</span><button onClick={refresh}>Tentar novamente</button></div>}
         {loading && !posts.length && <p className="social-inline-status"><LoaderCircle className="spin" size={17} /> Carregando publicações…</p>}
-        {!loading && !error && !posts.length && <div className="social-empty-feed"><img className="credibility-empty-art" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Caminho de treino Fortalfy em direção ao horizonte" loading="lazy" /><Users size={25} /><h2>{filter === "following" ? "Você ainda não segue ninguém" : "O Feed está começando"}</h2><p>{filter === "following" ? "Siga perfis para ver as publicações deles aqui." : "Quando as pessoas publicarem, as novidades aparecerão aqui. Você pode começar com uma publicação sua."}</p></div>}
+        {!loading && !error && !posts.length && <div className="social-empty-feed"><img className="credibility-empty-art" src={FORTALFY_VISUAL_ASSETS.communityJourney.src} alt={FORTALFY_VISUAL_ASSETS.communityJourney.alt} width={FORTALFY_VISUAL_ASSETS.communityJourney.width} height={FORTALFY_VISUAL_ASSETS.communityJourney.height} loading="lazy" decoding="async" /><Users size={25} /><h2>{filter === "following" ? "Você ainda não segue ninguém" : "O Feed está começando"}</h2><p>{filter === "following" ? "Siga perfis para ver as publicações deles aqui." : "Quando as pessoas publicarem, as novidades aparecerão aqui. Você pode começar com uma publicação sua."}</p></div>}
         {posts.map((post, index) => <Fragment key={post.id}>{index === 5 && posts.length >= 6 && <SponsoredCreative frequencyKey="fortalfy.ads.session.v1" image="06-feed-sponsored.png" alt="Publicação patrocinada Fortalfy sobre evolução e consistência no treino." label="Patrocinado · Fortalfy" to="/campaigns" className="feed-sponsored-creative" />}<SocialPost post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} /></Fragment>)}
         {hasMore && <button className="button subtle wide-button social-load-more" onClick={loadMore} disabled={loading}>{loading ? "Carregando…" : "Carregar mais publicações"}</button>}
       </>}

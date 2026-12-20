@@ -26,16 +26,16 @@ test("the supplied 82-image core pack is optimized and demo-gallery assets stay 
   const files = listFiles(assetRoot);
   const productFiles = files.filter(path => {
     const normalized = path.toLowerCase().replaceAll("\\", "/");
-    return !normalized.includes("/campaign/") && !normalized.includes("/shop-demo/");
+    return !normalized.includes("/campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/");
   });
   assert.equal(productFiles.length, 82);
-  assert.equal(files.length, 140);
+  assert.equal(files.length, 148);
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
   assert.deepEqual(
     readdirSync(assetRoot).sort(),
-    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-demo", "treino"],
+    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-demo", "treino", "workout"],
   );
 });
 

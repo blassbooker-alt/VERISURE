@@ -5997,3 +5997,63 @@ html[data-theme="dark"] .mobile-app .community-feed-screen .social-post-card:not
   .nutrition-monitor-records > article { grid-template-columns: 44px minmax(0, 1fr); gap: 7px; }
   .nutrition-monitor-records > article b { grid-column: 2; justify-self: start; text-align: left; }
 }
+
+.nutrition-screen .nutrition-meal-card { gap: 12px; }
+.nutrition-screen .nutrition-meal-card > header {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.nutrition-screen .nutrition-meal-card > header > strong {
+  grid-column: auto;
+  justify-self: end;
+  align-self: center;
+  min-width: 64px;
+  padding: 6px 9px;
+  color: var(--nutrition-accent);
+  background: var(--nutrition-surface-soft);
+  border: 1px solid var(--nutrition-line);
+  border-radius: 999px;
+  font-size: .68rem;
+  line-height: 1;
+  text-align: center;
+}
+.nutrition-screen .nutrition-meal-empty {
+  min-height: 62px;
+  gap: 12px;
+  padding: 11px 12px;
+  color: var(--nutrition-muted);
+  background: var(--nutrition-surface-soft);
+  border: 1px dashed var(--nutrition-line);
+  border-radius: 12px;
+  text-align: left;
+}
+.nutrition-screen .nutrition-meal-empty-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.nutrition-screen .nutrition-meal-empty-copy strong {
+  color: var(--nutrition-ink);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.nutrition-screen .nutrition-meal-empty-copy small {
+  color: var(--nutrition-muted);
+  font-size: .68rem;
+  line-height: 1.4;
+}
+.nutrition-screen .nutrition-empty-icon { flex: 0 0 36px; }
+.nutrition-screen .nutrition-add-food {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0;
+  border-radius: 11px;
+}
+@media (max-width: 480px) {
+  .nutrition-screen .nutrition-meal-card > header {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .nutrition-screen .nutrition-meal-card > header > strong { min-width: 60px; }
+}
