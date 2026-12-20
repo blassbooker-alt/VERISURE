@@ -181,3 +181,144 @@
   .gym-partnership-load-error { align-items: flex-start; flex-wrap: wrap; }
   .gym-partnership-load-error .small-button { margin-left: 0; }
 }
+
+.gym-partnership-card,
+.gym-partnership-event-card,
+.gym-partnership-campaign-card,
+.gym-detail-panel {
+  border-radius: 20px;
+}
+
+.gym-partnership-event-card,
+.gym-partnership-campaign-card {
+  min-width: 0;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.gym-partnership-event-image,
+.gym-partnership-campaign-card > img {
+  height: clamp(150px, 16vw, 220px);
+}
+
+.gym-partnership-event-body {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: clamp(15px, 1.8vw, 21px);
+}
+
+.gym-partnership-event-body > p {
+  font-size: .76rem;
+}
+
+.gym-partnership-event-body h3,
+.gym-partnership-campaign-card h3 {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.25;
+}
+
+.gym-partnership-detail {
+  display: grid;
+  gap: 18px;
+}
+
+.gym-detail-heading {
+  align-items: flex-end;
+  margin: 0;
+  padding: clamp(18px, 2.8vw, 32px);
+  border: 1px solid var(--gp-line);
+  border-radius: 20px;
+  background: color-mix(in srgb, #0c4137 78%, #031b16 22%);
+}
+
+.gym-detail-heading h2 {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  letter-spacing: -.05em;
+}
+
+.gym-detail-heading p {
+  font-size: .84rem;
+}
+
+.gym-partnership-gallery {
+  grid-auto-rows: clamp(120px, 14vw, 188px);
+  gap: 10px;
+  border-radius: 20px;
+}
+
+.gym-partnership-gallery > * {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+}
+
+.gym-partnership-gallery > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gym-partnership-gallery.single > :first-child {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.gym-partnership-gallery-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: var(--gp-muted);
+  background: #0c4137;
+}
+
+.gym-detail-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.gym-detail-panel {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+.gym-detail-panel > p,
+.gym-detail-panel li {
+  font-size: .84rem;
+}
+
+.gym-partnership-back {
+  width: fit-content;
+  min-height: 42px;
+  font-size: .78rem;
+}
+
+@media (hover: hover) {
+  .gym-partnership-event-card:hover,
+  .gym-partnership-campaign-card:hover {
+    transform: translateY(-2px);
+    border-color: #06d6a0a8;
+  }
+}
+
+@media (max-width: 620px) {
+  .gym-detail-heading {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .gym-partnership-gallery {
+    grid-auto-rows: 118px;
+    gap: 7px;
+    border-radius: 16px;
+  }
+
+  .gym-partnership-gallery.single {
+    grid-auto-rows: minmax(180px, 240px);
+  }
+
+  .gym-detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

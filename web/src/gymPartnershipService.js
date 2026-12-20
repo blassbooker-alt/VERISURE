@@ -37,6 +37,42 @@ export async function loadGymPartnershipAdmin(client) {
   };
 }
 
+export async function loadGymEventRegistrationStats(client, eventIds) {
+  if (!client) throw new Error("As inscrições da agenda estão indisponíveis.");
+  if (!Array.isArray(eventIds) || eventIds.length > 100) throw new Error("Informe até 100 eventos válidos.");
+  if (!eventIds.length) return [];
+  const { data, error } = await client.rpc("get_gym_partnership_event_registration_stats", { p_event_ids: eventIds });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function loadMyGymEventRegistrations(client, userId) {
+  if (!client) throw new Error("As inscrições da agenda estão indisponíveis.");
+  if (!userId) return [];
+  const { data, error } = await client.from("gym_partnership_event_registrations")
+    .select("event_id,status").eq("user_id", userId).eq("status", "registered").limit(100);
+  if (error) throw error;
+  return data || [];
+}
+
+export async function registerGymPartnershipEvent(client, eventId) {
+  if (!client || !eventId) throw new Error("Selecione um evento válido.");
+  const { data, error } = await client.rpc("register_gym_partnership_event", { p_event_id: eventId });
+  if (error) throw error;
+  return data;
+}
+
+export async function cancelGymPartnershipEventRegistration(client, eventId) {
+  if (!client || !eventId) throw new Error("Selecione um evento válido.");
+  const { data, error } = await client.rpc("cancel_gym_partnership_event_registration", { p_event_id: eventId });
+  if (error) throw error;
+  return data;
+}
+
+export function isGymEventRegistrationSchemaMissing(error) {
+  return ["PGRST202", "PGRST205", "42P01", "42883"].includes(error?.code);
+}
+
 export function normalizeList(value, max = 12) {
   return [...new Set(String(value || "").split(/\r?\n|,/).map(item => item.trim()).filter(Boolean))].slice(0, max);
 }
@@ -57,6 +93,7 @@ export function validateEvent(fields) {
   if (!fields.partnership_id) return "Selecione a parceria do evento.";
   if (String(fields.title || "").trim().length < 3) return "Informe o nome do evento.";
   if (!fields.starts_at) return "Informe a data e o horário reais do evento.";
+  if (fields.max_participants !== "" && fields.max_participants != null && (!Number.isSafeInteger(Number(fields.max_participants)) || Number(fields.max_participants) < 1)) return "O limite de participantes deve ser um número inteiro positivo.";
   if (fields.image_url && !isHttps(fields.image_url)) return "A imagem do evento precisa usar HTTPS.";
   if (fields.registration_url && !isHttps(fields.registration_url)) return "O link de inscrição precisa usar HTTPS.";
   return "";
