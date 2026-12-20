@@ -2801,11 +2801,11 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-screen .acti
 .social-original-post .social-post-copy { font-size: 0.75rem; }
 .social-original-post .social-media-grid { margin-right: -12px; margin-left: -12px; }
 .social-post-stats { min-height: 33px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #829087; font-size: 0.625rem; }
-.social-post-stats > span:first-child { display: inline-flex; align-items: center; gap: 4px; color: #b54659; }
+.social-post-stats > span:first-child { display: inline-flex; align-items: center; gap: 4px; color: var(--color-primary); }
 .social-post-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #edf1ed; border-bottom: 1px solid #edf1ed; }
 .social-post-actions button { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; padding: 3px; color: #66766b; background: transparent; font-size: 0.6875rem; font-weight: 720; }
 .social-post-actions button:hover { background: #f7faf7; }
-.social-post-actions button.is-liked, .social-comment-meta .is-liked { color: #b34357; }
+.social-post-actions button.is-liked, .social-comment-meta .is-liked { color: var(--color-primary); }
 .social-comments { display: grid; gap: 9px; padding-top: 11px; }
 .social-empty-comments { margin: 2px 0; color: #78867c; font-size: 0.6875rem; text-align: center; }
 .social-comment-group { display: grid; gap: 7px; }
