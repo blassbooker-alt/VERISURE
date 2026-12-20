@@ -56,6 +56,23 @@ test("public landing wordmark keeps Fortal white and fy lime", async ({ page }) 
   expect(logoColors.accent).toBe("rgb(168, 239, 50)");
 });
 
+test("app mobile header centers the symbol-only logo with navigation actions", async ({ page }) => {
+  await page.goto("/#/workout");
+
+  for (const width of [375, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    const brand = page.locator(".mobile-app .mobile-header-brand");
+    await expect(brand.locator(".logo-symbol")).toBeVisible();
+    await expect(brand.locator(".logo-word")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Abrir menu de navegação" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Meu perfil" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Notificações/ })).toBeVisible();
+
+    const brandBounds = await brand.boundingBox();
+    expect(Math.abs(brandBounds.x + brandBounds.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+  }
+});
+
 test("landing page links visitors to the FortalPass discovery screen", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Encontrar um profissional" }).click();

@@ -17243,7 +17243,7 @@ html[data-theme="light"] .mobile-app .notification-bell-count { color: #102b20; 
   .mobile-app .mobile-header-actions .feed-header-search { display: none; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 1023px) {
   .mobile-app .mobile-header-brand .logo-word { display: none; }
   .mobile-app .mobile-header-brand .logo-mark { gap: 0; }
 }
