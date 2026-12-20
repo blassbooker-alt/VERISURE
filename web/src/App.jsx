@@ -2,7 +2,7 @@ import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useR
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   Activity, Apple, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Camera,
-  Bell, Bike, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, Download,
+  Bell, Bike, Bookmark, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, Download, Droplet, RefreshCw,
   CircleHelp, Clock3, Compass, Dumbbell, Flame, Heart, Home, Info, Lock, MapPin, MessageCircle, Minus,
   ImagePlus, PencilLine, Play, Plus, Search, Send, Share2, ShieldCheck,
   Globe2, Percent, Phone, Settings2, ShoppingBag, SlidersHorizontal, Sparkles, Star, Store, Tag, Target, Ticket, Timer, Trash2, UserMinus, UserPlus, UserRound, Users, Utensils, Wallet, X,
@@ -55,7 +55,7 @@ import {
   setFollow as persistFollow,
 } from "./socialService.js";
 import { AUTH_SCREEN_ENABLED } from "./authService.js";
-import { loadAccountActivity, recordAccountActivity } from "./activityService.js";
+import { loadAccountActivity, recordAccountActivity, recordWaterIntake } from "./activityService.js";
 import {
   loadApprovedPartners, loadOwnPartnerListing, openStreetMapUrl,
   orderPartnersByDistance, savePartnerListing,
@@ -504,7 +504,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
         <div className="home-section-heading"><span className="eyebrow">COMECE POR AQUI</span><h2 id="home-shortcuts-title">Acesso rápido</h2></div>
         <div className="home-shortcut-grid">
           <Link to="/workout" className="home-shortcut"><Dumbbell size={22} /><strong>Treinos</strong><span>Registrar atividade</span><ArrowUpRight size={17} /></Link>
-          <Link to="/nutrition" className="home-shortcut"><Apple size={22} /><strong>Nutrição</strong><span>Abrir diário alimentar</span><ArrowUpRight size={17} /></Link>
+          <Link to="/nutrition" className="home-shortcut"><Apple size={22} /><strong>Cardápio</strong><span>Ver plano e registrar consumo</span><ArrowUpRight size={17} /></Link>
           <Link to="/feed" className="home-shortcut"><Users size={22} /><strong>Comunidade</strong><span>Ver publicações</span><ArrowUpRight size={17} /></Link>
           <Link to="/progress" className="home-shortcut"><Activity size={22} /><strong>Progresso</strong><span>Ver histórico</span><ArrowUpRight size={17} /></Link>
         </div>
@@ -586,11 +586,12 @@ function FeedScreen({ notify, feedArts, profileDetails, profilePosts, savePosts,
 }
 
 function FoodScreen({ client, configured, session }) {
+  const [searchParams] = useSearchParams();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [needsLogin, setNeedsLogin] = useState(false);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(() => searchParams.get("search") || "");
   const [activeFilter, setActiveFilter] = useState("all");
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedRestaurant, setSelectedRestaurant] = useState("");
@@ -608,6 +609,7 @@ function FoodScreen({ client, configured, session }) {
   });
   const [showFoodFavorites, setShowFoodFavorites] = useState(false);
   const [activeBanner, setActiveBanner] = useState(0);
+  useEffect(() => { setSearch(searchParams.get("search") || ""); }, [searchParams]);
   useEffect(() => {
     let active = true;
     setError("");
@@ -876,6 +878,17 @@ function normalizeActivity(value) {
   const mealEntries = normalizeMealEntries(value?.mealEntries);
   const workoutsLogged = Number.isInteger(value?.workoutsLogged) && value.workoutsLogged > 0 ? Math.min(1000000, value.workoutsLogged) : 0;
   const waterMl = Number.isFinite(value?.waterMl) ? Math.min(10000000, Math.max(0, Math.floor(value.waterMl))) : 0;
+  const waterEntries = (Array.isArray(value?.waterEntries) ? value.waterEntries : [])
+    .filter(entry => entry && typeof entry.id === "string"
+      && Number.isInteger(entry.amountMl) && entry.amountMl >= 50 && entry.amountMl <= 2000
+      && typeof entry.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .slice(-500);
+  const foodOrders = (Array.isArray(value?.foodOrders) ? value.foodOrders : [])
+    .filter(entry => entry && typeof entry.id === "string" && typeof entry.orderId === "string"
+      && typeof entry.name === "string" && entry.name.trim()
+      && Number.isInteger(entry.quantity) && entry.quantity > 0
+      && typeof entry.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .slice(-500);
   const workoutEntries = (Array.isArray(value?.workoutEntries) ? value.workoutEntries : [])
     .filter(entry => entry && typeof entry.id === "string" && typeof entry.name === "string"
       && entry.name.trim().length > 0 && entry.name.length <= 60
@@ -891,6 +904,8 @@ function normalizeActivity(value) {
     workoutEntries,
     mealsLogged: mealEntries.length,
     mealEntries,
+    waterEntries,
+    foodOrders,
   };
 }
 
@@ -1188,10 +1203,14 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
   </Screen>;
 }
 
-function NutritionScreen({ notify, onActivity, activity, client, session, activityStatus, activityError }) {
+function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, client, session, activityStatus, activityError }) {
   const [addingMeal, setAddingMeal] = useState(false);
   const [editingMeal, setEditingMeal] = useState(null);
   const [selectedDate, setSelectedDate] = useState(localDateKey());
+  const [trackingPeriod, setTrackingPeriod] = useState("day");
+  const [nutritionLogOpen, setNutritionLogOpen] = useState(false);
+  const [dailyWaterGoal, setDailyWaterGoal] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [mealName, setMealName] = useState("");
   const [mealCalories, setMealCalories] = useState("");
   const [mealType, setMealType] = useState("breakfast");
@@ -1203,6 +1222,7 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
   const [foodGroup, setFoodGroup] = useState("other");
   const todayKey = localDateKey();
   const todaysMeals = mealsForDate(activity.mealEntries, selectedDate);
+  const todaysFoodOrders = activity.foodOrders.filter(order => order.date === selectedDate);
   const calories = sumMealCalories(todaysMeals);
   const selectedDateObj = new Date(`${selectedDate}T12:00:00`);
   const selectedDateLabel = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObj);
@@ -1237,6 +1257,43 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
   const distributionStyle = { background: macroEnergy
     ? `conic-gradient(#c8f52e 0 ${proteinShare}%, #54bd78 ${proteinShare}% ${carbShare}%, #a3c66c ${carbShare}% 100%)`
     : "#203629" };
+  const weekStartDate = new Date(selectedDateObj);
+  weekStartDate.setDate(weekStartDate.getDate() - ((weekStartDate.getDay() + 6) % 7));
+  const monthStartDate = new Date(selectedDateObj.getFullYear(), selectedDateObj.getMonth(), 1);
+  const monthEndDate = new Date(selectedDateObj.getFullYear(), selectedDateObj.getMonth() + 1, 0);
+  const weekEndDate = new Date(weekStartDate);
+  weekEndDate.setDate(weekStartDate.getDate() + 6);
+  const todayDate = new Date(`${todayKey}T12:00:00`);
+  const rangeStart = trackingPeriod === "day"
+    ? selectedDate
+    : localDateKey(trackingPeriod === "week" ? weekStartDate : monthStartDate);
+  const periodEndDate = trackingPeriod === "week" ? weekEndDate : monthEndDate;
+  const rangeEnd = trackingPeriod === "day" ? selectedDate : localDateKey(periodEndDate > todayDate ? todayDate : periodEndDate);
+  const trackingMeals = activity.mealEntries.filter(meal => meal.date >= rangeStart && meal.date <= rangeEnd);
+  const trackingWater = activity.waterEntries.filter(entry => entry.date >= rangeStart && entry.date <= rangeEnd);
+  const trackingOrders = activity.foodOrders.filter(order => order.date >= rangeStart && order.date <= rangeEnd);
+  const historyEntries = [
+    ...trackingMeals.map(meal => ({ ...meal, recordKind: "meal", sortKey: `${meal.date}${meal.time || ""}` })),
+    ...trackingWater.map(entry => ({ ...entry, recordKind: "water", name: "Água", sortKey: `${entry.date}${entry.time || ""}` })),
+    ...trackingOrders.map(order => ({ ...order, recordKind: "order", sortKey: `${order.date}${order.time || ""}` })),
+  ].sort((first, second) => second.sortKey.localeCompare(first.sortKey));
+  const dailyWaterMl = activity.waterEntries
+    .filter(entry => entry.date === selectedDate)
+    .reduce((total, entry) => total + entry.amountMl, 0);
+  const waterProgress = dailyWaterGoal ? Math.min(100, Math.round(dailyWaterMl / dailyWaterGoal * 100)) : 0;
+  const openNutritionLog = () => {
+    setNutritionLogOpen(true);
+    setAddingMeal(true);
+    setEditingMeal(null);
+  };
+  const addWater = async amountMl => {
+    if (await onActivity("water", { amountMl })) notify(`${amountMl} ml de água registrados.`);
+  };
+  const refreshNutritionTracking = async () => {
+    setRefreshing(true);
+    try { await onRefreshActivity(); }
+    finally { setRefreshing(false); }
+  };
   const mealGroups = [
     { key: "breakfast", title: "Café da manhã", icon: "☼", image: "pan-ca-proteica.jpg", imageAlt: "Panquecas com frutas para inspirar o café da manhã" },
     { key: "lunch", title: "Almoço", icon: "◒", image: "frango-grelhado.jpg", imageAlt: "Prato de frango grelhado para inspirar o almoço" },
@@ -1267,19 +1324,36 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
     setAddingMeal(false);
     notify(editingMeal ? "Alimento atualizado no diário." : "Alimento adicionado ao diário.");
   };
-  return <Screen title="Diário alimentar" subtitle="Acompanhe sua alimentação e seus objetivos diários." className="nutrition-screen">
+  return <Screen title="Cardápio" subtitle="PRESCRIÇÃO, REGISTROS E ACOMPANHAMENTO" className="nutrition-screen">
+    <section className="nutrition-menu-hero">
+      <div className="nutrition-menu-hero-copy"><span className="eyebrow"><Utensils size={14} /> SUA ROTINA ALIMENTAR</span><h2>O que comer, registrado e acompanhado em um só lugar.</h2><p>Consulte as recomendações da sua nutricionista por refeição e mantenha seu histórico atualizado.</p><div className="nutrition-menu-hero-points"><span><BadgeCheck size={15} /> Plano individual</span><span><Droplet size={15} /> Água e alimentação</span></div></div>
+      <button type="button" className="button lime-button nutrition-menu-hero-action" onClick={openNutritionLog}><Plus size={17} /> Registrar consumo</button>
+    </section>
+    <section className="nutrition-prescribed-plan">
+      <div className="nutrition-section-heading"><div><span className="eyebrow">ORIENTAÇÃO PROFISSIONAL</span><h2>Seu cardápio da semana</h2><p>As opções abaixo foram indicadas para você pela nutricionista.</p></div><Link to="/partner/nutritionist" className="nutrition-find-professional">Encontrar nutricionista <ArrowRight size={14} /></Link></div>
+      <WeeklyClientPlan client={client} session={session} kind="nutrition" notify={notify} onWaterGoalChange={setDailyWaterGoal} />
+    </section>
+    <section className="nutrition-water-card" aria-label="Registro de hidratação">
+      <div className="nutrition-water-heading"><div><span className="eyebrow"><Droplet size={14} /> HIDRATAÇÃO</span><h2>Água registrada hoje</h2><p>Adicione o volume que você bebeu. A meta só aparece quando for definida para você.</p></div><strong>{dailyWaterMl.toLocaleString("pt-BR")} <small>ml</small></strong></div>
+      {dailyWaterGoal && <div className="nutrition-water-progress" role="progressbar" aria-label="Progresso da meta diária de água" aria-valuemin={0} aria-valuemax={dailyWaterGoal} aria-valuenow={Math.min(dailyWaterMl, dailyWaterGoal)}><i style={{ width: `${waterProgress}%` }} /></div>}
+      <p className="nutrition-water-goal">{dailyWaterGoal ? `${waterProgress}% da meta individual de ${Number(dailyWaterGoal).toLocaleString("pt-BR")} ml` : "Sem meta individual de água prescrita no plano atual."}</p>
+      <div className="nutrition-water-actions">{[250, 500, 750].map(amount => <button type="button" className="button subtle" key={amount} onClick={() => addWater(amount)}><Droplet size={15} /> +{amount} ml</button>)}</div>
+      <p className="nutrition-order-disclosure">Pedidos reais do FortalFood entram no histórico quando forem entregues. A prévia de compra atual não cria pedido nem registra consumo.</p>
+    </section>
+    <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
+    <details className="nutrition-log-details" open={nutritionLogOpen} onToggle={event => setNutritionLogOpen(event.currentTarget.open)}>
+      <summary><span><strong>Meu consumo e histórico</strong><small>Refeições, pedidos entregues e água por dia, semana ou mês</small></span><ChevronDown size={18} /></summary>
     <section className="nutrition-toolbar">
       <div className="nutrition-date-picker">
-        <button type="button" aria-label="Dia anterior" disabled={previousKey < localDateKey(new Date(Date.now() - 29 * 86400000))} onClick={() => setSelectedDate(previousKey)}><ArrowLeft size={16} /></button>
+        <button type="button" aria-label="Dia anterior" disabled={previousKey < localDateKey(new Date(Date.now() - 30 * 86400000))} onClick={() => setSelectedDate(previousKey)}><ArrowLeft size={16} /></button>
         <CalendarDays size={17} />
         <span className="nutrition-date-label">{selectedDate === todayKey ? "Hoje, " : ""}{new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(selectedDateObj)}</span>
         <span className="nutrition-date-label-compact" aria-hidden="true">{compactSelectedDateLabel}</span>
-        <input className="nutrition-date-input" aria-label="Selecionar data do diário" type="date" min={localDateKey(new Date(Date.now() - 29 * 86400000))} max={todayKey} value={selectedDate} onChange={event => event.target.value && setSelectedDate(event.target.value)} />
+        <input className="nutrition-date-input" aria-label="Selecionar data do consumo" type="date" min={localDateKey(new Date(Date.now() - 30 * 86400000))} max={todayKey} value={selectedDate} onChange={event => event.target.value && setSelectedDate(event.target.value)} />
         <button type="button" aria-label="Próximo dia" disabled={selectedDate >= todayKey} onClick={() => setSelectedDate(nextKey)}><ArrowRight size={16} /></button>
       </div>
       <button className="button primary nutrition-add-main" onClick={() => addingMeal ? (setAddingMeal(false), resetMealForm()) : openMealForm()}><Plus size={17} /> Adicionar alimento</button>
     </section>
-    <p className={`activity-sync-notice${activityError ? " has-error" : ""}`} role={activityError ? "alert" : undefined}>{activityError || activityStatus}</p>
     <section className="nutrition-dashboard-grid">
       <div className="nutrition-primary-column">
         <div className="nutrition-date-heading"><div><span className="eyebrow">RESUMO DO DIA</span><h2>{selectedDateLabel}</h2></div><span className="nutrition-record-count">{todaysMeals.length} {todaysMeals.length === 1 ? "registro" : "registros"}</span></div>
@@ -1290,6 +1364,7 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
           const groupCalories = sumMealCalories(entries);
           return <section className="nutrition-meal-card" key={group.key}><header><span className={`nutrition-meal-icon nutrition-meal-${index}`}>{group.icon}</span><div><h3>{group.title}</h3><small>{entries.length ? entries.map(meal => meal.time).filter(Boolean).join(" · ") || "Horário não informado" : "Sem registros"}</small></div><strong>{entries.length ? `${groupCalories.toLocaleString("pt-BR")} kcal` : "—"}</strong></header><figure className="nutrition-meal-photo"><img src={fortalfyAsset("food", group.image)} alt={group.imageAlt} loading="lazy" decoding="async" /><figcaption>Imagem ilustrativa</figcaption></figure>{entries.length ? <div className="nutrition-food-list">{entries.map(meal => <article className="nutrition-food-row" key={meal.id}><div className="nutrition-food-copy"><strong>{meal.name}</strong><small>{meal.portion || "Porção não informada"}{meal.time ? ` · ${meal.time}` : ""}</small><span>{meal.calories.toLocaleString("pt-BR")} kcal{meal.protein != null ? ` · ${meal.protein} g proteína` : ""}</span></div><button type="button" className="nutrition-edit-action" aria-label={`Editar ${meal.name}`} onClick={() => openMealForm(group.key, meal)}><PencilLine size={15} /></button><button type="button" className="nutrition-delete-action" aria-label={`Remover ${meal.name}`} onClick={() => onActivity("removeMeal", meal.id)}><Trash2 size={15} /></button></article>)}</div> : <div className="nutrition-meal-empty"><span className="nutrition-empty-icon"><Utensils size={19} /></span><span>{group.title === "Café da manhã" ? "Registre sua primeira refeição" : "Adicione alimentos consumidos"}</span></div>}<button type="button" className="nutrition-add-food" aria-label={`Adicionar alimento em ${group.title}`} title={`Adicionar alimento em ${group.title}`} onClick={() => openMealForm(group.key)}><Plus size={14} /><span>Adicionar alimento</span></button></section>;
         })}</div>
+        {todaysFoodOrders.length > 0 && <section className="nutrition-orders-card"><header><span className="eyebrow">FORTALFOOD · PEDIDOS ENTREGUES</span><strong>{todaysFoodOrders.length} {todaysFoodOrders.length === 1 ? "item" : "itens"}</strong></header>{todaysFoodOrders.map(order => <article key={order.id}><div><strong>{order.name}</strong><small>{order.quantity} un. · Entregue às {order.time || "horário não informado"}</small></div><span>Consumo registrado</span></article>)}</section>}
         {addingMeal && <form className="meal-entry-form nutrition-entry-form" onSubmit={registerMeal}><div className="nutrition-form-heading"><div><span className="eyebrow">REGISTRO DO DIA</span><h2>{editingMeal ? "Editar alimento" : "Adicionar alimento"}</h2></div><button type="button" aria-label="Fechar formulário" onClick={() => { setAddingMeal(false); resetMealForm(); }}><X size={18} /></button></div><div className="nutrition-form-fields"><label>Alimento<input required maxLength={60} value={mealName} onChange={event => setMealName(event.target.value)} placeholder="Ex.: arroz integral" /></label><label>Refeição<select value={mealType} onChange={event => setMealType(event.target.value)}><option value="breakfast">Café da manhã</option><option value="lunch">Almoço</option><option value="snack">Lanche</option><option value="dinner">Jantar</option></select></label><label>Porção ou quantidade<input maxLength={40} value={mealPortion} onChange={event => setMealPortion(event.target.value)} placeholder="Ex.: 1 xícara (160 g)" /></label><label>Horário<input type="time" value={mealTime} onChange={event => setMealTime(event.target.value)} /></label><label>Calorias (kcal)<input required type="number" min="0" max="10000" step="1" value={mealCalories} onChange={event => setMealCalories(event.target.value)} placeholder="Informe o rótulo ou fonte" /></label><label>Proteínas (g)<input type="number" min="0" max="1000" step="0.1" value={mealProtein} onChange={event => setMealProtein(event.target.value)} placeholder="Opcional" /></label><label>Carboidratos (g)<input type="number" min="0" max="1000" step="0.1" value={mealCarbs} onChange={event => setMealCarbs(event.target.value)} placeholder="Opcional" /></label><label>Gorduras (g)<input type="number" min="0" max="1000" step="0.1" value={mealFat} onChange={event => setMealFat(event.target.value)} placeholder="Opcional" /></label><label>Grupo alimentar<select value={foodGroup} onChange={event => setFoodGroup(event.target.value)}><option value="other">Outro</option><option value="fruit">Fruta</option><option value="vegetable">Vegetal</option></select></label></div><p className="nutrition-form-note">Use as informações do rótulo ou de uma fonte confiável. Os valores não são estimados pelo aplicativo. <Link to="/food">Consultar cardápios publicados no FortalFood</Link></p><button className="button primary wide-button" type="submit">{editingMeal ? "Salvar alterações" : "Salvar alimento"}</button></form>}
       </div>
       <aside className="nutrition-side-column"><section className="nutrition-side-card nutrition-distribution-card"><span className="eyebrow">DISTRIBUIÇÃO</span><h3>Resumo nutricional</h3><div className="nutrition-distribution"><div className="nutrition-distribution-ring" style={distributionStyle}><span>{calories.toLocaleString("pt-BR")}<small>kcal</small></span></div><div className="nutrition-legend">{macros.map(item => <span key={item.key}><i className={item.color} />{item.label}<b>{item.known ? `${Number(item.value.toFixed(1)).toLocaleString("pt-BR")} g` : "—"}</b></span>)}</div></div><p>{macros.some(item => item.known) ? "Totais conforme os dados preenchidos por você." : "Registre os macronutrientes para acompanhar a distribuição."}</p></section>
@@ -1299,9 +1374,23 @@ function NutritionScreen({ notify, onActivity, activity, client, session, activi
         <Link to="/food" className="nutrition-curation"><span className="quick-icon mint"><Utensils size={18} /></span><span><small>FORTALFOOD</small><strong>Cardápios de restaurantes aprovados</strong><small>Consulte porções e dados declarados.</small></span><ArrowRight size={18} /></Link>
       </aside>
     </section>
-    <section className="nutrition-history-card"><header><div><span className="eyebrow">ÚLTIMOS 30 DIAS</span><h2>Histórico de refeições</h2></div><span>{activity.mealEntries.length} registros</span></header><div className="nutrition-history-list">{[...activity.mealEntries].filter(meal => meal.date !== selectedDate).sort((a, b) => `${b.date}${b.time || ""}`.localeCompare(`${a.date}${a.time || ""}`)).slice(0, 5).map(meal => <article key={meal.id}><span className="nutrition-history-date">{new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(new Date(`${meal.date}T12:00:00`))}</span><div><strong>{meal.name}</strong><small>{meal.time || meal.mealType || "Registro alimentar"}</small></div><b>{meal.calories.toLocaleString("pt-BR")} kcal</b><button type="button" aria-label={`Ver registros de ${meal.date}`} onClick={() => setSelectedDate(meal.date)}><ArrowRight size={15} /></button></article>)}{activity.mealEntries.filter(meal => meal.date !== selectedDate).length === 0 && <p className="nutrition-history-empty">Registros de outros dias aparecerão aqui.</p>}</div></section>
+    <section className="nutrition-history-card"><header><div><span className="eyebrow">ACOMPANHAMENTO</span><h2>Meu consumo registrado</h2></div><div className="nutrition-history-actions"><span>{historyEntries.length} registros</span><button type="button" className="button subtle small-button" onClick={refreshNutritionTracking} disabled={refreshing}><RefreshCw size={14} /> {refreshing ? "Atualizando…" : "Atualizar"}</button></div></header>
+      <div className="nutrition-period-tabs" role="tablist" aria-label="Período do histórico alimentar">{[["day", "Dia"], ["week", "Semana"], ["month", "Mês"]].map(([value, label]) => <button type="button" role="tab" aria-selected={trackingPeriod === value} className={trackingPeriod === value ? "active" : ""} key={value} onClick={() => setTrackingPeriod(value)}>{label}</button>)}</div>
+      <p className="nutrition-history-range">{new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" }).format(new Date(`${rangeStart}T12:00:00`))}{rangeEnd !== rangeStart ? ` – ${new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" }).format(new Date(`${rangeEnd}T12:00:00`))}` : ""}</p>
+      <div className="nutrition-history-list">{historyEntries.map(entry => {
+        const dateLabel = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(new Date(`${entry.date}T12:00:00`));
+        const details = entry.recordKind === "meal"
+          ? `${entry.time || "Horário não informado"} · ${entry.mealType || "Refeição registrada"}`
+          : entry.recordKind === "water" ? `${entry.time || "Horário não informado"} · Hidratação`
+            : `${entry.time || "Horário não informado"} · Pedido FortalFood entregue · ${entry.quantity} un.`;
+        const value = entry.recordKind === "meal" ? `${entry.calories.toLocaleString("pt-BR")} kcal`
+          : entry.recordKind === "water" ? `+${entry.amountMl.toLocaleString("pt-BR")} ml` : "Consumido";
+        return <article key={`${entry.recordKind}-${entry.id}`}><span className="nutrition-history-date">{dateLabel}</span><div><strong>{entry.name}</strong><small>{details}</small></div><b>{value}</b><button type="button" aria-label={`Ver registros de ${entry.date}`} onClick={() => { setSelectedDate(entry.date); setTrackingPeriod("day"); }}><ArrowRight size={15} /></button></article>;
+      })}{historyEntries.length === 0 && <p className="nutrition-history-empty">Nenhum consumo registrado neste período.</p>}</div>
+    </section>
     <p className="sr-only" aria-live="polite">{todaysMeals.length} registros em {selectedDateLabel}; {calories} quilocalorias informadas.</p>
-    <details className="nutrition-related-features"><summary><span><strong>Acompanhamento profissional</strong><small>Nutricionistas e planos vinculados à sua conta</small></span><ChevronDown size={17} /></summary><PartnerDiscoverySection client={client} session={session} kind="nutricionista" notify={notify} /><WeeklyClientPlan client={client} session={session} kind="nutrition" notify={notify} /></details>
+    </details>
+    <details className="nutrition-related-features"><summary><span><strong>Encontre ou fale com uma nutricionista</strong><small>Profissionais e orientações vinculadas à sua conta</small></span><ChevronDown size={17} /></summary><PartnerDiscoverySection client={client} session={session} kind="nutricionista" notify={notify} /></details>
   </Screen>;
 }
 
@@ -2127,7 +2216,7 @@ function AppContent() {
       ["/nutritionist", "Painel do nutricionista"], ["/trainer", "Painel do personal"],
       ["/campaigns", "Campanhas oficiais"], ["/creator", "FortalCreator"],
       ["/community", "Comunidade"], ["/feed", "Feed"], ["/messages", "Mensagens"], ["/notifications", "Notificações"],
-      ["/profile", "Perfil"], ["/workout", "Treinos"], ["/nutrition", "Diário alimentar"],
+      ["/profile", "Perfil"], ["/workout", "Treinos"], ["/nutrition", "Cardápio"],
       ["/progress", "Meu desempenho"], ["/earnings", "Rendimentos"], ["/academy", "Fortalfy Academy"],
       ["/live", "Fortalfy Live"], ["/reels", "FortalReels"], ["/people", "Pessoas"],
       ["/stories", "Stories"], ["/studio", "Fortalfy Studio"], ["/food", "FortalFood"],
@@ -2424,6 +2513,7 @@ function AppContent() {
       .then(data => {
         if (!active) return;
         setActivity(normalizeActivity(data));
+        setActivityError(data.trackingError || "");
         setActivityOwnerId(accountUserId);
       })
       .catch(error => {
@@ -2439,6 +2529,25 @@ function AppContent() {
   const activityStatus = accountUserId
     ? activityOwnerId === accountUserId ? "Sincronizado com sua conta." : "Carregando registros da sua conta…"
     : "Salvo neste navegador; não sincroniza com sua conta.";
+  const refreshAccountActivity = async () => {
+    if (!accountUserId || !supabase) {
+      setActivity(normalizeActivity(loadLocalValue(ACTIVITY_STORAGE_KEY, null)));
+      return true;
+    }
+    try {
+      const data = await loadAccountActivity(supabase);
+      setActivity(normalizeActivity(data));
+      setActivityError(data.trackingError || "");
+      setActivityOwnerId(accountUserId);
+      return true;
+    } catch (failure) {
+      console.error("Não foi possível atualizar o acompanhamento nutricional.", failure);
+      const message = getErrorMessage(failure, "Não foi possível atualizar os registros.");
+      setActivityError(message);
+      notify(message);
+      return false;
+    }
+  };
 
   const handleSignOut = async () => {
     try {
@@ -2589,7 +2698,19 @@ function AppContent() {
     return savePosts([sharedPost, ...profilePosts]);
   };
   const updateLocalActivity = (current, kind, detail) => {
-    if (kind === "water") return normalizeActivity({ ...current, waterMl: current.waterMl + 250 });
+    if (kind === "water") {
+      const amountMl = detail?.amountMl || 250;
+      return normalizeActivity({
+        ...current,
+        waterMl: current.waterMl + amountMl,
+        waterEntries: [...current.waterEntries, {
+          id: window.crypto?.randomUUID?.() || `water-${Date.now()}`,
+          amountMl,
+          date: localDateKey(),
+          time: new Date().toTimeString().slice(0, 5),
+        }],
+      });
+    }
     if (kind === "workout") return normalizeActivity({
       ...current,
       workoutsLogged: current.workoutsLogged + 1,
@@ -2609,6 +2730,16 @@ function AppContent() {
       }
       setActivityError("");
       try {
+        if (kind === "water") {
+          const amountMl = detail?.amountMl || 250;
+          const result = await recordWaterIntake(supabase, amountMl);
+          setActivity(current => normalizeActivity({
+            ...current,
+            waterMl: current.waterMl + amountMl,
+            waterEntries: [...current.waterEntries, result.entry],
+          }));
+          return true;
+        }
         const updated = await recordAccountActivity(supabase, kind, detail ?? null);
         setActivity(normalizeActivity(updated));
         const savedMeal = kind === "meal" ? updated.mealEntries?.find(entry => entry.id === detail?.id) : null;
@@ -2620,6 +2751,12 @@ function AppContent() {
           : "");
         return true;
       } catch (error) {
+        if (kind === "water" && ["PGRST202", "42883"].includes(error?.code)) {
+          const message = "Aplique FORTALFY_NUTRITION_TRACKING_V3.sql para registrar a hidratação por dia.";
+          setActivityError(message);
+          notify(message);
+          return false;
+        }
         if (kind === 'updateMeal' && /unsupported activity type/i.test(String(error?.message || ''))) {
           const message = 'A edi\u00e7\u00e3o de alimentos ainda n\u00e3o est\u00e1 ativada no Supabase. Aplique FORTALFY_ACTIVITY_NUTRITION_V2.sql.';
           setActivityError(message);
@@ -2730,7 +2867,7 @@ function AppContent() {
       <Route path="/profile/:profileId" element={<Screen title="Perfil" subtitle="COMUNIDADE FORTALFY" className="social-profile-screen"><SocialProfile client={supabase} session={authSession} profile={socialProfile} profileError={socialProfileError} configured={isSupabaseConfigured} notify={notify} onProfileUpdated={refreshSocialProfile} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} onSignOut={handleSignOut} /></Screen>} />
       <Route path="/profile/local" element={<Navigate to="/profile" replace />} />
       <Route path="/workout" element={<WorkoutScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
-      <Route path="/nutrition" element={<NutritionScreen notify={notify} onActivity={updateActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
+      <Route path="/nutrition" element={<NutritionScreen notify={notify} onActivity={updateActivity} onRefreshActivity={refreshAccountActivity} activity={activity} client={supabase} session={authSession} activityStatus={activityStatus} activityError={activityError} />} />
       <Route path="/curated" element={<Navigate to="/food" replace />} />
       <Route path="/diary" element={<Navigate to="/nutrition" replace />} />
       <Route path="/partnerships" element={<Navigate to="/partner/gym" replace />} />

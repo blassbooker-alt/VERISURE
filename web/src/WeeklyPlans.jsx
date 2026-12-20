@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Apple, ArrowDown, ArrowRight, ArrowUp, CalendarDays, Check, CheckCircle2, CircleAlert, Copy, Dumbbell, LoaderCircle, Pause, Play, Plus, RefreshCw, Timer, Utensils } from "lucide-react";
+import { Apple, ArrowDown, ArrowRight, ArrowUp, BadgeCheck, CalendarDays, Check, CheckCircle2, CircleAlert, Copy, Droplet, Dumbbell, ExternalLink, LoaderCircle, Pause, Play, Plus, RefreshCw, Timer, Utensils } from "lucide-react";
+import { loadAvailableFoodMenu } from "./foodService.js";
 import {
   confirmWeeklyPlan, createNutritionDays, createTrainingDays, dateAtOffset, formatWeekTitle, getMonday,
   loadPlansForClient, loadTrainingSessionForDay, loadWeeklyPlans, MEALS, publishWeeklyTrainingPlan,
@@ -276,6 +277,7 @@ function TrainingMonthCalendar({ plans, selectedDate, onSelect }) {
 
 function NutritionPlanCard({ plan, client, onChanged, notify }) {
   const [busy, setBusy] = useState(false);
+  const [selectedDay, setSelectedDay] = useState(() => (new Date().getDay() + 6) % 7);
   const confirm = async () => {
     setBusy(true);
     try {
@@ -289,24 +291,54 @@ function NutritionPlanCard({ plan, client, onChanged, notify }) {
       setBusy(false);
     }
   };
+  const day = plan.days[selectedDay] || {};
+  const dayMeals = MEALS.map(([key, label]) => ({ key, label, meal: day[key] || {} }));
+  const dayCalories = dayMeals.reduce((total, item) => total + (Number(item.meal.calories) || 0), 0);
+  const date = dateAtOffset(plan.week_start, selectedDay);
   return <article className="weekly-plan-card">
-    <div className="weekly-plan-title"><div><span className="eyebrow">PLANO DA NUTRICIONISTA</span><h2>{plan.title}</h2><p>Profissional: {plan.professional?.display_name || "Nutricionista vinculada a sua conta"}</p></div><span className={`weekly-status ${plan.confirmed_at ? "confirmed" : "pending"}`}>{plan.confirmed_at ? <><CheckCircle2 size={15} /> Confirmado</> : "Pendente de confirmacao"}</span></div>
-    {!plan.confirmed_at && <button className="button primary wide-button" type="button" onClick={confirm} disabled={busy}><Check size={17} /> {busy ? "Confirmando…" : "Confirmar Plano da Semana"}</button>}
-    <div className="weekly-calorie-goal"><Apple size={20} /><span><strong>{Number(plan.daily_calorie_goal).toLocaleString("pt-BR")} kcal por dia</strong><small>{(Number(plan.daily_calorie_goal) * 7).toLocaleString("pt-BR")} kcal na meta semanal</small></span></div>
-    <div className="weekly-day-list">{plan.days.map((day, index) => <details className="weekly-day" key={`${plan.id}-${index}`} open={index === 0}>
-      <summary><span className="weekly-day-check"><Utensils size={14} /></span><span><strong>{WEEKDAYS[index]}</strong><small>Cardapio planejado pela nutricionista</small></span></summary>
-      <div className="weekly-day-content weekly-meal-grid">{MEALS.map(([key, label]) => {
-        const meal = day[key];
+    <div className="weekly-plan-title"><div><span className="eyebrow">PRESCRITO PARA VOCÊ</span><h2>{plan.title}</h2><p>Nutricionista: {plan.professional?.display_name || "Profissional vinculada à sua conta"}</p></div><span className={`weekly-status ${plan.confirmed_at ? "confirmed" : "pending"}`}>{plan.confirmed_at ? <><CheckCircle2 size={15} /> Plano confirmado</> : "Aguardando sua confirmação"}</span></div>
+    <div className="nutrition-plan-summary">
+      <div><Apple size={18} /><span><strong>{Number(plan.daily_calorie_goal).toLocaleString("pt-BR")} kcal</strong><small>Meta diária definida pela nutricionista</small></span></div>
+      {plan.daily_water_goal_ml && <div><Droplet size={18} /><span><strong>{Number(plan.daily_water_goal_ml).toLocaleString("pt-BR")} ml</strong><small>Meta diária de água definida pela nutricionista</small></span></div>}
+    </div>
+    {!plan.confirmed_at && <button className="button primary wide-button nutrition-plan-confirm" type="button" onClick={confirm} disabled={busy}><Check size={17} /> {busy ? "Confirmando…" : "Confirmar meu cardápio"}</button>}
+    <div className="nutrition-plan-day-picker" role="tablist" aria-label="Dias do cardápio semanal">
+      {WEEKDAYS.map((weekday, index) => {
+        const dayDate = dateAtOffset(plan.week_start, index);
+        const isToday = dayDate.toDateString() === new Date().toDateString();
+        return <button type="button" role="tab" aria-selected={selectedDay === index} className={selectedDay === index ? "active" : ""} key={weekday} onClick={() => setSelectedDay(index)}>
+          <span>{weekday.slice(0, 3)}</span><strong>{dayDate.getDate()}</strong>{isToday && <small>Hoje</small>}
+        </button>;
+      })}
+    </div>
+    <section className="nutrition-plan-day" aria-label={`Cardápio de ${WEEKDAYS[selectedDay]}`}>
+      <header><div><span className="eyebrow">{WEEKDAYS[selectedDay].toUpperCase()}</span><h3>{date.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}</h3></div><span>{dayCalories.toLocaleString("pt-BR")} kcal planejadas</span></header>
+      <div className="weekly-day-content weekly-meal-grid">{dayMeals.map(({ key, label, meal }) => {
         const macros = formatMacros(meal);
-        return <article className="weekly-meal-card" key={key}><div><h4>{label}</h4><strong>{Number(meal.calories).toLocaleString("pt-BR")} kcal</strong></div><p>{meal.description}</p>{macros && <small>{macros}</small>}</article>;
+        const isFortalFood = meal.recommendation_source === "fortalfood" && meal.menu_item_id;
+        return <article className="weekly-meal-card" key={key}>
+          <div><h4>{label}</h4><strong>{Number(meal.calories).toLocaleString("pt-BR")} kcal</strong></div>
+          {isFortalFood ? <div className="nutrition-recommendation-source">
+            <span className="nutrition-source-badge"><Utensils size={13} /> FORTALFOOD</span>
+            <strong>{meal.menu_item_name || meal.description}</strong>
+            {meal.restaurant_name && <small>{meal.restaurant_name}</small>}
+            {meal.portion_label && <small>Porção do cardápio: {meal.portion_label}</small>}
+            {meal.description && meal.description !== meal.menu_item_name && <p>{meal.description}</p>}
+            <Link to={`/food?search=${encodeURIComponent(meal.menu_item_name || meal.description)}`} className="nutrition-food-link">Ver opção no FortalFood <ExternalLink size={14} /></Link>
+          </div> : <div className="nutrition-recommendation-source">
+            <span className="nutrition-source-badge external">ORIENTAÇÃO EXTERNA</span>
+            <p>{meal.description}</p>
+          </div>}
+          {macros && <small className="weekly-meal-macros">{macros}</small>}
+        </article>;
       })}</div>
-    </details>)}</div>
-    <section className="weekly-restaurants"><h3>Restaurantes recomendados</h3>{plan.restaurants.map((item, index) => <article className="weekly-restaurant" key={`${item.name}-${index}`}><div><strong>{item.name}</strong><span>{item.address}</span><p>Pratos sugeridos: {item.dishes}</p></div><small>{item.price_range}</small></article>)}</section>
+    </section>
+    {plan.restaurants?.length > 0 && <section className="weekly-restaurants"><h3>Outras opções recomendadas</h3>{plan.restaurants.map((item, index) => <article className="weekly-restaurant" key={`${item.name}-${index}`}><div><strong>{item.name}</strong><span>{item.address}</span><p>Pratos sugeridos: {item.dishes}</p></div><small>{item.price_range}</small></article>)}</section>}
     {plan.confirmed_at && <p className="weekly-confirmed-note">Confirmado em {new Date(plan.confirmed_at).toLocaleString("pt-BR")}.</p>}
   </article>;
 }
 
-export function WeeklyClientPlan({ client, session, kind, notify }) {
+export function WeeklyClientPlan({ client, session, kind, notify, onWaterGoalChange }) {
   const userId = session?.user?.id;
   const [plans, setPlans] = useState([]);
   const [selectedId, setSelectedId] = useState("");
@@ -315,6 +347,10 @@ export function WeeklyClientPlan({ client, session, kind, notify }) {
   const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState("");
   const selectedPlan = plans.find(plan => plan.id === selectedId) || plans[0];
+  useEffect(() => {
+    if (kind === "nutrition") onWaterGoalChange?.(selectedPlan?.daily_water_goal_ml ?? null);
+    return () => { if (kind === "nutrition") onWaterGoalChange?.(null); };
+  }, [kind, onWaterGoalChange, selectedPlan?.daily_water_goal_ml, selectedPlan?.id]);
   const reload = async () => {
     if (!client || !userId) return;
     setLoading(true);
@@ -367,7 +403,11 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
   const [trainingWarmup, setTrainingWarmup] = useState("");
   const [weekStart, setWeekStart] = useState(getMonday());
   const [dailyCalories, setDailyCalories] = useState("");
+  const [dailyWaterGoal, setDailyWaterGoal] = useState("");
   const [restaurants, setRestaurants] = useState(emptyRestaurants);
+  const [foodMenu, setFoodMenu] = useState([]);
+  const [foodMenuLoading, setFoodMenuLoading] = useState(false);
+  const [foodMenuError, setFoodMenuError] = useState("");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -377,12 +417,33 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
     if (!contacts.some(customer => customer.id === clientId)) setClientId(contacts[0]?.id || "");
   }, [contacts, clientId]);
 
+  useEffect(() => {
+    if (kind !== "nutritionist" || !client) {
+      setFoodMenu([]);
+      setFoodMenuError("");
+      setFoodMenuLoading(false);
+      return undefined;
+    }
+    let active = true;
+    setFoodMenuLoading(true);
+    setFoodMenuError("");
+    loadAvailableFoodMenu(client)
+      .then(items => { if (active) setFoodMenu(items); })
+      .catch(failure => {
+        console.error("Falha ao carregar o catálogo aprovado do FortalFood.", failure);
+        if (active) setFoodMenuError(failure.message || "Não foi possível carregar o cardápio FortalFood.");
+      })
+      .finally(() => { if (active) setFoodMenuLoading(false); });
+    return () => { active = false; };
+  }, [client, kind]);
+
   const resetForm = () => {
     setTrainingDays(createTrainingDays());
     setNutritionDays(createNutritionDays());
     setTrainingGoal("");
     setTrainingWarmup("");
     setDailyCalories("");
+    setDailyWaterGoal("");
     setRestaurants(emptyRestaurants());
     setSavedPlan(null);
   };
@@ -411,6 +472,7 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
         else {
           setNutritionDays(plan.days);
           setDailyCalories(String(plan.daily_calorie_goal));
+          setDailyWaterGoal(plan.daily_water_goal_ml == null ? "" : String(plan.daily_water_goal_ml));
           setRestaurants(plan.restaurants);
         }
       })
@@ -427,7 +489,7 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
     event.preventDefault();
     const validation = kind === "personal"
       ? validateTrainingPlan(trainingDays)
-      : validateNutritionPlan(dailyCalories, nutritionDays, restaurants);
+      : validateNutritionPlan(dailyCalories, nutritionDays, restaurants, dailyWaterGoal);
     if (validation) {
       setError(validation);
       return;
@@ -441,6 +503,7 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
         goal: trainingGoal,
         warmup: trainingWarmup,
         dailyCalories,
+        dailyWaterGoal,
         restaurants,
       });
       if (kind === "personal") {
@@ -473,6 +536,36 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
     ...day,
     [mealKey]: { ...day[mealKey], [field]: value },
   } : day));
+  const updateMealSource = (dayIndex, mealKey, source) => setNutritionDays(current => current.map((day, index) => index === dayIndex ? {
+    ...day,
+    [mealKey]: {
+      ...day[mealKey],
+      recommendation_source: source,
+      menu_item_id: "",
+      menu_item_name: "",
+      restaurant_name: "",
+      portion_label: "",
+    },
+  } : day));
+  const updateMealMenuItem = (dayIndex, mealKey, menuItemId) => {
+    const item = foodMenu.find(menuItem => menuItem.id === menuItemId);
+    setNutritionDays(current => current.map((day, index) => index === dayIndex ? {
+      ...day,
+      [mealKey]: {
+        ...day[mealKey],
+        recommendation_source: "fortalfood",
+        menu_item_id: item?.id || "",
+        menu_item_name: item?.name || "",
+        restaurant_name: item?.restaurant?.name || "",
+        portion_label: item?.portionLabel || "",
+        calories: item?.nutrition?.energy_kcal == null ? day[mealKey].calories : String(Math.round(item.nutrition.energy_kcal)),
+        protein_g: item?.nutrition?.protein_g == null ? day[mealKey].protein_g : String(item.nutrition.protein_g),
+        carbohydrates_g: item?.nutrition?.carbohydrates_g == null ? day[mealKey].carbohydrates_g : String(item.nutrition.carbohydrates_g),
+        fat_g: item?.nutrition?.fat_total_g == null ? day[mealKey].fat_g : String(item.nutrition.fat_total_g),
+        description: day[mealKey].description || item?.description || item?.portionLabel || "",
+      },
+    } : day));
+  };
   const setRestDay = (dayIndex, isRestDay) => setTrainingDays(current => current.map((day, index) => index === dayIndex ? {
     ...day,
     is_rest_day: isRestDay,
@@ -531,12 +624,27 @@ export function WeeklyPlanManager({ client, professionalId, kind, bookings, noti
             </>}
           </div>
         </details>)}</div>
-      </> : <><label className="weekly-goal-input">Meta calórica diária (kcal)<input type="number" value={dailyCalories} onChange={event => setDailyCalories(event.target.value)} min="500" max="10000" required /><small>Meta semanal: {dailyCalories ? (Number(dailyCalories) * 7).toLocaleString("pt-BR") : "—"} kcal</small></label>
+      </> : <><div className="weekly-nutrition-goals">
+        <label className="weekly-goal-input">Meta calórica diária (kcal)<input type="number" value={dailyCalories} onChange={event => setDailyCalories(event.target.value)} min="500" max="10000" required /><small>Meta semanal: {dailyCalories ? (Number(dailyCalories) * 7).toLocaleString("pt-BR") : "—"} kcal</small></label>
+        <label className="weekly-goal-input">Meta diária de água (ml)<input type="number" value={dailyWaterGoal} onChange={event => setDailyWaterGoal(event.target.value)} min="250" max="10000" step="50" placeholder="Opcional" /><small>Meta individual definida por você; deixe em branco se não houver uma meta prescrita.</small></label>
+      </div>
         <div className="weekly-editor-days">{nutritionDays.map((day, dayIndex) => <details className="weekly-editor-day" key={day.day} open={dayIndex === 0}>
-          <summary>{WEEKDAYS[dayIndex]} · Cardapio diario</summary>
+          <summary>{WEEKDAYS[dayIndex]} · Cardápio diário</summary>
           <div className="weekly-editor-day-body">{MEALS.map(([mealKey, mealLabel]) => <fieldset className="weekly-meal-editor" key={mealKey}><legend>{mealLabel}</legend>
-            <label>Refeicao e porcoes<textarea value={day[mealKey].description} onChange={event => updateMeal(dayIndex, mealKey, "description", event.target.value)} required maxLength={1500} rows={2} /></label>
-            <label>Calorias (kcal)<input type="number" min="0" max="10000" value={day[mealKey].calories} onChange={event => updateMeal(dayIndex, mealKey, "calories", event.target.value)} required /></label>
+            <label>Origem da recomendação<select value={day[mealKey].recommendation_source || "external"} onChange={event => updateMealSource(dayIndex, mealKey, event.target.value)}><option value="external">Alimento externo / orientação própria</option><option value="fortalfood">Item aprovado do FortalFood</option></select></label>
+            {(day[mealKey].recommendation_source || "external") === "fortalfood" && <>
+              <label>Item do FortalFood<select value={day[mealKey].menu_item_id || ""} onChange={event => updateMealMenuItem(dayIndex, mealKey, event.target.value)} required><option value="">Selecione um item disponível</option>{foodMenu.map(item => <option key={item.id} value={item.id}>{item.name} · {item.restaurant.name}</option>)}</select></label>
+              {foodMenuLoading && <p className="social-inline-status" role="status"><LoaderCircle className="spin" size={15} /> Carregando itens aprovados…</p>}
+              {foodMenuError && <p className="social-inline-error" role="alert">{foodMenuError} Você ainda pode registrar uma recomendação externa.</p>}
+              {!foodMenuLoading && !foodMenuError && !foodMenu.length && <p className="weekly-food-catalog-empty">Não há itens disponíveis de parceiros aprovados. Use uma orientação externa ou tente novamente mais tarde.</p>}
+              {foodMenu.find(item => item.id === day[mealKey].menu_item_id)?.nutrition && (() => {
+                const item = foodMenu.find(menuItem => menuItem.id === day[mealKey].menu_item_id);
+                const nutrients = item.nutrition;
+                return <div className="weekly-food-nutrition-note"><span>{nutrients.status === "verified" ? <BadgeCheck size={14} /> : null}{nutrients.status === "verified" ? "Dados nutricionais verificados" : "Dados nutricionais declarados pelo parceiro"}</span><small>{nutrients.energy_kcal == null ? "Calorias não informadas" : `${nutrients.energy_kcal} kcal`}{nutrients.protein_g == null ? "" : ` · ${nutrients.protein_g} g proteína`}{nutrients.carbohydrates_g == null ? "" : ` · ${nutrients.carbohydrates_g} g carboidratos`}{nutrients.fat_total_g == null ? "" : ` · ${nutrients.fat_total_g} g gorduras`}</small></div>;
+              })()}
+            </>}
+            <label>{(day[mealKey].recommendation_source || "external") === "fortalfood" ? "Porção prescrita e orientação da nutricionista" : "Recomendação e porção"}<textarea value={day[mealKey].description} onChange={event => updateMeal(dayIndex, mealKey, "description", event.target.value)} required maxLength={1500} rows={2} /></label>
+            <label>Calorias da porção prescrita (kcal)<input type="number" min="0" max="10000" value={day[mealKey].calories} onChange={event => updateMeal(dayIndex, mealKey, "calories", event.target.value)} required /></label>
             <div className="weekly-field-row"><label>Proteina (g)<input type="number" min="0" step="0.1" value={day[mealKey].protein_g} onChange={event => updateMeal(dayIndex, mealKey, "protein_g", event.target.value)} /></label><label>Carboidrato (g)<input type="number" min="0" step="0.1" value={day[mealKey].carbohydrates_g} onChange={event => updateMeal(dayIndex, mealKey, "carbohydrates_g", event.target.value)} /></label><label>Gordura (g)<input type="number" min="0" step="0.1" value={day[mealKey].fat_g} onChange={event => updateMeal(dayIndex, mealKey, "fat_g", event.target.value)} /></label></div>
           </fieldset>)}</div>
         </details>)}</div>

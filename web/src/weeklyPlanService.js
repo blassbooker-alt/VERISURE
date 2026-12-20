@@ -45,11 +45,11 @@ export function createTrainingDays() {
 export function createNutritionDays() {
   return WEEKDAYS.map(day => ({
     day,
-    cafe: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "" },
-    almoco: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "" },
-    lanche: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "" },
-    jantar: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "" },
-    ceia: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "" },
+    cafe: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "", recommendation_source: "external", menu_item_id: "" },
+    almoco: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "", recommendation_source: "external", menu_item_id: "" },
+    lanche: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "", recommendation_source: "external", menu_item_id: "" },
+    jantar: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "", recommendation_source: "external", menu_item_id: "" },
+    ceia: { description: "", calories: "", protein_g: "", carbohydrates_g: "", fat_g: "", recommendation_source: "external", menu_item_id: "" },
   }));
 }
 
@@ -82,15 +82,23 @@ export function validateTrainingPlan(days) {
   return "";
 }
 
-export function validateNutritionPlan(dailyCalories, days, restaurants) {
+export function validateNutritionPlan(dailyCalories, days, restaurants, dailyWaterGoal = "") {
   const target = Number(dailyCalories);
   if (!Number.isInteger(target) || target < 500 || target > 10000) return "Informe uma meta diaria entre 500 e 10.000 kcal.";
+  if (dailyWaterGoal !== "" && (!Number.isInteger(Number(dailyWaterGoal)) || Number(dailyWaterGoal) < 250 || Number(dailyWaterGoal) > 10000)) {
+    return "A meta de agua deve ficar entre 250 e 10.000 ml, ou permanecer sem meta.";
+  }
   if (!Array.isArray(days) || days.length !== 7) return "Preencha os sete dias da semana.";
   for (const day of days) {
     for (const [key, label] of MEALS) {
       const meal = day[key];
       if (!meal?.description?.trim() || meal.calories === "" || !Number.isInteger(Number(meal.calories)) || Number(meal.calories) < 0) {
         return `Informe a descricao e as calorias de ${label.toLowerCase()} em ${day.day}.`;
+      }
+      const source = meal.recommendation_source || "external";
+      if (!["external", "fortalfood"].includes(source)) return `Revise a origem de ${label.toLowerCase()} em ${day.day}.`;
+      if (source === "fortalfood" && !meal.menu_item_id) {
+        return `Selecione um item aprovado do FortalFood para ${label.toLowerCase()} em ${day.day}.`;
       }
       for (const macro of ["protein_g", "carbohydrates_g", "fat_g"]) {
         if (meal[macro] !== "" && (!Number.isFinite(Number(meal[macro])) || Number(meal[macro]) < 0)) {
@@ -117,12 +125,19 @@ export async function loadWeeklyPlans(client, userId, kind) {
   const table = kind === "personal" ? "weekly_training_plans" : "weekly_nutrition_plans";
   const select = kind === "personal"
     ? "id,professional_id,client_id,week_start,title,days,goal,warmup,status,version,published_at,confirmed_at,created_at,updated_at,professional:profiles!weekly_training_plans_professional_id_fkey(id,display_name,username)"
-    : "id,professional_id,client_id,week_start,title,daily_calorie_goal,days,restaurants,confirmed_at,created_at,updated_at,professional:profiles!weekly_nutrition_plans_professional_id_fkey(id,display_name,username)";
+    : "id,professional_id,client_id,week_start,title,daily_calorie_goal,daily_water_goal_ml,days,restaurants,confirmed_at,created_at,updated_at,professional:profiles!weekly_nutrition_plans_professional_id_fkey(id,display_name,username)";
   let query = client.from(table).select(select).eq("client_id", userId);
   if (kind === "personal") query = query.eq("status", "published");
-  const { data, error } = await query.order("week_start", { ascending: false }).limit(26);
+  let { data, error } = await query.order("week_start", { ascending: false }).limit(26);
+  if (error && kind !== "personal" && ["42703", "PGRST204"].includes(error.code)) {
+    const legacySelect = select.replace("daily_water_goal_ml,", "");
+    const fallback = await client.from(table).select(legacySelect).eq("client_id", userId)
+      .order("week_start", { ascending: false }).limit(26);
+    data = fallback.data;
+    error = fallback.error;
+  }
   if (error) throw error;
-  const plans = data || [];
+  const plans = (data || []).map(plan => ({ ...plan, daily_water_goal_ml: plan.daily_water_goal_ml ?? null }));
   if (kind !== "personal" || !plans.length) return plans.map(plan => ({ ...plan, completedDays: [] }));
   const { data: completions, error: completionError } = await client.from("training_plan_completions")
     .select("plan_id,day_index")
@@ -153,9 +168,10 @@ export async function loadPlansForClient(client, professionalId, clientId, kind,
 export async function saveWeeklyPlan(client, professionalId, clientId, kind, values) {
   requireClient(client, professionalId);
   const isTraining = kind === "personal";
+  const dailyWaterGoal = values.dailyWaterGoal ?? "";
   const validation = isTraining
     ? validateTrainingPlan(values.days)
-    : validateNutritionPlan(values.dailyCalories, values.days, values.restaurants);
+    : validateNutritionPlan(values.dailyCalories, values.days, values.restaurants, dailyWaterGoal);
   if (validation) throw new Error(validation);
   const table = isTraining ? "weekly_training_plans" : "weekly_nutrition_plans";
   const payload = {
@@ -166,6 +182,7 @@ export async function saveWeeklyPlan(client, professionalId, clientId, kind, val
     days: values.days,
     ...(isTraining ? { status: "draft", goal: values.goal || "", warmup: values.warmup || "" } : {
       daily_calorie_goal: Number(values.dailyCalories),
+      daily_water_goal_ml: dailyWaterGoal === "" ? null : Number(dailyWaterGoal),
       restaurants: values.restaurants,
     }),
   };

@@ -27,7 +27,7 @@ export function normalizeMealEntries(value) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const oldestDate = new Date(today);
-  oldestDate.setDate(oldestDate.getDate() - 29);
+  oldestDate.setDate(oldestDate.getDate() - 30);
   return value.filter(entry => entry
     && typeof entry.id === "string"
     && typeof entry.name === "string"

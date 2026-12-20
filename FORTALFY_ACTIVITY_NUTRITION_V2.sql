@@ -55,7 +55,7 @@ begin
     entry_number := (p_detail ->> 'calories')::integer;
     if entry_id is null or entry_id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
       or entry_name = '' or length(entry_name) > 60 or entry_number is null or entry_number not between 0 and 10000
-      or entry_date is null or entry_date not between current_date - 29 and current_date
+      or entry_date is null or entry_date not between current_date - 30 and current_date
       or coalesce(p_detail ->> 'mealType', 'other') not in ('breakfast', 'lunch', 'snack', 'dinner', 'other')
       or coalesce(p_detail ->> 'foodGroup', 'other') not in ('fruit', 'vegetable', 'other')
       or length(coalesce(p_detail ->> 'portion', '')) > 40
@@ -85,7 +85,7 @@ begin
             else public.fortalfy_activity.meal_entries || jsonb_build_array(normalized_entry)
           end)
             with ordinality as entries(value, ordinality)
-          where entries.value ->> 'date' >= (current_date - 29)::text
+          where entries.value ->> 'date' >= (current_date - 30)::text
           ),
             updated_at = now();
     else

@@ -73,9 +73,12 @@ test("app mobile header centers the symbol-only logo with navigation actions", a
   }
 });
 
-test("nutrition diary keeps meal photos and actions readable on mobile and tablet", async ({ page }) => {
+test("cardápio presents professional plan, hydration, and a readable consumption log", async ({ page }) => {
   await page.goto("/#/nutrition");
-  await expect(page.getByRole("heading", { name: "Diário alimentar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cardápio", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Seu cardápio da semana" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Água registrada hoje" })).toBeVisible();
+  await page.locator(".nutrition-log-details > summary").click();
 
   for (const width of [390, 700]) {
     await page.setViewportSize({ width, height: 844 });

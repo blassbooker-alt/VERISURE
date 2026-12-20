@@ -9,7 +9,7 @@ test("mobile primary navigation has the five requested destinations in order", (
   assert.deepEqual(MOBILE_PRIMARY_DESTINATIONS.map(({ label, to }) => [label, to]), [
     ["Início", "/home"],
     ["Treinos", "/workout"],
-    ["Nutrição", "/nutrition"],
+    ["Cardápio", "/nutrition"],
     ["Comunidade", "/community"],
     ["Mais", "/more"],
   ]);
@@ -29,6 +29,7 @@ test("activity hub links to the core routine surfaces", () => {
     "/nutrition",
     "/progress",
   ]);
+  assert.equal(ACTIVITY_DESTINATIONS.find(({ to }) => to === "/nutrition").label, "Cardápio");
 });
 
 test("community hub exposes each existing social destination exactly once", () => {

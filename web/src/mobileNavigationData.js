@@ -1,7 +1,7 @@
 const navigationItems = [
   { to: "/home", label: "Início", detail: "Seu resumo e próximo passo", icon: "home", desktopGroup: "Hoje", primaryOrder: 0 },
   { to: "/workout", label: "Treinos", detail: "Registre suas atividades", icon: "workout", desktopGroup: "Hoje", primaryOrder: 1, activityHub: true },
-  { to: "/nutrition", label: "Diário alimentar", detail: "Acompanhe suas refeições", icon: "nutrition", desktopGroup: "Hoje", primaryOrder: 2, activityHub: true },
+  { to: "/nutrition", label: "Cardápio", detail: "Veja seu plano e acompanhe alimentação e água", icon: "nutrition", desktopGroup: "Hoje", primaryOrder: 2, activityHub: true },
   { to: "/progress", label: "Meu progresso", detail: "Veja seu histórico e suas metas", icon: "activity", desktopGroup: "Hoje", activityHub: true },
   { to: "/community", label: "Central da comunidade", detail: "Acesse as áreas sociais", icon: "community", desktopGroup: "Comunidade", primaryOrder: 3 },
   { to: "/feed", label: "Feed", detail: "Publicações da comunidade", icon: "message", desktopGroup: "Comunidade", communityHub: true },
@@ -67,14 +67,14 @@ export const MOBILE_PRIMARY_DESTINATIONS = navigationItems
   .sort((first, second) => first.primaryOrder - second.primaryOrder)
   .map(({ to, label, icon }) => ({
     to,
-    label: to === "/community" ? "Comunidade" : label === "Diário alimentar" ? "Nutrição" : label,
+    label: to === "/community" ? "Comunidade" : label,
     icon,
   }));
 export const ACTIVITY_DESTINATIONS = navigationItems
   .filter(item => item.activityHub)
   .map(({ to, label, detail, icon }) => ({
     to,
-    label: label === "Diário alimentar" ? "Diário alimentar" : label,
+    label,
     description: detail,
     icon: icon === "workout" ? "dumbbell" : icon === "nutrition" ? "apple" : icon,
   }));

@@ -63,3 +63,27 @@ test("nutrition plan requires all meals and real restaurant details", () => {
   assert.match(validateNutritionPlan("2000", days.slice(0, 6), restaurants), /sete dias/);
   assert.match(validateNutritionPlan("2000", days, []), /restaurante/);
 });
+
+test("nutrition recommendations can be external or explicitly linked to an available FortalFood item", () => {
+  const days = createNutritionDays().map((day, index) => ({
+    ...day,
+    ...Object.fromEntries(Object.entries(day).filter(([key]) => key !== "day").map(([key, meal]) => [key, {
+      ...meal,
+      description: `${key} ${index}`,
+      calories: "250",
+    }])),
+  }));
+  const restaurants = [{ name: "Restaurante", address: "Rua Central, 10", dishes: "Prato do dia", price_range: "R$ 20–30" }];
+
+  assert.equal(validateNutritionPlan("2000", days, restaurants), "");
+  const linked = days.map((day, index) => index ? day : ({
+    ...day,
+    cafe: { ...day.cafe, recommendation_source: "fortalfood", menu_item_id: "menu-item-1" },
+  }));
+  assert.equal(validateNutritionPlan("2000", linked, restaurants, "2400"), "");
+  assert.match(validateNutritionPlan("2000", days.map((day, index) => index ? day : ({
+    ...day,
+    cafe: { ...day.cafe, recommendation_source: "fortalfood" },
+  })), restaurants), /Selecione um item aprovado/);
+  assert.match(validateNutritionPlan("2000", days, restaurants, "100"), /meta de agua/);
+});

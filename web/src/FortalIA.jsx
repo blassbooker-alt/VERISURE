@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const guidance = [
   { keywords: ["treino", "exercicio", "exercício", "workout"], title: "Treino", text: "Use o Fortalfy Workout para registrar atividades e exercícios concluídos.", to: "/workout", icon: Dumbbell },
-  { keywords: ["aliment", "nutri", "comida", "diario", "diário"], title: "Alimentação", text: "Use o Diário Alimentar para registrar refeições e consulte cardápios no FortalFood.", to: "/nutrition", icon: Utensils },
+  { keywords: ["aliment", "nutri", "comida", "diario", "diário"], title: "Cardápio e consumo", text: "Consulte o plano da nutricionista, registre refeições e acompanhe a hidratação.", to: "/nutrition", icon: Utensils },
   { keywords: ["profissional", "personal", "nutricionista", "consulta", "agenda"], title: "Profissionais", text: "Na Fortal Agenda você acompanha solicitações; a descoberta de profissionais fica em Parceiros.", to: "/agenda", icon: HeartPulse },
   { keywords: ["curso", "aula", "academia"], title: "Cursos e aulas", text: "Consulte a Academia Fortalfy e o calendário de aulas ao vivo.", to: "/academy", icon: Compass },
 ];
