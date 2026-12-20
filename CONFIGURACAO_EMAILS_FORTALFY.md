@@ -10,6 +10,9 @@ Implementado no código local:
 - Campo de OTP aceita colagem do código completo sem pressupor uma quantidade fixa de caracteres.
 - Reenvio usa `auth.resend` com tipo `signup` e espera de 60 segundos na interface.
 - Recuperação chama `resetPasswordForEmail`, apresenta um campo para código OTP e só libera a troca de senha após o Supabase criar uma sessão de recuperação válida.
+- O template de confirmação escolhe a arte e a mensagem conforme `user_metadata.kind`: influenciadores, contas comerciais (`marca`, `restaurante`, `empresa`, `vendedor`) ou primeiro acesso geral.
+- O template de recuperação tem arte e texto próprios. As cinco artes do pack foram reduzidas para JPEGs responsivos em `web/public/assets/email/`.
+- `creator-program-welcome.html` está preparado para uma futura mensagem de inscrição no FortalCreator; o app ainda não tem um evento de envio de e-mail associado à inscrição no programa.
 - Códigos inválidos/expirados mostram uma mensagem explicativa e permitem solicitar novo envio após o intervalo de segurança.
 - Templates responsivos de confirmação e recuperação foram preparados em `supabase/templates/`.
 - Assuntos em português foram definidos em `supabase/config.toml`.
@@ -33,17 +36,18 @@ No projeto Supabase FORTALFY (`pfmioxdeirbsvqrvoekw`), foi salvo:
    - `_dmarc` TXT → `v=DMARC1; p=none;`.
    Consultas públicas via Google Public DNS confirmam os quatro valores. Em 18/10/2026, o Resend marcou o domínio `fortalfy.com.br` como **verified** e informou que está pronto para enviar e-mails.
 2. O SMTP customizado do Supabase está habilitado com host `smtp.resend.com`, porta `465` e usuário `resend`. O remetente mantido é `suporte@fortalfy.com.br` com nome `fortalfy`; essa configuração foi confirmada após atualizar o painel. A credencial SMTP permanece oculta e não foi alterada. Nunca colocá-la no frontend ou no repositório.
-3. Publicar a versão do aplicativo que aceita OTP de confirmação e recuperação antes de instalar os templates abaixo. O template de produção ainda não foi substituído.
-4. Após publicar o app, abrir **Supabase → Authentication → Emails → Templates** e instalar `supabase/templates/confirmation.html` em **Confirm signup** e `supabase/templates/recovery.html` em **Reset password**. O template de recuperação agora usa `{{ .Token }}` e deve ser instalado no painel remoto; alterações em arquivos locais não atualizam produção automaticamente.
-5. Criar uma conta de teste controlada e conferir os logs do Supabase Auth e a entrega no Resend. Confirmar signup, código incorreto/expirado/reutilizado, reenvio, recuperação, troca de senha e login com a senha nova. O fluxo e a entrega de e-mail não foram testados ponta a ponta nesta revisão.
+3. Publicar o build do app que inclui `web/public/assets/email/` para que as imagens estejam disponíveis nas URLs HTTPS dos templates.
+4. No Supabase hospedado, abrir **Authentication → Emails → Templates** e instalar `supabase/templates/confirmation.html` em **Confirm signup** e `supabase/templates/recovery.html` em **Reset password**. Os templates usam `{{ .Token }}`; alterações locais não atualizam a configuração remota automaticamente. `creator-program-welcome.html` não é um template Auth configurado nem é enviado pelo app.
+5. A confirmação de e-mail ocorre no cadastro com e-mail; ela não é uma mensagem enviada após cada primeiro login nem após login via Google.
+6. Criar uma conta de teste controlada e conferir os logs do Supabase Auth e a entrega no Resend. Confirmar signup, mensagem por tipo de conta, código incorreto/expirado/reutilizado, reenvio, recuperação, troca de senha e login com a senha nova. A entrega real dos templates atualizados ainda depende dessa validação ponta a ponta.
 
 ## Testes executados
 
-- `npm.cmd test`: 146 testes passaram, 0 falharam nesta revisão.
-- `npm.cmd run build`: build de produção concluído.
+- `npm.cmd test`: testes unitários, incluindo a associação das imagens aos templates.
+- `npm.cmd run build`: build de produção.
 - Cobertura de `verifyOtp` para signup e recuperação, incluindo normalização e validação de campos antes da chamada ao Supabase.
 
-Os testes automatizados e o build não comprovam entrega de mensagens. O domínio e o remetente SMTP estão configurados, mas a entrega real e o fluxo de troca de senha permanecem pendentes de teste com uma conta controlada.
+Os testes automatizados e o build não comprovam entrega de mensagens nem que os templates foram instalados no Supabase hospedado. O domínio e o remetente SMTP estão documentados como configurados; a entrega das novas artes e do conteúdo atualizado permanece pendente de teste com uma conta controlada.
 
 ## Referências oficiais
 

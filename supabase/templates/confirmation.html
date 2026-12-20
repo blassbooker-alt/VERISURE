@@ -4,34 +4,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>Confirme seu cadastro | Fortalfy</title>
+    <title>Confirme seu e-mail | Fortalfy</title>
   </head>
   <body style="margin:0;padding:0;background:#f1f5f1;color:#183b2c;font-family:Arial,Helvetica,sans-serif;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Use o código seguro para confirmar seu e-mail e ativar sua conta Fortalfy.</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f1f5f1;padding:32px 14px;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Confirme seu e-mail com segurança e conclua seu cadastro na Fortalfy.</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f1f5f1;padding:28px 12px;">
       <tr><td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#ffffff;border:1px solid #dfe8df;border-radius:18px;overflow:hidden;">
-          <tr><td style="padding:0;"><a href="https://fortalfy.com.br/#/home" style="display:block;"><img src="https://fortalfy.com.br/assets/fortalfy/campaign/fortalfy-email-boas-vindas.png" width="560" alt="Boas-vindas &agrave; Fortalfy: treino, comunidade e bem-estar em um s&oacute; lugar." style="display:block;width:100%;max-width:560px;height:auto;border:0;" /></a></td></tr>
-          <tr><td style="padding:25px 32px;background:#0b3528;">
-            <div style="font-size:25px;font-weight:800;letter-spacing:-.7px;color:#ffffff;">fortalfy<span style="color:#c7e842;">.</span></div>
-            <div style="margin-top:6px;color:#dce9de;font-size:11px;font-weight:700;letter-spacing:1.2px;">SEGURAN&Ccedil;A DA SUA CONTA</div>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #dfe8df;border-radius:20px;overflow:hidden;">
+          <tr><td style="padding:0;">
+            {{ if eq .Data.kind "influenciador" }}
+            <img src="https://fortalfy.com.br/assets/email/fortalfy-email-influenciador.jpg" width="600" alt="Boas-vindas à Fortalfy Influenciador. Compartilhe sua jornada e inspire pelo esporte." style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+            {{ else if or (eq .Data.kind "marca") (eq .Data.kind "restaurante") (eq .Data.kind "empresa") (eq .Data.kind "vendedor") }}
+            <img src="https://fortalfy.com.br/assets/email/fortalfy-email-marketplace.jpg" width="600" alt="Bem-vindo ao Marketplace Fortalfy. Encontre itens para acompanhar sua evolução." style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+            {{ else }}
+            <img src="https://fortalfy.com.br/assets/email/fortalfy-email-primeiro-acesso.jpg" width="600" alt="Bem-vindo à Fortalfy. Seu primeiro acesso começa com movimento." style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+            {{ end }}
           </td></tr>
-          <tr><td style="padding:34px 32px 30px;">
-            <div style="display:inline-block;padding:7px 10px;border-radius:20px;background:#f0f6df;color:#45621e;font-size:10px;font-weight:800;letter-spacing:.6px;">CONFIRMA&Ccedil;&Atilde;O DE E-MAIL</div>
-            <h1 style="margin:18px 0 10px;color:#183b2c;font-size:25px;line-height:1.25;letter-spacing:-.4px;">Boas-vindas &agrave; Fortalfy!</h1>
-            <p style="margin:0;color:#53665a;font-size:15px;line-height:1.65;">Ol&aacute;! Para concluir seu cadastro, confirme que este endere&ccedil;o de e-mail pertence a voc&ecirc; usando o c&oacute;digo abaixo.</p>
-            <p style="margin:25px 0 9px;color:#3d5547;font-size:12px;font-weight:700;">SEU C&Oacute;DIGO DE CONFIRMA&Ccedil;&Atilde;O</p>
+          <tr><td style="padding:24px 32px;background:#0b3528;">
+            <div style="font-size:25px;font-weight:800;letter-spacing:-.7px;color:#ffffff;">fortalfy<span style="color:#c7e842;">.</span></div>
+            <div style="margin-top:6px;color:#dce9de;font-size:11px;font-weight:700;letter-spacing:1.2px;">SEGURANÇA DA SUA CONTA</div>
+          </td></tr>
+          <tr><td style="padding:32px 32px 30px;">
+            <div style="display:inline-block;padding:7px 10px;border-radius:20px;background:#f0f6df;color:#45621e;font-size:10px;font-weight:800;letter-spacing:.6px;">CONFIRMAÇÃO DE E-MAIL</div>
+            <h1 style="margin:18px 0 10px;color:#183b2c;font-size:25px;line-height:1.25;letter-spacing:-.4px;">Confirme seu endereço de e-mail</h1>
+            <p style="margin:0;color:#53665a;font-size:15px;line-height:1.65;">{{ if .Data.display_name }}Olá, {{ .Data.display_name }}.{{ else }}Olá.{{ end }} Falta só confirmar que este endereço pertence a você para concluir seu cadastro.</p>
+            {{ if eq .Data.kind "influenciador" }}
+            <p style="margin:12px 0 0;color:#53665a;font-size:14px;line-height:1.65;">Seu espaço para criar e inspirar está quase pronto. Após confirmar o e-mail, você poderá continuar seu acesso à Fortalfy.</p>
+            {{ else if or (eq .Data.kind "marca") (eq .Data.kind "restaurante") (eq .Data.kind "empresa") (eq .Data.kind "vendedor") }}
+            <p style="margin:12px 0 0;color:#53665a;font-size:14px;line-height:1.65;">Sua presença no ecossistema Fortalfy está quase pronta. Confirme seu e-mail para continuar.</p>
+            {{ else }}
+            <p style="margin:12px 0 0;color:#53665a;font-size:14px;line-height:1.65;">Seu primeiro acesso começa no seu ritmo. Confirme o e-mail para ativar sua conta e continuar.</p>
+            {{ end }}
+            <p style="margin:25px 0 9px;color:#3d5547;font-size:12px;font-weight:700;letter-spacing:.5px;">SEU CÓDIGO DE CONFIRMAÇÃO</p>
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px;">
-              <tr><td style="padding:16px 22px;border:1px solid #dce7d8;border-radius:12px;background:#f6f9f1;color:#173c2b;font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:800;letter-spacing:7px;">{{ .Token }}</td></tr>
+              <tr><td style="padding:16px 22px;border:1px solid #dce7d8;border-radius:12px;background:#f6f9f1;color:#173c2b;font-size:30px;font-weight:800;letter-spacing:7px;">{{ .Token }}</td></tr>
             </table>
-            <p style="margin:0;color:#53665a;font-size:14px;line-height:1.65;">Volte ao aplicativo Fortalfy, informe o c&oacute;digo e siga as instru&ccedil;&otilde;es para ativar sua conta. O c&oacute;digo &eacute; de uso &uacute;nico e tem validade limitada. Se expirar, solicite outro pelo aplicativo.</p>
-            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 0;"><tr><td align="center" style="border-radius:10px;background:#c7e842;"><a href="https://fortalfy.com.br/#/home" style="display:inline-block;padding:14px 22px;color:#183b2c;text-decoration:none;font-size:14px;font-weight:800;">CONHE&Ccedil;A O APP</a></td></tr></table>
+            <p style="margin:0;color:#53665a;font-size:14px;line-height:1.65;">Volte à tela de cadastro da Fortalfy, informe o código e siga as instruções. O código é pessoal, de uso único e tem validade limitada.</p>
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 0;"><tr><td align="center" style="border-radius:10px;background:#c7e842;"><a href="https://fortalfy.com.br/#/profile" style="display:inline-block;padding:14px 22px;color:#183b2c;text-decoration:none;font-size:14px;font-weight:800;">ABRIR A FORTALFY</a></td></tr></table>
             <div style="height:1px;margin:24px 0;background:#e8eee8;"></div>
-            <p style="margin:0;color:#6c7a70;font-size:12px;line-height:1.65;">Se voc&ecirc; n&atilde;o criou uma conta, ignore esta mensagem. N&atilde;o compartilhe o c&oacute;digo com ningu&eacute;m.</p>
+            <p style="margin:0;color:#6c7a70;font-size:12px;line-height:1.65;">Se você não iniciou este cadastro, ignore esta mensagem. Nunca compartilhe seu código.</p>
           </td></tr>
           <tr><td style="padding:18px 32px;background:#f7f9f6;border-top:1px solid #e7ede6;">
-            <p style="margin:0;color:#748077;font-size:11px;line-height:1.6;">Mensagem autom&aacute;tica de seguran&ccedil;a da Fortalfy. N&atilde;o responda a este e-mail.</p>
-            <p style="margin:6px 0 0;color:#748077;font-size:11px;line-height:1.6;">Fortalfy &middot; <a href="https://fortalfy.com.br/" style="color:#176548;text-decoration:none;">fortalfy.com.br</a></p>
+            <p style="margin:0;color:#748077;font-size:11px;line-height:1.6;">Mensagem automática de segurança da Fortalfy. Não responda a este e-mail.</p>
+            <p style="margin:6px 0 0;color:#748077;font-size:11px;line-height:1.6;">Fortalfy · <a href="https://fortalfy.com.br/" style="color:#176548;text-decoration:none;">fortalfy.com.br</a></p>
           </td></tr>
         </table>
       </td></tr>

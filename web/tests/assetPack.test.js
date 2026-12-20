@@ -70,3 +70,30 @@ test("the login and shop campaign banners are available as packaged assets", () 
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-a.jpg");
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-b.jpg");
 });
+
+test("transactional email artwork is optimized and mapped to its message", () => {
+  const emailRoot = resolve(publicRoot, "assets", "email");
+  const expectedAssets = [
+    "fortalfy-email-fortalcreator.jpg",
+    "fortalfy-email-influenciador.jpg",
+    "fortalfy-email-marketplace.jpg",
+    "fortalfy-email-primeiro-acesso.jpg",
+    "fortalfy-email-recuperacao-senha.jpg",
+  ];
+  assert.deepEqual(readdirSync(emailRoot).sort(), expectedAssets);
+  assert.ok(expectedAssets.every(name => statSync(resolve(emailRoot, name)).size < 400 * 1024));
+
+  const templateRoot = resolve(publicRoot, "..", "..", "supabase", "templates");
+  const confirmation = readFileSync(resolve(templateRoot, "confirmation.html"), "utf8");
+  const recovery = readFileSync(resolve(templateRoot, "recovery.html"), "utf8");
+  const creatorWelcome = readFileSync(resolve(templateRoot, "creator-program-welcome.html"), "utf8");
+
+  assert.match(confirmation, /fortalfy-email-primeiro-acesso\.jpg/);
+  assert.match(confirmation, /fortalfy-email-marketplace\.jpg/);
+  assert.match(confirmation, /fortalfy-email-influenciador\.jpg/);
+  assert.match(confirmation, /eq \.Data\.kind "influenciador"/);
+  assert.match(confirmation, /\.Token/);
+  assert.match(recovery, /fortalfy-email-recuperacao-senha\.jpg/);
+  assert.match(recovery, /\.Token/);
+  assert.match(creatorWelcome, /fortalfy-email-fortalcreator\.jpg/);
+});
