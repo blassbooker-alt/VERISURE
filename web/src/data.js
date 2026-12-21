@@ -1,4 +1,4 @@
-import { fortalfyAsset } from "./assetPath.js";
+import { credibilityPackAsset, fortalfyAsset, publicAsset } from "./assetPath.js";
 
 export const profile = {
   name: "Leblonjr",
@@ -10,12 +10,12 @@ export const profile = {
 export const gyms = [
   {
     name: "IronFit Premium Aldeota",
-    image: fortalfyAsset("publicidade", "03-fortalpass-academia.jpg"),
+    image: credibilityPackAsset("21-empty-feed-illustration.png"),
     tags: ["Musculação", "Funcional", "Mobilidade"],
   },
   {
     name: "Studio Viva Meireles",
-    image: fortalfyAsset("publicidade", "banner-comunidade.jpg"),
+    image: credibilityPackAsset("21-empty-feed-illustration.png"),
     tags: ["Treino funcional", "Pilates", "Aulas coletivas"],
   },
 ];
@@ -46,13 +46,13 @@ export const workoutExercises = [
 ];
 
 export const workoutCategories = [
-  { name: "Força", image: fortalfyAsset("treino", "07-treino-forca.jpg") },
-  { name: "Cardio", image: fortalfyAsset("treino", "08-treino-cardio.jpg") },
-  { name: "Yoga e mobilidade", image: fortalfyAsset("treino", "09-treino-yoga-mobilidade.jpg") },
-  { name: "Recovery", image: fortalfyAsset("treino", "10-treino-recovery.jpg") },
+  { name: "Força", image: publicAsset("user-submitted/shop/shop-bands.jpg") },
+  { name: "Cardio", image: publicAsset("user-submitted/shop/shop-smartwatch.jpg") },
+  { name: "Yoga e mobilidade", image: publicAsset("user-submitted/shop/shop-bands.jpg") },
+  { name: "Recovery", image: publicAsset("user-submitted/shop/shop-massage.jpg") },
 ];
 
 export const courseList = [
-  { title: "Alimentação Inteligente", subtitle: "Monte uma rotina que funciona", category: "Nutrição", image: "./assets/food-salad.jpg" },
+  { title: "Alimentação Inteligente", subtitle: "Monte uma rotina que funciona", category: "Nutrição", image: publicAsset("user-submitted/food/food-bowl.jpg") },
   { title: "Rotina que Funciona", subtitle: "Hábitos simples, evolução constante", category: "Rotina", image: "./assets/fortalfy-movimento.svg" },
 ];

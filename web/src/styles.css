@@ -1341,7 +1341,7 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .nutrition-entry-form .
 .meal-entry-form input, .hiring-form input, .hiring-form select, .hiring-form textarea { width: 100%; min-width: 0; min-height: 42px; padding: 10px 11px; color: #244432; background: #fbfdfb; border: 1px solid #dfe9e0; border-radius: 10px; font-size: 0.75rem; }
 .hiring-screen { max-width: 560px; }
 .hiring-profile { display: flex; align-items: center; gap: 13px; margin: 16px 0 12px; padding: 15px; background: #fff; border: 1px solid #e6eee7; border-radius: 18px; }
-.hiring-profile > img { width: 62px; height: 62px; flex: 0 0 auto; object-fit: cover; border-radius: 50%; }
+.hiring-profile-avatar { width: 62px; height: 62px; display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: #236042; border-radius: 50%; font-size: 1.25rem; font-weight: 800; }
 .hiring-profile h2 { margin: 4px 0; color: #214731; font-size: 1.25rem; }
 .hiring-profile p { margin: 0; color: #758277; font-size: 0.625rem; line-height: 1.5; }
 .hiring-disclosure { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0; padding: 12px; color: #52724f; background: #f0f6ea; border-radius: 13px; }
@@ -5664,7 +5664,7 @@ html { color-scheme: dark; }
 .pass-discovery .partner-discovery-footnote { color: #9aa89b; }
 .pass-discovery .partner-discovery-footnote svg { color: #c1df4a; }
 .pass-screen { max-width: 1380px; }
-.pass-hero { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:0 0 14px; padding:clamp(18px,3vw,34px); overflow:hidden; color:#edf5ed; background:linear-gradient(90deg,#06130e 0%,#06130ee8 46%,#06130e35 100%),url("/assets/pass-hero-gym.jpg") center 44%/cover; border:1px solid #203d2a; border-radius:18px; }
+.pass-hero { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:0 0 14px; padding:clamp(18px,3vw,34px); overflow:hidden; color:#edf5ed; background:linear-gradient(90deg,#06130e 0%,#06130ee8 46%,#06130e35 100%),url("/assets/credibility-pack/21-empty-feed-illustration.png") center 44%/cover; border:1px solid #203d2a; border-radius:18px; }
 .pass-hero h2 { margin:6px 0; font-size:clamp(1.35rem,3vw,2rem); color:#f3f8f2; }
 .pass-hero p { max-width:650px; margin:0; color:#a9b9aa; line-height:1.55; }
 .pass-hero > .logo-mark { flex:0 0 auto; transform:scale(1.3); }
