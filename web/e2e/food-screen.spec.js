@@ -16,14 +16,18 @@ test("FortalFood presents real-data states and stays responsive without changing
   await expect(page.getByRole("button", { name: /Continuar para compra|Concluir prévia de compra/ })).toHaveCount(0);
   await expect.poll(() => page.locator(".food-search-hero-image").evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   const inspirationImages = page.locator(".food-inspiration-card img");
-  await expect(inspirationImages).toHaveCount(7);
+  await expect(inspirationImages).toHaveCount(6);
   await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+  await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
+  await expect(page.locator(".food-inspiration-card--featured img")).toHaveAttribute("src", /\/assets\/user-submitted\/food\/food-acai\.jpg$/);
+  await expect(page.locator(".food-inspiration-card--featured")).toBeVisible();
   await expect(page.getByText(/não representam pratos, preços, promoções ou serviços ativos/)).toBeVisible();
   const nutritionImages = page.locator(".food-nutrition-inspiration-gallery img");
   await expect(nutritionImages).toHaveCount(3);
   await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+  await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
   await expect(page.getByRole("link", { name: "Ver profissionais de nutrição" })).toHaveAttribute("href", "#/partner/nutritionist");
-  await expect(page.getByText(/não representam perfis ativos/)).toBeVisible();
+  await expect(page.getByText(/não representam nutricionistas, perfis ativos ou orientação individual/)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navegação principal" }).locator("a")).toHaveText([
     "Início", "Treinos", "Cardápio", "Comunidade", "Mais",
   ]);
