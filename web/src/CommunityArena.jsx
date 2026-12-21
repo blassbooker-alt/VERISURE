@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Award, Building2, CalendarDays, Check, CircleAlert, ExternalLink, Flag, Gift, LoaderCircle, MapPin, ShieldCheck, Sparkles, Trophy, Users, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { visualPackAsset } from "./assetPath.js";
+import { credibilityPackAsset } from "./assetPath.js";
 import {
   cancelGymPartnershipEventRegistration,
   isGymEventRegistrationSchemaMissing,
@@ -240,7 +240,7 @@ export default function CommunityArena({ client, configured, session, notify }) 
       <div className="community-arena-hero-image">
         {heroImageFailed
           ? <div className="community-arena-hero-placeholder"><Building2 size={36} aria-hidden="true" /><span>PARCERIAS E EXPERIÊNCIAS FITNESS</span></div>
-          : <img src={visualPackAsset("fortalfy-pack-gym-interior.jpg")} alt="Espaço moderno de academia" loading="lazy" onError={() => setHeroImageFailed(true)} />}
+          : <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa uma academia específica." loading="lazy" onError={() => setHeroImageFailed(true)} />}
         {!heroImageFailed && <span>PARCERIAS E EXPERIÊNCIAS FITNESS</span>}
       </div>
     </header>

@@ -138,11 +138,12 @@ test("community guest welcome uses a loaded Fortalfy illustration and stays resp
   }
 });
 
-test("workout experience shows local photography and real destinations without overflow", async ({ page }) => {
+test("workout experience uses submitted imagery and real destinations without overflow", async ({ page }) => {
   await page.goto("/#/workout");
   const heroImage = page.locator(".workout-hero-image");
 
   await expect(heroImage).toBeVisible();
+  await expect(heroImage).toHaveAttribute("src", /user-submitted\/shop\/shop-bands\.jpg$/);
   await expect(heroImage).toHaveAttribute("width", /^\d+$/);
   await expect(heroImage).toHaveAttribute("height", /^\d+$/);
   await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);

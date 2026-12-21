@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SponsoredCreative from "./SponsoredCreative.jsx";
+import { credibilityPackAsset } from "./assetPath.js";
 import {
   ArrowRight, BriefcaseBusiness, CheckCircle2, CircleAlert, Dumbbell, ExternalLink, Handshake, LoaderCircle,
   Send, Store, Tags, Utensils, UserRound, Users,
@@ -822,7 +823,7 @@ export default function ProfessionalPortal({ client, session, profile, notify })
         <h1>Faça parte do ecossistema Fortalfy</h1>
         <p>Conecte seu negócio ou sua carreira ao universo fitness e alcance novas oportunidades.</p>
       </header>
-      <SponsoredCreative image="11-professional-b2b.png" alt="Fortalfy para negócios: anuncie sua marca na Fortalfy." label="Oportunidades para negócios" to="/professional" className="professional-b2b-creative" />
+      <SponsoredCreative src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Fortalfy para negócios: anuncie sua marca na Fortalfy." label="Oportunidades para negócios" to="/professional" className="professional-b2b-creative" />
       <div className="professional-category-grid">
         {CORE_PARTNER_CATEGORIES.map(item => {
           const Icon = CATEGORY_ICONS[item.id] || BriefcaseBusiness;

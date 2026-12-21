@@ -17,7 +17,7 @@ function listFiles(directory) {
 }
 
 function assertPublicAsset(url) {
-  assert.match(url, /^\/assets\/fortalfy\//);
+  assert.match(url, /^\/assets\/[\w/-]+\.(?:jpg|jpeg|png|webp)$/);
   const path = resolve(publicRoot, url.slice(1));
   assert.equal(existsSync(path), true, `Missing public asset: ${url}`);
 }

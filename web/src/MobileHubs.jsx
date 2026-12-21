@@ -5,7 +5,7 @@ import {
   Ticket, Utensils, UserRound, BriefcaseBusiness, Settings2, Wallet,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { visualPackAsset } from "./assetPath.js";
+import { credibilityPackAsset } from "./assetPath.js";
 import { ACTIVITY_DESTINATIONS, COMMUNITY_DESTINATIONS, filterMoreGroups, filterNavigationGroups, MORE_GROUPS } from "./mobileNavigationData.js";
 import { NavigationProfileContext } from "./MobileNavigation.jsx";
 import CommunityArena from "./CommunityArena.jsx";
@@ -65,7 +65,7 @@ export function CommunityHub({ client, configured, session, notify }) {
   return <div className="mobile-hub community-hub">
     <CommunityArena client={client} configured={configured} session={session} notify={notify} />
     <Link to="/feed" className="community-hub-feature">
-      <img src={visualPackAsset("fortalfy-pack-community-card.jpg")} alt="" loading="lazy" />
+      <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="" loading="lazy" />
       <span className="community-hub-feature-shade" />
       <span className="community-hub-feature-copy">
         <span className="community-hub-feature-eyebrow">CENTRAL DA COMUNIDADE</span>
