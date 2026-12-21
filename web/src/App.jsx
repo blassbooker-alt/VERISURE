@@ -698,15 +698,14 @@ function FoodScreen({ client, configured, session }) {
   }, [loading, restaurantQueryId, items]);
   const featuredItems = catalogItems.filter(item => item.image).slice(0, 4);
   const foodInspiration = [
-    { id: "acai", label: "Açaí e bowls", target: "dessert", image: "food-acai.jpg" },
-    { id: "wrap", label: "Wraps e lanches", target: "snack", image: "food-wrap.jpg" },
-    { id: "shake", label: "Shakes", target: "drink", image: "food-shake.jpg" },
-    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: "food-bowl.jpg" },
-    { id: "pancake", label: "Café da manhã", target: "breakfast", image: "food-pancake.jpg" },
-    { id: "delivery", label: "Restaurantes parceiros", target: "partners", image: "food-delivery.jpg" },
-    { id: "nutrition", label: "Nutrição profissional", href: "/partner/nutritionist", image: "food-nutrition.jpg" },
+    { id: "acai", label: "Açaí e bowls", target: "dessert", image: publicAsset("user-submitted/food/food-acai.jpg"), featured: true },
+    { id: "wrap", label: "Wraps e lanches", target: "snack", image: publicAsset("user-submitted/food/food-wrap.jpg") },
+    { id: "shake", label: "Shakes", target: "drink", image: publicAsset("user-submitted/food/food-shake.jpg") },
+    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: publicAsset("user-submitted/food/food-bowl.jpg") },
+    { id: "pancake", label: "Café da manhã", target: "breakfast", image: publicAsset("user-submitted/food/food-pancake.jpg") },
+    { id: "delivery", label: "Restaurantes parceiros", target: "partners", image: publicAsset("user-submitted/food/food-delivery.jpg") },
   ];
-  const nutritionCampaignImages = ["food-bowl.jpg", "food-pancake.jpg", "food-shake.jpg"];
+  const nutritionCampaignImages = ["frango-grelhado.jpg", "snack-frutas-castanhas.jpg", "marmita-low-carb.jpg"];
   const exploreFoodInspiration = target => {
     setSearch("");
     setActiveFilter("all");
@@ -744,12 +743,10 @@ function FoodScreen({ client, configured, session }) {
       <section className="food-inspiration-section" aria-labelledby="food-inspiration-title">
         <div className="food-section-heading"><div><span className="eyebrow">INSPIRAÇÃO FORTALFOOD</span><h2 id="food-inspiration-title">Ideias para explorar</h2></div></div>
         <div className="food-inspiration-grid">{foodInspiration.map(idea => {
-          const content = <><img src={publicAsset(`user-submitted/food/${idea.image}`)} alt="" loading="lazy"/><span className="food-inspiration-copy"><strong>{idea.label}</strong><small>{idea.href ? "Encontrar profissionais" : idea.target === "partners" ? "Conhecer restaurantes" : "Ver opções no cardápio"}</small></span><ArrowRight size={16} aria-hidden="true"/></>;
-          return idea.href
-            ? <Link key={idea.id} className="food-inspiration-card" to={idea.href} aria-label={`Encontrar profissionais de ${idea.label}`}>{content}</Link>
-            : <button key={idea.id} className="food-inspiration-card" type="button" onClick={() => exploreFoodInspiration(idea.target)} aria-label={idea.target === "partners" ? "Explorar restaurantes parceiros no FortalFood" : `Explorar ${idea.label} no cardápio`}>{content}</button>;
+          const content = <><img src={idea.image} alt="" loading="lazy"/><span className="food-inspiration-copy">{idea.featured && <small className="food-inspiration-kicker">DESTAQUE FORTALFOOD</small>}<strong>{idea.label}</strong><small>{idea.target === "partners" ? "Conhecer restaurantes" : "Ver opções no cardápio"}</small></span><ArrowRight size={16} aria-hidden="true"/></>;
+          return <button key={idea.id} className={`food-inspiration-card${idea.featured ? " food-inspiration-card--featured" : ""}`} type="button" onClick={() => exploreFoodInspiration(idea.target)} aria-label={idea.target === "partners" ? "Explorar restaurantes parceiros no FortalFood" : `Explorar ${idea.label} no cardápio`}>{content}</button>;
         })}</div>
-        <p className="food-inspiration-disclosure">Imagens ilustrativas enviadas para inspiração; não representam pratos, preços, promoções ou serviços ativos de parceiros.</p>
+        <p className="food-inspiration-disclosure">Artes ilustrativas para inspirar a navegação; não representam pratos, preços, promoções ou serviços ativos de parceiros.</p>
       </section>
       <section className="food-nutrition-inspiration" aria-labelledby="food-nutrition-inspiration-title">
         <div className="food-nutrition-inspiration-copy">
@@ -757,9 +754,9 @@ function FoodScreen({ client, configured, session }) {
           <h2 id="food-nutrition-inspiration-title">Descubra nutricionistas</h2>
           <p>Consulte perfis publicados e conheça os profissionais disponíveis no Fortalfy.</p>
           <Link className="button primary small-button" to="/partner/nutritionist">Ver profissionais de nutrição <ArrowRight size={15}/></Link>
-          <small>Fotos ilustrativas: as pessoas retratadas não representam perfis ativos, e as artes não confirmam resultados, preços ou contatos.</small>
+          <small>Imagens ilustrativas de alimentos; não representam nutricionistas, perfis ativos ou orientação individual.</small>
         </div>
-        <div className="food-nutrition-inspiration-gallery" aria-hidden="true">{nutritionCampaignImages.map(image => <img key={image} src={publicAsset(`user-submitted/food/${image}`)} alt="" loading="lazy"/>)}</div>
+        <div className="food-nutrition-inspiration-gallery" aria-hidden="true">{nutritionCampaignImages.map(image => <img key={image} src={publicAsset(`fortalfy/food/${image}`)} alt="" loading="lazy"/>)}</div>
       </section>
       {featuredItems.length > 0 && <section className="food-featured-carousel" aria-label="Destaques do cardápio"><div className="food-featured-media"><img src={featuredItems[activeBanner % featuredItems.length].image} alt=""/><span className="food-featured-shade"/></div><div className="food-featured-copy"><span className="eyebrow">ESCOLHAS FORTALFOOD</span><h2>{featuredItems[activeBanner % featuredItems.length].name}</h2><p>{featuredItems[activeBanner % featuredItems.length].description}</p><button type="button" onClick={() => setMenu(featuredItems[activeBanner % featuredItems.length])}>Ver prato <ArrowRight size={16}/></button></div><div className="food-featured-controls"><button type="button" aria-label="Destaque anterior" onClick={() => setActiveBanner(index => (index - 1 + featuredItems.length) % featuredItems.length)}><ChevronLeft size={17}/></button><span>{activeBanner + 1} / {featuredItems.length}</span><button type="button" aria-label="Próximo destaque" onClick={() => setActiveBanner(index => (index + 1) % featuredItems.length)}><ChevronRight size={17}/></button></div></section>}
       <p className="food-showcase-banner"><Sparkles size={15}/><span>Preços, ingredientes, alergênicos e disponibilidade são informados pelos restaurantes. As imagens de destaque são ilustrativas.</span></p>
