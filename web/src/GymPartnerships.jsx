@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BadgeCheck, Building2, CalendarDays, Check, CircleAlert, ExternalLink, LoaderCircle, MapPin, Megaphone, Plus, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { loadApprovedPartners } from "./partnerService.js";
 import { loadGymPartnershipAdmin, loadPublicGymPartnerships, normalizeList, validateCampaign, validateEvent, validatePartnership } from "./gymPartnershipService.js";
+import { credibilityPackAsset } from "./assetPath.js";
 import "./GymPartnerships.css";
 
 const EMPTY_PARTNERSHIP = {
@@ -31,7 +32,7 @@ function PartnershipImage({ src, alt, className, placeholderClassName, icon: Ico
 
 function PartnershipHero() {
   return <header className="gym-partnership-hero">
-    <img src="/assets/visual-pack/fortalfy-pack-gym-interior.jpg" alt="Academia moderna com áreas de treino e equipamentos" />
+    <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa uma academia específica." />
     <div className="gym-partnership-hero-shade" />
     <div className="gym-partnership-hero-copy"><span className="eyebrow">PARCERIAS ESTRATÉGICAS</span><h2>Academias Parceiras <em>Fortalfy</em></h2><p>Marcas que se conectam à Fortalfy para fortalecer o universo fitness, promover experiências e criar oportunidades em conjunto.</p>
       <nav aria-label="Ações das academias parceiras"><a className="button lime-button" href="#academias"><Building2 size={15} /> Explorar academias parceiras</a><a className="button subtle" href="#eventos"><CalendarDays size={15} /> Conhecer ações e eventos</a><Link className="button subtle" to="/professional?category=academia"><Users size={15} /> Quero ser parceiro</Link></nav>

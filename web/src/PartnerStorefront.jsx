@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, Building2, CircleAlert, ExternalLink, ImagePlus, LoaderCircle, MapPin, PackagePlus, Pencil, Save, Store, Trash2, X, ArrowUpRight, Dumbbell, HeartPulse, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
+import { credibilityPackAsset, publicAsset } from "./assetPath.js";
 import { deleteStoreProduct, loadStorefront, saveStoreProduct } from "./partnerStoreService.js";
 import { getErrorMessage } from "./socialService.js";
 import {
@@ -11,9 +12,9 @@ import {
 const emptyFields = { name: "", category: "", description: "", price: "", isLaunch: false, isActive: true };
 const formatPrice = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(value));
 const officialShowcase = [
-  { title: "Comunidade", description: "Conecte-se com pessoas que também estão construindo uma rotina mais saudável.", image: "/assets/fortalfy/publicidade/banner-comunidade.jpg", href: "/feed", icon: UsersRound },
-  { title: "Movimento", description: "Descubra conteúdos e ferramentas para acompanhar sua jornada de atividade física.", image: "/assets/fortalfy/treino/07-treino-forca.jpg", href: "/workout", icon: Dumbbell },
-  { title: "Bem-estar", description: "Explore recursos do app pensados para apoiar seu cuidado no dia a dia.", image: "/assets/fortalfy/publicidade/05-inicio-bem-estar.jpg", href: "/home", icon: HeartPulse },
+  { title: "Comunidade", description: "Conecte-se com pessoas que também estão construindo uma rotina mais saudável.", image: credibilityPackAsset("21-empty-feed-illustration.png"), href: "/feed", icon: UsersRound },
+  { title: "Movimento", description: "Descubra conteúdos e ferramentas para acompanhar sua jornada de atividade física.", image: publicAsset("user-submitted/shop/shop-bands.jpg"), href: "/workout", icon: Dumbbell },
+  { title: "Bem-estar", description: "Explore recursos do app pensados para apoiar seu cuidado no dia a dia.", image: publicAsset("user-submitted/food/food-bowl.jpg"), href: "/home", icon: HeartPulse },
 ];
 
 function StoreProductForm({ client, profile, userId, product, onSaved, onCancel, notify }) {

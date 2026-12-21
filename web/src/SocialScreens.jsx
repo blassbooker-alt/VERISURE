@@ -8,7 +8,7 @@ import {
   Move, Play, RefreshCw, Search, Send, Share2, ShieldCheck, Sparkles, Trash2, User, UserMinus, UserPlus, Users, Video, Volume2, VolumeX, X, Zap,
 } from "lucide-react";
 import Brand from "./Brand.jsx";
-import { credibilityPackAsset, fortalfyAsset, visualPackAsset } from "./assetPath.js";
+import { credibilityPackAsset } from "./assetPath.js";
 import { FORTALFY_VISUAL_ASSETS } from "./visualAssets.js";
 import { playNotificationSound } from "./notificationService.js";
 import PartnerStorefront from "./PartnerStorefront.jsx";
@@ -617,20 +617,11 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
         {/* Left Column: Brand Showcase */}
         <aside className={`social-auth-showcase has-auth-art${mode === "signup" && fields.kind !== "cliente" ? " professional-auth-art" : ""}`}>
           <picture className="auth-welcome-picture">
-            <source
-              media="(max-width: 767px)"
-              srcSet={mode === "signup" && fields.kind !== "cliente"
-                ? "/assets/visual-pack/fortalfy-pack-professional-team.jpg"
-                : "/assets/visual-pack/fortalfy-pack-community-card.jpg"}
-            />
+            <source media="(max-width: 767px)" srcSet={credibilityPackAsset("21-empty-feed-illustration.png")} />
             <img
               className="auth-welcome-art"
-              src={mode === "signup" && fields.kind !== "cliente"
-                ? "/assets/53-welcome-professional-corporate.png"
-                : "/assets/52-welcome-community-corporate.png"}
-              alt={mode === "signup" && fields.kind !== "cliente"
-                ? "Profissionais Fortalfy reunidos em uma academia"
-                : "Comunidade Fortalfy reunida após o treino"}
+              src={credibilityPackAsset("21-empty-feed-illustration.png")}
+              alt="Ilustração Fortalfy de uma jornada de bem-estar, sem representar pessoas reais."
             />
           </picture>
           <div className="showcase-brand-header">
@@ -1241,7 +1232,7 @@ export function OnboardingGate({ client, userId, configured, notify, onSignOut }
   return <div className="onboarding-scrim">
     <section className="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
       <header className="onboarding-heading">
-        <img className="onboarding-welcome-art" src={credibilityPackAsset("26-onboarding-welcome.png")} alt="Pessoa se preparando para treinar ao nascer do sol" />
+        <img className="onboarding-welcome-art" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa uma pessoa real." />
         <div className="onboarding-heading-copy">
           <span className="social-auth-icon"><ShieldCheck size={20} /></span>
           <span className="eyebrow">SEU RITMO, SUAS ESCOLHAS</span>
@@ -2836,7 +2827,7 @@ export function SocialFeed({ client, configured, session, authReady = true, prof
         {error && <div className="social-feed-error" role="alert"><CircleAlert size={17} /><span>{error}</span><button onClick={refresh}>Tentar novamente</button></div>}
         {loading && !posts.length && <p className="social-inline-status"><LoaderCircle className="spin" size={17} /> Carregando publicações…</p>}
         {!loading && !error && !posts.length && <div className="social-empty-feed"><img className="credibility-empty-art" src={FORTALFY_VISUAL_ASSETS.communityJourney.src} alt={FORTALFY_VISUAL_ASSETS.communityJourney.alt} width={FORTALFY_VISUAL_ASSETS.communityJourney.width} height={FORTALFY_VISUAL_ASSETS.communityJourney.height} loading="lazy" decoding="async" /><Users size={25} /><h2>{filter === "following" ? "Você ainda não segue ninguém" : "O Feed está começando"}</h2><p>{filter === "following" ? "Siga perfis para ver as publicações deles aqui." : "Quando as pessoas publicarem, as novidades aparecerão aqui. Você pode começar com uma publicação sua."}</p></div>}
-        {posts.map((post, index) => <Fragment key={post.id}>{index === 5 && posts.length >= 6 && <SponsoredCreative frequencyKey="fortalfy.ads.session.v1" image="06-feed-sponsored.png" alt="Publicação patrocinada Fortalfy sobre evolução e consistência no treino." label="Patrocinado · Fortalfy" to="/campaigns" className="feed-sponsored-creative" />}<SocialPost post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} /></Fragment>)}
+        {posts.map((post, index) => <Fragment key={post.id}>{index === 5 && posts.length >= 6 && <SponsoredCreative frequencyKey="fortalfy.ads.session.v1" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy sobre movimento e evolução." label="Patrocinado · Fortalfy" to="/campaigns" className="feed-sponsored-creative" />}<SocialPost post={post} client={client} userId={userId} onRefresh={refresh} notify={notify} /></Fragment>)}
         {hasMore && <button className="button subtle wide-button social-load-more" onClick={loadMore} disabled={loading}>{loading ? "Carregando…" : "Carregar mais publicações"}</button>}
       </>}
       </div>
@@ -3268,7 +3259,7 @@ export function SocialProfile({ client, session, profile, profileError = "", con
   return <div className="social-profile">
     <CommunityNavigation active="" />
     <section className="social-profile-card">
-      <div className={`social-profile-cover${person.cover ? " has-image" : ""}`}>{person.cover ? <img src={person.cover} alt="" onError={() => void refreshProfileMedia("cover_path")} /> : <img className="social-profile-cover-default" src={visualPackAsset("fortalfy-pack-wellness-morning.jpg")} alt="" loading="lazy" />}
+      <div className={`social-profile-cover${person.cover ? " has-image" : ""}`}>{person.cover ? <img src={person.cover} alt="" onError={() => void refreshProfileMedia("cover_path")} /> : <img className="social-profile-cover-default" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="" loading="lazy" />}
         {isOwn && <label className="social-profile-cover-edit" title="Alterar foto de capa"><Camera size={16} /><span>Editar capa</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Escolher foto de capa" onChange={event => updateProfileImage(event, "cover_path")} disabled={busy} /></label>}
       </div>
       <div className="social-profile-main">

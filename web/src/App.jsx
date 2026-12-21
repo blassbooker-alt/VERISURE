@@ -16,7 +16,6 @@ const GymPlateAdminPage = lazy(() => import("./GymAccess.jsx").then(module => ({
 import Brand from "./Brand.jsx";
 import CreatorGallery from "./CreatorGallery.jsx";
 import SponsoredCreative from "./SponsoredCreative.jsx";
-import { credibilityPackAsset } from "./assetPath.js";
 import BottomNav, { NavigationDrawer, NavigationProfileContext } from "./MobileNavigation.jsx";
 import { isApprovedProfessionalProfile } from "./mobileNavigationData.js";
 import { getRouteAccessStatus } from "./routeAccess.js";
@@ -60,7 +59,7 @@ import {
   loadApprovedPartners, loadOwnPartnerListing, openStreetMapUrl,
   orderPartnersByDistance, savePartnerListing,
 } from "./partnerService.js";
-import { brandCampaignAsset, fortalfyAsset, publicAsset, visualPackAsset } from "./assetPath.js";
+import { credibilityPackAsset, publicAsset } from "./assetPath.js";
 import { FORTALFY_VISUAL_ASSETS, FORTALFY_WORKOUT_ASSETS } from "./visualAssets.js";
 import { isSupabaseConfigured, supabase } from "./supabaseClient.js";
 import { gyms, profile } from "./data.js";
@@ -300,10 +299,10 @@ function PublicLanding() {
     { title: "Siga no seu ritmo", description: "Registre sua rotina e volte quando quiser para acompanhar sua jornada.", icon: Activity },
   ];
   const experiences = [
-    { title: "Movimento", description: "Encontre uma forma de se movimentar que combine com seu momento.", image: "fortalfy-pack-training-pilates.jpg", alt: "Pessoa praticando pilates em um estúdio de luz natural", to: "/workout", label: "TREINO" },
-    { title: "Profissionais", description: "Conheça academias e parceiros com cadastro aprovado.", image: "fortalfy-pack-professional-team.jpg", alt: "Profissionais de bem-estar em um espaço de atendimento", to: "/pass", label: "FORTALPASS" },
-    { title: "Alimentação", description: "Descubra opções e cardápios compartilhados por parceiros.", image: "fortalfy-pack-food-card.jpg", alt: "Refeição equilibrada com vegetais frescos e proteínas", to: "/food", label: "FORTALFOOD" },
-    { title: "Comunidade", description: "Inspire-se, compartilhe experiências e siga no seu próprio ritmo.", image: "fortalfy-pack-community-card.jpg", alt: "Grupo diverso compartilhando um momento de bem-estar", to: "/feed", label: "FORTALFY COMUNIDADE" },
+    { title: "Movimento", description: "Encontre uma forma de se movimentar que combine com seu momento.", image: publicAsset("user-submitted/shop/shop-bands.jpg"), alt: "Faixas elásticas para exercícios de movimento.", to: "/workout", label: "TREINO" },
+    { title: "Profissionais", description: "Conheça academias e parceiros com cadastro aprovado.", image: credibilityPackAsset("21-empty-feed-illustration.png"), alt: "Ilustração Fortalfy; não representa profissionais reais.", to: "/pass", label: "FORTALPASS" },
+    { title: "Alimentação", description: "Descubra opções e cardápios compartilhados por parceiros.", image: publicAsset("user-submitted/food/food-bowl.jpg"), alt: "Bowl de refeição enviado como referência visual.", to: "/food", label: "FORTALFOOD" },
+    { title: "Comunidade", description: "Inspire-se, compartilhe experiências e siga no seu próprio ritmo.", image: credibilityPackAsset("21-empty-feed-illustration.png"), alt: "Ilustração Fortalfy de uma jornada pessoal, sem representar membros reais.", to: "/feed", label: "FORTALFY COMUNIDADE" },
   ];
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
@@ -325,7 +324,7 @@ function PublicLanding() {
       </div>
     </header>
     <section className="public-hero" aria-labelledby="public-hero-title">
-      <img className="public-hero-image" src={visualPackAsset("fortalfy-pack-hero-training.jpg")} alt="Mulher se exercita em um estúdio claro, com espaço aberto e luz natural" fetchpriority="high" decoding="async" />
+      <img className="public-hero-image" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy de uma jornada de bem-estar, sem representar pessoas reais." fetchpriority="high" decoding="async" />
       <div className="public-hero-copy">
         <span className="public-hero-kicker"><Activity size={15} /> BEM-ESTAR, NO SEU RITMO</span>
         <h1 id="public-hero-title">Seu bem-estar começa <span>no próximo passo.</span></h1>
@@ -354,7 +353,7 @@ function PublicLanding() {
     </section>
     <section className="public-professional-section" id="profissionais" aria-labelledby="public-professional-title">
       <div className="public-professional-photo">
-        <img src={visualPackAsset("fortalfy-pack-professional-coaching.jpg")} alt="Profissional orienta uma aluna durante um treino em um estúdio iluminado" loading="lazy" decoding="async" />
+        <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa profissionais ou parceiros reais." loading="lazy" decoding="async" />
         <span><BadgeCheck size={16} /> Cadastro de parceiros analisado</span>
       </div>
       <div className="public-professional-copy">
@@ -371,12 +370,12 @@ function PublicLanding() {
         <p>Recursos para acompanhar uma rotina de bem-estar mais simples e possível.</p>
       </div>
       <div className="public-experience-grid">{experiences.map(item => <Link to={item.to} className="public-experience-card" key={item.title}>
-        <img src={visualPackAsset(item.image)} alt={item.alt} loading="lazy" decoding="async" />
+        <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
         <span><small>{item.label}</small><strong>{item.title}</strong><span>{item.description}</span><i aria-hidden="true"><ArrowUpRight size={17} /></i></span>
       </Link>)}</div>
     </section>
     <section className="public-final-cta" id="sobre" aria-labelledby="public-final-title">
-      <img src={visualPackAsset("fortalfy-pack-outdoor-wellness.jpg")} alt="Pessoas se movimentam juntas ao ar livre em um parque ao fim da tarde" loading="lazy" decoding="async" />
+      <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração da jornada Fortalfy, sem representação de pessoas reais." loading="lazy" decoding="async" />
       <div className="public-final-copy">
         <span className="eyebrow">NO SEU TEMPO. DO SEU JEITO.</span>
         <h2 id="public-final-title">Seu próximo passo começa agora.</h2>
@@ -402,28 +401,24 @@ function PhotoCard({ image, alt, className = "" }) {
   return <img className={`photo-card ${className}`} src={image} alt={alt} loading="lazy" />;
 }
 
-const HOME_BRAND_CAMPAIGNS = [
-  ["fortalfy_gym_01_treino.jpg", "Treino de for\u00e7a"],
-  ["fortalfy_gym_02_whey.jpg", "Whey para sua rotina"],
-  ["fortalfy_gym_03_pre_treino.jpg", "Ligue o modo treino"],
-  ["fortalfy_gym_04_forca.jpg", "For\u00e7a e controle"],
-  ["fortalfy_gym_05_creatina.jpg", "Creatina e consist\u00eancia"],
-  ["fortalfy_gym_06_shaker.jpg", "Shaker Fortalfy"],
-  ["fortalfy_gym_07_legday.jpg", "Dia de perna"],
-  ["fortalfy_gym_08_whey_shake.jpg", "Recupera\u00e7\u00e3o com whey"],
-  ["fortalfy_gym_09_motivacao.jpg", "Const\u00e2ncia todos os dias"],
-  ["fortalfy_gym_10_barras.jpg", "Carga, foco e repeti\u00e7\u00f5es"],
-  ["fortalfy_gym_11_superiores.jpg", "Treino com prop\u00f3sito"],
-  ["fortalfy_gym_12_pos_treino.jpg", "Recupere depois do treino"],
-  ["fortalfy_gym_13_acessorios.jpg", "Acess\u00f3rios para treinar"],
-  ["fortalfy_gym_14_hiit.jpg", "Intensidade no seu ritmo"],
-  ["fortalfy_gym_15_whey_bancada.jpg", "Nutri\u00e7\u00e3o faz parte do treino"],
-  ["fortalfy_gym_16_creatina_rotina.jpg", "Rotina forte, foco forte"],
-  ["fortalfy_gym_17_musculacao.jpg", "Cada repeti\u00e7\u00e3o conta"],
-  ["fortalfy_gym_18_cafeina.jpg", "Pr\u00e9-treino Fortalfy"],
-  ["fortalfy_gym_19_constancia.jpg", "Const\u00e2ncia vence"],
-  ["fortalfy_gym_20_manifesto.jpg", "Manifesto Fortalfy"]
-].map(([filename, title], index) => ({ image: brandCampaignAsset(filename), title, number: String(index + 1).padStart(2, "0") }));
+const USER_SUBMITTED_INSPIRATIONS = [
+  ["shop-preworkout.jpg", "Pré-treino"],
+  ["shop-whey.jpg", "Whey protein"],
+  ["shop-bands.jpg", "Faixas e elásticos"],
+  ["shop-shaker-audio.jpg", "Hidratação e áudio"],
+  ["shop-massage.jpg", "Recuperação muscular"],
+  ["shop-smartwatch.jpg", "Tecnologia fitness"],
+].map(([filename, title]) => ({ image: publicAsset(`user-submitted/shop/${filename}`), title }));
+const USER_SUBMITTED_FOOD_INSPIRATIONS = [
+  ["food-bowl.jpg", "Bowl proteico"],
+  ["food-wrap.jpg", "Wrap"],
+  ["food-shake.jpg", "Shake"],
+  ["food-pancake.jpg", "Panqueca"],
+  ["food-delivery.jpg", "Refeição"],
+  ["food-acai.jpg", "Açaí"],
+].map(([filename, title]) => ({ image: publicAsset(`user-submitted/food/${filename}`), title }));
+const USER_SUBMITTED_GALLERY = [...USER_SUBMITTED_INSPIRATIONS, ...USER_SUBMITTED_FOOD_INSPIRATIONS]
+  .map((item, index) => ({ ...item, number: String(index + 1).padStart(2, "0") }));
 
 function HomeScreen({ activity, session, profile: accountProfile, activityError, activityStatus }) {
   const metadata = session?.user?.user_metadata || {};
@@ -521,15 +516,15 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
 }
 
 function CampaignsScreen() {
-  return <Screen title="Campanhas oficiais" subtitle="FORTALFY EM MOVIMENTO" className="campaigns-screen"><SponsoredCreative image="04-campaigns-cover.png" alt="Campanhas Fortalfy em movimento: treino, performance e rotina." to="/campaigns" className="campaigns-cover-creative" /><CreatorGallery
+  return <Screen title="Galeria de inspiração" subtitle="IMAGENS ENVIADAS PELO RESPONSÁVEL" className="campaigns-screen"><CreatorGallery
     className="campaigns-gallery"
     galleryId="campaigns-gallery-title"
-    eyebrow="CAMPANHAS FORTALFY"
-    title="Treino, performance e rotina"
-    description="Explore as campanhas visuais oficiais da Fortalfy. Arraste para navegar e selecione uma imagem para ampliar."
-    context="CAMPANHA FORTALFY"
-    disclosure="As imagens são editoriais e não confirmam disponibilidade de produtos, serviços ou parceiros na plataforma."
-    images={HOME_BRAND_CAMPAIGNS.map(({ image, title, number }) => ({ src: image, alt: `${title}: campanha visual Fortalfy`, title, description: `Campanha Fortalfy · ${number} de 20` }))}
+    eyebrow="FORTALFOOD + FORTALSHOP"
+    title="Produtos e refeições"
+    description="Referências visuais fornecidas para as áreas de alimentação e loja."
+    context="IMAGEM DE REFERÊNCIA"
+    disclosure="Imagens enviadas como referência visual. Não confirmam estoque, preço, vendedor, parceiro ou disponibilidade."
+    images={USER_SUBMITTED_GALLERY.map(({ image, title, number }) => ({ src: image, alt: `${title}, imagem enviada como referência visual`, title, description: `Referência visual · ${number} de ${USER_SUBMITTED_GALLERY.length}` }))}
   /></Screen>;
 }
 
@@ -574,14 +569,14 @@ function FeedScreen({ notify, feedArts, profileDetails, profilePosts, savePosts,
       {commentingPostId === `art:${art.id}` && <div className="feed-comment-disclosure">Seu comentário fica salvo neste aparelho.</div>}
     </article>)}
     <article className="feed-post">
-      <div className="post-head"><div className="avatar studio"><img src={fortalfyAsset("publicidade", "banner-comunidade.jpg")} alt="" /></div><div className="post-author"><strong>Studio Viva</strong><span>Comunidade Fortalfy · Meireles</span></div><span className="created-art-label">COMUNIDADE</span></div>
+      <div className="post-head"><div className="avatar studio"><img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="" /></div><div className="post-author"><strong>Studio Viva</strong><span>Comunidade Fortalfy · Meireles</span></div><span className="created-art-label">COMUNIDADE</span></div>
       <p className="post-copy">Sua próxima conquista começa com um treino. 💚</p>
-      <div className="post-image"><PhotoCard image="./assets/pass-demo-gym-ironfit.jpg" alt="Espaço de treino funcional" /><span className="post-image-label">MOVIMENTO É PARA TODO MUNDO</span></div>
+      <div className="post-image"><PhotoCard image={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Espaço de treino funcional" /><span className="post-image-label">MOVIMENTO É PARA TODO MUNDO</span></div>
       <div className="post-caption">Treino funcional de força + mobilidade. <Link className="inline-link" to="/pass">Conheça o Fortalfy Pass.</Link></div>
       <div className="post-tags">#Fortalfy #TreinoComPropósito #Fortaleza</div>
-      <div className="post-actions"><button onClick={() => setLiked(value => !value)} className={liked ? "liked" : ""}><Heart size={19} fill={liked ? "currentColor" : "none"} /> {liked ? "Curtido" : "Curtir"}</button><CommentThread comments={feedComments["demo:studio-viva"] || []} userName={profileDetails.name} userAvatar={profileDetails.avatar} onToggleLike={index => toggleFeedCommentLike("demo:studio-viva", index)} open={commentingPostId === "demo:studio-viva"} onToggle={() => setCommentingPostId(current => current === "demo:studio-viva" ? "" : "demo:studio-viva")} onAdd={text => addFeedComment("demo:studio-viva", text)} notify={notify} labelId="feed-comment-studio-viva" /><SharePublication isShared={profilePosts.some(post => post.sharedFromId === "demo:studio-viva")} notify={notify} onShare={shareDemo("demo:studio-viva", "Studio Viva", "Sua próxima conquista começa com um treino. Treino funcional de força + mobilidade.", "./assets/pass-demo-gym-ironfit.jpg")} /><button aria-label="Salvar publicação" onClick={() => notify("Publicação salva nos favoritos.")}><Bookmark size={19} /></button></div>
+      <div className="post-actions"><button onClick={() => setLiked(value => !value)} className={liked ? "liked" : ""}><Heart size={19} fill={liked ? "currentColor" : "none"} /> {liked ? "Curtido" : "Curtir"}</button><CommentThread comments={feedComments["demo:studio-viva"] || []} userName={profileDetails.name} userAvatar={profileDetails.avatar} onToggleLike={index => toggleFeedCommentLike("demo:studio-viva", index)} open={commentingPostId === "demo:studio-viva"} onToggle={() => setCommentingPostId(current => current === "demo:studio-viva" ? "" : "demo:studio-viva")} onAdd={text => addFeedComment("demo:studio-viva", text)} notify={notify} labelId="feed-comment-studio-viva" /><SharePublication isShared={profilePosts.some(post => post.sharedFromId === "demo:studio-viva")} notify={notify} onShare={shareDemo("demo:studio-viva", "Studio Viva", "Sua próxima conquista começa com um treino. Treino funcional de força + mobilidade.", credibilityPackAsset("21-empty-feed-illustration.png"))} /><button aria-label="Salvar publicação" onClick={() => notify("Publicação salva nos favoritos.")}><Bookmark size={19} /></button></div>
     </article>
-    <article className="feed-post second-post"><div className="post-head"><div className="avatar"><img src="./assets/stories/avatar-mariana.jpg" alt="" /></div><div className="post-author"><strong>Mariana Costa</strong><span>Comunidade Fortalfy · Aldeota</span></div><span className="created-art-label">COMUNIDADE</span></div><p className="post-copy">12 dias cuidando de mim. O melhor resultado é a energia que voltou. ✨</p><div className="streak-note"><Flame size={20} /> <strong>12 dias de constância</strong> <span>Uma rotina possível, no seu ritmo.</span></div><div className="post-actions"><button onClick={() => notify("Publicação curtida.")}><Heart size={19} /> Curtir</button><CommentThread comments={feedComments["demo:mariana"] || []} userName={profileDetails.name} userAvatar={profileDetails.avatar} onToggleLike={index => toggleFeedCommentLike("demo:mariana", index)} open={commentingPostId === "demo:mariana"} onToggle={() => setCommentingPostId(current => current === "demo:mariana" ? "" : "demo:mariana")} onAdd={text => addFeedComment("demo:mariana", text)} notify={notify} labelId="feed-comment-mariana" /><SharePublication isShared={profilePosts.some(post => post.sharedFromId === "demo:mariana")} notify={notify} onShare={shareDemo("demo:mariana", "Mariana Costa", "12 dias cuidando de mim. O melhor resultado é a energia que voltou.", "./assets/stories/avatar-mariana.jpg")} /><button aria-label="Salvar publicação" onClick={() => notify("Publicação salva nos favoritos.")}><Bookmark size={19} /></button></div></article>
+    <article className="feed-post second-post"><div className="post-head"><div className="avatar"><img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="" /></div><div className="post-author"><strong>Mariana Costa</strong><span>Comunidade Fortalfy · Aldeota</span></div><span className="created-art-label">COMUNIDADE</span></div><p className="post-copy">12 dias cuidando de mim. O melhor resultado é a energia que voltou. ✨</p><div className="streak-note"><Flame size={20} /> <strong>12 dias de constância</strong> <span>Uma rotina possível, no seu ritmo.</span></div><div className="post-actions"><button onClick={() => notify("Publicação curtida.")}><Heart size={19} /> Curtir</button><CommentThread comments={feedComments["demo:mariana"] || []} userName={profileDetails.name} userAvatar={profileDetails.avatar} onToggleLike={index => toggleFeedCommentLike("demo:mariana", index)} open={commentingPostId === "demo:mariana"} onToggle={() => setCommentingPostId(current => current === "demo:mariana" ? "" : "demo:mariana")} onAdd={text => addFeedComment("demo:mariana", text)} notify={notify} labelId="feed-comment-mariana" /><SharePublication isShared={profilePosts.some(post => post.sharedFromId === "demo:mariana")} notify={notify} onShare={shareDemo("demo:mariana", "Mariana Costa", "12 dias cuidando de mim. O melhor resultado é a energia que voltou.", credibilityPackAsset("21-empty-feed-illustration.png"))} /><button aria-label="Salvar publicação" onClick={() => notify("Publicação salva nos favoritos.")}><Bookmark size={19} /></button></div></article>
   </Screen>;
 }
 
@@ -634,14 +629,14 @@ function FoodScreen({ client, configured, session }) {
   const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR");
   const normalizedArea = deliveryArea.trim().toLocaleLowerCase("pt-BR");
   const categories = [
-    { id: "all", label: "Todos", image: publicAsset("food-bowl.jpg") },
-    { id: "meal", label: "Pratos feitos", image: publicAsset("food-grilled-chicken.jpg"), matches: /prato|almoço|marmita|arroz|feijão|frango|carne|peixe|bowl/iu },
-    { id: "healthy", label: "Saladas & bowls", image: publicAsset("food-salad.jpg"), matches: /salada|integral|fit|leve|veg|legume|fruta|natural|bowl/iu },
-    { id: "protein", label: "Proteínas", image: visualPackAsset("fortalfy-pack-food-dinner.jpg"), matches: /frango|carne|peixe|ovo|proteína|proteina|tofu/iu },
-    { id: "snack", label: "Lanches", image: visualPackAsset("fortalfy-pack-food-breakfast.jpg"), matches: /lanche|sanduíche|hambúrguer|burger|pizza|wrap|tapioca|panqueca|aveia|frutas/iu },
-    { id: "drink", label: "Bebidas", image: visualPackAsset("fortalfy-pack-food-smoothie.jpg"), matches: /suco|água|café|chá|vitamina|smoothie|bebida/iu },
-    { id: "dessert", label: "Sobremesas", image: visualPackAsset("fortalfy-pack-food-card.jpg"), matches: /sobremesa|doce|bolo|cookie|açaí|sorvete/iu },
-    { id: "breakfast", label: "Café da manhã", image: visualPackAsset("fortalfy-pack-food-breakfast.jpg"), matches: /café|panqueca|aveia|iogurte|granola|tapioca/iu },
+    { id: "all", label: "Todos", image: publicAsset("user-submitted/food/food-delivery.jpg") },
+    { id: "meal", label: "Pratos feitos", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /prato|almoço|marmita|arroz|feijão|frango|carne|peixe|bowl/iu },
+    { id: "healthy", label: "Saladas & bowls", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /salada|integral|fit|leve|veg|legume|fruta|natural|bowl/iu },
+    { id: "protein", label: "Proteínas", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /frango|carne|peixe|ovo|proteína|proteina|tofu/iu },
+    { id: "snack", label: "Lanches", image: publicAsset("user-submitted/food/food-wrap.jpg"), matches: /lanche|sanduíche|hambúrguer|burger|pizza|wrap|tapioca|panqueca|aveia|frutas/iu },
+    { id: "drink", label: "Bebidas", image: publicAsset("user-submitted/food/food-shake.jpg"), matches: /suco|água|café|chá|vitamina|smoothie|bebida/iu },
+    { id: "dessert", label: "Sobremesas", image: publicAsset("user-submitted/food/food-acai.jpg"), matches: /sobremesa|doce|bolo|cookie|açaí|sorvete/iu },
+    { id: "breakfast", label: "Café da manhã", image: publicAsset("user-submitted/food/food-pancake.jpg"), matches: /café|panqueca|aveia|iogurte|granola|tapioca/iu },
   ];
   const categoryMatches = (item, categoryId) => {
     const category = categories.find(entry => entry.id === categoryId);
@@ -702,6 +697,24 @@ function FoodScreen({ client, configured, session }) {
     window.requestAnimationFrame(() => document.getElementById("food-menu")?.scrollIntoView({ block: "start" }));
   }, [loading, restaurantQueryId, items]);
   const featuredItems = catalogItems.filter(item => item.image).slice(0, 4);
+  const foodInspiration = [
+    { id: "acai", label: "Açaí e bowls", target: "dessert", image: "food-acai.jpg" },
+    { id: "wrap", label: "Wraps e lanches", target: "snack", image: "food-wrap.jpg" },
+    { id: "shake", label: "Shakes", target: "drink", image: "food-shake.jpg" },
+    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: "food-bowl.jpg" },
+    { id: "pancake", label: "Café da manhã", target: "breakfast", image: "food-pancake.jpg" },
+    { id: "delivery", label: "Restaurantes parceiros", target: "partners", image: "food-delivery.jpg" },
+    { id: "nutrition", label: "Nutrição profissional", href: "/partner/nutritionist", image: "food-nutrition.jpg" },
+  ];
+  const nutritionCampaignImages = ["food-bowl.jpg", "food-pancake.jpg", "food-shake.jpg"];
+  const exploreFoodInspiration = target => {
+    setSearch("");
+    setActiveFilter("all");
+    setActiveCategory(target === "partners" ? "all" : target);
+    setSelectedRestaurant("");
+    setShowFoodFavorites(false);
+    window.requestAnimationFrame(() => document.getElementById(target === "partners" ? "food-partners" : "food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   const toggleFoodFavorite = item => setFoodFavorites(current => {
     const next = current.includes(item.id) ? current.filter(id => id !== item.id) : [...current, item.id];
     window.localStorage.setItem("fortalfy.food.favorites.v1", JSON.stringify(next));
@@ -728,6 +741,26 @@ function FoodScreen({ client, configured, session }) {
       <header className="food-topbar"><div className="food-delivery-address"><MapPin size={19}/><label><small>CIDADE PARA EXPLORAR</small><input value={deliveryArea} onChange={event => setDeliveryArea(event.target.value)} placeholder="Filtrar por cidade" aria-label="Filtrar restaurantes por cidade" /></label>{deliveryArea && <button type="button" aria-label="Limpar cidade" onClick={() => setDeliveryArea("")}><X size={15}/></button>}</div><button type="button" className="food-cart-action" onClick={() => setCartOpen(true)} aria-label={`Abrir sacola FortalFood, ${foodCart.reduce((sum, line) => sum + line.quantity, 0)} itens`}><ShoppingBag size={19}/><span>Sacola</span>{foodCart.length > 0 && <b>{foodCart.reduce((sum, line) => sum + line.quantity, 0)}</b>}</button></header>
       <section className="food-search-hero" aria-label="Buscar no FortalFood"><img className="food-search-hero-image" src={publicAsset("fortalfy/publicidade/banner-fortalfood.jpg")} alt="" loading="eager"/><div className="food-search-copy"><span className="eyebrow">FORTALFOOD · CARDÁPIOS LOCAIS</span><h2>Comida boa para o seu dia.</h2><p>Descubra opções publicadas por restaurantes parceiros.</p></div><div className="food-search-row"><label className="search-field food-search-field"><Search size={19}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Busque por prato ou restaurante" aria-label="Buscar restaurante ou prato" />{search && <button type="button" aria-label="Limpar busca" onClick={() => setSearch("")}><X size={17}/></button>}</label><button type="button" className="food-search-filter" aria-label="Ir para filtros de cardápio" onClick={() => document.getElementById("food-filter-panel")?.scrollIntoView({ behavior: "smooth", block: "center" })}><SlidersHorizontal size={19}/></button></div></section>
       <nav className="food-categories" aria-label="Categorias de comida">{categories.map(category => <button type="button" key={category.id} className={activeCategory === category.id ? "active" : ""} aria-pressed={activeCategory === category.id} onClick={() => { setActiveCategory(category.id); setSelectedRestaurant(""); setShowFoodFavorites(false); }}><img src={category.image} alt="" loading="lazy"/><span>{category.label}</span></button>)}</nav>
+      <section className="food-inspiration-section" aria-labelledby="food-inspiration-title">
+        <div className="food-section-heading"><div><span className="eyebrow">INSPIRAÇÃO FORTALFOOD</span><h2 id="food-inspiration-title">Ideias para explorar</h2></div></div>
+        <div className="food-inspiration-grid">{foodInspiration.map(idea => {
+          const content = <><img src={publicAsset(`user-submitted/food/${idea.image}`)} alt="" loading="lazy"/><span className="food-inspiration-copy"><strong>{idea.label}</strong><small>{idea.href ? "Encontrar profissionais" : idea.target === "partners" ? "Conhecer restaurantes" : "Ver opções no cardápio"}</small></span><ArrowRight size={16} aria-hidden="true"/></>;
+          return idea.href
+            ? <Link key={idea.id} className="food-inspiration-card" to={idea.href} aria-label={`Encontrar profissionais de ${idea.label}`}>{content}</Link>
+            : <button key={idea.id} className="food-inspiration-card" type="button" onClick={() => exploreFoodInspiration(idea.target)} aria-label={idea.target === "partners" ? "Explorar restaurantes parceiros no FortalFood" : `Explorar ${idea.label} no cardápio`}>{content}</button>;
+        })}</div>
+        <p className="food-inspiration-disclosure">Imagens ilustrativas enviadas para inspiração; não representam pratos, preços, promoções ou serviços ativos de parceiros.</p>
+      </section>
+      <section className="food-nutrition-inspiration" aria-labelledby="food-nutrition-inspiration-title">
+        <div className="food-nutrition-inspiration-copy">
+          <span className="eyebrow">ORIENTAÇÃO PROFISSIONAL</span>
+          <h2 id="food-nutrition-inspiration-title">Descubra nutricionistas</h2>
+          <p>Consulte perfis publicados e conheça os profissionais disponíveis no Fortalfy.</p>
+          <Link className="button primary small-button" to="/partner/nutritionist">Ver profissionais de nutrição <ArrowRight size={15}/></Link>
+          <small>Fotos ilustrativas: as pessoas retratadas não representam perfis ativos, e as artes não confirmam resultados, preços ou contatos.</small>
+        </div>
+        <div className="food-nutrition-inspiration-gallery" aria-hidden="true">{nutritionCampaignImages.map(image => <img key={image} src={publicAsset(`user-submitted/food/${image}`)} alt="" loading="lazy"/>)}</div>
+      </section>
       {featuredItems.length > 0 && <section className="food-featured-carousel" aria-label="Destaques do cardápio"><div className="food-featured-media"><img src={featuredItems[activeBanner % featuredItems.length].image} alt=""/><span className="food-featured-shade"/></div><div className="food-featured-copy"><span className="eyebrow">ESCOLHAS FORTALFOOD</span><h2>{featuredItems[activeBanner % featuredItems.length].name}</h2><p>{featuredItems[activeBanner % featuredItems.length].description}</p><button type="button" onClick={() => setMenu(featuredItems[activeBanner % featuredItems.length])}>Ver prato <ArrowRight size={16}/></button></div><div className="food-featured-controls"><button type="button" aria-label="Destaque anterior" onClick={() => setActiveBanner(index => (index - 1 + featuredItems.length) % featuredItems.length)}><ChevronLeft size={17}/></button><span>{activeBanner + 1} / {featuredItems.length}</span><button type="button" aria-label="Próximo destaque" onClick={() => setActiveBanner(index => (index + 1) % featuredItems.length)}><ChevronRight size={17}/></button></div></section>}
       <p className="food-showcase-banner"><Sparkles size={15}/><span>Preços, ingredientes, alergênicos e disponibilidade são informados pelos restaurantes. As imagens de destaque são ilustrativas.</span></p>
       <section className="food-partners-section" id="food-partners" aria-labelledby="food-partners-title"><div className="food-section-heading"><div><span className="eyebrow">PARCEIROS APROVADOS</span><h2 id="food-partners-title">Restaurantes parceiros</h2></div><span>{restaurantCards.length} {restaurantCards.length === 1 ? "restaurante" : "restaurantes"}</span></div>
@@ -775,14 +808,14 @@ function PassScreen() {
   const [showPlan, setShowPlan] = useState(false);
   const [planConfirmed, setPlanConfirmed] = useState(false);
   return <Screen title="Seu treino, mais perto de você." subtitle="FORTALFY PASS" location className="pass-screen">
-    <div className="pass-hero"><PhotoCard image={visualPackAsset("fortalfy-pack-gym-interior.jpg")} alt="Academia ampla e iluminada" /><div className="pass-hero-overlay"><span>FORTALPASS OFICIAL</span><h2>Movimento que<br />combina com você.</h2><p>Acesse as melhores academias e studios credenciados de Fortaleza em um só passe.</p><Link to="/partner/gym" className="button lime-button">Explorar academias <ArrowRight size={16} /></Link></div></div>
+    <div className="pass-hero"><PhotoCard image={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa uma academia específica." /><div className="pass-hero-overlay"><span>FORTALPASS OFICIAL</span><h2>Movimento que<br />combina com você.</h2><p>Acesse as melhores academias e studios credenciados de Fortaleza em um só passe.</p><Link to="/partner/gym" className="button lime-button">Explorar academias <ArrowRight size={16} /></Link></div></div>
     <div className="pass-intro"><span className="verified-pill"><ShieldCheck size={15} /> Seu cuidado em boa companhia</span><p>Experiências e profissionais para acompanhar sua rotina — no seu ritmo.</p></div>
     <SectionTitle title="Academias por perto" action="Ver mapa" to="/partner/gym" />
     <div className="gym-cards">{gyms.map((gym, index) => <GymCard gym={gym} key={gym.name} index={index} />)}</div>
     <section className="professional-care"><div><span className="eyebrow">CUIDADO PROFISSIONAL</span><h2>Gente boa ao seu lado.</h2><p>Acompanhamento próximo para tornar sua rotina mais leve.</p></div>
-      <div className="pro-card-list"><Link to="/hire/personal" className="pro-card"><span className="pro-avatar trainer-avatar"><img src="./assets/stories/avatar-pedro.jpg" alt="" loading="lazy" /></span><div><span>PERSONAL TRAINER</span><strong>Coach Pedro</strong><small>Conhecer perfil e solicitar horário</small></div><ArrowRight size={18} /></Link><Link to="/hire/nutritionist" className="pro-card"><span className="pro-avatar nutrition-avatar"><img src="./assets/stories/avatar-camila.jpg" alt="" loading="lazy" /></span><div><span>NUTRICIONISTA</span><strong>Dra. Ana</strong><small>Conhecer perfil e solicitar horário</small></div><ArrowRight size={18} /></Link></div>
+      <div className="pro-card-list"><Link to="/hire/personal" className="pro-card"><span className="pro-avatar trainer-avatar" aria-hidden="true">P</span><div><span>PERSONAL TRAINER</span><strong>Coach Pedro</strong><small>Conhecer perfil e solicitar horário</small></div><ArrowRight size={18} /></Link><Link to="/hire/nutritionist" className="pro-card"><span className="pro-avatar nutrition-avatar" aria-hidden="true">N</span><div><span>NUTRICIONISTA</span><strong>Dra. Ana</strong><small>Conhecer perfil e solicitar horário</small></div><ArrowRight size={18} /></Link></div>
     </section>
-    <section className="pass-plan"><div><span className="eyebrow">FORTALFY PASS</span><h2>Mais espaços para<br />o seu movimento.</h2><p>Descubra novas possibilidades para cuidar de você.</p><ul><li><Check size={16} /> Espaços e aulas para descobrir</li><li><Check size={16} /> Modalidades para diferentes rotinas</li><li><Check size={16} /> Check-in digital sem burocracia</li></ul></div><div className="pass-price-card"><img className="pass-membership-campaign" src={fortalfyAsset("publicidade", "06-assinatura-fortalpass.jpg")} alt="Assinatura FortalPass" loading="lazy" /><span>ASSINATURA FORTALPASS</span><strong>Planos Oficiais</strong><small>Acesso ilimitado às academias da rede credenciada.</small><button className="button lime-button wide-button" onClick={() => setShowPlan(true)}>{planConfirmed ? "Plano selecionado" : "Conhecer o Pass"} <ArrowRight size={16} /></button></div></section>
+    <section className="pass-plan"><div><span className="eyebrow">FORTALFY PASS</span><h2>Mais espaços para<br />o seu movimento.</h2><p>Descubra novas possibilidades para cuidar de você.</p><ul><li><Check size={16} /> Espaços e aulas para descobrir</li><li><Check size={16} /> Modalidades para diferentes rotinas</li><li><Check size={16} /> Check-in digital sem burocracia</li></ul></div><div className="pass-price-card"><img className="pass-membership-campaign" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa itens incluídos no plano." loading="lazy" /><span>ASSINATURA FORTALPASS</span><strong>Planos Oficiais</strong><small>Acesso ilimitado às academias da rede credenciada.</small><button className="button lime-button wide-button" onClick={() => setShowPlan(true)}>{planConfirmed ? "Plano selecionado" : "Conhecer o Pass"} <ArrowRight size={16} /></button></div></section>
     {showPlan && <Modal title="Fortalfy Pass Oficial" onClose={() => setShowPlan(false)}><div className="plan-confirmation"><span className="quick-icon mint"><ShieldCheck size={21} /></span><h3>Acesso completo à rede credenciada</h3><p>Musculação, funcional, natação e yoga com check-in digital no aplicativo Fortalfy.</p></div><button className="button primary wide-button" onClick={() => { setPlanConfirmed(true); setShowPlan(false); window.dispatchEvent(new CustomEvent("fortalfy-toast", { detail: "Plano FortalPass selecionado com sucesso!" })); }}>Confirmar Seleção <Check size={17} /></button></Modal>}
   </Screen>;
 }
@@ -793,8 +826,8 @@ function HiringScreen({ notify }) {
   const { role } = useParams();
   const nutritionist = role === "nutritionist";
   const professional = nutritionist
-    ? { name: "Dra. Ana", title: "Nutricionista", avatar: "./assets/stories/avatar-camila.jpg", services: ["Consulta inicial", "Consulta de retorno", "Orientação alimentar"] }
-    : { name: "Coach Pedro", title: "Personal trainer", avatar: "./assets/stories/avatar-pedro.jpg", services: ["Avaliação inicial", "Treino individual", "Consultoria de treino"] };
+    ? { name: "Dra. Ana", title: "Nutricionista", services: ["Consulta inicial", "Consulta de retorno", "Orientação alimentar"] }
+    : { name: "Coach Pedro", title: "Personal trainer", services: ["Avaliação inicial", "Treino individual", "Consultoria de treino"] };
   const [requests, setRequests] = useState(() => {
     const saved = loadLocalValue(HIRING_REQUESTS_STORAGE_KEY, []);
     return Array.isArray(saved) ? saved.filter(request => request && typeof request.id === "string" && typeof request.name === "string") : [];
@@ -853,7 +886,7 @@ function HiringScreen({ notify }) {
 
   return <Screen title="Cuidado profissional" subtitle="PERFIL E SOLICITAÇÃO" className="hiring-screen">
     <Link to="/pass" className="back-link"><ArrowLeft size={17} /> Voltar ao Pass</Link>
-    <section className="hiring-profile"><img src={professional.avatar} alt="" /><div><span className="eyebrow">{professional.title.toUpperCase()}</span><h2>{professional.name}</h2><p>Especialista credenciado da rede Fortalfy · Fortaleza, CE</p></div></section>
+    <section className="hiring-profile"><span className="hiring-profile-avatar" aria-hidden="true">{nutritionist ? "N" : "P"}</span><div><span className="eyebrow">{professional.title.toUpperCase()}</span><h2>{professional.name}</h2><p>Especialista credenciado da rede Fortalfy · Fortaleza, CE</p></div></section>
     <form className="hiring-form" onSubmit={submitRequest}>
       <h3>Solicitar um horário</h3>
       <label>Seu nome<input required maxLength={80} autoComplete="name" value={name} onChange={event => setName(event.target.value)} placeholder="Como podemos chamar você?" /></label>
@@ -868,7 +901,7 @@ function HiringScreen({ notify }) {
 }
 
 function GymCard({ gym }) {
-  return <article className="gym-card"><Link to="/partner/gym" className="gym-card-image"><PhotoCard image={gym.image} alt={`Academia ${gym.name}`} /><span>CREDENCIADA</span><button aria-label={`Abrir ${gym.name}`}><ArrowUpRight size={16} /></button></Link><div className="gym-card-body"><div className="gym-card-title"><h3>{gym.name}</h3><span className="rating"><MapPin size={14} /> Aldeota · Fortaleza</span></div><p>Check-in digital liberado com FortalPass</p><div className="gym-tags">{gym.tags.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div><span className="gym-price">Planos no FortalPass</span></div></article>;
+  return <article className="gym-card"><Link to="/partner/gym" className="gym-card-image"><PhotoCard image={gym.image} alt={`Ilustração Fortalfy; academia ${gym.name} não representada`} /><span>CREDENCIADA</span><button aria-label={`Abrir ${gym.name}`}><ArrowUpRight size={16} /></button></Link><div className="gym-card-body"><div className="gym-card-title"><h3>{gym.name}</h3><span className="rating"><MapPin size={14} /> Aldeota · Fortaleza</span></div><p>Check-in digital liberado com FortalPass</p><div className="gym-tags">{gym.tags.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}</div><span className="gym-price">Planos no FortalPass</span></div></article>;
 }
 
 const PROFILE_STORAGE_KEY = "fortalfy.profile.local.v1";
@@ -1583,8 +1616,8 @@ function AcademyScreen({ client }) {
   const [courses, setCourses] = useState([]);
   useEffect(() => { let active = true; loadCreatorCourses(client).then(data => { if (active) setCourses(data); }).catch(error => console.error("Não foi possível carregar cursos publicados.", error)); return () => { active = false; }; }, [client]);
   return <Screen title="Fortalfy Academy" subtitle="CURSOS E APRENDIZADO" className="academy-screen">
-    <div className="academy-banner"><img className="academy-creator-art" src={credibilityPackAsset("27-academy-creator.png")} alt="Criador editando conteúdo de treino no computador" /><span className="academy-cap"><Play size={20} /></span><span className="eyebrow">FORTALFY ACADEMY</span><h2>Aprenda no seu ritmo.</h2><p>Cursos e aulas aparecerão aqui quando forem publicados por profissionais.</p></div>
-    {courses.length > 0 && <><SponsoredCreative image="13-academy-course.png" alt="Academia Fortalfy: aprenda a criar melhor com conteúdo, edição e marca pessoal." label="Academia Fortalfy" to="/academy" className="academy-course-creative" /><div className="academy-course-list">{courses.map(course => <article className="dash-panel" key={course.id}><span className="eyebrow">CURSO PUBLICADO</span><h2>{course.title}</h2><p>{course.summary || "Descrição não informada pelo instrutor."}</p><p>{course.price_cents === 0 ? "Gratuito" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: course.currency || "BRL" }).format(course.price_cents / 100)}</p></article>)}</div></>}
+    <div className="academy-banner"><img className="academy-creator-art" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração da marca Fortalfy; não representa creators reais." /><span className="academy-cap"><Play size={20} /></span><span className="eyebrow">FORTALFY ACADEMY</span><h2>Aprenda no seu ritmo.</h2><p>Cursos e aulas aparecerão aqui quando forem publicados por profissionais.</p></div>
+    {courses.length > 0 && <><SponsoredCreative src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Academia Fortalfy: aprenda a criar melhor com conteúdo, edição e marca pessoal." label="Academia Fortalfy" to="/academy" className="academy-course-creative" /><div className="academy-course-list">{courses.map(course => <article className="dash-panel" key={course.id}><span className="eyebrow">CURSO PUBLICADO</span><h2>{course.title}</h2><p>{course.summary || "Descrição não informada pelo instrutor."}</p><p>{course.price_cents === 0 ? "Gratuito" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: course.currency || "BRL" }).format(course.price_cents / 100)}</p></article>)}</div></>}
     <div className="empty-state" hidden={courses.length > 0}><CircleHelp size={24} /><h3>Nenhum curso publicado</h3><p>A Academy ainda não possui cursos disponíveis. Não há aulas, preços ou certificados fictícios.</p><Link to="/pass" className="button subtle">Conhecer profissionais <ArrowRight size={16} /></Link></div>
   </Screen>;
 }
@@ -1737,7 +1770,7 @@ function PartnerScreen({ notify }) {
   const [tab, setTab] = useState("Visão geral");
   return <Screen title={gym.name} subtitle="DETALHES DO ESPAÇO" className="partner-screen">
     <Link to="/pass" className="back-link"><ArrowLeft size={17} /> Voltar ao Pass</Link>
-    <div className="partner-gallery"><PhotoCard image={gym.image} alt="Espaço de treino em Fortaleza" /><div><PhotoCard image="./assets/pass-demo-gym-nextfit.jpg" alt="Área de treino" /><PhotoCard image="./assets/pass-strength-space.svg" alt="Equipamentos de musculação" /></div><span className="verified-pill"><MapPin size={16} /> ACADEMIA CREDENCIADA</span></div>
+    <div className="partner-gallery"><PhotoCard image={gym.image} alt="Espaço de treino em Fortaleza" /><div><PhotoCard image={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Área de treino" /><PhotoCard image="./assets/pass-strength-space.svg" alt="Equipamentos de musculação" /></div><span className="verified-pill"><MapPin size={16} /> ACADEMIA CREDENCIADA</span></div>
     <section className="partner-summary"><div><span className="verified-pill"><ShieldCheck size={15} /> Credenciada FortalPass</span><h2>{gym.name}</h2><p>Infraestrutura completa para musculação, cardio e treinos funcionais em Fortaleza.</p></div><button className="button primary" onClick={() => notify("Check-in FortalPass liberado para esta unidade.")}>Fazer Check-in <ArrowRight size={16} /></button></section>
     <div className="partner-tabs">{["Visão geral", "Modalidades", "Avaliações"].map(item => <button key={item} className={tab === item ? "active" : ""} onClick={() => setTab(item)}>{item}</button>)}</div>
     <div className="partner-info-grid"><section className="dash-panel"><h3>{tab === "Avaliações" ? "Opiniões da comunidade" : tab === "Modalidades" ? "Encontre seu movimento" : "Sobre o espaço"}</h3><p>{tab === "Avaliações" ? "Excelente estrutura, equipamentos modernos e profissionais dedicados." : tab === "Modalidades" ? "Musculação completa, aulas coletivas, esteiras e área de peso livre." : "Espaço premium com vestiários climatizados e acompanhamento na musculação."}</p><div className="gym-tags">{gym.tags.map(tag => <span key={tag}>{tag}</span>)}</div></section><section className="dash-panel"><h3>Informações</h3><div className="partner-detail-line"><MapPin size={17} /><span><strong>Aldeota · Fortaleza</strong><small>Av. Santos Dumont, Fortaleza - CE</small></span></div><div className="partner-detail-line"><Clock3 size={17} /><span><strong>Horários de funcionamento</strong><small>Seg a Sex 05:30 às 22:00 · Sáb 08:00 às 14:00</small></span></div><div className="partner-detail-line"><Wallet size={17} /><span><strong>Acesso FortalPass</strong><small>Check-in digital ilimitado</small></span></div></section></div>
@@ -1907,7 +1940,7 @@ function PartnerDiscoverySection({ client, session, kind, notify }) {
     {error && <div className="social-feed-error" role="alert"><CircleAlert size={17} /><span>{error}</span><button type="button" onClick={() => setRetry(value => value + 1)}>Tentar novamente</button></div>}
     {loading && <p className="social-inline-status" role="status">Carregando profissionais aprovados…</p>}
     {!loading && !error && !shown.length && <div className="empty-state"><Users size={24} /><h3>{query ? "Nenhum profissional encontrado" : `Ainda não há ${kindLabel} aprovados`}</h3><p>{query ? "Tente outro nome, cidade ou modalidade." : "Novos perfis reais aparecerão aqui após a aprovação pela equipe Fortalfy."}</p></div>}
-    {kind === "personal" && shown.length > 0 && <SponsoredCreative image="08-workout-partner.png" alt="Profissional em destaque: encontre um personal trainer aprovado." label="Profissional em destaque" to={`/profile/${shown[0].profileId}`} className="workout-partner-creative" />}
+    {kind === "personal" && shown.length > 0 && <SponsoredCreative src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Profissional em destaque: encontre um personal trainer aprovado." label="Profissional em destaque" to={`/profile/${shown[0].profileId}`} className="workout-partner-creative" />}
     {shown.length > 0 && <div className="gym-cards partner-discovery-grid">{shown.map(partner => <LivePartnerCard key={partner.id} partner={partner} appointment session={session} followState={followStates[partner.profileId]} followBusy={followBusyId === partner.profileId} followStateLoaded={followStateLoaded} followStateError={Boolean(followError)} onToggleFollow={toggleFollow} />)}</div>}
     <div className="partner-discovery-footnote"><ShieldCheck size={15} /> Nenhum preço, avaliação ou horário é estimado quando o profissional não cadastrou esses dados.</div>
   </section>;
@@ -1977,9 +2010,9 @@ function LivePassScreen({ client, session, notify }) {
 
   const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
   const demoNetworks = [
-    { id: "demo-smart-fit", name: "Smart Fit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: "/assets/visual-pack/fortalfy-pack-gym-interior.jpg", latitude: null, longitude: null, demo: true },
-    { id: "demo-bluefit", name: "Bluefit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: "/assets/visual-pack/fortalfy-pack-gym-group.jpg", latitude: null, longitude: null, demo: true },
-    { id: "demo-bodytech", name: "Bodytech", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: "/assets/brand-campaign/fortalfy_gym_17_musculacao.jpg", latitude: null, longitude: null, demo: true },
+    { id: "demo-smart-fit", name: "Smart Fit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
+    { id: "demo-bluefit", name: "Bluefit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
+    { id: "demo-bodytech", name: "Bodytech", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
   ];
   const catalog = catalogMode === "demo" ? demoNetworks : partners;
   const cities = [...new Set(catalog.map(partner => partner.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
@@ -2059,7 +2092,7 @@ function LivePassScreen({ client, session, notify }) {
       {passTab === "Planos" && <div className="pass-tab-empty"><Ticket size={23}/><strong>Planos FortalPass</strong><p>Planos e benefícios serão exibidos quando a oferta e a integração de assinatura estiverem configuradas.</p></div>}
       {passTab === "Check-ins" && <div className="pass-checkin-list">{checkins.length ? checkins.map(visit => <article key={visit.id}><span className="pass-checkin-icon"><Check size={15}/></span><div><strong>{checkinUnits[visit.unit_id] || "Unidade FortalPass"}</strong><small>{new Date(visit.started_at).toLocaleString("pt-BR")}</small></div><span>{visit.status === "completed" ? "Concluído" : "Em andamento"}</span></article>) : <div className="pass-tab-empty"><Clock3 size={23}/><strong>Nenhum check-in registrado</strong><p>Quando sua conta registrar acessos em unidades habilitadas, eles aparecerão aqui.</p></div>}</div>}
       {view === "map" && (passTab === "Academias" || passTab === "Favoritos") && <div className="pass-map-view">{selected?.latitude != null && selected?.longitude != null ? <iframe title={`Mapa de ${selected.name}`} src={`https://www.openstreetmap.org/export/embed.html?bbox=${selected.longitude - 0.012}%2C${selected.latitude - 0.008}%2C${selected.longitude + 0.012}%2C${selected.latitude + 0.008}&layer=mapnik&marker=${selected.latitude}%2C${selected.longitude}`} loading="lazy" referrerPolicy="no-referrer" /> : <div><MapPin size={22}/><strong>Mapa indisponível para este parceiro</strong><p>O cadastro ainda não tem coordenadas.</p></div>}{selected && <div className="pass-map-selection"><strong>{selected.name}</strong><span>{[selected.address, selected.city].filter(Boolean).join(" · ") || "Endereço não informado"}</span>{openStreetMapUrl(selected) && <a href={openStreetMapUrl(selected)} target="_blank" rel="noreferrer">Como chegar <ArrowUpRight size={14}/></a>}</div>}<div className="pass-map-partners">{shown.filter(partner => partner.latitude != null && partner.longitude != null).map(partner => <button type="button" key={partner.id} className={selected?.id === partner.id ? "active" : ""} onClick={() => setSelectedId(partner.id)}>{partner.name}</button>)}</div></div>}
-      {shown.length > 0 && passTab === "Academias" && catalogMode === "real" && <SponsoredCreative image="05-fortalpass-partner.png" alt="Parceiro em destaque no FortalPass: encontre seu próximo passo perto de você." label="Parceiro aprovado em destaque" to={`/profile/${shown[0].profileId}`} className="fortalpass-partner-creative" />}
+      {shown.length > 0 && passTab === "Academias" && catalogMode === "real" && <SponsoredCreative src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Parceiro em destaque no FortalPass: encontre seu próximo passo perto de você." label="Parceiro aprovado em destaque" to={`/profile/${shown[0].profileId}`} className="fortalpass-partner-creative" />}
       {shown.length > 0 && view === "list" && (passTab === "Academias" || passTab === "Favoritos") && catalogMode === "demo" && <div className="pass-demo-network-list">{shown.map(network => <article className="pass-demo-network-card" key={network.id}><img src={network.avatar} alt="" loading="lazy"/><div><span>EXEMPLO · SEM PARCERIA</span><h3>{network.name}</h3><p>{network.bio}</p><button type="button" className="pass-demo-detail-link" onClick={() => setDetailPartner(network)}>Ver detalhes no Fortalfy <ArrowRight size={14}/></button></div><button type="button" className={`pass-listing-favorite ${favorites.includes(network.id) ? "active" : ""}`} aria-label={favorites.includes(network.id) ? `Remover ${network.name} dos favoritos` : `Adicionar ${network.name} aos favoritos`} aria-pressed={favorites.includes(network.id)} onClick={() => toggleFavorite(network.id)}><Heart size={16}/></button></article>)}</div>}
       {shown.length > 0 && view === "list" && (passTab === "Academias" || passTab === "Favoritos") && catalogMode === "real" && <div className="gym-cards partner-discovery-grid">{shown.map(partner => <div className="pass-listing-wrap" key={partner.id}><button type="button" className={`pass-listing-favorite ${favorites.includes(partner.id) ? "active" : ""}`} aria-label={favorites.includes(partner.id) ? `Remover ${partner.name} dos favoritos` : `Adicionar ${partner.name} aos favoritos`} aria-pressed={favorites.includes(partner.id)} onClick={() => toggleFavorite(partner.id)}><Heart size={16}/></button><LivePartnerCard partner={partner} appointment={partner.kind !== "academia"} session={session} showWebsite={false} /><button type="button" className="pass-real-detail-button" onClick={() => setDetailPartner(partner)}>Ver detalhes FortalPass <ArrowRight size={14}/></button></div>)}</div>}
       {detailPartner && (passTab === "Academias" || passTab === "Favoritos") && <section className="pass-academy-detail" aria-label={`Detalhes de ${detailPartner.name}`}><div className="pass-academy-detail-heading"><div><span className="eyebrow">{detailPartner.demo ? "PRÉVIA ILUSTRATIVA" : "PERFIL CADASTRADO NO FORTALFY"}</span><h3>{detailPartner.name}</h3></div><button type="button" className="pass-detail-close" onClick={() => setDetailPartner(null)} aria-label="Fechar detalhes">×</button></div>{detailPartner.avatar && <img src={detailPartner.avatar} alt={`Imagem de apresentação de ${detailPartner.name}`} loading="lazy"/>}<p>{detailPartner.demo ? "Esta marca é usada apenas para demonstrar a navegação. Não representa cadastro ou parceria ativa." : detailPartner.bio || "Informação não disponível."}</p><dl><div><dt>Endereço</dt><dd>{detailPartner.address || "Informação não disponível"}</dd></div><div><dt>Cidade</dt><dd>{detailPartner.city || "Informação não disponível"}</dd></div><div><dt>Horários</dt><dd>{Object.entries(detailPartner.openingHours || {}).filter(([, value]) => value).map(([day, value]) => `${day}: ${value}`).join(" · ") || "Informação não disponível"}</dd></div><div><dt>Modalidades</dt><dd>{detailPartner.modalities?.join(", ") || "Informação não disponível"}</dd></div><div><dt>Avaliações</dt><dd>Informação não disponível</dd></div><div><dt>Planos aceitos</dt><dd>Informação não disponível</dd></div></dl><div className="pass-detail-actions"><button type="button" className="button subtle small-button" onClick={() => toggleFavorite(detailPartner.id)}><Heart size={15}/>{favorites.includes(detailPartner.id) ? "Remover dos favoritos" : "Favoritar"}</button>{detailPartner.demo ? <p>Check-in indisponível: rede de apresentação sem unidade ou contrato FortalPass cadastrado.</p> : <p>Check-in disponível após vincular esta academia a uma unidade ativa, placa oficial e regras de acesso no FortalPass.</p>}</div></section>}
@@ -2977,7 +3010,7 @@ function AppContent() {
       <Route path="/benefits-terms" element={<BenefitsTerms client={supabase} session={authSession} notify={notify} />} />
       <Route path="/feed" element={<Screen compactHeader className="feed-screen community-feed-screen"><SocialFeed storyExperience={authSession?.user?.id && socialProfile ? <StoryExperience client={supabase} configured={isSupabaseConfigured} session={authSession} user={socialProfile} notify={notify} /> : null} client={supabase} configured={isSupabaseConfigured} session={authSession} authReady={authReady} profile={socialProfile} profileError={socialProfileError} feedArts={feedArts} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} /></Screen>} />
       <Route path="/pass" element={<LivePassScreen client={supabase} session={authSession} notify={notify} />} />
-      <Route path="/reels" element={<Screen title="FortalReels" subtitle="VÍDEOS VERTICAIS" immersive={immersiveReels} className="reels-screen">{!authSession?.user?.id && <section className="reel-preview-feature"><img src={visualPackAsset("fortalfy-pack-reels-training.jpg")} alt="Pessoa praticando mobilidade em um espaço iluminado" loading="lazy" /><div><span className="eyebrow">FORTALREELS · INSPIRAÇÃO EM MOVIMENTO</span><h2>Ideias rápidas para manter seu ritmo.</h2><p>Vídeos de treino, mobilidade e bem-estar publicados pela comunidade.</p><Link to="/profile?returnTo=%2Freels" className="button primary">Entrar para explorar Reels <ArrowRight size={16} /></Link></div></section>}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} mediaType="video" /></Screen>} />
+      <Route path="/reels" element={<Screen title="FortalReels" subtitle="VÍDEOS VERTICAIS" immersive={immersiveReels} className="reels-screen">{!authSession?.user?.id && <section className="reel-preview-feature"><img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy de uma jornada de movimento." loading="lazy" /><div><span className="eyebrow">FORTALREELS · INSPIRAÇÃO EM MOVIMENTO</span><h2>Ideias rápidas para manter seu ritmo.</h2><p>Vídeos de treino, mobilidade e bem-estar publicados pela comunidade.</p><Link to="/profile?returnTo=%2Freels" className="button primary">Entrar para explorar Reels <ArrowRight size={16} /></Link></div></section>}<SocialFeed client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} notify={notify} recovery={passwordRecovery} onRecovered={() => setPasswordRecovery(false)} onRetryProfile={retrySocialProfile} mediaType="video" /></Screen>} />
       <Route path="/people" element={<Screen title="Pessoas" subtitle="COMUNIDADE FORTALFY" className="feed-screen people-screen"><ProfessionalsDirectory client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} /></Screen>} />
       <Route path="/messages" element={<Screen title="Mensagens" subtitle="CONVERSAS PRIVADAS" className="feed-screen messages-screen"><SocialMessages client={supabase} configured={isSupabaseConfigured} session={authSession} notify={notify} onNotification={pushNotification} messagePreferences={notificationPreferences} /></Screen>} />
       <Route path="/creator" element={<Screen title="FortalCreator" subtitle="PROGRAMA DE CRIADORES" className="creator-screen"><FortalCreator session={authSession} client={supabase} notify={notify} /></Screen>} />

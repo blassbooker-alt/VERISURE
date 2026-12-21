@@ -15,6 +15,14 @@ const departments = [
   { name: "Acessórios", image: publicAsset("shop/category-cutouts/accessories.png"), note: "Para o seu treino" },
   { name: "Roupas", image: publicAsset("shop/category-cutouts/apparel.png"), note: "Conforto em movimento" },
 ];
+const shopInspiration = [
+  { title: "Pré-treino", category: "Suplementos", image: "shop-preworkout.jpg" },
+  { title: "Whey protein", category: "Suplementos", image: "shop-whey.jpg" },
+  { title: "Faixas e elásticos", category: "Acessórios", image: "shop-bands.jpg" },
+  { title: "Hidratação e áudio", category: "Acessórios", image: "shop-shaker-audio.jpg" },
+  { title: "Recuperação muscular", category: "Eletrônicos", image: "shop-massage.jpg" },
+  { title: "Tecnologia fitness", category: "Eletrônicos", image: "shop-smartwatch.jpg" },
+];
 
 function ShopDialog({ product, onClose, onAddToCart }) {
   const [selectedOption, setSelectedOption] = useState(product?.variation?.values[0] || "");
@@ -176,7 +184,7 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
         </div>
       </section>
       <section className="shop-storefront-hero shop-campaign-hero" aria-label="Coleção FortalShop">
-        <img className="shop-campaign-photo" src={publicAsset("visual-pack/fortalfy-pack-hero-training.jpg")} alt="" fetchPriority="high" />
+        <img className="shop-campaign-photo" src={publicAsset("user-submitted/shop/shop-smartwatch.jpg")} alt="" fetchPriority="high" />
         <div className="shop-storefront-copy"><span className="eyebrow">FORTALFY · MOVE WITH PURPOSE</span><h2>Uma rotina mais forte começa aqui.</h2><p>Essenciais para treinar, recuperar e se sentir bem em cada movimento.</p><button className="button lime-button" type="button" onClick={() => document.getElementById("shop-departments")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Descobrir categorias <ArrowRight size={16} /></button></div>
         <div className="shop-campaign-index" aria-hidden="true"><span>01</span><i></i><span>FORTALFY PERFORMANCE</span></div>
       </section>
@@ -186,6 +194,14 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
           const count = searchableProducts.filter(product => getShopDepartment(product) === departmentItem.name).length;
           return <button key={departmentItem.name} type="button" className={"shop-department-card" + (category === departmentItem.name ? " is-active" : "")} onClick={() => selectCategory(category === departmentItem.name ? "Todas" : departmentItem.name)} aria-pressed={category === departmentItem.name}><span className="shop-department-art"><img src={departmentItem.image} alt="" loading="lazy" /></span><span className="shop-department-copy"><small>{departmentItem.note}</small><strong>{departmentItem.name}</strong><small>{count > 0 ? count + (count === 1 ? " item" : " itens") : "Explorar categoria"}</small></span><ChevronRight className="shop-department-arrow" size={17} /></button>;
         })}</div>
+      </section>
+      <section className="shop-visual-inspiration" aria-labelledby="shop-visual-inspiration-title">
+        <div className="shop-section-heading"><div><span className="eyebrow">INSPIRAÇÃO FORTALSHOP</span><h2 id="shop-visual-inspiration-title">Ideias para cada treino</h2></div></div>
+        <div className="shop-visual-inspiration-grid">{shopInspiration.map(item => <button key={item.image} type="button" className="shop-visual-inspiration-card" onClick={() => selectCategory(item.category)} aria-label={`Explorar ${item.title} no catálogo`}>
+          <img src={publicAsset(`user-submitted/shop/${item.image}`)} alt="" loading="lazy"/>
+          <span>{item.title}<small>{item.category}</small></span>
+        </button>)}</div>
+        <p className="shop-visual-inspiration-disclosure">Artes ilustrativas enviadas como referência; não confirmam marca, estoque, preço, vendedor ou propriedades dos produtos do catálogo.</p>
       </section>
       <section className="shop-catalog" id="shop-products" aria-label="Produtos das lojas parceiras">
         <div className="shop-catalog-heading"><div><span className="eyebrow">VITRINE FORTALSHOP</span><h2>{visibleProducts.length > 0 ? "Produtos em destaque" : "Lojas parceiras"}</h2><p>Explore produtos de parceiros e valores de referência para conhecer a experiência.</p></div>{catalogLoading && <span className="shop-catalog-count">Atualizando</span>}{!catalogLoading && visibleProducts.length > 0 && <span className="shop-catalog-count">{visibleProducts.length + (visibleProducts.length === 1 ? " produto" : " produtos")}</span>}</div>
