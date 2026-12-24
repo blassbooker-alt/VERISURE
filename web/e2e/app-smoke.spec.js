@@ -45,15 +45,17 @@ test("public landing keeps the hero image clear of tinted overlays", async ({ pa
   }
 });
 
-test("public landing wordmark keeps Fortal white and fy lime", async ({ page }) => {
+test("public landing wordmark keeps the blue Fortalfy identity", async ({ page }) => {
   await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("fortalfy.theme.guest.v2", "blue"));
+  await page.reload();
   const logoColors = await page.locator(".public-header .logo-word").evaluate(logo => ({
     main: getComputedStyle(logo.querySelector(".logo-word-main")).color,
     accent: getComputedStyle(logo.querySelector(".logo-accent")).color,
   }));
 
-  expect(logoColors.main).toBe("rgb(255, 255, 255)");
-  expect(logoColors.accent).toBe("rgb(168, 239, 50)");
+  expect(logoColors.main).toBe("rgb(16, 42, 76)");
+  expect(logoColors.accent).toBe("rgb(39, 103, 216)");
 });
 
 test("app mobile header centers the symbol-only logo with navigation actions", async ({ page }) => {

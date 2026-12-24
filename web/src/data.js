@@ -46,13 +46,13 @@ export const workoutExercises = [
 ];
 
 export const workoutCategories = [
-  { name: "Força", image: publicAsset("user-submitted/shop/shop-bands.jpg") },
-  { name: "Cardio", image: publicAsset("user-submitted/shop/shop-smartwatch.jpg") },
-  { name: "Yoga e mobilidade", image: publicAsset("user-submitted/shop/shop-bands.jpg") },
-  { name: "Recovery", image: publicAsset("user-submitted/shop/shop-massage.jpg") },
+  { name: "Força", image: publicAsset("visual-pack/fortalfy-pack-training-card.jpg") },
+  { name: "Cardio", image: publicAsset("visual-pack/fortalfy-pack-training-cycling.jpg") },
+  { name: "Yoga e mobilidade", image: publicAsset("visual-pack/fortalfy-pack-training-yoga.jpg") },
+  { name: "Recovery", image: publicAsset("visual-pack/fortalfy-pack-training-recovery.jpg") },
 ];
 
 export const courseList = [
-  { title: "Alimentação Inteligente", subtitle: "Monte uma rotina que funciona", category: "Nutrição", image: publicAsset("user-submitted/food/food-bowl.jpg") },
+  { title: "Alimentação Inteligente", subtitle: "Monte uma rotina que funciona", category: "Nutrição", image: publicAsset("fortalfy/food/bowl-proteico-frango.jpg") },
   { title: "Rotina que Funciona", subtitle: "Hábitos simples, evolução constante", category: "Rotina", image: "./assets/fortalfy-movimento.svg" },
 ];

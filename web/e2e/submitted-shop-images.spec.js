@@ -11,6 +11,9 @@ test("FortalShop displays submitted inspiration art as unverified references", a
   await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   await expect(page.getByText(/não confirmam marca, estoque, preço, vendedor ou propriedades/)).toBeVisible();
 
+  await expect(page.locator(".shop-product-card")).toHaveCount(268);
+  await expect(page.locator(".shop-catalog-count")).toContainText("268 produtos");
+
   await page.getByRole("button", { name: "Explorar Faixas e elásticos no catálogo" }).click();
   await expect(page.locator(".shop-categories").getByRole("button", { name: "Acessórios", exact: true })).toHaveAttribute("aria-pressed", "true");
 

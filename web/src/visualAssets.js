@@ -67,10 +67,10 @@ export const FORTALFY_WORKOUT_ASSETS = Object.freeze({
     source: "Fortalfy brand illustration",
   }),
   nutrition: Object.freeze({
-    src: publicAsset("user-submitted/food/food-bowl.jpg"),
-    alt: "Bowl de refeição saudável enviado como referência visual.",
-    width: 540,
-    height: 360,
-    source: "User-provided",
+    src: publicAsset("fortalfy/food/bowl-proteico-frango.jpg"),
+    alt: "Prato proteico ilustrativo da biblioteca visual Fortalfy.",
+    width: 1408,
+    height: 1536,
+    source: "Fortalfy visual pack",
   }),
 });

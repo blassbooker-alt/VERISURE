@@ -12,6 +12,7 @@ const canvasSizes = [
   { id: "banner", label: "Banner", note: "Horizontal", width: 1600, height: 900 },
 ];
 const themes = [
+  { label: "Azul Fortalfy", background: "#F3F7FC", accent: "#2767D8", foreground: "#102A4C" },
   { label: "Verde", background: "#e8f0e5", accent: "#0b5035", foreground: "#103826" },
   { label: "Floresta", background: "#103c2c", accent: "#c1f55b", foreground: "#f6f9f1" },
   { label: "Lima", background: "#c9f58a", accent: "#17432e", foreground: "#113522" },

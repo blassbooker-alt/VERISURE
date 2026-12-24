@@ -299,10 +299,10 @@ function PublicLanding() {
     { title: "Siga no seu ritmo", description: "Registre sua rotina e volte quando quiser para acompanhar sua jornada.", icon: Activity },
   ];
   const experiences = [
-    { title: "Movimento", description: "Encontre uma forma de se movimentar que combine com seu momento.", image: publicAsset("user-submitted/shop/shop-bands.jpg"), alt: "Faixas elásticas para exercícios de movimento.", to: "/workout", label: "TREINO" },
-    { title: "Profissionais", description: "Conheça academias e parceiros com cadastro aprovado.", image: credibilityPackAsset("21-empty-feed-illustration.png"), alt: "Ilustração Fortalfy; não representa profissionais reais.", to: "/pass", label: "FORTALPASS" },
-    { title: "Alimentação", description: "Descubra opções e cardápios compartilhados por parceiros.", image: publicAsset("user-submitted/food/food-bowl.jpg"), alt: "Bowl de refeição enviado como referência visual.", to: "/food", label: "FORTALFOOD" },
-    { title: "Comunidade", description: "Inspire-se, compartilhe experiências e siga no seu próprio ritmo.", image: credibilityPackAsset("21-empty-feed-illustration.png"), alt: "Ilustração Fortalfy de uma jornada pessoal, sem representar membros reais.", to: "/feed", label: "FORTALFY COMUNIDADE" },
+    { title: "Movimento", description: "Encontre uma forma de se movimentar que combine com seu momento.", image: publicAsset("visual-pack/fortalfy-pack-hero-training.jpg"), alt: "Pessoa treinando em ambiente fitness.", to: "/workout", label: "TREINO" },
+    { title: "Profissionais", description: "Conheça academias e parceiros com cadastro aprovado.", image: publicAsset("credibility-pack/17-personal-trainer-cover.png"), alt: "Capa editorial da área de profissionais parceiros.", to: "/pass", label: "FORTALPASS" },
+    { title: "Alimentação", description: "Descubra opções e cardápios compartilhados por parceiros.", image: publicAsset("ad-pack/09-nutrition-food.png"), alt: "Composição de alimentação saudável e planejamento nutricional.", to: "/food", label: "FORTALFOOD" },
+    { title: "Comunidade", description: "Inspire-se, compartilhe experiências e siga no seu próprio ritmo.", image: publicAsset("credibility-pack/14-community-hero.png"), alt: "Capa editorial da comunidade Fortalfy.", to: "/feed", label: "FORTALFY COMUNIDADE" },
   ];
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
@@ -324,7 +324,7 @@ function PublicLanding() {
       </div>
     </header>
     <section className="public-hero" aria-labelledby="public-hero-title">
-      <img className="public-hero-image" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy de uma jornada de bem-estar, sem representar pessoas reais." fetchpriority="high" decoding="async" />
+      <img className="public-hero-image" src={publicAsset("visual-pack/fortalfy-pack-wellness-morning.jpg")} alt="Rotina de bem-estar pela manhã." fetchpriority="high" decoding="async" />
       <div className="public-hero-copy">
         <span className="public-hero-kicker"><Activity size={15} /> BEM-ESTAR, NO SEU RITMO</span>
         <h1 id="public-hero-title">Seu bem-estar começa <span>no próximo passo.</span></h1>
@@ -353,7 +353,7 @@ function PublicLanding() {
     </section>
     <section className="public-professional-section" id="profissionais" aria-labelledby="public-professional-title">
       <div className="public-professional-photo">
-        <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa profissionais ou parceiros reais." loading="lazy" decoding="async" />
+        <img src={publicAsset("credibility-pack/17-personal-trainer-cover.png")} alt="Capa editorial da área de profissionais parceiros." loading="lazy" decoding="async" />
         <span><BadgeCheck size={16} /> Cadastro de parceiros analisado</span>
       </div>
       <div className="public-professional-copy">
@@ -375,7 +375,7 @@ function PublicLanding() {
       </Link>)}</div>
     </section>
     <section className="public-final-cta" id="sobre" aria-labelledby="public-final-title">
-      <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração da jornada Fortalfy, sem representação de pessoas reais." loading="lazy" decoding="async" />
+      <img src={publicAsset("credibility-pack/14-community-hero.png")} alt="Capa editorial da comunidade Fortalfy." loading="lazy" decoding="async" />
       <div className="public-final-copy">
         <span className="eyebrow">NO SEU TEMPO. DO SEU JEITO.</span>
         <h2 id="public-final-title">Seu próximo passo começa agora.</h2>
@@ -516,7 +516,7 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
 }
 
 function CampaignsScreen() {
-  return <Screen title="Galeria de inspiração" subtitle="IMAGENS ENVIADAS PELO RESPONSÁVEL" className="campaigns-screen"><CreatorGallery
+  return <Screen title="Campanhas oficiais" subtitle="REFERÊNCIAS VISUAIS E CONTEÚDO DEMONSTRATIVO" className="campaigns-screen"><CreatorGallery
     className="campaigns-gallery"
     galleryId="campaigns-gallery-title"
     eyebrow="FORTALFOOD + FORTALSHOP"
@@ -629,14 +629,14 @@ function FoodScreen({ client, configured, session }) {
   const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR");
   const normalizedArea = deliveryArea.trim().toLocaleLowerCase("pt-BR");
   const categories = [
-    { id: "all", label: "Todos", image: publicAsset("user-submitted/food/food-delivery.jpg") },
-    { id: "meal", label: "Pratos feitos", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /prato|almoço|marmita|arroz|feijão|frango|carne|peixe|bowl/iu },
-    { id: "healthy", label: "Saladas & bowls", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /salada|integral|fit|leve|veg|legume|fruta|natural|bowl/iu },
-    { id: "protein", label: "Proteínas", image: publicAsset("user-submitted/food/food-bowl.jpg"), matches: /frango|carne|peixe|ovo|proteína|proteina|tofu/iu },
-    { id: "snack", label: "Lanches", image: publicAsset("user-submitted/food/food-wrap.jpg"), matches: /lanche|sanduíche|hambúrguer|burger|pizza|wrap|tapioca|panqueca|aveia|frutas/iu },
-    { id: "drink", label: "Bebidas", image: publicAsset("user-submitted/food/food-shake.jpg"), matches: /suco|água|café|chá|vitamina|smoothie|bebida/iu },
-    { id: "dessert", label: "Sobremesas", image: publicAsset("user-submitted/food/food-acai.jpg"), matches: /sobremesa|doce|bolo|cookie|açaí|sorvete/iu },
-    { id: "breakfast", label: "Café da manhã", image: publicAsset("user-submitted/food/food-pancake.jpg"), matches: /café|panqueca|aveia|iogurte|granola|tapioca/iu },
+    { id: "all", label: "Todos", image: publicAsset("fortalfy/publicidade/02-fortalfood-combo-saudavel.jpg") },
+    { id: "meal", label: "Pratos feitos", image: publicAsset("fortalfy/food/marmita-low-carb.jpg"), matches: /prato|almoço|marmita|arroz|feijão|frango|carne|peixe|bowl/iu },
+    { id: "healthy", label: "Saladas & bowls", image: publicAsset("fortalfy/food/salada-power.jpg"), matches: /salada|integral|fit|leve|veg|legume|fruta|natural|bowl/iu },
+    { id: "protein", label: "Proteínas", image: publicAsset("fortalfy/food/frango-grelhado.jpg"), matches: /frango|carne|peixe|ovo|proteína|proteina|tofu/iu },
+    { id: "snack", label: "Lanches", image: publicAsset("fortalfy/food/wrap-frango.jpg"), matches: /lanche|sanduíche|hambúrguer|burger|pizza|wrap|tapioca|panqueca|aveia|frutas/iu },
+    { id: "drink", label: "Bebidas", image: publicAsset("fortalfy/food/smoothie-verde.jpg"), matches: /suco|água|café|chá|vitamina|smoothie|bebida/iu },
+    { id: "dessert", label: "Sobremesas", image: publicAsset("fortalfy/food/acai-proteico.jpg"), matches: /sobremesa|doce|bolo|cookie|açaí|sorvete/iu },
+    { id: "breakfast", label: "Café da manhã", image: publicAsset("fortalfy/food/pan-ca-proteica.jpg"), matches: /café|panqueca|aveia|iogurte|granola|tapioca/iu },
   ];
   const categoryMatches = (item, categoryId) => {
     const category = categories.find(entry => entry.id === categoryId);
@@ -698,14 +698,14 @@ function FoodScreen({ client, configured, session }) {
   }, [loading, restaurantQueryId, items]);
   const featuredItems = catalogItems.filter(item => item.image).slice(0, 4);
   const foodInspiration = [
-    { id: "acai", label: "Açaí e bowls", target: "dessert", image: publicAsset("user-submitted/food/food-acai.jpg"), featured: true },
-    { id: "wrap", label: "Wraps e lanches", target: "snack", image: publicAsset("user-submitted/food/food-wrap.jpg") },
-    { id: "shake", label: "Shakes", target: "drink", image: publicAsset("user-submitted/food/food-shake.jpg") },
-    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: publicAsset("user-submitted/food/food-bowl.jpg") },
-    { id: "pancake", label: "Café da manhã", target: "breakfast", image: publicAsset("user-submitted/food/food-pancake.jpg") },
-    { id: "delivery", label: "Restaurantes parceiros", target: "partners", image: publicAsset("user-submitted/food/food-delivery.jpg") },
+    { id: "acai", label: "Açaí e bowls", target: "dessert", image: publicAsset("fortalfy/food/acai-proteico.jpg"), featured: true },
+    { id: "wrap", label: "Wraps e lanches", target: "snack", image: publicAsset("fortalfy/food/wrap-frango.jpg") },
+    { id: "shake", label: "Shakes", target: "drink", image: publicAsset("fortalfy/food/smoothie-verde.jpg") },
+    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: publicAsset("fortalfy/food/bowl-proteico-frango.jpg") },
+    { id: "pancake", label: "Café da manhã", target: "breakfast", image: publicAsset("fortalfy/food/pan-ca-proteica.jpg") },
+    { id: "partners", label: "Restaurantes parceiros", target: "partners", image: publicAsset("credibility-pack/19-food-partner-cover.png") },
   ];
-  const nutritionCampaignImages = ["frango-grelhado.jpg", "snack-frutas-castanhas.jpg", "marmita-low-carb.jpg"];
+  const nutritionCampaignImages = ["credibility-pack/18-nutritionist-cover.png"];
   const exploreFoodInspiration = target => {
     setSearch("");
     setActiveFilter("all");
@@ -756,7 +756,7 @@ function FoodScreen({ client, configured, session }) {
           <Link className="button primary small-button" to="/partner/nutritionist">Ver profissionais de nutrição <ArrowRight size={15}/></Link>
           <small>Imagens ilustrativas de alimentos; não representam nutricionistas, perfis ativos ou orientação individual.</small>
         </div>
-        <div className="food-nutrition-inspiration-gallery" aria-hidden="true">{nutritionCampaignImages.map(image => <img key={image} src={publicAsset(`fortalfy/food/${image}`)} alt="" loading="lazy"/>)}</div>
+        <div className="food-nutrition-inspiration-gallery" aria-hidden="true">{nutritionCampaignImages.map(image => <img key={image} src={publicAsset(image)} alt="" loading="lazy"/>)}</div>
       </section>
       {featuredItems.length > 0 && <section className="food-featured-carousel" aria-label="Destaques do cardápio"><div className="food-featured-media"><img src={featuredItems[activeBanner % featuredItems.length].image} alt=""/><span className="food-featured-shade"/></div><div className="food-featured-copy"><span className="eyebrow">ESCOLHAS FORTALFOOD</span><h2>{featuredItems[activeBanner % featuredItems.length].name}</h2><p>{featuredItems[activeBanner % featuredItems.length].description}</p><button type="button" onClick={() => setMenu(featuredItems[activeBanner % featuredItems.length])}>Ver prato <ArrowRight size={16}/></button></div><div className="food-featured-controls"><button type="button" aria-label="Destaque anterior" onClick={() => setActiveBanner(index => (index - 1 + featuredItems.length) % featuredItems.length)}><ChevronLeft size={17}/></button><span>{activeBanner + 1} / {featuredItems.length}</span><button type="button" aria-label="Próximo destaque" onClick={() => setActiveBanner(index => (index + 1) % featuredItems.length)}><ChevronRight size={17}/></button></div></section>}
       <p className="food-showcase-banner"><Sparkles size={15}/><span>Preços, ingredientes, alergênicos e disponibilidade são informados pelos restaurantes. As imagens de destaque são ilustrativas.</span></p>

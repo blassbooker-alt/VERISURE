@@ -1,4 +1,5 @@
 import { fortalfyAsset } from "./assetPath.js";
+import { importedCatalogGenerated } from "./importedCatalogGenerated.js";
 
 const catalog = [
   ["performance-tee", "camiseta-performance-preta", "Camiseta Performance Preta", "Roupas", 89.9],
@@ -179,18 +180,7 @@ const apparelProducts = [
 });
 
 export const showcaseShopProducts = [
-  ...showcaseCatalog,
-  ...apparelProducts,
-  ...suppliedProducts.map(product => ({
-    ...product,
-    id: `showcase-${product.id}`,
-    isPreview: true,
-    showcaseStore: "FortalShop · Esportes e bem-estar",
-    description: "Produto de catálogo com imagem, variação e valor de referência para apresentar a FortalShop.",
-    detail: "Preço de referência para o mercado brasileiro. Confirme estoque, vendedor, frete e valor final com a loja antes de comprar.",
-    specs: [...product.specs, "Preço de referência sujeito a variação", "Estoque e venda precisam de confirmação da loja"],
-    tag: "REFERÊNCIA",
-  })),
+  ...importedCatalogGenerated,
 ];
 
 export function getShopDepartment(product) {
