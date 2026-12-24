@@ -3653,6 +3653,22 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
 }
 #root .shop-screen .shop-catalog-heading p { color: #aab9af; }
 #root .shop-screen .shop-catalog-toolbar { padding: 0; }
+#root .shop-screen .shop-load-more {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 4px;
+}
+#root .shop-screen .shop-load-more .button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 18px;
+}
+#root .shop-screen .shop-load-more .button span {
+  color: var(--shop-muted, #63758d);
+  font-size: .72rem;
+}
 #root .shop-screen .shop-empty-premium {
   min-height: 210px;
   align-items: flex-start;
