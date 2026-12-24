@@ -14,14 +14,16 @@ function createStorage() {
   };
 }
 
-test("appearance defaults to deep Emerald and preserves supported explicit choices", () => {
-  assert.equal(normalizeThemePreference("invalid"), "dark");
+test("appearance defaults to Azul Fortalfy and preserves supported explicit choices", () => {
+  assert.equal(normalizeThemePreference("invalid"), "blue");
+  assert.equal(normalizeThemePreference("blue"), "blue");
   assert.equal(normalizeThemePreference("light"), "light");
   assert.equal(normalizeThemePreference("dark"), "dark");
-  assert.equal(normalizeThemePreference("system"), "dark");
-  assert.equal(readThemePreference(createStorage()), "dark");
+  assert.equal(normalizeThemePreference("system"), "blue");
+  assert.equal(readThemePreference(createStorage()), "blue");
   assert.equal(resolveThemePreference("light"), "light");
   assert.equal(resolveThemePreference("dark"), "dark");
+  assert.equal(resolveThemePreference("blue"), "blue");
 });
 
 test("appearance persistence uses separate guest and per-account storage keys", () => {
@@ -31,8 +33,8 @@ test("appearance persistence uses separate guest and per-account storage keys", 
   assert.notEqual(themeStorageKey("user-a"), themeStorageKey("user-b"));
   assert.equal(saveLocalThemePreference("light", storage, "user-a"), true);
   assert.equal(readThemePreference(storage, "user-a"), "light");
-  assert.equal(readThemePreference(storage, "user-b"), "dark");
-  assert.equal(readThemePreference(storage), "dark");
+  assert.equal(readThemePreference(storage, "user-b"), "blue");
+  assert.equal(readThemePreference(storage), "blue");
 });
 
 test("account metadata takes precedence over its local fallback", () => {
@@ -45,9 +47,14 @@ test("account metadata takes precedence over its local fallback", () => {
 
 test("applying a preference updates the root theme without navigation or reload", () => {
   const root = { dataset: {}, style: {} };
+  assert.equal(applyThemePreference("blue", root), "blue");
+  assert.deepEqual(root.dataset, { theme: "blue" });
+  assert.equal(root.style.colorScheme, "light");
+  root.dataset = {};
+  root.style = {};
   assert.equal(applyThemePreference("light", root), "light");
   assert.deepEqual(root.dataset, { theme: "light" });
-  assert.equal(root.style.colorScheme, "dark");
+  assert.equal(root.style.colorScheme, "light");
 });
 
 test("saving appearance writes locally and syncs non-sensitive account metadata", async () => {

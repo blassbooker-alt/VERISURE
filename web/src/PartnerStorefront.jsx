@@ -13,8 +13,8 @@ const emptyFields = { name: "", category: "", description: "", price: "", isLaun
 const formatPrice = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(value));
 const officialShowcase = [
   { title: "Comunidade", description: "Conecte-se com pessoas que também estão construindo uma rotina mais saudável.", image: credibilityPackAsset("21-empty-feed-illustration.png"), href: "/feed", icon: UsersRound },
-  { title: "Movimento", description: "Descubra conteúdos e ferramentas para acompanhar sua jornada de atividade física.", image: publicAsset("user-submitted/shop/shop-bands.jpg"), href: "/workout", icon: Dumbbell },
-  { title: "Bem-estar", description: "Explore recursos do app pensados para apoiar seu cuidado no dia a dia.", image: publicAsset("user-submitted/food/food-bowl.jpg"), href: "/home", icon: HeartPulse },
+  { title: "Movimento", description: "Descubra conteúdos e ferramentas para acompanhar sua jornada de atividade física.", image: publicAsset("visual-pack/fortalfy-pack-training-card.jpg"), href: "/workout", icon: Dumbbell },
+  { title: "Bem-estar", description: "Explore recursos do app pensados para apoiar seu cuidado no dia a dia.", image: publicAsset("fortalfy/food/bowl-proteico-frango.jpg"), href: "/home", icon: HeartPulse },
 ];
 
 function StoreProductForm({ client, profile, userId, product, onSaved, onCancel, notify }) {

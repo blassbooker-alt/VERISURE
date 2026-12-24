@@ -1,7 +1,7 @@
 export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v2";
 export const THEME_METADATA_KEY = "fortalfy_theme_v2";
-export const THEME_PREFERENCES = ["light", "dark"];
-const DEFAULT_THEME_PREFERENCE = "dark";
+export const THEME_PREFERENCES = ["blue", "light", "dark"];
+const DEFAULT_THEME_PREFERENCE = "blue";
 
 function browserStorage() {
   try { return globalThis.localStorage; } catch { return null; }
@@ -40,7 +40,7 @@ export function applyThemePreference(preference, documentElement = globalThis.do
   const theme = resolveThemePreference(preference);
   if (documentElement) {
     documentElement.dataset.theme = theme;
-    documentElement.style.colorScheme = "dark";
+    documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
   }
   return theme;
 }

@@ -19,11 +19,11 @@ test("FortalFood presents real-data states and stays responsive without changing
   await expect(inspirationImages).toHaveCount(6);
   await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
-  await expect(page.locator(".food-inspiration-card--featured img")).toHaveAttribute("src", /\/assets\/user-submitted\/food\/food-acai\.jpg$/);
+  await expect(page.locator(".food-inspiration-card--featured img")).toHaveAttribute("src", /\/assets\/fortalfy\/food\/acai-proteico\.jpg$/);
   await expect(page.locator(".food-inspiration-card--featured")).toBeVisible();
   await expect(page.getByText(/não representam pratos, preços, promoções ou serviços ativos/)).toBeVisible();
   const nutritionImages = page.locator(".food-nutrition-inspiration-gallery img");
-  await expect(nutritionImages).toHaveCount(3);
+  await expect(nutritionImages).toHaveCount(1);
   await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
   await expect(page.getByRole("link", { name: "Ver profissionais de nutrição" })).toHaveAttribute("href", "#/partner/nutritionist");

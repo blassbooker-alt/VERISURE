@@ -1,0 +1,399 @@
+/* Global Azul Fortalfy theme. Emerald remains available as a secondary accent. */
+html[data-theme="blue"]:not([data-high-contrast="true"]) {
+  --ds-brunswick-green: #102a4c;
+  --ds-emerald: #2767d8;
+  --ds-deep-emerald: #102a4c;
+  --ds-emerald-green: #2767d8;
+  --ds-gradient-green: #2767d8;
+  --ds-institutional-green: #2767d8;
+  --ds-polar: #e8f1fe;
+  --ds-surface-white: #ffffff;
+  --ds-canvas: #f3f7fc;
+  --ds-soft-green: #e8f1fe;
+  --ds-lime: #2767d8;
+  --ds-text: #102a4c;
+  --ds-muted: #63758d;
+  --ds-brand-deep: #102a4c;
+  --ds-brand-primary: #2767d8;
+  --ds-brand-green: #2767d8;
+  --ds-brand-lime: #2767d8;
+  --ds-brand-soft: #e8f1fe;
+  --ds-brand-canvas: #f3f7fc;
+  --ds-brand-ink: #102a4c;
+  --ds-brand-muted: #63758d;
+  --ds-brand-border: #d7e2f0;
+  --ds-brand-shadow: 0 8px 24px rgb(16 42 76 / 8%);
+  --forest-950: #102a4c;
+  --forest-900: #102a4c;
+  --forest-800: #2767d8;
+  --forest-700: #2767d8;
+  --emerald-500: #2767d8;
+  --emerald-600: #2767d8;
+  --lime-500: #2767d8;
+  --lime-400: #2767d8;
+  --cream-50: #f3f7fc;
+  --sand-100: #e8f1fe;
+  --ink-950: #102a4c;
+  --ink-700: #63758d;
+  --muted-500: #63758d;
+  --success: #35a878;
+  --info: #2767d8;
+  --canvas: #f3f7fc;
+  --quiet: #63758d;
+  --line: #d7e2f0;
+  --card: #ffffff;
+  --deep: #102a4c;
+  --forest: #102a4c;
+  --lime: #2767d8;
+  --color-background: #ffffff;
+  --color-background-secondary: #f3f7fc;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f3f7fc;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #102a4c;
+  --color-text-secondary: #63758d;
+  --color-text-tertiary: #7a8da5;
+  --color-border: #d7e2f0;
+  --color-control-border: #d7e2f0;
+  --color-primary: #2767d8;
+  --color-primary-foreground: #ffffff;
+  --color-focus-ring: #2767d8;
+  --color-success: #35a878;
+  --color-warning: #c27a16;
+  --color-error: #c94b50;
+  --color-info: #2767d8;
+  color-scheme: light;
+  background: #f3f7fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) body,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root {
+  color: #102a4c;
+  background: #f3f7fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .mobile-app {
+  background-color: #f3f7fc;
+  background-image: none;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .professional-root {
+  color: #102a4c;
+  background: #f3f7fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.mobile-header, .desktop-header, .screen-header) {
+  background: rgb(255 255 255 / 96%);
+  border-color: #d7e2f0;
+  box-shadow: 0 4px 18px rgb(16 42 76 / 6%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-mark,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-word {
+  color: #102a4c;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-accent {
+  color: #2767d8;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+  box-shadow: 0 8px 18px rgb(39 103 216 / 16%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button):hover {
+  background: #1f59bd !important;
+  border-color: #1f59bd !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.subtle, button.subtle, a.subtle) {
+  color: #2767d8;
+  background: #fff;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.bottom-nav, .bottom-nav.is-fixed) {
+  background: rgb(255 255 255 / 96%);
+  border-top-color: #d7e2f0;
+  box-shadow: 0 -8px 28px rgb(16 42 76 / 8%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.bottom-nav-item.active, .bottom-nav-item.is-active) {
+  color: #2767d8;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer, .navigation-drawer-panel, .side-navigation, .side-nav) {
+  background: #102a4c;
+  border-color: #102a4c;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer a, .navigation-drawer button, .side-navigation a, .side-nav a) {
+  color: #eaf2fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer a.active, .navigation-drawer button.active,
+  .navigation-drawer a.is-active, .side-navigation a.active, .side-nav a.active) {
+  color: #fff;
+  background: #2767d8;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(
+  .card, .surface-card, .social-post-card, .shop-product-card, .food-card, .shop-department-card,
+  .home-context-card, .home-performance, .home-shortcuts, .nutrition-menu-card, .workout-panel,
+  .pass-plan, .partner-card, .professional-card, .notification-card, .settings-card,
+  .theme-settings-card, .studio-panel, .academy-card, .community-card
+) {
+  background: #fff;
+  border-color: #d7e2f0;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(input, textarea, select) {
+  color: #102a4c;
+  background: #fff;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(input, textarea, select):focus-visible {
+  border-color: #2767d8;
+  outline: 3px solid rgb(39 103 216 / 18%);
+  outline-offset: 1px;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.eyebrow, .text-link, a.text-link, .section-kicker) {
+  color: #2767d8;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.success, .status-success, [data-status="success"]) {
+  color: #237052;
+  background: #eaf6f1;
+  border-color: #a9d8c5;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.error, .status-error, [data-status="error"], [role="alert"]) {
+  color: #9e353a;
+  background: #fff2f2;
+  border-color: #edc4c6;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.tag, .badge, .status-pill, .chip) {
+  color: #2767d8;
+  background: #e8f1fe;
+  border-color: #cbdaf0;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.modal-card, .dialog, [role="dialog"]) {
+  background: #fff;
+  border-color: #d7e2f0;
+  box-shadow: 0 24px 70px rgb(16 42 76 / 22%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.modal-scrim, .scrim) {
+  background: rgb(16 42 76 / 48%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.public-landing, .public-landing .public-hero) {
+  color: #102a4c;
+  background: #fff;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .public-header {
+  background: rgb(255 255 255 / 96%);
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .public-header .logo-mark,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .logo-word-main {
+  color: #102a4c;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .public-hero {
+  min-height: 520px;
+  background: #f3f7fc;
+  border-color: #d7e2f0;
+  box-shadow: 0 18px 48px rgb(16 42 76 / 10%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .public-hero::before,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing .public-hero::after {
+  background: none;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing :is(h1, h2, h3) {
+  color: #102a4c;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing :is(p, small) {
+  color: #63758d;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen {
+  --shop-bg: #f3f7fc;
+  --shop-surface: #ffffff;
+  --shop-raised: #e8f1fe;
+  --shop-border: #d7e2f0;
+  --shop-text: #102a4c;
+  --shop-muted: #63758d;
+  --shop-emerald: #ffffff;
+  --shop-lime: #2767d8;
+  color: #102a4c;
+  background: #f3f7fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen .shop-campaign-hero {
+  background: #ffffff;
+  border-color: #d7e2f0;
+  box-shadow: 0 18px 48px rgb(16 42 76 / 10%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen .shop-campaign-hero::before {
+  background: linear-gradient(90deg, rgb(255 255 255 / 98%) 0%, rgb(255 255 255 / 92%) 42%, rgb(255 255 255 / 25%) 75%, transparent 100%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen .shop-campaign-hero .shop-storefront-copy h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen .shop-campaign-hero .shop-storefront-copy p,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen .shop-campaign-hero .shop-storefront-copy .eyebrow {
+  color: #102a4c;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing {
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing .public-header {
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 4px 18px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing .public-header :is(a, .logo-word-main) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing .logo-accent {
+  color: #2767d8 !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing .public-hero {
+  background: #f3f7fc !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 18px 48px rgb(16 42 76 / 10%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing .public-hero-copy :is(h1, h2, h3),
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :is(.public-how-section, .public-professional-section, .public-experiences-section, .public-final-cta) :is(h1, h2, h3) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :is(.public-hero-copy p, .public-section-heading p, .public-professional-copy p, .public-final-copy p) {
+  color: #63758d !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :is(.public-experience-card, .public-benefit-step, .public-professional-section, .public-final-cta) {
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+/* Strengthen the theme against legacy #root rules and module-specific dark overrides. */
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root {
+  color: #102a4c;
+  background: #f3f7fc;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.mobile-app, .professional-root, .app-screen, .screen-content) {
+  color: #102a4c;
+  background: #f3f7fc !important;
+  background-image: none !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.mobile-header, .desktop-header, .screen-header) {
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 4px 18px rgb(16 42 76 / 6%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen {
+  --shop-bg: #f3f7fc;
+  --shop-surface: #ffffff;
+  --shop-raised: #e8f1fe;
+  --shop-border: #d7e2f0;
+  --shop-text: #102a4c;
+  --shop-muted: #63758d;
+  --shop-emerald: #ffffff;
+  --shop-lime: #2767d8;
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-campaign-hero {
+  background: #ffffff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 18px 48px rgb(16 42 76 / 10%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-campaign-hero::before {
+  background: linear-gradient(90deg, rgb(255 255 255 / 98%) 0%, rgb(255 255 255 / 94%) 42%, rgb(255 255 255 / 32%) 72%, transparent 100%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-campaign-hero .shop-storefront-copy h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-campaign-hero .shop-storefront-copy p,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-campaign-hero .shop-storefront-copy .eyebrow,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-section-heading h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-catalog-heading h2 {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-feature,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-notes article {
+  border-color: #d7e2f0 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-feature::after,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-notes article::after {
+  background: linear-gradient(90deg, rgb(255 255 255 / 98%), rgb(255 255 255 / 78%) 55%, transparent 100%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-feature > div,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen .shop-curation-notes article > span {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+  box-shadow: 0 8px 18px rgb(39 103 216 / 16%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.card, .surface-card, .social-post-card, .shop-product-card,
+  .food-card, .home-context-card, .workout-panel, .nutrition-menu-card, .partner-card, .professional-card,
+  .theme-settings-card, .studio-panel, .academy-card, .community-card) {
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.bottom-nav, .bottom-nav.is-fixed) {
+  background: rgb(255 255 255 / 96%) !important;
+  border-top-color: #d7e2f0 !important;
+  box-shadow: 0 -8px 28px rgb(16 42 76 / 8%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root :is(.bottom-nav-item.active, .bottom-nav-item.is-active) {
+  color: #2767d8 !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutrition-screen .nutrition-meal-card > header h3 {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-overflow: clip;
+}
