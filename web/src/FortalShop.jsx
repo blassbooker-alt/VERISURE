@@ -184,9 +184,19 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
         </div>
       </section>
       <section className="shop-storefront-hero shop-campaign-hero" aria-label="Coleção FortalShop">
-        <img className="shop-campaign-photo" src={publicAsset("fortalfy/shop-demo/08_mochila_fitness.jpg")} alt="Mochila fitness em ambiente real de uso" fetchpriority="high" />
+        <img className="shop-campaign-photo" src={publicAsset("fortalfy/shop-demo/08_mochila_fitness.jpg")} alt="Mochila fitness em ambiente real de uso" />
         <div className="shop-storefront-copy"><span className="eyebrow">FORTALFY · MOVE WITH PURPOSE</span><h2>Uma rotina mais forte começa aqui.</h2><p>Essenciais para treinar, recuperar e se sentir bem em cada movimento.</p><button className="button lime-button" type="button" onClick={() => document.getElementById("shop-departments")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Descobrir categorias <ArrowRight size={16} /></button></div>
         <div className="shop-campaign-index" aria-hidden="true"><span>01</span><i></i><span>FORTALFY PERFORMANCE</span></div>
+      </section>
+      <section className="shop-curation-rail" aria-label="Seleção editorial FortalShop">
+        <article className="shop-curation-feature">
+          <img src={publicAsset("fortalfy/shop-demo/11_whey_baunilha.jpg")} alt="" loading="lazy" />
+          <div><span>DESIGN PARA A ROTINA</span><h2>Nutrição e movimento, escolhidos com intenção.</h2><p>Uma seleção editorial para comparar categorias e encontrar o essencial.</p></div>
+        </article>
+        <div className="shop-curation-notes">
+          <article><img src={publicAsset("fortalfy/shop-demo/06_faixas_elasticas.jpg")} alt="" loading="lazy" /><span><small>01 / MOVIMENTO</small><strong>Mais possibilidades no mesmo treino.</strong></span></article>
+          <article><img src={publicAsset("fortalfy/shop-demo/01_garrafa_agua.jpg")} alt="" loading="lazy" /><span><small>02 / HÁBITOS</small><strong>Hidratação integrada ao dia.</strong></span></article>
+        </div>
       </section>
       <section className="shop-departments" id="shop-departments" aria-label="Categorias de produtos">
         <div className="shop-section-heading"><div><span className="eyebrow">ESCOLHA SUA CATEGORIA</span><h2>Treino, recuperação e bem-estar</h2></div></div>
