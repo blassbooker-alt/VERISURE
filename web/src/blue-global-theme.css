@@ -52,7 +52,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --color-surface-elevated: #ffffff;
   --color-text-primary: #102a4c;
   --color-text-secondary: #63758d;
-  --color-text-tertiary: #7a8da5;
+  --color-text-tertiary: #63758d;
   --color-border: #d7e2f0;
   --color-control-border: #d7e2f0;
   --color-primary: #2767d8;
