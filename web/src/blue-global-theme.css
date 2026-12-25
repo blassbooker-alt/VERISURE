@@ -2185,3 +2185,51 @@ html[data-theme="blue"] #root .app-loading::before {
     border-top-color: #dce5f0;
   }
 }
+
+/* The mobile drawer is a shared navigation surface. Keep it light even when
+   an account has a saved dark theme, so its links remain legible and aligned
+   with the current blue Fortalfy navigation. */
+@media (max-width: 1023px) {
+  html #root .navigation-drawer {
+    color: #173252 !important;
+    background: #f7f9fc !important;
+    border: 1px solid #dbe4f0 !important;
+  }
+  html #root .navigation-drawer .drawer-heading {
+    border-bottom: 1px solid #dfe7f1 !important;
+  }
+  html #root .navigation-drawer .drawer-heading .eyebrow { color: #245fc1 !important; }
+  html #root .navigation-drawer .drawer-heading h2 { color: #142b4b !important; }
+  html #root .navigation-drawer .drawer-heading .icon-button {
+    color: #24476f !important;
+    background: #fff !important;
+    border-color: #d7e2f0 !important;
+  }
+  html #root .navigation-drawer .drawer-group h3 { color: #526984 !important; }
+  html #root .navigation-drawer .drawer-group a,
+  html #root .navigation-drawer .drawer-group a:not(.active) {
+    color: #193452 !important;
+    background: #fff !important;
+    border: 1px solid #e0e7f0 !important;
+    box-shadow: 0 2px 8px rgb(20 43 75 / 4%) !important;
+  }
+  html #root .navigation-drawer .drawer-group a:hover {
+    color: #174da8 !important;
+    background: #f0f5ff !important;
+    border-color: #c8d8f1 !important;
+  }
+  html #root .navigation-drawer .drawer-group a.active {
+    color: #173d78 !important;
+    background: #e8f0ff !important;
+    border-color: #9db9e9 !important;
+    box-shadow: inset 3px 0 #2865ce, 0 3px 10px rgb(31 81 160 / 8%) !important;
+  }
+  html #root .navigation-drawer .drawer-group a > svg { color: #2767c8 !important; }
+  html #root .navigation-drawer .drawer-group a strong { color: #142b4b !important; }
+  html #root .navigation-drawer .drawer-group a small { color: #52657e !important; }
+  html #root .navigation-drawer .drawer-group a.active small { color: #425d83 !important; }
+  html #root .navigation-drawer .drawer-account-link {
+    color: #28496f !important;
+    border-top-color: #dce5f0 !important;
+  }
+}
