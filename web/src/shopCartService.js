@@ -8,7 +8,6 @@ export function getShopCartLineKey(line) {
 }
 
 export function getShopCartProduct(line) {
-  if (line?.product?.id === line.id) return line.product.isDemo ? { ...line.product, isPreview: true } : line.product;
   return knownShopProducts.get(line?.id) || null;
 }
 
@@ -17,11 +16,12 @@ export function getShopCartOptionsLabel(line) {
 }
 
 export function addShopCartItem(cart, product, options, quantity = 1) {
-  if (!product?.id || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) throw new Error("Este item não está disponível para a sacola.");
+  const catalogProduct = knownShopProducts.get(product?.id);
+  if (!catalogProduct || !Number.isFinite(Number(catalogProduct.price)) || Number(catalogProduct.price) <= 0) throw new Error("Este item não está disponível para a sacola.");
   if (!Number.isInteger(quantity) || quantity < 1) throw new Error("Informe uma quantidade válida.");
 
-  const snapshot = { id: product.id, sku: product.sku || "", name: product.name, category: product.category, price: Number(product.price), image: product.image, imageAlt: product.imageAlt || product.name, detail: product.detail || "", specs: product.specs || [], isPreview: Boolean(product.isPreview || product.isDemo), demoStore: product.demoStore || "" };
-  const line = { id: product.id, options, quantity, product: snapshot };
+  const snapshot = { id: catalogProduct.id, sku: catalogProduct.sku || "", name: catalogProduct.name, category: catalogProduct.category, price: Number(catalogProduct.price), image: catalogProduct.image, imageAlt: catalogProduct.imageAlt || catalogProduct.name, detail: catalogProduct.detail || "", specs: catalogProduct.specs || [], isPreview: Boolean(catalogProduct.isPreview), demoStore: catalogProduct.demoStore || "" };
+  const line = { id: catalogProduct.id, options, quantity, product: snapshot };
   const lineKey = getShopCartLineKey(line);
   const existingLine = cart.find(item => getShopCartLineKey(item) === lineKey);
   if (existingLine) {
@@ -45,7 +45,7 @@ export function removeShopCartItem(cart, lineKey) {
 export function getShopCartSummary(cart) {
   return cart.reduce((summary, line) => {
     const product = getShopCartProduct(line);
-    if (!product) return summary;
+    if (!product || !Number.isFinite(Number(product.price)) || Number(product.price) <= 0) return summary;
     summary.itemCount += line.quantity;
     summary.subtotal += product.price * line.quantity;
     return summary;

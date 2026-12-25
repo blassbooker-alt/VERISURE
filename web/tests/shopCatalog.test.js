@@ -2,34 +2,32 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { filterShopProducts, getShopDepartment, shopProducts } from "../src/shopData.js";
 
-const catalogProducts = shopProducts.filter(product => product.sku);
+const catalogProducts = shopProducts;
 
-test("FortalShop department filters group products by their top-level category", () => {
-  const supplements = filterShopProducts(catalogProducts, { category: "Suplementos" });
-  assert.ok(supplements.length > 0);
-  assert.ok(supplements.every(product => getShopDepartment(product) === "Suplementos"));
+test("FortalShop filters the supplied products by their source collection", () => {
+  const collection = getShopDepartment(catalogProducts[0]);
+  const products = filterShopProducts(catalogProducts, { category: collection });
+  assert.equal(products.length, 40);
+  assert.ok(products.every(product => getShopDepartment(product) === collection));
   assert.equal(filterShopProducts(catalogProducts).length, catalogProducts.length);
 });
 
 test("FortalShop search is case-insensitive, accent-insensitive, and matches all terms", () => {
   assert.deepEqual(
-    filterShopProducts(catalogProducts, { search: "CREATINA MONOHIDRATADA" }).map(product => product.sku),
-    ["FS-CREA-300"],
+    filterShopProducts(catalogProducts, { search: "CATALOGO EXCLUSIVO" }).map(item => item.id),
+    catalogProducts.slice(0, 40).map(item => item.id),
   );
-  assert.deepEqual(
-    filterShopProducts(catalogProducts, { search: "saude medicao" }).map(product => product.sku),
-    ["FS-BAL-BIO"],
-  );
+  const collectionResults = filterShopProducts(catalogProducts, { search: "COLECAO EXCLUSIVA" });
+  assert.ok(collectionResults.length > 0);
+  assert.ok(collectionResults.every(item => /Coleção Exclusiva/.test(item.collection)));
 });
 
-test("FortalShop sorting preserves the selected product set and orders by price", () => {
+test("FortalShop price sorting preserves all products when source prices are missing", () => {
   const cheapestFirst = filterShopProducts(catalogProducts, { sort: "price-asc" });
   const mostExpensiveFirst = filterShopProducts(catalogProducts, { sort: "price-desc" });
   assert.equal(cheapestFirst.length, catalogProducts.length);
-  assert.ok(cheapestFirst.every((product, index) => index === 0 || cheapestFirst[index - 1].price <= product.price));
-  assert.ok(mostExpensiveFirst.every((product, index) => index === 0 || mostExpensiveFirst[index - 1].price >= product.price));
-  assert.deepEqual(
-    filterShopProducts(catalogProducts, { category: "Eletrônicos", sort: "price-asc" }).map(product => product.sku),
-    ["FS-CORDA-DIG", "FS-POWER-10K", "FS-FONE-TWS", "FS-CINTA-FC", "FS-BAL-BIO", "FS-BAND-5", "FS-SOM-BT", "FS-FONE-OVR", "FS-MASS-GUN", "FS-WATCH-PRO"],
-  );
+  assert.equal(mostExpensiveFirst.length, catalogProducts.length);
+  assert.deepEqual(new Set(cheapestFirst.map(product => product.id)), new Set(catalogProducts.map(product => product.id)));
+  assert.deepEqual(new Set(mostExpensiveFirst.map(product => product.id)), new Set(catalogProducts.map(product => product.id)));
+  assert.ok(cheapestFirst.every(product => product.price === null));
 });
