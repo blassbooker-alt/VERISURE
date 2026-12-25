@@ -647,7 +647,8 @@ html[data-theme="blue"] #root :is(
   .pass-hero, .workout-hero, .partner-store-brand-showcase
 ) {
   color: #14284a !important;
-  background-color: #ffffff !important;
+  background: #ffffff !important;
+  background-image: none !important;
   background-image: none !important;
   border-color: #d4deeb !important;
   box-shadow: 0 8px 24px rgb(20 40 74 / 7%) !important;
@@ -656,7 +657,8 @@ html[data-theme="blue"] #root :is(
 html[data-theme="blue"] #root :is(
   .navigation-drawer, .side-nav, .desktop-nav, .sidebar, #fortalfy-desktop-navigation
 ) {
-  background-color: #ffffff !important;
+  background: #ffffff !important;
+  background-image: none !important;
   color: #14284a !important;
 }
 
@@ -1218,7 +1220,8 @@ html[data-theme="blue"] #root :is(
   .notification-center-list li, .notification-settings-card
 ):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]) {
   color: #102a4c !important;
-  background-color: #ffffff !important;
+  background: #ffffff !important;
+  background-image: none !important;
   border-color: #d1ddeb !important;
   box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
 }
@@ -1345,6 +1348,21 @@ html[data-theme="blue"] #root .professional-directory-empty {
 html[data-theme="blue"] #root .professional-directory-filters :is(h2, h3, p, span, label, legend, small),
 html[data-theme="blue"] #root .professional-directory-rail :is(h2, h3, p, span, label, small),
 html[data-theme="blue"] #root .professional-directory-empty :is(h2, h3, p, span) { color: #183353 !important; }
+html[data-theme="blue"] #root .social-person-card {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .social-person-action {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-color: #2855c5 !important;
+}
+html[data-theme="blue"] #root .social-person-avatar {
+  color: #183353 !important;
+  background: #e5edf8 !important;
+  border-color: #cbd8e8 !important;
+}
 
 html[data-theme="blue"] #root .creator-screen .creator-hero {
   color: #102a4c !important;
@@ -1420,6 +1438,85 @@ html[data-theme="blue"] #root .food-screen .food-search-hero-image {
   object-position: right center !important;
 }
 html[data-theme="blue"] #root .food-screen .food-search-copy { position: relative !important; z-index: 2 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-plan-column .weekly-empty,
+html[data-theme="blue"] #root .workout-screen .workout-plan-column .weekly-plan-card,
+html[data-theme="blue"] #root .progress-screen :is(.performance-card, .performance-metric, .performance-chart-card),
+html[data-theme="blue"] #root .nutrition-screen :is(.weekly-empty, .weekly-plan-card, .performance-card, .performance-metric) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-plan-column .weekly-empty :is(h2, h3, p, span, strong, small),
+html[data-theme="blue"] #root .workout-screen .workout-plan-column .weekly-plan-card :is(h2, h3, p, span, strong, small),
+html[data-theme="blue"] #root .progress-screen :is(.performance-card, .performance-metric, .performance-chart-card) :is(h2, h3, p, span, strong, small),
+html[data-theme="blue"] #root .nutrition-screen :is(.weekly-empty, .weekly-plan-card, .performance-card, .performance-metric) :is(h2, h3, p, span, strong, small) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-log-details summary :is(svg, strong),
+html[data-theme="blue"] #root .workout-screen .workout-log-details summary { color: #2855c5 !important; }
+
+/* Final sweep for route specific dark panel classes and named green states. */
+html[data-theme="blue"] #root .mobile-app .app-screen :is(
+  [class*="-panel"], [class*="-card"], [class*="-empty"], [class*="-summary"],
+  [class*="-metric"], [class*="-filter"], [class*="-sidebar"], [class*="-rail"],
+  [class*="-cta"], [class*="-steps"], [class*="-feature"], [class*="-status"],
+  [class*="-controls"], [class*="-library"]
+):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #d1ddeb !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+html[data-theme="blue"] #root .mobile-app .app-screen :is(
+  [class*="-panel"], [class*="-card"], [class*="-empty"], [class*="-summary"],
+  [class*="-metric"], [class*="-filter"], [class*="-sidebar"], [class*="-rail"],
+  [class*="-cta"], [class*="-steps"], [class*="-feature"], [class*="-status"],
+  [class*="-controls"], [class*="-library"]
+):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]) :is(h1, h2, h3, h4, strong, p, small, span, label, legend, summary, time) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .mobile-app .app-screen :is(
+  button.primary, .button.primary, button.lime-button, .button.lime-button,
+  a.primary, a.lime-button, .social-person-action, .social-feed-primary
+) {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-color: #2855c5 !important;
+}
+html[data-theme="blue"] #root .mobile-app .app-screen :is(.social-reel-info, .social-reel-author, .social-reel-caption) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  text-shadow: none !important;
+}
+html[data-theme="blue"] #root .mobile-app .app-screen :is(.social-reel-info, .social-reel-author, .social-reel-caption) :is(h1, h2, h3, p, strong, span, small) {
+  color: #183353 !important;
+  text-shadow: none !important;
+}
+html[data-theme="blue"] #root .gym-partnership-hero {
+  min-height: 300px !important;
+  color: #183353 !important;
+  background: linear-gradient(115deg, #ffffff, #e7eef8) !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .gym-partnership-hero > img,
+html[data-theme="blue"] #root .gym-partnership-hero-shade { display: none !important; }
+html[data-theme="blue"] #root .gym-partnership-hero-copy,
+html[data-theme="blue"] #root .gym-partnership-hero-copy :is(span, h2, em, p) { color: #183353 !important; }
+html[data-theme="blue"] #root .gym-partnership-hero-tag {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+}
+html[data-theme="blue"] #root .gym-partnership-hero-tag :is(span, strong) { color: #183353 !important; }
+html[data-theme="blue"] #root .gym-partnership-empty {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .gym-partnership-empty :is(h3, p, span) { color: #183353 !important; }
 
 html[data-theme="blue"] #root :is(.food-topbar, .food-search-row, .shop-search, .shop-search-bar, .social-search-field, .search-field) {
   color: #183353 !important;
