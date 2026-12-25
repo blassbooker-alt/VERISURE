@@ -605,6 +605,18 @@ html[data-theme="blue"] #root .logo-accent {
 html[data-theme="blue"] #root .logo-symbol {
   filter: none !important;
   opacity: 1 !important;
+  display: block !important;
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  object-fit: contain !important;
+}
+
+html[data-theme="blue"] #root .logo-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
 }
 
 html[data-theme="blue"] #root :is(
@@ -878,6 +890,32 @@ html[data-theme="blue"] #root :is(
 html[data-theme="blue"] #root :is(img, video, picture) {
   filter: none !important;
   opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root .community-feed-screen .stories-experience {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  color: #14284a !important;
+  background: #ffffff !important;
+  border-color: #d4deeb !important;
+}
+
+html[data-theme="blue"] #root .community-feed-screen .stories-row {
+  height: auto !important;
+  min-height: 82px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+html[data-theme="blue"] #root #fortalfy-desktop-navigation a,
+html[data-theme="blue"] #root #fortalfy-desktop-navigation button {
+  color: #14284a !important;
+}
+
+html[data-theme="blue"] #root #fortalfy-desktop-navigation :is(a[aria-current="page"], .active) {
+  color: #214aa8 !important;
+  background: #e8effb !important;
 }
 
 @media (max-width: 360px) {
