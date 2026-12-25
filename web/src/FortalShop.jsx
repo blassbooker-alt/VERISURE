@@ -30,6 +30,18 @@ function recoverShopImage(event, category) {
   image.dataset.fallbackApplied = "true";
   image.src = fallback;
 }
+function markShopDropImageUnavailable(event) {
+  const image = event.currentTarget;
+  image.hidden = true;
+  const gallery = image.closest(".shop-stitch-image");
+  if (gallery) gallery.classList.add("is-unavailable");
+  const thumbnail = image.closest(".shop-stitch-thumbs button");
+  if (thumbnail) {
+    thumbnail.classList.add("is-unavailable");
+    thumbnail.disabled = true;
+    thumbnail.setAttribute("aria-label", "Foto original indisponível");
+  }
+}
 const departments = [
   { name: "Nutrição", image: publicAsset("shop/category-cutouts/nutrition.png"), note: "Nutrição esportiva" },
   { name: "Acessórios", image: publicAsset("shop/category-cutouts/accessories.png"), note: "Para o seu treino" },
@@ -45,12 +57,11 @@ const shopInspiration = [
 ];
 function StitchDropProductCard({ item }) {
   const [activeImage, setActiveImage] = useState(0);
-  const category = /suplement|performance|linha pro/i.test(item.collection) ? "Nutrição" : /roup|vest|coleção exclusiva/i.test(item.collection) ? "Roupas" : "Acessórios";
   const imageSource = image => /^https?:|^data:/i.test(image.src) ? image.src : publicAsset(image.src);
   return <article className="shop-stitch-card">
-    <div className="shop-stitch-image"><img src={imageSource(item.images[activeImage])} alt={`${item.name} — ${item.images[activeImage].label}`} loading="lazy" decoding="async" onError={event => recoverShopImage(event, category)} /></div>
+    <div className="shop-stitch-image"><img src={imageSource(item.images[activeImage])} alt={`${item.name} — ${item.images[activeImage].label}`} loading="lazy" decoding="async" onError={markShopDropImageUnavailable} /></div>
     <div className="shop-stitch-info"><span className="shop-stitch-kicker">{item.collection}</span><h3>{item.name}</h3><p>Galeria do produto · 3 imagens</p>
-      <div className="shop-stitch-thumbs" aria-label={`Fotos de ${item.name}`}>{item.images.map((image, index) => <button key={`${item.id}-${index}`} type="button" className={activeImage === index ? "is-active" : ""} onClick={() => setActiveImage(index)} aria-label={`Mostrar ${image.label} de ${item.name}`} aria-pressed={activeImage === index}><img src={imageSource(image)} alt="" loading="lazy" decoding="async" onError={event => recoverShopImage(event, category)} /></button>)}</div>
+      <div className="shop-stitch-thumbs" aria-label={`Fotos de ${item.name}`}>{item.images.map((image, index) => <button key={`${item.id}-${index}`} type="button" className={activeImage === index ? "is-active" : ""} onClick={() => setActiveImage(index)} aria-label={`Mostrar ${image.label} de ${item.name}`} aria-pressed={activeImage === index}><img src={imageSource(image)} alt="" loading="lazy" decoding="async" onError={markShopDropImageUnavailable} /></button>)}</div>
     </div>
   </article>;
 }
