@@ -184,7 +184,7 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
 
   const dropCollections = useMemo(() => ["Todas as coleções", ...new Set(dropProducts.map(product => product.collection))], [dropProducts]);
   const filteredDropProducts = useMemo(() => dropCollection === "Todas as coleções" ? dropProducts : dropProducts.filter(product => product.collection === dropCollection), [dropCollection, dropProducts]);
-  const visibleDropProducts = useMemo(() => filteredDropProducts.slice(0, visibleDropLimit), [filteredDropLimit, filteredDropProducts]);
+  const visibleDropProducts = useMemo(() => filteredDropProducts.slice(0, visibleDropLimit), [visibleDropLimit, filteredDropProducts]);
   useEffect(() => setVisibleDropLimit(24), [dropCollection]);
 
   useEffect(() => setDialog(initialDialog), [initialDialog]);
