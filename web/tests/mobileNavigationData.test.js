@@ -57,3 +57,9 @@ test("More search matches names and normalized synonyms without duplicating dest
   assert.equal(new Set(MORE_GROUPS.flatMap(group => group.items.map(item => item.to))).size,
     MORE_GROUPS.flatMap(group => group.items).length);
 });
+
+test("FortalShop navigation does not advertise a commercial cart in catalog mode", () => {
+  const destinations = MORE_GROUPS.flatMap(group => group.items);
+  assert.ok(destinations.some(item => item.to === "/shop" && item.label === "Loja"));
+  assert.ok(destinations.every(item => item.to !== "/cart"));
+});
