@@ -1,0 +1,136 @@
+/* Fortalfy global visual system — blue and white base */
+:root,
+html[data-theme="blue"]:not([data-high-contrast="true"]) {
+  --color-background: #f5f7fb;
+  --color-background-secondary: #eef3fa;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #eef3fa;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #14284a;
+  --color-text-secondary: #5e6f87;
+  --color-text-tertiary: #6f8199;
+  --color-border: #d9e2ef;
+  --color-control-border: #d3deec;
+  --color-primary: #2f5fdb;
+  --color-primary-foreground: #ffffff;
+  --color-focus-ring: #2f5fdb;
+  --color-success: #35a878;
+  --color-warning: #c27a16;
+  --color-error: #c94b50;
+  --ds-brand-deep: #14284a;
+  --ds-brand-primary: #2f5fdb;
+  --ds-brand-green: #35a878;
+  --ds-brand-lime: #2f5fdb;
+  --ds-brand-soft: #eef3fa;
+  --ds-brand-canvas: #f5f7fb;
+  --ds-brand-ink: #14284a;
+  --ds-brand-muted: #5e6f87;
+  --ds-brand-border: #d9e2ef;
+  --canvas: #f5f7fb;
+  --card: #ffffff;
+  --line: #d9e2ef;
+  --forest: #14284a;
+  --deep: #14284a;
+  --lime: #2f5fdb;
+  color-scheme: light;
+  background: #f5f7fb;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) body,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root {
+  color: #14284a;
+  background: #f5f7fb;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .mobile-app,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .professional-root,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .app-screen {
+  color: #14284a;
+  background: #f5f7fb !important;
+  background-image: none !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.mobile-header, .desktop-header, .screen-header) {
+  background: rgb(255 255 255 / 96%) !important;
+  border-color: #d9e2ef !important;
+  box-shadow: 0 4px 18px rgb(20 40 74 / 6%) !important;
+  backdrop-filter: blur(16px);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-mark,
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-word {
+  color: #14284a !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) .logo-accent {
+  color: #2f5fdb !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button) {
+  color: #fff !important;
+  background: #2f5fdb !important;
+  border-color: #2f5fdb !important;
+  box-shadow: 0 8px 18px rgb(47 95 219 / 16%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button):hover {
+  background: #244ead !important;
+  border-color: #244ead !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.button.subtle, button.subtle, a.subtle) {
+  color: #2f5fdb;
+  background: #fff;
+  border-color: #d9e2ef;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.bottom-nav, .bottom-nav.is-fixed) {
+  background: rgb(255 255 255 / 96%) !important;
+  border-top-color: #d9e2ef !important;
+  box-shadow: 0 -8px 28px rgb(20 40 74 / 8%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.bottom-nav-item.active, .bottom-nav-item.is-active) {
+  color: #2f5fdb !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.social-post-card, .shop-product-card, .food-card, .social-person-card,
+  .pass-hero, .pass-marketplace-shell, .notification-center-full-page, .home-context-card, .home-performance,
+  .home-shortcuts, .nutrition-overview-card, .nutrition-meal-card, .workout-panel, .partner-card,
+  .professional-card, .theme-settings-card, .studio-panel, .academy-card, .community-card) {
+  background: #fff !important;
+  border-color: #d9e2ef !important;
+  box-shadow: 0 8px 24px rgb(20 40 74 / 7%) !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(input, textarea, select) {
+  color: #14284a;
+  background: #fff;
+  border-color: #d9e2ef;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(input, textarea, select):focus-visible {
+  border-color: #2f5fdb;
+  outline: 3px solid rgb(47 95 219 / 18%);
+  outline-offset: 1px;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.eyebrow, .text-link, a.text-link, .section-kicker) {
+  color: #2f5fdb !important;
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.modal-card, .dialog, [role="dialog"]) {
+  background: #fff;
+  border-color: #d9e2ef;
+  box-shadow: 0 24px 70px rgb(20 40 74 / 22%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.modal-scrim, .scrim) {
+  background: rgb(20 40 74 / 48%);
+}
+
+html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.tag, .badge, .status-pill, .chip) {
+  color: #2f5fdb;
+  background: #eef3fa;
+  border-color: #d9e2ef;
+}
