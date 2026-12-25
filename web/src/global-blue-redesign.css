@@ -14,12 +14,12 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --color-primary: #2f5fdb;
   --color-primary-foreground: #ffffff;
   --color-focus-ring: #2f5fdb;
-  --color-success: #35a878;
+  --color-success: #2767d8;
   --color-warning: #c27a16;
   --color-error: #c94b50;
   --ds-brand-deep: #14284a;
   --ds-brand-primary: #2f5fdb;
-  --ds-brand-green: #35a878;
+  --ds-brand-green: #2767d8;
   --ds-brand-lime: #2f5fdb;
   --ds-brand-soft: #eef3fa;
   --ds-brand-canvas: #f5f7fb;

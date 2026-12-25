@@ -1129,7 +1129,7 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
 
   return <Screen title="Meu perfil" subtitle="SUA JORNADA, SUAS CONQUISTAS" className="profile-screen" action={() => notify("A central de notificações ainda não está conectada a uma conta. Nenhuma notificação foi carregada.")}>
     <section className="profile-identity-card">
-      <div className={`profile-cover ${user.cover ? "has-cover" : ""}`} style={user.cover ? { backgroundImage: `linear-gradient(90deg, #0b3024b8, #0b302433), url("${user.cover}")` } : undefined}>
+      <div className={`profile-cover ${user.cover ? "has-cover" : ""}`} style={user.cover ? { backgroundImage: `url("${user.cover}")` } : undefined}>
         <span className="profile-account-note"><ShieldCheck size={14} /> PERFIL NESTE APARELHO</span>
       </div>
       <div className="profile-identity-body">
@@ -1175,7 +1175,7 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
 
     {editOpen && <Modal title="Editar perfil" onClose={closeEditor}><form className="profile-edit-form" onSubmit={saveProfile}>
       <div className="profile-image-edit">
-        <label className="profile-cover-edit" style={draft.cover ? { backgroundImage: `linear-gradient(#082d2080,#082d2040),url("${draft.cover}")` } : undefined}><input type="file" accept="image/*" onChange={event => handleImageFile(event, "cover")} /><Camera size={16} /> Adicionar capa</label>
+        <label className={`profile-cover-edit${draft.cover ? " has-cover" : ""}`}>{draft.cover && <img src={draft.cover} alt="" />}<input type="file" accept="image/*" onChange={event => handleImageFile(event, "cover")} /><span><Camera size={16} /> {draft.cover ? "Trocar capa" : "Adicionar capa"}</span></label>
         <label className="profile-avatar-edit"><input type="file" accept="image/*" onChange={event => handleImageFile(event, "avatar")} />{draft.avatar ? <img src={draft.avatar} alt="Prévia da foto de perfil" /> : <ProfileAvatar user={draft} />}<span><Camera size={13} /></span></label>
       </div>
       <label className="profile-field">Nome de exibição<input autoComplete="name" value={draft.name} maxLength={50} onChange={event => setDraft(current => ({ ...current, name: event.target.value }))} required /></label>
@@ -1290,7 +1290,7 @@ function WorkoutScreen({ notify, onActivity, activity, client, session, activity
     <header className="workout-hero">
       <WorkoutExperienceImage asset={FORTALFY_WORKOUT_ASSETS.hero} className="workout-hero-image" priority />
       <div className="workout-hero-shade" />
-      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Seu próximo passo começa aqui.</h2><p>Registre suas sessões, acompanhe seu histórico e conecte-se a profissionais e parceiros.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong>Encontre seu personal</strong><small>Consulte profissionais cadastrados</small></span><ArrowRight size={16} /></Link></div>
+      <div className="workout-hero-content"><span className="eyebrow"><Dumbbell size={14} /> SEU ESPAÇO DE TREINO</span><h2>Seu próximo passo começa aqui.</h2><p>Registre suas sessões, acompanhe seu histórico e conecte-se a profissionais e parceiros.</p><Link to="/partner/personal" className="workout-coach-link"><span className="workout-coach-avatar"><Users size={18} /></span><span><strong><span style={{ color: "#fff" }}>Encontre seu personal</span></strong><small><span style={{ color: "#fff" }}>Consulte profissionais cadastrados</span></small></span><ArrowRight size={16} /></Link></div>
       <span className="workout-image-disclosure">Imagem ilustrativa</span>
     </header>
     <details ref={workoutLogRef} id="workout-log" className="workout-log-details" open={logOpen} onToggle={event => setLogOpen(event.currentTarget.open)}><summary><Plus size={16} /> Registrar uma atividade concluída</summary><form className="meal-entry-form" onSubmit={saveWorkout}><h2>Registrar treino realizado</h2><label>Tipo ou nome do treino<input required maxLength={60} value={name} onChange={event => setName(event.target.value)} placeholder="Ex.: musculação, caminhada" /></label><label>Duração em minutos<input required type="number" min="1" max="600" step="1" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="Ex.: 45" /></label><label>Data do treino<input required type="date" min={localDateKey(oldestAllowedDate)} max={today} value={workoutDate} onChange={event => setWorkoutDate(event.target.value)} /></label>{error && <p className="social-inline-error" role="alert">{error}</p>}<button className="button primary wide-button" type="submit">Salvar registro</button></form></details>
@@ -1382,8 +1382,8 @@ function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, clie
   const proteinShare = macroEnergy ? macros[0].value * 4 / macroEnergy * 100 : 0;
   const carbShare = macroEnergy ? (macros[0].value * 4 + macros[1].value * 4) / macroEnergy * 100 : proteinShare;
   const distributionStyle = { background: macroEnergy
-    ? `conic-gradient(#c8f52e 0 ${proteinShare}%, #54bd78 ${proteinShare}% ${carbShare}%, #a3c66c ${carbShare}% 100%)`
-    : "#203629" };
+    ? `conic-gradient(#2767d8 0 ${proteinShare}%, #8fb3ee ${proteinShare}% ${carbShare}%, #102a4c ${carbShare}% 100%)`
+    : "#d7e2f0" };
   const weekStartDate = new Date(selectedDateObj);
   weekStartDate.setDate(weekStartDate.getDate() - ((weekStartDate.getDay() + 6) % 7));
   const monthStartDate = new Date(selectedDateObj.getFullYear(), selectedDateObj.getMonth(), 1);

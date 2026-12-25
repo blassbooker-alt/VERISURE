@@ -13,11 +13,11 @@ const canvasSizes = [
 ];
 const themes = [
   { label: "Azul Fortalfy", background: "#F3F7FC", accent: "#2767D8", foreground: "#102A4C" },
-  { label: "Verde", background: "#e8f0e5", accent: "#0b5035", foreground: "#103826" },
-  { label: "Floresta", background: "#103c2c", accent: "#c1f55b", foreground: "#f6f9f1" },
-  { label: "Lima", background: "#c9f58a", accent: "#17432e", foreground: "#113522" },
-  { label: "Areia", background: "#f4eddf", accent: "#617f4f", foreground: "#253b2e" },
-  { label: "Branco", background: "#fbfcf9", accent: "#39704a", foreground: "#153a29" },
+  { label: "Azul claro", background: "#E8F1FE", accent: "#2767D8", foreground: "#102A4C" },
+  { label: "Azul marinho", background: "#102A4C", accent: "#74A5FF", foreground: "#FFFFFF" },
+  { label: "Azul gelo", background: "#F3F7FC", accent: "#1F59BD", foreground: "#102A4C" },
+  { label: "Branco e azul", background: "#FFFFFF", accent: "#3E77D6", foreground: "#102A4C" },
+  { label: "Navy profundo", background: "#172A45", accent: "#8DB3FF", foreground: "#FFFFFF" },
 ];
 const styles = ["Editorial", "Orgânico", "Minimalista", "Energético"];
 const CREATOR_PHOTO_LIMIT = 12 * 1024 * 1024;
@@ -105,14 +105,19 @@ export function generateImageArtwork(options, version = 0) {
   const centerX = width / 2;
   const isBanner = canvas.id === "banner";
   const titleFontSize = isBanner ? 84 : canvas.id === "story" ? 103 : 92;
-  const foreground = options.photoDataUrl ? "#ffffff" : theme.foreground;
+  const foreground = options.photoDataUrl ? "#102A4C" : theme.foreground;
   const photo = options.photoDataUrl
-    ? `<image href="${escapeSvg(options.photoDataUrl)}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice"/><rect width="${width}" height="${height}" fill="#071c14" opacity=".48"/>`
+    ? `<image href="${escapeSvg(options.photoDataUrl)}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="xMidYMid slice"/>`
     : "";
   const titleLines = wrapText(options.title || "Seu movimento, no seu ritmo.", isBanner ? 24 : 20, 3);
   const subtitleLines = wrapText(options.subtitle || "Bem-estar começa com um próximo passo possível.", isBanner ? 44 : 33, 2);
   const titleY = Math.round(height * (canvas.id === "story" ? 0.4 : isBanner ? 0.29 : 0.43));
   const subtitleY = titleY + titleLines.length * (titleFontSize * 1.12) + 25;
+  const panelTop = Math.max(height * .08, titleY - titleFontSize * 1.65);
+  const panelBottom = Math.min(height * .96, subtitleY + subtitleLines.length * 44 + 152);
+  const photoPanel = options.photoDataUrl
+    ? `<rect x="${width * .06}" y="${panelTop}" width="${width * .88}" height="${panelBottom - panelTop}" rx="${Math.min(width, height) * .035}" fill="#ffffff"/>`
+    : "";
   const safeTitle = textLines(titleLines, centerX, titleY, titleFontSize, foreground, 700, titleFontSize * 1.12);
   const safeSubtitle = textLines(subtitleLines, centerX, subtitleY, isBanner ? 33 : 31, foreground, 400, 43);
   const motif = options.style === "Minimalista"
@@ -123,12 +128,12 @@ export function generateImageArtwork(options, version = 0) {
         ? `<path d="m${width * .08} ${height * .78} ${width * .18} -${height * .35} ${width * .1} ${height * .12} ${width * .1} -${height * .27} ${width * .3} ${height * .3}" fill="${theme.accent}" opacity=".08"/><circle cx="${width * .86}" cy="${height * .2}" r="${width * .095}" fill="${theme.accent}" opacity=".12"/>`
         : `<rect x="${width * .08}" y="${height * .09}" width="${width * .84}" height="${height * .82}" rx="${Math.min(width, height) * .035}" fill="none" stroke="${theme.accent}" stroke-width="2" opacity=".27"/><circle cx="${width * .86}" cy="${height * .13}" r="7" fill="${theme.accent}" opacity=".65"/>`;
   const brandName = (options.brandName || "FORTALFY").trim().toUpperCase();
-  const eyebrow = options.includeBrand ? `<text x="${centerX}" y="${height * .105}" text-anchor="middle" fill="${options.photoDataUrl ? "#d4ff8a" : theme.accent}" font-family="Arial,Helvetica,sans-serif" font-size="${isBanner ? 23 : 20}" font-weight="700" letter-spacing="5">${escapeSvg(brandName)}  ·  ${escapeSvg(options.type.toUpperCase())}</text>` : "";
+  const eyebrow = options.includeBrand ? `<text x="${centerX}" y="${options.photoDataUrl ? panelTop + (isBanner ? 46 : 50) : height * .105}" text-anchor="middle" fill="${options.photoDataUrl ? "#2767D8" : theme.accent}" font-family="Arial,Helvetica,sans-serif" font-size="${isBanner ? 23 : 20}" font-weight="700" letter-spacing="5">${escapeSvg(brandName)}  ·  ${escapeSvg(options.type.toUpperCase())}</text>` : "";
   const cta = options.cta.trim()
-    ? `<rect x="${centerX - 142}" y="${subtitleY + subtitleLines.length * 44 + 52}" width="284" height="70" rx="35" fill="${options.photoDataUrl ? "#c1f55b" : theme.accent}"/><text x="${centerX}" y="${subtitleY + subtitleLines.length * 44 + 98}" text-anchor="middle" fill="${options.photoDataUrl ? "#103826" : theme.background}" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="1">${escapeSvg(options.cta.toUpperCase())}</text>`
+    ? `<rect x="${centerX - 142}" y="${subtitleY + subtitleLines.length * 44 + 52}" width="284" height="70" rx="35" fill="${options.photoDataUrl ? "#2767D8" : theme.accent}"/><text x="${centerX}" y="${subtitleY + subtitleLines.length * 44 + 98}" text-anchor="middle" fill="${options.photoDataUrl ? "#FFFFFF" : theme.background}" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="1">${escapeSvg(options.cta.toUpperCase())}</text>`
     : "";
   const motifVariant = version % 4 === 0 ? `<circle cx="${width * .13}" cy="${height * .83}" r="${width * .07}" fill="${theme.accent}" opacity=".09"/>` : "";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${theme.background}"/>${photo}<circle cx="${width * .78}" cy="${height * .28}" r="${width * .24}" fill="${theme.accent}" opacity="${options.photoDataUrl ? ".12" : ".055"}"/>${options.photoDataUrl ? "" : `${motif}${motifVariant}`}${eyebrow}${safeTitle}${safeSubtitle}${cta}<text x="${centerX}" y="${height * .94}" text-anchor="middle" fill="${foreground}" opacity=".78" font-family="Arial,Helvetica,sans-serif" font-size="${isBanner ? 18 : 16}" letter-spacing="3">MOVIMENTO  ·  ROTINA  ·  BEM-ESTAR</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${theme.background}"/>${photo}${photoPanel}${options.photoDataUrl ? "" : `<circle cx="${width * .78}" cy="${height * .28}" r="${width * .24}" fill="${theme.accent}" opacity=".055"/>`}${options.photoDataUrl ? "" : `${motif}${motifVariant}`}${eyebrow}${safeTitle}${safeSubtitle}${cta}<text x="${centerX}" y="${options.photoDataUrl ? panelBottom - 24 : height * .94}" text-anchor="middle" fill="${foreground}" opacity=".78" font-family="Arial,Helvetica,sans-serif" font-size="${isBanner ? 18 : 16}" letter-spacing="3">MOVIMENTO  ·  ROTINA  ·  BEM-ESTAR</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 

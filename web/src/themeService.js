@@ -1,6 +1,6 @@
 export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v2";
 export const THEME_METADATA_KEY = "fortalfy_theme_v2";
-export const THEME_PREFERENCES = ["blue", "light", "dark"];
+export const THEME_PREFERENCES = ["blue"];
 const DEFAULT_THEME_PREFERENCE = "blue";
 
 function browserStorage() {
@@ -40,7 +40,7 @@ export function applyThemePreference(preference, documentElement = globalThis.do
   const theme = resolveThemePreference(preference);
   if (documentElement) {
     documentElement.dataset.theme = theme;
-    documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+    documentElement.style.colorScheme = "light";
   }
   return theme;
 }

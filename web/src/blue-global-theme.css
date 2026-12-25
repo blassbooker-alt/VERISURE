@@ -1,4 +1,4 @@
-/* Global Azul Fortalfy theme. Emerald remains available as a secondary accent. */
+/* One consistent light-blue identity across the application. */
 html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --ds-brunswick-green: #102a4c;
   --ds-emerald: #2767d8;
@@ -12,7 +12,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --ds-soft-green: #e8f1fe;
   --ds-lime: #2767d8;
   --ds-text: #102a4c;
-  --ds-muted: #63758d;
+  --ds-muted: #52657f;
   --ds-brand-deep: #102a4c;
   --ds-brand-primary: #2767d8;
   --ds-brand-green: #2767d8;
@@ -20,7 +20,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --ds-brand-soft: #e8f1fe;
   --ds-brand-canvas: #f3f7fc;
   --ds-brand-ink: #102a4c;
-  --ds-brand-muted: #63758d;
+  --ds-brand-muted: #52657f;
   --ds-brand-border: #d7e2f0;
   --ds-brand-shadow: 0 8px 24px rgb(16 42 76 / 8%);
   --forest-950: #102a4c;
@@ -34,12 +34,12 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --cream-50: #f3f7fc;
   --sand-100: #e8f1fe;
   --ink-950: #102a4c;
-  --ink-700: #63758d;
-  --muted-500: #63758d;
-  --success: #35a878;
+  --ink-700: #52657f;
+  --muted-500: #52657f;
+  --success: #2767d8;
   --info: #2767d8;
   --canvas: #f3f7fc;
-  --quiet: #63758d;
+  --quiet: #52657f;
   --line: #d7e2f0;
   --card: #ffffff;
   --deep: #102a4c;
@@ -51,14 +51,14 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --color-surface-secondary: #f3f7fc;
   --color-surface-elevated: #ffffff;
   --color-text-primary: #102a4c;
-  --color-text-secondary: #63758d;
-  --color-text-tertiary: #7a8da5;
+  --color-text-secondary: #52657f;
+  --color-text-tertiary: #52657f;
   --color-border: #d7e2f0;
   --color-control-border: #d7e2f0;
   --color-primary: #2767d8;
   --color-primary-foreground: #ffffff;
   --color-focus-ring: #2767d8;
-  --color-success: #35a878;
+  --color-success: #2767d8;
   --color-warning: #c27a16;
   --color-error: #c94b50;
   --color-info: #2767d8;
@@ -126,12 +126,12 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.bottom-nav-item.ac
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer, .navigation-drawer-panel, .side-navigation, .side-nav) {
-  background: #102a4c;
-  border-color: #102a4c;
+  background: #fff;
+  border-color: #d7e2f0;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer a, .navigation-drawer button, .side-navigation a, .side-nav a) {
-  color: #eaf2fc;
+  color: #102a4c;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.navigation-drawer a.active, .navigation-drawer button.active,
@@ -168,9 +168,9 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.eyebrow, .text-lin
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.success, .status-success, [data-status="success"]) {
-  color: #237052;
-  background: #eaf6f1;
-  border-color: #a9d8c5;
+  color: #2767d8;
+  background: #e8f1fe;
+  border-color: #8196b1;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.error, .status-error, [data-status="error"], [role="alert"]) {
@@ -227,7 +227,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing :is(h1,
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) .public-landing :is(p, small) {
-  color: #63758d;
+  color: #52657f;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen {
@@ -236,7 +236,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) .shop-screen {
   --shop-raised: #e8f1fe;
   --shop-border: #d7e2f0;
   --shop-text: #102a4c;
-  --shop-muted: #63758d;
+  --shop-muted: #52657f;
   --shop-emerald: #ffffff;
   --shop-lime: #2767d8;
   color: #102a4c;
@@ -291,7 +291,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :is(.public-hero-copy p, .public-section-heading p, .public-professional-copy p, .public-final-copy p) {
-  color: #63758d !important;
+  color: #52657f !important;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) #root .public-landing :is(.public-experience-card, .public-benefit-step, .public-professional-section, .public-final-cta) {
@@ -324,7 +324,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) #root .shop-screen {
   --shop-raised: #e8f1fe;
   --shop-border: #d7e2f0;
   --shop-text: #102a4c;
-  --shop-muted: #63758d;
+  --shop-muted: #52657f;
   --shop-emerald: #ffffff;
   --shop-lime: #2767d8;
   color: #102a4c !important;
@@ -397,3 +397,1383 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutrition-screen
   white-space: normal;
   text-overflow: clip;
 }
+
+html[data-theme="blue"] #root :is(img, video) {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html[data-theme="blue"] #root :is(input, textarea, select) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #8196b1 !important;
+}
+
+html[data-theme="blue"] #root :disabled {
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root .home-context-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr) !important;
+  align-items: stretch;
+  min-height: 0;
+  padding: 0;
+  color: #102a4c;
+  background: #fff !important;
+  border: 1px solid #d7e2f0;
+}
+
+html[data-theme="blue"] #root .home-context-card > img {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 260px;
+  height: 100%;
+}
+
+html[data-theme="blue"] #root .home-context-shade {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .home-context-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(22px, 4vw, 44px);
+}
+
+html[data-theme="blue"] #root .home-context-copy h2 {
+  color: #102a4c;
+}
+
+html[data-theme="blue"] #root .home-context-copy p {
+  color: #52657f;
+}
+
+html[data-theme="blue"] #root .food-screen .food-search-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .82fr) !important;
+  grid-template-rows: auto auto;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  color: #102a4c;
+  background: #fff !important;
+  border: 1px solid #d7e2f0;
+}
+
+html[data-theme="blue"] #root .food-search-hero::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .food-search-hero-image {
+  position: static !important;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .food-search-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding: clamp(22px, 3vw, 36px) clamp(20px, 3vw, 34px) 12px;
+}
+
+html[data-theme="blue"] #root .food-search-copy h2 {
+  color: #102a4c;
+}
+
+html[data-theme="blue"] #root .food-search-copy p {
+  color: #52657f;
+}
+
+html[data-theme="blue"] #root .food-search-row {
+  grid-column: 1;
+  grid-row: 2;
+  width: auto;
+  padding: 12px clamp(20px, 3vw, 34px) clamp(22px, 3vw, 36px);
+}
+
+html[data-theme="blue"] #root .food-screen .food-featured-carousel {
+  display: grid !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  padding: 0;
+  color: #102a4c;
+  background: #fff !important;
+  border: 1px solid #d7e2f0;
+}
+
+html[data-theme="blue"] #root .food-featured-media {
+  position: static !important;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 280px;
+}
+
+html[data-theme="blue"] #root .food-featured-shade {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .food-featured-copy {
+  display: grid;
+  align-content: center;
+  grid-column: 2;
+  grid-row: 1;
+  max-width: none;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+html[data-theme="blue"] #root .food-featured-copy h2 {
+  color: #102a4c;
+}
+
+html[data-theme="blue"] #root .food-featured-copy p {
+  color: #52657f;
+}
+
+html[data-theme="blue"] #root .food-featured-controls {
+  position: static;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  margin: 0 0 22px 22px;
+  color: #102a4c;
+  background: #f3f7fc;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"] #root .community-arena-hero-image::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .community-hub-feature {
+  display: grid !important;
+  grid-template-columns: minmax(240px, .9fr) minmax(0, 1.1fr);
+  min-height: 0;
+  color: #102a4c;
+  background: #fff !important;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"] #root .community-hub-feature > img {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .community-hub-feature-shade {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .community-hub-feature-copy {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  width: auto;
+  padding: clamp(22px, 4vw, 44px);
+  color: #102a4c;
+}
+
+html[data-theme="blue"] #root .community-hub-feature-copy > strong {
+  color: #102a4c;
+}
+
+html[data-theme="blue"] #root .community-hub-feature-footer > span:first-child {
+  color: #52657f;
+}
+
+html[data-theme="blue"] #root .creator-gallery-card {
+  display: grid !important;
+  grid-template-rows: minmax(180px, 1fr) auto;
+  height: auto;
+  color: #102a4c;
+  background: #fff !important;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"] #root .creator-gallery-image {
+  position: static;
+  width: 100%;
+  height: clamp(180px, 23vw, 260px);
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none;
+}
+
+html[data-theme="blue"] #root .creator-gallery-card::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .creator-gallery-copy {
+  position: static;
+  align-self: end;
+  min-height: 100px;
+  padding: 16px;
+  color: #102a4c;
+  background: #fff;
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme="blue"] #root .profile-cover-edit {
+  position: relative;
+  overflow: hidden;
+  color: #102a4c;
+  background: #e8f1fe;
+}
+
+html[data-theme="blue"] #root .profile-cover-edit > img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .profile-cover-edit > span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  color: #102a4c;
+  background: #fff;
+  border: 1px solid #d7e2f0;
+  border-radius: 999px;
+}
+
+html[data-theme="blue"] #root .profile-account-note {
+  color: #fff;
+  background: #102a4cf2;
+  border-color: #fff;
+}
+
+html[data-theme="blue"] #root .pro-profile-hero {
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border-color: #d7e2f0;
+}
+
+html[data-theme="blue"] #root .pro-profile-cover {
+  grid-column: 1 / -1;
+  height: clamp(150px, 18vw, 220px);
+  overflow: hidden;
+}
+
+html[data-theme="blue"] #root .pro-profile-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .pro-profile-hero > :is(.pro-profile-avatar, .pro-profile-identity, .pro-profile-actions) {
+  grid-row: 2;
+  align-self: center;
+  margin-block: 22px;
+}
+
+html[data-theme="blue"] #root .pro-profile-avatar {
+  margin-left: 24px;
+}
+
+html[data-theme="blue"] #root .pro-profile-actions {
+  margin-right: 24px;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="blue"] #root .home-context-card,
+  html[data-theme="blue"] #root .food-screen .food-search-hero,
+  html[data-theme="blue"] #root .community-hub-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="blue"] #root .home-context-card > img,
+  html[data-theme="blue"] #root .community-hub-feature > img {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 190px;
+    height: 190px;
+  }
+
+  html[data-theme="blue"] #root .home-context-copy,
+  html[data-theme="blue"] #root .community-hub-feature-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px;
+  }
+
+  html[data-theme="blue"] #root .food-screen .food-search-hero {
+    grid-template-rows: auto auto auto;
+  }
+
+  html[data-theme="blue"] #root .food-search-hero-image {
+    grid-column: 1;
+    grid-row: 1;
+    height: 180px;
+    min-height: 180px;
+  }
+
+  html[data-theme="blue"] #root .food-search-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px 18px 8px;
+  }
+
+  html[data-theme="blue"] #root .food-search-row {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 12px 18px 20px;
+  }
+
+  html[data-theme="blue"] #root .food-screen .food-featured-carousel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  html[data-theme="blue"] #root .food-featured-media {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 190px;
+    height: 190px;
+  }
+
+  html[data-theme="blue"] #root .food-featured-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px;
+  }
+
+  html[data-theme="blue"] #root .food-featured-controls {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 0 18px 20px;
+  }
+
+  html[data-theme="blue"] #root .pro-profile-hero {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  html[data-theme="blue"] #root .pro-profile-hero > .pro-profile-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0;
+    padding: 0 16px 18px;
+  }
+
+  html[data-theme="blue"] #root .pro-profile-hero > :is(.pro-profile-avatar, .pro-profile-identity) {
+    grid-row: 2;
+    margin-block: 16px;
+  }
+
+  html[data-theme="blue"] #root .pro-profile-avatar {
+    margin-left: 16px;
+  }
+}
+
+html[data-theme="blue"] #root .public-landing .public-hero-photo-note :is(span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root a.bottom-nav-item.active :is(span, svg),
+html[data-theme="blue"] #root a.bottom-nav-item.is-active :is(span, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root :is(button.active, a.active, [aria-pressed="true"], [role="tab"][aria-selected="true"]) :is(span, strong, small, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-coach-link {
+  color: #fff !important;
+  background: #102a4c !important;
+  border-color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .workout-coach-link :is(strong, small, span, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-coach-avatar {
+  color: #fff !important;
+  background: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root :is(.pass-catalog-switch, .pass-demo-network-card,
+  .pass-mobile-filters, .pass-account-panel, .professional-directory-rail section) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .pass-catalog-switch button {
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .pass-catalog-switch button.active {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .pass-demo-network-card :is(span, h3, p, button) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .pass-mobile-filters :is(summary, span, button) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button {
+  background: #f3f7fc !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button.active,
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button[aria-pressed="true"] {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .professional-directory-rail section :is(h3, p, strong, small, a) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .professional-directory-rail section > header button {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 420px;
+  padding: 0;
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase::before,
+html[data-theme="blue"] #root .social-auth-showcase::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .auth-welcome-picture {
+  position: static !important;
+  grid-row: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .auth-welcome-art {
+  position: static !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  object-fit: cover;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .showcase-brand-header {
+  position: static !important;
+  z-index: 1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase :is(.logo-word-main, .logo-accent, .showcase-pill) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .showcase-pill {
+  padding: 7px 9px;
+  background: #e8f1fe !important;
+  border: 1px solid #d7e2f0;
+  border-radius: 999px;
+}
+
+html[data-theme="blue"] #root .social-auth-form-card .social-auth-divider span {
+  color: #52657f !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .social-auth-form-card .auth-submit-btn {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .social-auth-form-card .auth-submit-btn :is(span, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .food-screen .food-cart-action > span {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-progress-panel {
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-progress-panel :is(h2, h3, p, strong, span, a) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .performance-dashboard {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .performance-dashboard :is(h1, h2, h3, p, span, strong, small, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .performance-dashboard :is(.performance-metric, .performance-chart-card, .performance-inline-empty) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .performance-dashboard :is(.performance-metric, .performance-chart-card, .performance-inline-empty) strong {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .shop-cart-count {
+  color: #fff !important;
+  background: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .studio-creator-hero {
+  color: #102a4c !important;
+  background: #fff !important;
+  border: 1px solid #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .studio-creator-hero-copy :is(span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .studio-format.active {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .studio-format.active :is(strong, small, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .live-filter-tabs button {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .live-filter-tabs button:is(.selected, [aria-pressed="true"]) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase.has-auth-art .showcase-brand-header :is(a, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .pass-favorite-filter,
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button {
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .pass-favorite-filter:is(.active, [aria-pressed="true"]),
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button:is(.active, [aria-pressed="true"]) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .pass-favorite-filter:is(.active, [aria-pressed="true"]) :is(span, svg),
+html[data-theme="blue"] #root .pass-mobile-filters .pass-filter-row button:is(.active, [aria-pressed="true"]) :is(span, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .professional-directory-rail section > header button :is(span, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .live-filter-tabs button :is(span, svg) {
+  color: inherit !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .showcase-brand-header .logo-accent {
+  color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .social-auth-showcase .showcase-brand-header .showcase-pill {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .studio-creator-hero-copy > :is(span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .pass-demo-network-card > div > span:first-child {
+  color: #102a4c !important;
+  background: #e8f1fe !important;
+}
+
+html[data-theme="blue"] #root .shop-cart-heading h2 > span {
+  color: #fff !important;
+  background: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .home-screen :is(.home-performance, .home-shortcuts) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root .home-screen :is(.home-performance, .home-shortcuts) .home-section-heading :is(h2, span) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .home-screen .home-empty-activity {
+  color: #102a4c !important;
+  background: #e8f1fe !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .home-screen .home-empty-activity :is(p, small) {
+  color: #52657f !important;
+}
+
+html[data-theme="blue"] #root .home-screen .home-shortcut {
+  color: #102a4c !important;
+  background: #e8f1fe !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .home-screen .home-shortcut :is(strong, span) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .home-screen .home-shortcut > svg {
+  color: #2458b8 !important;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="blue"] #root .social-auth-showcase {
+    grid-template-rows: 170px auto;
+    min-height: 0;
+  }
+
+  html[data-theme="blue"] #root .social-auth-showcase .auth-welcome-art {
+    min-height: 170px;
+  }
+}
+
+html[data-theme="blue"] #root .public-landing .public-hero-photo-note,
+html[data-theme="blue"] #root .public-landing .public-hero-photo-note :is(span, strong, small) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 26px rgb(16 42 76 / 12%) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="blue"] #root :is(.hub-link-card, .more-function-card) {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(.hub-link-card, .more-function-card) :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .ia-hero,
+html[data-theme="blue"] #root .connect-hero,
+html[data-theme="blue"] #root .benefits-hero,
+html[data-theme="blue"] #root .challenges-hero,
+html[data-theme="blue"] #root .academy-banner {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(.ia-hero, .connect-hero, .benefits-hero, .challenges-hero, .academy-banner) :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .creator-unboxing.campaigns-gallery {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .creator-unboxing.campaigns-gallery :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .professional-review-card {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .professional-review-card :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root :is(.pass-hero, .partner-discovery, .pass-account-panel, .pass-account-panel section) {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(.pass-hero, .partner-discovery, .pass-account-panel) :is(h1, h2, h3, p, span, strong, small, label, legend, a, button) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .pass-hero :is(.button.primary, button.primary, a.primary),
+html[data-theme="blue"] #root .partner-discovery :is(.button.primary, button.primary, a.primary) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .pass-hero-stats > span {
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .weekly-empty,
+html[data-theme="blue"] #root .earnings-empty {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root :is(.weekly-empty, .earnings-empty) :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .nutrition-menu-hero {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .nutrition-menu-hero :is(h1, h2, h3, p, span, strong, small, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .nutrition-water-card :is(h1, h2, h3, p, span, strong, small, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .academy-screen .empty-state {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .academy-screen .empty-state :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .shop-cart-dialog {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .shop-cart-dialog :is(h1, h2, h3, p, span, strong, small, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .shop-cart-dialog .shop-cart-heading h2 > span {
+  color: #fff !important;
+  background: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .studio-controls,
+html[data-theme="blue"] #root .studio-preview-column {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root :is(.studio-controls, .studio-preview-column) :is(h1, h2, h3, p, span, strong, small, label) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .studio-first-preview {
+  color: #102a4c !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .studio-first-preview :is(h1, h2, h3, p, span, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root :is(.ia-hero, .connect-hero, .benefits-hero, .challenges-hero, .academy-banner,
+  .pass-hero, .partner-discovery, .shop-cart-dialog, .studio-controls, .studio-preview-column) :is(.button.primary, button.primary, a.primary) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root :is(button.active, a.active, [aria-pressed="true"], [role="tab"][aria-selected="true"]) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root :is(button.active, a.active, [aria-pressed="true"], [role="tab"][aria-selected="true"]) :is(span, strong, small, svg) {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root :is(.button.subtle, button.subtle, a.subtle) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #8196b1 !important;
+}
+
+html[data-theme="blue"] #root :is(.bottom-nav-item.active, .bottom-nav-item.is-active) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root :is(.ia-screen, .connect-screen, .benefits-screen, .challenges-screen, .academy-screen, .studio-content) :is(h1, h2, h3) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .public-landing .public-hero-copy :is(h1, h2, h3, p, .public-hero-kicker) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .public-landing .public-hero-photo-note {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 26px rgb(16 42 76 / 12%) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="blue"] #root :is(.more-group, .pass-filters-panel, .pass-tabs, .pass-demo-disclosure,
+  .food-topbar, .professional-directory-filters, .professional-directory-empty,
+  .social-auth-form-card, .auth-tab-switch, .social-google-button, .creator-hero,
+  .performance-hero, .workout-log-details) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(.more-group, .pass-filters-panel, .pass-tabs, .pass-demo-disclosure,
+  .food-topbar, .professional-directory-filters, .professional-directory-empty,
+  .social-auth-form-card, .auth-tab-switch, .creator-hero, .performance-hero,
+  .workout-log-details) :is(h1, h2, h3, h4, p, span, strong, small, label, legend, summary, a, button) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .social-auth-form-card :is(input, textarea, select) {
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root :is(.auth-tab-switch, .auth-badge-pill) {
+  background: #e8f1fe !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root :is(.auth-tab-switch, .auth-badge-pill) :is(button, span) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .social-google-button {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #8196b1 !important;
+}
+
+html[data-theme="blue"] #root .live-refresh-button {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .pass-location-button {
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+  border-color: #8196b1 !important;
+}
+
+html[data-theme="blue"] #root .pass-tabs :is(button, .pass-map-toggle) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .pass-tabs :is(button, .pass-map-toggle).active,
+html[data-theme="blue"] #root .pass-tabs button[aria-pressed="true"] {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .pass-demo-disclosure {
+  background: #e8f1fe !important;
+}
+
+html[data-theme="blue"] #root .food-screen .food-cart-action {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .food-cart-action b {
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .food-screen .food-categories button.active,
+html[data-theme="blue"] #root .food-screen .food-shortcuts button[aria-pressed="true"] {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .earnings-preview {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .earnings-preview :is(h1, h2, h3, p, span, strong, small, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .community-arena-hero {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .community-arena-hero-image::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .community-arena-hero-image > span {
+  left: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px;
+  color: #102a4c !important;
+  background: #fff !important;
+  border-radius: 8px;
+}
+
+html[data-theme="blue"] #root .creator-hero :is(h1, h2, h3, p, span, small, strong, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .creator-hero .creator-hero-kicker {
+  color: #2458b8 !important;
+}
+
+html[data-theme="blue"] #root .creator-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+  padding: 0;
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .creator-hero::after {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .creator-hero > picture {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+
+html[data-theme="blue"] #root .creator-hero-photo {
+  position: static !important;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  opacity: 1 !important;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .creator-hero-content {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(22px, 4vw, 44px);
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .creator-hero-secondary {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #8196b1 !important;
+}
+
+html[data-theme="blue"] #root .creator-hero-image-note {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="blue"] #root .creator-hero-image-note :is(strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .workout-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  color: #102a4c !important;
+  background: #fff !important;
+  border: 1px solid #d7e2f0 !important;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+
+html[data-theme="blue"] #root .workout-hero-image {
+  position: static !important;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+html[data-theme="blue"] #root .workout-hero-shade {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root .workout-hero-content {
+  position: static !important;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: clamp(22px, 4vw, 44px);
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-hero-content :is(h2, p, .eyebrow, strong, small) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .workout-hero-content .eyebrow {
+  color: #2458b8 !important;
+}
+
+html[data-theme="blue"] #root .workout-image-disclosure {
+  right: auto !important;
+  bottom: 12px !important;
+  left: 12px !important;
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .workout-log-details {
+  color: #102a4c !important;
+  background: #fff !important;
+}
+
+html[data-theme="blue"] #root .workout-log-details summary {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root :is(th, td) {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root :is(button.active, a.active, .auth-tab-switch [aria-selected="true"],
+  .creator-tabs button.selected, .studio-tabs [aria-selected="true"]) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root :is(.bottom-nav-item.active, .bottom-nav-item.is-active) {
+  color: #102a4c !important;
+  background: #e8f1fe !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button) {
+  color: #fff !important;
+  background: #2767d8 !important;
+  border-color: #2767d8 !important;
+}
+
+html[data-theme="blue"] #root .social-auth-form-card .auth-back-button,
+html[data-theme="blue"] #root .social-auth-form-card .auth-secure-label {
+  color: #102a4c !important;
+  background: #f3f7fc !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .food-screen .food-categories button.active > span,
+html[data-theme="blue"] #root .food-screen .food-shortcuts button[aria-pressed="true"] > span {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .gym-partnership-hero {
+  color: #102a4c !important;
+  background: #fff !important;
+  border-color: #d7e2f0 !important;
+}
+
+html[data-theme="blue"] #root .gym-partnership-hero :is(h1, h2, h3, p, .eyebrow) {
+  color: #102a4c !important;
+}
+
+html[data-theme="blue"] #root .gym-partnership-hero .eyebrow {
+  color: #2458b8 !important;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="blue"] #root .workout-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="blue"] #root .workout-hero-image {
+    grid-column: 1;
+    grid-row: 1;
+    height: 220px;
+    min-height: 220px;
+  }
+
+  html[data-theme="blue"] #root .workout-hero-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px;
+  }
+
+  html[data-theme="blue"] #root .creator-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-theme="blue"] #root .creator-hero > picture {
+    grid-column: 1;
+    grid-row: 1;
+    height: 210px;
+    min-height: 210px;
+  }
+
+  html[data-theme="blue"] #root .creator-hero-photo {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  html[data-theme="blue"] #root .creator-hero-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px;
+  }
+}
+
+  html[data-theme="blue"] #root .logo-word-main {
+    color: #102a4c !important;
+  }
+
+  html[data-theme="blue"] #root :is(.mobile-header .icon-button, .mobile-header .shop-bag-button, .drawer-trigger,
+    .notification-bell, .feed-header-search, .mobile-profile-link) {
+    color: #102a4c !important;
+    background: #f3f7fc !important;
+    border-color: #d7e2f0 !important;
+  }
+
+  html[data-theme="blue"] #root :is(.mobile-header, .desktop-header) .logo-accent {
+    color: #2767d8 !important;
+  }
+
+  html[data-theme="blue"] #root :is(.bottom-nav-item, .drawer-group a:not(.active)) {
+    color: #52657f;
+  }
+
+  html[data-theme="blue"] #root .notification-center-full-page,
+  html[data-theme="blue"] #root .notification-center {
+    color: #102a4c;
+    background: #fff !important;
+  }
+
+  html[data-theme="blue"] #root .notification-center-list li,
+  html[data-theme="blue"] #root .notification-center-list li.is-read,
+  html[data-theme="blue"] #root .notification-center-list li.is-unread {
+    color: #102a4c !important;
+    background: #fff !important;
+    border-color: #d7e2f0 !important;
+    opacity: 1 !important;
+  }
+
+  html[data-theme="blue"] #root .notification-center-list :is(strong, p, small, time) {
+    color: #52657f !important;
+  }
+
+  html[data-theme="blue"] #root .notification-center-list li strong {
+    color: #102a4c !important;
+  }
+
+  html[data-theme="blue"] #root :is(button[aria-pressed="true"], [role="tab"][aria-selected="true"]) {
+    color: #fff !important;
+    background: #2767d8 !important;
+    border-color: #2767d8 !important;
+  }
+
+  html[data-theme="blue"] #root :is(.public-how-section, .public-experiences-section, .public-professional-section, .public-final-cta) {
+    color: #102a4c !important;
+    background: #fff !important;
+    border-color: #d7e2f0 !important;
+  }
+
+  html[data-theme="blue"] #root .public-landing :is(.public-how-section, .public-experiences-section, .public-professional-section, .public-final-cta) :is(h1, h2, h3) {
+    color: #102a4c !important;
+  }
+
+  html[data-theme="blue"] #root .public-landing :is(.public-how-section, .public-experiences-section, .public-professional-section, .public-final-cta) p {
+    color: #52657f !important;
+  }
+
+  html[data-theme="blue"] #root .public-landing .public-benefit-step {
+    color: #102a4c !important;
+    background: #f3f7fc !important;
+    border-color: #d7e2f0 !important;
+    box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+  }
+
+  html[data-theme="blue"] #root .public-landing .public-hero-photo-note {
+    color: #fff !important;
+    background: #102a4cf2 !important;
+    border-color: #fff !important;
+  }
+
+  html[data-theme="blue"] #root .public-landing .button.subtle {
+    color: #102a4c !important;
+    background: #fff !important;
+    border-color: #8196b1 !important;
+  }
+
+  html[data-theme="blue"] #root .public-final-cta {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .9fr);
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  html[data-theme="blue"] #root .public-final-cta::after {
+    display: none !important;
+  }
+
+  html[data-theme="blue"] #root .public-final-cta > img {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+  }
+
+  html[data-theme="blue"] #root .public-final-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: clamp(22px, 4vw, 44px);
+  }
+
+  html[data-theme="blue"] #root .public-final-copy :is(h2, p) {
+    color: #102a4c !important;
+  }
+
+  @media (max-width: 760px) {
+    html[data-theme="blue"] #root .public-final-cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[data-theme="blue"] #root .public-final-cta > img {
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 190px;
+      height: 190px;
+    }
+
+    html[data-theme="blue"] #root .public-final-copy {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 20px;
+    }
+  }
