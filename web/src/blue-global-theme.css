@@ -889,6 +889,19 @@ html[data-theme="blue"] #root :is(img, video, picture) {
 }
 
 @media (max-width: 760px) {
+  html[data-theme="blue"] #root .mobile-header {
+    position: relative !important;
+  }
+  html[data-theme="blue"] #root .mobile-header-brand {
+    position: absolute !important;
+    left: 50% !important;
+    width: max-content !important;
+    transform: translateX(-50%) !important;
+  }
+  html[data-theme="blue"] #root .mobile-header-brand .logo-mark {
+    display: inline-flex !important;
+    width: auto !important;
+  }
   html[data-theme="blue"] #root .mobile-header-brand .logo-word {
     display: none !important;
   }
