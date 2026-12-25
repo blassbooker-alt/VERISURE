@@ -645,7 +645,7 @@ html[data-theme="blue"] #root :is(
   .stories-experience, .stories-media-nav, .stories-row, .feed-tabs,
   .feed-filter-tabs, .food-search-hero, .gym-partnership-hero,
   .pass-hero, .workout-hero, .partner-store-brand-showcase
-) {
+):not(.shop-search-panel) {
   color: #14284a !important;
   background: #ffffff !important;
   background-image: none !important;
@@ -1619,7 +1619,7 @@ html[data-theme="blue"] #root .mobile-app .app-screen :is(
   [class*="-metric"], [class*="-filter"], [class*="-sidebar"], [class*="-rail"],
   [class*="-cta"], [class*="-steps"], [class*="-feature"], [class*="-status"],
   [class*="-controls"], [class*="-library"]
-):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]) {
+):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]):not(.shop-search-panel):not(.shop-hero-cta) {
   color: #183353 !important;
   background: #ffffff !important;
   background-image: none !important;
@@ -1631,7 +1631,7 @@ html[data-theme="blue"] #root .mobile-app .app-screen :is(
   [class*="-metric"], [class*="-filter"], [class*="-sidebar"], [class*="-rail"],
   [class*="-cta"], [class*="-steps"], [class*="-feature"], [class*="-status"],
   [class*="-controls"], [class*="-library"]
-):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]) :is(h1, h2, h3, h4, strong, p, small, span, label, legend, summary, time) {
+):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]):not([class*="reel"]):not([class*="story"]):not(.shop-search-panel):not(.shop-hero-cta) :is(h1, h2, h3, h4, strong, p, small, span, label, legend, summary, time) {
   color: #183353 !important;
 }
 html[data-theme="blue"] #root .mobile-app .app-screen :is(
