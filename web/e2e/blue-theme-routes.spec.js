@@ -8,6 +8,12 @@ const routes = [
   "/shop", "/cart", "/studio",
 ];
 
+test("unknown routes redirect to home instead of showing a broken page", async ({ page }) => {
+  await page.goto("/#/endereco-invalido");
+  await expect(page).toHaveURL(/#\/home$/);
+  await expect(page.locator("body")).not.toContainText("Página não encontrada");
+});
+
 test("32 primary routes keep the blue identity, readable text, and clear images on desktop and mobile", async ({ page }) => {
   test.setTimeout(180_000);
   const failures = [];
