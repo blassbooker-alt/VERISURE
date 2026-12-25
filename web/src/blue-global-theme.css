@@ -1566,7 +1566,7 @@ html[data-theme="blue"] #root .mobile-app .social-media-item video {
 
 /* Premium blue identity for the brand mark and profile shortcut. */
 html[data-theme="blue"] #root .logo-mark .logo-symbol {
-  filter: hue-rotate(122deg) saturate(1.08) !important;
+  filter: brightness(0) saturate(100%) invert(28%) sepia(92%) saturate(1645%) hue-rotate(213deg) brightness(86%) contrast(96%) !important;
 }
 html[data-theme="blue"] #root .mobile-header-actions .mobile-profile-link {
   display: grid !important;
@@ -1670,6 +1670,9 @@ html[data-theme="blue"] #root .social-chat-placeholder {
   color: #52647d !important;
   background: radial-gradient(ellipse at center, #f7faff 0, #ffffff 62%) !important;
 }
+html[data-theme="blue"] #root .social-messages-panel.no-conversations > .social-chat-placeholder {
+  display: grid !important;
+}
 html[data-theme="blue"] #root .social-chat-placeholder h3 {
   margin: 18px 0 7px !important;
   color: #14284a !important;
@@ -1681,6 +1684,12 @@ html[data-theme="blue"] #root .social-chat-placeholder p {
   color: #52647d !important;
   font-size: .8rem !important;
   line-height: 1.65 !important;
+}
+html[data-theme="blue"] #root .social-chat-placeholder > .button {
+  margin-top: 18px !important;
+  min-height: 44px !important;
+  padding-inline: 18px !important;
+  border-radius: 13px !important;
 }
 html[data-theme="blue"] #root .social-conversation-item {
   min-height: 72px !important;
@@ -1736,6 +1745,9 @@ html[data-theme="blue"] #root .community-feed-screen .story-item {
   }
   html[data-theme="blue"] #root .social-chat-placeholder {
     min-height: 220px !important;
+  }
+  html[data-theme="blue"] #root .social-messages-panel.no-conversations > .social-chat-placeholder {
+    display: none !important;
   }
 }
 
