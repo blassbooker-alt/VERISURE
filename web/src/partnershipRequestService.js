@@ -39,13 +39,22 @@ function normalizedRequest(request) {
   ]));
 }
 
+export function normalizePartnershipRequestError(error) {
+  const code = String(error?.code || "");
+  const message = String(error?.message || "");
+  if (code === "PGRST205" || /professional_partnership_requests|schema cache/i.test(message)) {
+    return new Error("A área de parcerias comerciais está temporariamente indisponível. Tente novamente quando a estrutura estiver ativada.");
+  }
+  return error instanceof Error ? error : new Error(message || "Não foi possível concluir a operação de parceria.");
+}
+
 export async function loadOwnPartnershipRequest(client, applicationId) {
   if (!client || !applicationId) return null;
   const { data, error } = await client.from("professional_partnership_requests")
     .select("id,application_id,profile_id,status,request_data,reviewer_note,submitted_at,reviewed_at,updated_at")
     .eq("application_id", applicationId)
     .maybeSingle();
-  if (error) throw error;
+  if (error) throw normalizePartnershipRequestError(error);
   return data || null;
 }
 
@@ -57,14 +66,14 @@ export async function savePartnershipRequest(client, profileId, applicationId, r
     p_application_id: applicationId,
     p_request_data: normalizedRequest(request),
   });
-  if (error) throw error;
+  if (error) throw normalizePartnershipRequestError(error);
   return data;
 }
 
 export async function submitPartnershipRequest(client, requestId) {
   if (!client || !requestId) throw new Error("Salve sua solicitação antes de enviá-la para análise.");
   const { data, error } = await client.rpc("submit_fortalfy_partnership_request", { p_request_id: requestId });
-  if (error) throw error;
+  if (error) throw normalizePartnershipRequestError(error);
   return data;
 }
 
@@ -75,7 +84,7 @@ export async function loadPartnershipRequestsForReview(client) {
     .neq("status", "draft")
     .order("submitted_at", { ascending: true })
     .limit(200);
-  if (error) throw error;
+  if (error) throw normalizePartnershipRequestError(error);
   return data || [];
 }
 
@@ -88,6 +97,6 @@ export async function reviewPartnershipRequest(client, requestId, status, review
     p_status: status,
     p_reviewer_note: String(reviewerNote).trim(),
   });
-  if (error) throw error;
+  if (error) throw normalizePartnershipRequestError(error);
   return data;
 }
