@@ -1969,3 +1969,62 @@ html[data-theme="blue"] #root .app-loading::before {
 @media (max-width: 380px) {
   html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav { width: calc(100% - 16px); left: 8px; }
 }
+
+/* Mobile drawer palette: remove the saturated navy slab and restore the light
+   navigation surface used throughout the blue Fortalfy experience. */
+@media (max-width: 1023px) {
+  html[data-theme="blue"] #root .navigation-drawer {
+    color: #173252;
+    background: #f7f9fc;
+    border: 1px solid #dbe4f0;
+    box-shadow: 18px 0 46px rgb(16 42 76 / 22%);
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-heading {
+    padding: 2px 0 15px;
+    border-bottom: 1px solid #dfe7f1;
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-heading .eyebrow { color: #245fc1; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-heading h2 { color: #142b4b; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-heading .icon-button {
+    color: #24476f;
+    background: #fff;
+    border: 1px solid #d7e2f0;
+    border-radius: 12px;
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-mobile-links {
+    scrollbar-color: #aabbd2 #edf2f8;
+    scrollbar-width: thin;
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group h3 {
+    color: #526984;
+    letter-spacing: .11em;
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a,
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a:not(.active) {
+    min-height: 58px;
+    color: #193452;
+    background: #fff;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgb(20 43 75 / 4%);
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a:hover {
+    color: #174da8;
+    background: #f0f5ff;
+    border-color: #c8d8f1;
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a.active {
+    color: #173d78;
+    background: #e8f0ff;
+    border-color: #9db9e9;
+    box-shadow: inset 3px 0 #2865ce, 0 3px 10px rgb(31 81 160 / 8%);
+  }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a > svg { color: #2767c8; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a strong { color: #142b4b; font-weight: 750; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a small { color: #52657e; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-group a.active small { color: #425d83; }
+  html[data-theme="blue"] #root .navigation-drawer .drawer-account-link {
+    color: #28496f;
+    border-top-color: #dce5f0;
+  }
+}
