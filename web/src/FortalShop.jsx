@@ -43,28 +43,14 @@ const shopInspiration = [
   { title: "Tapete de treino", category: "Acessórios", image: "fortalfy/shop-demo/09_tapete_exercicios.jpg" },
   { title: "Smartwatch", category: "Eletrônicos", image: "fortalfy/produtos/FS-WATCH-PRO.jpg" },
 ];
-const stitchFootwear = [
-  ["Tênis Obsidian Carbon Marathon", "Preto fosco · prata escovada"],
-  ["Tênis Ice Aero Road Runner", "Branco gelo · azul ardósia"],
-  ["Tênis Pine Ridge Trail Grip", "Verde pinho · areia"],
-  ["Tênis Graphite Stability Pro", "Grafite · cobre"],
-  ["Tênis Cobalt Speed Slip-On", "Azul cobalto · branco"],
-  ["Tênis Sandstone Court-Runner", "Areia · espresso"],
-  ["Tênis Crimson Tempo Racer", "Vermelho profundo · preto"],
-  ["Tênis Stone Architectural Trainer", "Pedra · obsidiana"],
-  ["Tênis Gunmetal All-Terrain Shield", "Gunmetal · branco gelo"],
-  ["Tênis Glacier Track Velocity", "Azul glaciar · ardósia"],
-].map(([name, colorways], index) => {
-  const folder = `Produto_${String(index + 1).padStart(2, "0")}`;
-  return { name, colorways, images: [1, 2, 3].map(number => publicAsset(`shop/stitch-drop06/${folder}/${folder}_Foto_${number}.png`)) };
-});
-
-function StitchFootwearCard({ item }) {
+function StitchDropProductCard({ item }) {
   const [activeImage, setActiveImage] = useState(0);
+  const category = /suplement|performance|linha pro/i.test(item.collection) ? "Nutrição" : /roup|vest|coleção exclusiva/i.test(item.collection) ? "Roupas" : "Acessórios";
+  const imageSource = image => /^https?:|^data:/i.test(image.src) ? image.src : publicAsset(image.src);
   return <article className="shop-stitch-card">
-    <div className="shop-stitch-image"><img src={item.images[activeImage]} alt={`${item.name} — imagem ${activeImage + 1} de 3`} loading="lazy" /></div>
-    <div className="shop-stitch-info"><span className="shop-stitch-kicker">FORTALFY PERFORMANCE</span><h3>{item.name}</h3><p>{item.colorways}</p>
-      <div className="shop-stitch-thumbs" aria-label={`Ângulos de ${item.name}`}>{item.images.map((image, index) => <button key={image} type="button" className={activeImage === index ? "is-active" : ""} onClick={() => setActiveImage(index)} aria-label={`Mostrar imagem ${index + 1} de ${item.name}`} aria-pressed={activeImage === index}><img src={image} alt="" loading="lazy" /></button>)}</div>
+    <div className="shop-stitch-image"><img src={imageSource(item.images[activeImage])} alt={`${item.name} — ${item.images[activeImage].label}`} loading="lazy" decoding="async" onError={event => recoverShopImage(event, category)} /></div>
+    <div className="shop-stitch-info"><span className="shop-stitch-kicker">{item.collection}</span><h3>{item.name}</h3><p>Galeria do produto · 3 imagens</p>
+      <div className="shop-stitch-thumbs" aria-label={`Fotos de ${item.name}`}>{item.images.map((image, index) => <button key={`${item.id}-${index}`} type="button" className={activeImage === index ? "is-active" : ""} onClick={() => setActiveImage(index)} aria-label={`Mostrar ${image.label} de ${item.name}`} aria-pressed={activeImage === index}><img src={imageSource(image)} alt="" loading="lazy" decoding="async" onError={event => recoverShopImage(event, category)} /></button>)}</div>
     </div>
   </article>;
 }
@@ -177,6 +163,29 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
   const [previewCheckoutOpen, setPreviewCheckoutOpen] = useState(false);
   const [previewOrder, setPreviewOrder] = useState(null);
   const [visibleProductLimit, setVisibleProductLimit] = useState(24);
+  const [dropProducts, setDropProducts] = useState([]);
+  const [dropCollection, setDropCollection] = useState("Todas as coleções");
+  const [visibleDropLimit, setVisibleDropLimit] = useState(24);
+  const [dropCatalogLoading, setDropCatalogLoading] = useState(true);
+  const [dropCatalogError, setDropCatalogError] = useState("");
+  const [dropCatalogRevision, setDropCatalogRevision] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setDropCatalogLoading(true);
+    setDropCatalogError("");
+    fetch(publicAsset("shop/stitch-drops-catalog.json"))
+      .then(response => { if (!response.ok) throw new Error("Falha ao carregar catálogo visual."); return response.json(); })
+      .then(products => { if (active) { setDropProducts(Array.isArray(products) ? products : []); setDropCatalogError(""); } })
+      .catch(error => { console.error("Não foi possível carregar as coleções FortalShop.", error); if (active) { setDropProducts([]); setDropCatalogError("Não foi possível carregar as coleções agora."); } })
+      .finally(() => { if (active) setDropCatalogLoading(false); });
+    return () => { active = false; };
+  }, [dropCatalogRevision]);
+
+  const dropCollections = useMemo(() => ["Todas as coleções", ...new Set(dropProducts.map(product => product.collection))], [dropProducts]);
+  const filteredDropProducts = useMemo(() => dropCollection === "Todas as coleções" ? dropProducts : dropProducts.filter(product => product.collection === dropCollection), [dropCollection, dropProducts]);
+  const visibleDropProducts = useMemo(() => filteredDropProducts.slice(0, visibleDropLimit), [filteredDropLimit, filteredDropProducts]);
+  useEffect(() => setVisibleDropLimit(24), [dropCollection]);
 
   useEffect(() => setDialog(initialDialog), [initialDialog]);
   useEffect(() => {
@@ -250,8 +259,9 @@ export default function FortalShop({ client, cart, setCart, initialDialog = "", 
         </div>
       </section>
       <section className="shop-stitch-editorial" aria-labelledby="shop-stitch-title">
-        <div className="shop-stitch-heading"><div><span className="eyebrow">FORTALFY PERFORMANCE · DROP 06</span><h2 id="shop-stitch-title">Calçados para cada ritmo</h2><p>Conheça os modelos e explore cada um por três ângulos.</p></div><span className="shop-stitch-count">10 modelos</span></div>
-        <div className="shop-stitch-grid">{stitchFootwear.map(item => <StitchFootwearCard key={item.name} item={item} />)}</div>
+        <div className="shop-stitch-heading"><div><span className="eyebrow">COLEÇÕES FORTALFY · CATÁLOGO VISUAL</span><h2 id="shop-stitch-title">Explore os produtos por coleção</h2><p>Veja cada item em três fotos fornecidas nas coleções da FortalFy.</p></div><span className="shop-stitch-count">{dropProducts.length ? `${dropProducts.length} produtos · ${dropProducts.length * 3} fotos` : dropCatalogLoading ? "Carregando catálogo" : "Catálogo indisponível"}</span></div>
+        {dropProducts.length > 0 && <div className="shop-stitch-collections" role="group" aria-label="Filtrar coleções FortalShop">{dropCollections.map(collectionName => <button type="button" key={collectionName} className={dropCollection === collectionName ? "is-active" : ""} aria-pressed={dropCollection === collectionName} onClick={() => setDropCollection(collectionName)}>{collectionName}</button>)}</div>}
+        {visibleDropProducts.length > 0 ? <><div className="shop-stitch-grid">{visibleDropProducts.map(item => <StitchDropProductCard key={item.id} item={item} />)}</div>{visibleDropLimit < filteredDropProducts.length && <div className="shop-load-more"><button type="button" className="button subtle" onClick={() => setVisibleDropLimit(limit => limit + 24)}>Mostrar mais produtos <span>{visibleDropProducts.length} de {filteredDropProducts.length}</span></button></div>}</> : dropCatalogLoading ? <p className="shop-marketplace-status" role="status">Carregando produtos das coleções…</p> : <div className="shop-marketplace-status is-error" role="alert"><span>{dropCatalogError || "Nenhum produto encontrado nesta coleção."}</span><button type="button" className="button subtle" onClick={() => setDropCatalogRevision(value => value + 1)}>Tentar novamente</button></div>}
       </section>
       <section className="shop-departments" id="shop-departments" aria-label="Categorias de produtos">
         <div className="shop-section-heading"><div><span className="eyebrow">ESCOLHA SUA CATEGORIA</span><h2>Treino, recuperação e bem-estar</h2></div></div>

@@ -3857,6 +3857,10 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
 #root .shop-screen .shop-stitch-heading h2 { margin: 5px 0 4px; color: var(--color-text-primary, #142847); font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -.035em; }
 #root .shop-screen .shop-stitch-heading p { margin: 0; color: var(--color-text-secondary, #526783); font-size: .88rem; }
 #root .shop-screen .shop-stitch-count { padding: 8px 11px; color: #304e7e; background: #eef3fb; border: 1px solid #dce5f3; border-radius: 999px; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+#root .shop-screen .shop-stitch-collections { display: flex; gap: 9px; overflow-x: auto; padding: 2px 1px 6px; scrollbar-width: thin; }
+#root .shop-screen .shop-stitch-collections button { flex: 0 0 auto; padding: 9px 13px; color: #304e7e; background: #fff; border: 1px solid #dbe3ef; border-radius: 999px; font: inherit; font-size: .75rem; font-weight: 650; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+#root .shop-screen .shop-stitch-collections button:hover { border-color: #315fd2; }
+#root .shop-screen .shop-stitch-collections button.is-active { color: #fff; background: #315fd2; border-color: #315fd2; }
 #root .shop-screen .shop-stitch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 #root .shop-screen .shop-stitch-card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #dbe3ef; border-radius: 17px; box-shadow: 0 8px 24px rgb(24 47 83 / 6%); }
 #root .shop-screen .shop-stitch-image { display: grid; place-items: center; aspect-ratio: 1.2; overflow: hidden; background: linear-gradient(145deg, #f7f9fc, #edf2f8); }
@@ -3873,6 +3877,8 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   #root .shop-screen .shop-stitch-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
   #root .shop-screen .shop-stitch-heading h2 { font-size: 1.35rem; }
   #root .shop-screen .shop-stitch-count { font-size: .67rem; }
+  #root .shop-screen .shop-stitch-collections { width: calc(100vw - 32px); margin-right: -8px; }
+  #root .shop-screen .shop-stitch-collections button { padding: 8px 11px; font-size: .68rem; }
   #root .shop-screen .shop-stitch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #root .shop-screen .shop-stitch-card { border-radius: 13px; }
   #root .shop-screen .shop-stitch-info { padding: 10px; }
