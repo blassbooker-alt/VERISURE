@@ -4,6 +4,13 @@ test("FortalShop displays supplied products with local photos and no invented pr
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/shop");
 
+  const heroImage = page.getByRole("img", { name: "Atleta Fortalfy com óculos esportivos e garrafa de hidratação" });
+  await expect(heroImage).toBeVisible();
+  await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  const exploreCollections = page.getByRole("button", { name: /Explorar coleções/ });
+  await expect(exploreCollections).toBeVisible();
+  await exploreCollections.click();
+
   await expect(page.getByRole("heading", { name: "Explore por coleção" })).toBeVisible();
   await expect(page.locator(".shop-department-card")).toHaveCount(10);
   await expect(page.locator(".shop-product-card")).toHaveCount(24);

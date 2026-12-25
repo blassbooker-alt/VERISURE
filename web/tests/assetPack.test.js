@@ -25,20 +25,23 @@ function assertPublicAsset(url) {
 test("the supplied 82-image core pack is optimized and demo-gallery assets stay separate", () => {
   const files = listFiles(assetRoot);
   const catalogFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-catalog/"));
+  const shopCampaignFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-campaign/"));
   const productFiles = files.filter(path => {
     const normalized = path.toLowerCase().replaceAll("\\", "/");
-    return !normalized.includes("/campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/") && !normalized.includes("/shop-catalog/");
+    return !normalized.includes("/campaign/") && !normalized.includes("/shop-campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/") && !normalized.includes("/shop-catalog/");
   });
   assert.equal(catalogFiles.length, 1200);
   assert.ok(catalogFiles.every(path => path.endsWith(".jpg")));
   assert.equal(productFiles.length, 82);
-  assert.equal(files.length, 1348);
+  assert.equal(shopCampaignFiles.length, 1);
+  assert.ok(shopCampaignFiles.every(path => path.endsWith(".jpeg") && statSync(path).size < 400 * 1024));
+  assert.equal(files.length, 1349);
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
   assert.deepEqual(
     readdirSync(assetRoot).sort(),
-    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-catalog", "shop-demo", "treino", "workout"],
+    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-campaign", "shop-catalog", "shop-demo", "treino", "workout"],
   );
 });
 
@@ -72,6 +75,7 @@ test("catalog, food, workout, and shop-offer records point to packaged assets", 
 test("the login and shop campaign banners are available as packaged assets", () => {
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-a.jpg");
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-b.jpg");
+  assertPublicAsset("/assets/fortalfy/shop-campaign/studio-hydration-hero.jpeg");
 });
 
 test("transactional email artwork is optimized and mapped to its message", () => {

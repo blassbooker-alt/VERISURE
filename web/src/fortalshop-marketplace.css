@@ -18,31 +18,22 @@
 #root .shop-screen .shop-search-panel {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, .78fr);
-  align-items: center;
-  gap: 22px 42px;
-  overflow: visible;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
   margin: 0 0 30px;
-  padding: clamp(26px, 4vw, 52px);
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 93% 4%, rgb(199 237 104 / 18%), transparent 34%),
-    linear-gradient(125deg, #102a4c 0%, #153958 58%, #1d4b69 100%);
+  padding: 0;
+  color: #fff !important;
+  background: linear-gradient(135deg, #102a4c 0%, #153958 100%) !important;
   border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 28px;
   box-shadow: 0 22px 54px rgb(16 42 76 / 18%);
 }
 
 #root .shop-screen .shop-search-panel::after {
-  position: absolute;
-  top: 22px;
-  right: 25px;
-  width: 76px;
-  height: 76px;
-  border: 1px solid rgb(199 237 104 / 24%);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
+  display: none;
 }
 
 #root .shop-screen .shop-intro-copy,
@@ -52,6 +43,12 @@
   max-width: none;
   position: relative;
   z-index: 1;
+}
+
+#root .shop-screen .shop-intro-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 3.5vw, 44px) 14px;
 }
 
 #root .shop-screen .shop-intro-copy .eyebrow {
@@ -82,8 +79,80 @@
   line-height: 1.6;
 }
 
-#root .shop-screen .shop-search-area {
+#root .shop-screen .shop-hero-cta {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 21px;
+  padding: 0 18px;
+  color: #102a4c !important;
+  background: var(--shop-market-lime) !important;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 16%);
+  font-size: .83rem;
+  font-weight: 820;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+#root .shop-screen .shop-hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 22%);
+}
+
+#root .shop-screen .shop-hero-visual {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 3;
   min-width: 0;
+  min-height: 410px;
+  overflow: hidden;
+  margin: 0;
+  background: #f5f6f7;
+}
+
+#root .shop-screen .shop-hero-visual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+#root .shop-screen .shop-hero-visual figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 5px;
+  padding: 55px 24px 19px;
+  color: #fff !important;
+  background: linear-gradient(transparent, rgb(10 29 49 / 74%));
+}
+
+#root .shop-screen .shop-hero-visual figcaption > span {
+  color: var(--shop-market-lime) !important;
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+
+#root .shop-screen .shop-hero-visual figcaption > strong {
+  color: #fff !important;
+  font-size: clamp(1rem, 1.6vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+#root .shop-screen .shop-search-area {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  padding: 10px clamp(24px, 3.5vw, 44px) 0;
 }
 
 #root .shop-screen .shop-search {
@@ -146,11 +215,13 @@
 }
 
 #root .shop-screen .shop-source-summary {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  grid-row: 3;
   display: flex;
   align-items: center;
   gap: 19px;
-  padding-top: 17px;
+  margin-top: 19px;
+  padding: 17px clamp(24px, 3.5vw, 44px) 27px;
   color: rgb(255 255 255 / 78%);
   border-top: 1px solid rgb(255 255 255 / 16%);
   font-size: .78rem;
@@ -160,10 +231,11 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  color: rgb(255 255 255 / 78%) !important;
 }
 
 #root .shop-screen .shop-source-summary strong {
-  color: #fff;
+  color: #fff !important;
   font-size: 1.15rem;
   font-weight: 820;
 }
@@ -665,17 +737,43 @@
 
   #root .shop-screen .shop-search-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    grid-template-rows: auto auto auto auto;
+    gap: 0;
     margin-bottom: 25px;
-    padding: 24px 19px 19px;
+    padding: 0;
     border-radius: 22px;
   }
 
   #root .shop-screen .shop-search-panel::after {
-    top: 14px;
-    right: 14px;
-    width: 45px;
-    height: 45px;
+    display: none;
+  }
+
+  #root .shop-screen .shop-hero-visual {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: clamp(190px, 56vw, 245px);
+  }
+
+  #root .shop-screen .shop-hero-visual > img {
+    object-position: 64% 38%;
+  }
+
+  #root .shop-screen .shop-hero-visual figcaption {
+    padding: 44px 18px 14px;
+  }
+
+  #root .shop-screen .shop-hero-visual figcaption > span {
+    font-size: .57rem;
+  }
+
+  #root .shop-screen .shop-hero-visual figcaption > strong {
+    font-size: 1rem;
+  }
+
+  #root .shop-screen .shop-intro-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 22px 19px 0;
   }
 
   #root .shop-screen .shop-intro-copy .eyebrow {
@@ -694,6 +792,18 @@
     font-size: .85rem;
   }
 
+  #root .shop-screen .shop-hero-cta {
+    min-height: 42px;
+    margin-top: 15px;
+    font-size: .78rem;
+  }
+
+  #root .shop-screen .shop-search-area {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 18px 19px 0;
+  }
+
   #root .shop-screen .shop-search {
     min-height: 52px;
     gap: 8px;
@@ -707,14 +817,26 @@
   }
 
   #root .shop-screen .shop-source-summary {
-    gap: 10px;
-    padding-top: 13px;
+    grid-column: 1;
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    padding: 14px 19px 19px;
     font-size: .65rem;
   }
 
   #root .shop-screen .shop-source-summary > span {
-    gap: 4px;
-    white-space: nowrap;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    white-space: normal;
+  }
+
+  #root .shop-screen .shop-source-summary > i {
+    display: none;
   }
 
   #root .shop-screen .shop-source-summary strong {
@@ -915,7 +1037,7 @@
 
 @media (max-width: 370px) {
   #root .shop-screen .shop-source-summary {
-    gap: 7px;
+    gap: 6px;
     font-size: .59rem;
   }
 
@@ -951,4 +1073,32 @@
   #root .shop-screen .shop-department-art img {
     transition: none;
   }
+}
+
+html[data-theme="blue"] #root .shop-screen .shop-search-panel {
+  color: #fff !important;
+  background: linear-gradient(135deg, #102a4c 0%, #153958 100%) !important;
+}
+
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-intro-copy .eyebrow,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-intro-copy > p,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-search-title,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-source-summary > span,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-source-summary strong,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-visual figcaption,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-visual figcaption > span,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-visual figcaption > strong {
+  color: #fff !important;
+}
+
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-intro-copy .eyebrow,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-visual figcaption > span {
+  color: var(--shop-market-lime) !important;
+}
+
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta,
+html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hover {
+  color: #102a4c !important;
+  background: var(--shop-market-lime) !important;
+  border-color: var(--shop-market-lime) !important;
 }
