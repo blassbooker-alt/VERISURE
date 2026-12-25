@@ -1136,7 +1136,7 @@ html[data-theme="blue"] #root .home-screen .home-context-card {
   min-height: 250px !important;
   align-items: center !important;
   color: #102a4c !important;
-  background: linear-gradient(135deg, #e7eef9 0%, #f7f9fc 58%, #dce8f7 100%) !important;
+  background: linear-gradient(115deg, #ffffff 0%, #f4f7fb 68%, #e3ecf8 100%) !important;
   border: 1px solid #c9d7e9 !important;
 }
 html[data-theme="blue"] #root .home-screen .home-context-card > img,
@@ -1146,10 +1146,26 @@ html[data-theme="blue"] #root .home-screen .home-context-card > .home-context-sh
 html[data-theme="blue"] #root .home-screen .home-context-copy {
   position: relative !important;
   z-index: 1 !important;
-  width: min(100%, 680px) !important;
-  padding: 8px !important;
+  width: min(100%, 760px) !important;
+  padding: 12px !important;
   color: #102a4c !important;
   background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-theme="blue"] #root .home-screen .home-context-card::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  right: 7% !important;
+  top: 50% !important;
+  width: clamp(130px, 18vw, 230px) !important;
+  aspect-ratio: 1 !important;
+  transform: translateY(-50%) !important;
+  border: 1px solid #c5d5eb !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at center, #d9e6f6 0 28%, #edf3fa 29% 51%, #f6f8fb 52% 100%) !important;
+  pointer-events: none !important;
 }
 html[data-theme="blue"] #root .home-screen .home-context-copy :is(h2, p, .eyebrow) {
   color: #102a4c !important;
@@ -1181,7 +1197,235 @@ html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut 
 html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut > svg {
   color: #2855c5 !important;
 }
+html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut > svg:first-child {
+  background: #e4edf9 !important;
+}
 html[data-theme="blue"] #root .home-screen .home-section-heading .eyebrow,
 html[data-theme="blue"] #root .home-screen .home-context-copy .eyebrow {
   color: #344866 !important;
+}
+
+/* Bring route specific panels into the same light, high contrast system. */
+html[data-theme="blue"] #root :is(
+  .workout-panel, .workout-log-details, .weekly-plan-card, .weekly-empty,
+  .performance-card, .performance-metric, .performance-chart-card, .dash-panel,
+  .nutrition-plan-card, .nutrition-week-card, .academy-empty, .studio-controls,
+  .studio-preview-column, .creator-steps-section, .creator-step-card,
+  .creator-pillar-card, .creator-audience-card, .creator-program-card,
+  .professional-directory-filters, .professional-directory-rail section,
+  .professional-category-card, .partner-cta, .pass-hero, .pass-account-panel > section,
+  .pass-discovery, .partner-discovery, .community-hub-feature,
+  .notification-center-list li, .notification-settings-card
+):not([class*="image"]):not([class*="photo"]):not([class*="media"]):not([class*="video"]) {
+  color: #102a4c !important;
+  background-color: #ffffff !important;
+  border-color: #d1ddeb !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+html[data-theme="blue"] #root :is(
+  .workout-panel, .workout-log-details, .weekly-plan-card, .weekly-empty,
+  .performance-card, .performance-metric, .performance-chart-card, .dash-panel,
+  .nutrition-plan-card, .nutrition-week-card, .academy-empty, .studio-controls,
+  .studio-preview-column, .creator-steps-section, .creator-step-card,
+  .creator-pillar-card, .creator-audience-card, .creator-program-card,
+  .professional-directory-filters, .professional-directory-rail section,
+  .professional-category-card, .partner-cta, .pass-hero, .pass-account-panel > section,
+  .pass-discovery, .partner-discovery, .community-hub-feature,
+  .notification-center-list li, .notification-settings-card
+) :is(h1, h2, h3, h4, strong, p, small, span, label, legend, summary, time, li) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root :is(.button.primary, button.primary, a.primary, .lime-button, button.lime-button, a.lime-button) {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-color: #2855c5 !important;
+}
+html[data-theme="blue"] #root input[type="checkbox"],
+html[data-theme="blue"] #root input[type="radio"],
+html[data-theme="blue"] #root input[type="range"] {
+  accent-color: #2855c5 !important;
+}
+
+html[data-theme="blue"] #root .workout-screen .workout-hero {
+  color: #102a4c !important;
+  background: linear-gradient(110deg, #ffffff 0%, #edf3fa 100%) !important;
+  border-color: #cbd8e8 !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-shade { display: none !important; }
+html[data-theme="blue"] #root .workout-screen .workout-hero-content {
+  color: #102a4c !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  border-radius: 16px !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-content :is(.eyebrow, h2, p) { color: #183353 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-coach-link {
+  color: #183353 !important;
+  background: #eaf1fa !important;
+  border-color: #c9d8eb !important;
+}
+html[data-theme="blue"] #root .community-hub-screen .community-hub-feature {
+  min-height: 260px !important;
+  color: #102a4c !important;
+  background: linear-gradient(120deg, #ffffff 0%, #edf3fa 100%) !important;
+}
+html[data-theme="blue"] #root .community-hub-screen .community-hub-feature > img,
+html[data-theme="blue"] #root .community-hub-screen .community-hub-feature-shade { display: none !important; }
+html[data-theme="blue"] #root .community-hub-feature-copy,
+html[data-theme="blue"] #root .community-hub-feature-copy > strong { color: #102a4c !important; }
+html[data-theme="blue"] #root .pass-hero {
+  background: linear-gradient(115deg, #ffffff 0%, #edf3fa 70%, #dce8f7 100%) !important;
+  color: #102a4c !important;
+}
+html[data-theme="blue"] #root .pass-hero::after { display: none !important; }
+html[data-theme="blue"] #root .pass-hero-overlay,
+html[data-theme="blue"] #root .pass-hero-overlay :is(span, h2, p) { color: #102a4c !important; }
+html[data-theme="blue"] #root .pass-hero .logo-word-main { color: #102a4c !important; }
+html[data-theme="blue"] #root .pass-hero .logo-accent { color: #2855c5 !important; }
+
+html[data-theme="blue"] #root .food-screen .food-search-copy {
+  color: #102a4c !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+html[data-theme="blue"] #root .food-screen .food-search-copy :is(.eyebrow, h2, p) { color: #102a4c !important; }
+html[data-theme="blue"] #root .food-screen :is(.food-topbar, .food-delivery-address, .food-search-row, .food-search-field) {
+  color: #102a4c !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+}
+
+html[data-theme="blue"] #root .notification-center-list li {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) 20px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 88px !important;
+  overflow: visible !important;
+  padding: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  border-left: 3px solid #2855c5 !important;
+  border-radius: 14px !important;
+}
+html[data-theme="blue"] #root .notification-center-list .notification-content-button {
+  display: grid !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 8px 0 !important;
+  color: #183353 !important;
+  background: transparent !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+html[data-theme="blue"] #root .notification-center-list .notification-content-button :is(strong, p, small, time) {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 0 4px !important;
+  color: #183353 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+html[data-theme="blue"] #root .notification-center-list li > button span { background: #2855c5 !important; }
+html[data-theme="blue"] #root .notification-center-list li.is-read { opacity: 1 !important; }
+
+html[data-theme="blue"] #root .professional-directory-filters,
+html[data-theme="blue"] #root .professional-directory-rail section,
+html[data-theme="blue"] #root .professional-directory-empty {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+html[data-theme="blue"] #root .professional-directory-filters :is(h2, h3, p, span, label, legend, small),
+html[data-theme="blue"] #root .professional-directory-rail :is(h2, h3, p, span, label, small),
+html[data-theme="blue"] #root .professional-directory-empty :is(h2, h3, p, span) { color: #183353 !important; }
+
+html[data-theme="blue"] #root .creator-screen .creator-hero {
+  color: #102a4c !important;
+  background: linear-gradient(115deg, #ffffff, #eaf1fa) !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .creator-screen .creator-hero::after { display: none !important; }
+html[data-theme="blue"] #root .creator-screen .creator-hero-photo { opacity: 1 !important; }
+html[data-theme="blue"] #root .creator-screen .creator-hero-content {
+  color: #102a4c !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+  border-radius: 16px !important;
+}
+html[data-theme="blue"] #root .creator-screen .creator-hero-content :is(h2, p, span, small) { color: #183353 !important; }
+html[data-theme="blue"] #root .studio-screen :is(.studio-controls, .studio-preview-column, .studio-library) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .studio-screen :is(.studio-controls, .studio-preview-column, .studio-library) :is(h2, h3, p, span, label, small) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .studio-screen :is(.studio-format.active, .studio-style.active, .studio-palette.active) {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-color: #2855c5 !important;
+}
+html[data-theme="blue"] #root .academy-screen :is(.academy-empty, .academy-empty-state, .academy-course-empty) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+}
+html[data-theme="blue"] #root .academy-screen :is(.academy-empty, .academy-empty-state, .academy-course-empty) :is(h2, h3, p, span, small) {
+  color: #183353 !important;
+}
+
+html[data-theme="blue"] #root .social-profile-cover {
+  background: linear-gradient(115deg, #dfe9f6, #f3f7fc 64%, #c9d8eb) !important;
+  background-image: none !important;
+}
+html[data-theme="blue"] #root .social-profile-cover::after { display: none !important; }
+html[data-theme="blue"] #root .social-profile-cover-edit {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd8e8 !important;
+}
+
+html[data-theme="blue"] #root .professional-root :is(.professional-entry-page, .professional-category-card, .pro-profile-hero, .dash-sidebar, .dash-panel, .dash-metric, .professional-applications-list) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #d1ddeb !important;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%) !important;
+}
+html[data-theme="blue"] #root .professional-root :is(.professional-entry-page, .professional-category-card, .pro-profile-hero, .dash-sidebar, .dash-panel, .dash-metric, .professional-applications-list) :is(h1, h2, h3, h4, p, strong, span, small, label) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .professional-root :is(.dash-sidebar a.active, .dash-nav-item.current) {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+}
+
+html[data-theme="blue"] #root .food-screen .food-search-hero {
+  background-color: #eef3fa !important;
+  background-image: none !important;
+  border: 1px solid #d1ddeb !important;
+}
+html[data-theme="blue"] #root .food-screen .food-search-hero::before,
+html[data-theme="blue"] #root .food-screen .food-search-hero::after { display: none !important; }
+html[data-theme="blue"] #root .food-screen .food-search-hero-image {
+  opacity: 1 !important;
+  filter: none !important;
+  object-position: right center !important;
+}
+html[data-theme="blue"] #root .food-screen .food-search-copy { position: relative !important; z-index: 2 !important; }
+
+html[data-theme="blue"] #root :is(.food-topbar, .food-search-row, .shop-search, .shop-search-bar, .social-search-field, .search-field) {
+  color: #183353 !important;
+  background: #ffffff !important;
+  border-color: #cbd8e8 !important;
+}
+html[data-theme="blue"] #root :is(.food-topbar, .food-search-row, .shop-search, .shop-search-bar, .social-search-field, .search-field) svg {
+  color: #2855c5 !important;
 }
