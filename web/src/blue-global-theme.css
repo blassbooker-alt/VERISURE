@@ -1130,3 +1130,58 @@ html[data-theme="blue"] #root #fortalfy-desktop-navigation :is(a[aria-current="p
     width: auto !important;
   }
 }
+
+/* Home contrast and layout correction: keep the global blue identity readable. */
+html[data-theme="blue"] #root .home-screen .home-context-card {
+  min-height: 250px !important;
+  align-items: center !important;
+  color: #102a4c !important;
+  background: linear-gradient(135deg, #e7eef9 0%, #f7f9fc 58%, #dce8f7 100%) !important;
+  border: 1px solid #c9d7e9 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-context-card > img,
+html[data-theme="blue"] #root .home-screen .home-context-card > .home-context-shade {
+  display: none !important;
+}
+html[data-theme="blue"] #root .home-screen .home-context-copy {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(100%, 680px) !important;
+  padding: 8px !important;
+  color: #102a4c !important;
+  background: transparent !important;
+}
+html[data-theme="blue"] #root .home-screen .home-context-copy :is(h2, p, .eyebrow) {
+  color: #102a4c !important;
+}
+html[data-theme="blue"] #root .home-screen :is(.home-performance, .home-shortcuts) {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  color: #102a4c !important;
+  background: #ffffff !important;
+  border: 1px solid #d1ddeb !important;
+}
+html[data-theme="blue"] #root .home-screen :is(.home-performance, .home-shortcuts) :is(h2, p, strong, span, small, .eyebrow) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-performance .home-empty-activity {
+  color: #344866 !important;
+  background: #f1f5fa !important;
+  border: 1px solid #d7e2f0 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut {
+  color: #102a4c !important;
+  background: #f3f6fb !important;
+  border: 1px solid #cbd8e8 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut :is(strong, span) {
+  color: #183353 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-clean-shortcuts .home-shortcut > svg {
+  color: #2855c5 !important;
+}
+html[data-theme="blue"] #root .home-screen .home-section-heading .eyebrow,
+html[data-theme="blue"] #root .home-screen .home-context-copy .eyebrow {
+  color: #344866 !important;
+}
