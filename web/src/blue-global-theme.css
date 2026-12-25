@@ -1526,3 +1526,24 @@ html[data-theme="blue"] #root :is(.food-topbar, .food-search-row, .shop-search, 
 html[data-theme="blue"] #root :is(.food-topbar, .food-search-row, .shop-search, .shop-search-bar, .social-search-field, .search-field) svg {
   color: #2855c5 !important;
 }
+html[data-theme="blue"] #root .social-media-error {
+  position: absolute !important;
+  inset: 12px !important;
+  z-index: 4 !important;
+  display: grid !important;
+  align-content: center !important;
+  justify-items: center !important;
+  gap: 10px !important;
+  padding: 18px !important;
+  color: #183353 !important;
+  background: #f3f7fc !important;
+  border: 1px solid #cbd8e8 !important;
+  border-radius: 14px !important;
+  font: inherit !important;
+}
+html[data-theme="blue"] #root .social-media-error strong {
+  padding: 8px 14px !important;
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-radius: 999px !important;
+}
