@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterShopProducts, getShopDepartment, shopProducts } from "../src/shopData.js";
+import { filterShopProducts, getShopCollectionLabel, getShopDepartment, shopProducts } from "../src/shopData.js";
 
 const catalogProducts = shopProducts;
 
@@ -20,6 +20,22 @@ test("FortalShop search is case-insensitive, accent-insensitive, and matches all
   const collectionResults = filterShopProducts(catalogProducts, { search: "COLECAO EXCLUSIVA" });
   assert.ok(collectionResults.length > 0);
   assert.ok(collectionResults.every(item => /Coleção Exclusiva/.test(item.collection)));
+});
+
+test("FortalShop search includes the product specifications supplied with the catalog", () => {
+  const results = filterShopProducts(catalogProducts, { search: "pala assimétrica" });
+  assert.ok(results.some(product => product.id === "catalogo-exclusivo-01"));
+});
+
+test("FortalShop search tolerates one typing error in longer terms", () => {
+  const results = filterShopProducts(catalogProducts, { search: "pala assimetrca" });
+  assert.ok(results.some(product => product.id === "catalogo-exclusivo-01"));
+});
+
+test("FortalShop collection filters use concise labels without losing unknown names", () => {
+  assert.equal(getShopCollectionLabel("Catálogo Exclusivo"), "Exclusivo");
+  assert.equal(getShopCollectionLabel("Drop 06 Bonés, Óculos & Tênis Esportivos"), "Bonés & tênis 06");
+  assert.equal(getShopCollectionLabel("Coleção sem mapeamento"), "Coleção sem mapeamento");
 });
 
 test("FortalShop price sorting preserves all products when source prices are missing", () => {

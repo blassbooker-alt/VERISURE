@@ -927,7 +927,6 @@ function loadLocalValue(key, fallback) {
 }
 
 const ACTIVITY_STORAGE_KEY = "fortalfy.activity.local.v1";
-const SHOP_CART_STORAGE_KEY = "fortalfy.shop.cart.local.v1";
 
 function normalizeActivity(value) {
   const mealEntries = normalizeMealEntries(value?.mealEntries);
@@ -962,18 +961,6 @@ function normalizeActivity(value) {
     waterEntries,
     foodOrders,
   };
-}
-
-function loadShopCart() {
-  const saved = loadLocalValue(SHOP_CART_STORAGE_KEY, []);
-  if (!Array.isArray(saved)) return [];
-  return saved.filter(line => line
-    && typeof line.id === "string"
-    && ((line.options && typeof line.options === "object" && !Array.isArray(line.options)
-      && Object.values(line.options).every(value => typeof value === "string"))
-      || (typeof line.shade === "string" && typeof line.size === "string"))
-    && Number.isInteger(line.quantity)
-    && line.quantity > 0);
 }
 
 function compressProfileImage(file, maximumBytes = 650000) {
@@ -2348,7 +2335,6 @@ function AppContent() {
   const [activity, setActivity] = useState(() => normalizeActivity(loadLocalValue(ACTIVITY_STORAGE_KEY, null)));
   const [activityOwnerId, setActivityOwnerId] = useState(null);
   const [activityError, setActivityError] = useState("");
-  const [shopCart, setShopCart] = useState(loadShopCart);
   const [savedArts, setSavedArts] = useState([]);
   const [studioArtwork, setStudioArtwork] = useState(null);
   const [feedArts, setFeedArts] = useState([]);
@@ -2975,14 +2961,6 @@ function AppContent() {
       setToast("O registro está visível, mas não pôde ser salvo neste navegador.");
     }
   }, [activity, accountUserId, authReady]);
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(SHOP_CART_STORAGE_KEY, JSON.stringify(shopCart));
-    } catch (error) {
-      console.error("Não foi possível persistir a sacola da FortalShop neste dispositivo.", error);
-      setToast("A sacola está visível, mas não pôde ser salva neste navegador.");
-    }
-  }, [shopCart]);
   const mobilePaths = ["/home", "/community", "/communities", "/agenda", "/ia", "/connect", "/benefits", "/challenges", "/more", "/activity", "/feed", "/reels", "/people", "/messages", "/food", "/pass", "/profile", "/workout", "/nutrition", "/curated", "/progress", "/evolution", "/earnings", "/academy", "/live", "/creator", "/partner/gym", "/partner/nutritionist", "/partner/checkins", "/shop", "/cart", "/studio", "/admin/gym-plates", "/admin/gym-partnerships", "/settings", "/settings/notifications", "/notifications", "/hire", "/checkin"];
   const mobile = mobilePaths.some(path => location.pathname === path || location.pathname.startsWith(`${path}/`));
   const immersiveReels = location.pathname === "/reels";
@@ -3054,8 +3032,8 @@ function AppContent() {
       <Route path="/partner/personal" element={<Screen className="nutritionist-discovery-screen personal-discovery-screen"><PersonalDirectory client={supabase} /></Screen>} />
       <Route path="/partner/:type" element={<LivePartnerScreen client={supabase} />} />
       <Route path="/hire/:role" element={<LiveHiringScreen key={location.pathname} client={supabase} session={authSession} notify={notify} />} />
-      <Route path="/shop" element={<FortalShop client={supabase} cart={shopCart} setCart={setShopCart} notify={notify} />} />
-      <Route path="/cart" element={<FortalShop client={supabase} cart={shopCart} setCart={setShopCart} initialDialog="cart" notify={notify} />} />
+      <Route path="/shop" element={<FortalShop notify={notify} />} />
+      <Route path="/cart" element={<Navigate to="/shop" replace />} />
       <Route path="/studio" element={<FortalfyStudio artwork={studioArtwork} setArtwork={setStudioArtwork} savedArts={savedArts} setSavedArts={setSavedArts} setFeedArts={setFeedArts} notify={notify} />} />
       <Route path="/trainer" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["personal"]} requireApproved><Dashboard key="trainer" role="trainer" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} /></RouteAccess>} />
       <Route path="/nutritionist" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["nutricionista"]} requireApproved><Dashboard key="nutritionist" role="nutritionist" client={supabase} configured={isSupabaseConfigured} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} /></RouteAccess>} />
