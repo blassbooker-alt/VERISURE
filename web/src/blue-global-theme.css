@@ -1564,6 +1564,181 @@ html[data-theme="blue"] #root .mobile-app .social-media-item video {
   background-color: #eaf1fa !important;
 }
 
+/* Premium blue identity for the brand mark and profile shortcut. */
+html[data-theme="blue"] #root .logo-mark .logo-symbol {
+  filter: hue-rotate(122deg) saturate(1.08) !important;
+}
+html[data-theme="blue"] #root .mobile-header-actions .mobile-profile-link {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  color: #2855c5 !important;
+  background: #eef4ff !important;
+  border: 1px solid #c9d8f0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 10px rgb(16 42 76 / 7%) !important;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+}
+html[data-theme="blue"] #root .mobile-header-actions .mobile-profile-link:hover {
+  background: #e3edff !important;
+  border-color: #a9c1e8 !important;
+  box-shadow: 0 6px 14px rgb(16 42 76 / 12%) !important;
+  transform: translateY(-1px);
+}
+html[data-theme="blue"] #root .mobile-header-actions .mobile-profile-link svg {
+  width: 20px !important;
+  height: 20px !important;
+  color: #2855c5 !important;
+  stroke: currentColor !important;
+  stroke-width: 2.1 !important;
+}
+
+/* Give the community inbox a deliberate two-pane layout and a clean search field. */
+html[data-theme="blue"] #root .social-messages-panel {
+  grid-template-columns: minmax(300px, 370px) minmax(0, 1fr) !important;
+  min-height: min(72vh, 760px) !important;
+  border: 1px solid #d5e0ef !important;
+  border-radius: 22px !important;
+  background: #ffffff !important;
+  box-shadow: 0 18px 48px rgb(16 42 76 / 8%) !important;
+}
+html[data-theme="blue"] #root .social-conversation-list {
+  padding: 22px !important;
+  background: linear-gradient(180deg, #f7faff, #f1f6fd) !important;
+  border-right: 1px solid #dbe5f2 !important;
+}
+html[data-theme="blue"] #root .social-conversation-list > header {
+  padding-bottom: 18px !important;
+  border-bottom-color: #dce5f0 !important;
+}
+html[data-theme="blue"] #root .social-conversation-list > header h2 {
+  margin-top: 7px !important;
+  font-size: 1.55rem !important;
+  letter-spacing: -.035em !important;
+}
+html[data-theme="blue"] #root .social-conversation-search {
+  min-height: 46px !important;
+  margin: 18px 0 12px !important;
+  padding-inline: 13px !important;
+  color: #45658e !important;
+  background: #ffffff !important;
+  border: 1px solid #cfdaea !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgb(16 42 76 / 4%) !important;
+}
+html[data-theme="blue"] #root .social-conversation-search input {
+  height: 44px !important;
+  color: #14284a !important;
+  background: transparent !important;
+}
+html[data-theme="blue"] #root .social-conversation-search input::placeholder {
+  color: #64758d !important;
+  opacity: 1 !important;
+}
+html[data-theme="blue"] #root .social-conversation-empty {
+  min-height: 280px !important;
+  margin-top: 8px !important;
+  padding: 28px 20px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0e8f3 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 26px rgb(16 42 76 / 5%) !important;
+}
+html[data-theme="blue"] #root .social-conversation-empty > span,
+html[data-theme="blue"] #root .social-chat-placeholder > span {
+  width: 58px !important;
+  height: 58px !important;
+  color: #2855c5 !important;
+  background: #edf3ff !important;
+  border: 1px solid #d5e1f6 !important;
+  border-radius: 18px !important;
+}
+html[data-theme="blue"] #root .social-conversation-empty h3 {
+  margin-top: 17px !important;
+  color: #14284a !important;
+  font-size: 1.05rem !important;
+}
+html[data-theme="blue"] #root .social-conversation-empty p {
+  color: #52647d !important;
+  font-size: .76rem !important;
+}
+html[data-theme="blue"] #root .social-chat-placeholder {
+  min-height: 100% !important;
+  align-content: center !important;
+  padding: 32px !important;
+  color: #52647d !important;
+  background: radial-gradient(ellipse at center, #f7faff 0, #ffffff 62%) !important;
+}
+html[data-theme="blue"] #root .social-chat-placeholder h3 {
+  margin: 18px 0 7px !important;
+  color: #14284a !important;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem) !important;
+  letter-spacing: -.025em !important;
+}
+html[data-theme="blue"] #root .social-chat-placeholder p {
+  max-width: 370px !important;
+  color: #52647d !important;
+  font-size: .8rem !important;
+  line-height: 1.65 !important;
+}
+html[data-theme="blue"] #root .social-conversation-item {
+  min-height: 72px !important;
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+}
+html[data-theme="blue"] #root .social-conversation-item:hover,
+html[data-theme="blue"] #root .social-conversation-item.active {
+  background: #eaf1ff !important;
+  border-color: #d4e1fa !important;
+}
+
+/* Reduce dead space in the Stories strip when the account has few stories. */
+html[data-theme="blue"] #root .community-feed-screen .stories-experience {
+  margin-block: 8px 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px rgb(16 42 76 / 6%) !important;
+}
+html[data-theme="blue"] #root .community-feed-screen .stories-media-nav {
+  min-height: 42px !important;
+  padding: 0 2px 9px !important;
+  border-bottom: 1px solid #e3eaf4 !important;
+}
+html[data-theme="blue"] #root .community-feed-screen .stories-row {
+  min-height: 0 !important;
+  padding: 12px 2px 2px !important;
+}
+html[data-theme="blue"] #root .community-feed-screen .story-item-wrap {
+  width: 84px !important;
+  flex-basis: 84px !important;
+}
+html[data-theme="blue"] #root .community-feed-screen .story-ring {
+  width: 68px !important;
+  height: 68px !important;
+}
+html[data-theme="blue"] #root .community-feed-screen .story-item {
+  color: #324969 !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 759px) {
+  html[data-theme="blue"] #root .social-messages-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: min(74dvh, 680px) !important;
+  }
+  html[data-theme="blue"] #root .social-conversation-list {
+    padding: 17px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #dbe5f2 !important;
+  }
+  html[data-theme="blue"] #root .social-conversation-empty {
+    min-height: 238px !important;
+  }
+  html[data-theme="blue"] #root .social-chat-placeholder {
+    min-height: 220px !important;
+  }
+}
+
 /* Desktop Reels use a real portrait media column and a compact information rail. */
 @media (min-width: 761px) {
   html[data-theme="blue"] #root .mobile-app.reels-app .social-reels-page .social-reels-list {
