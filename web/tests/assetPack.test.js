@@ -24,18 +24,21 @@ function assertPublicAsset(url) {
 
 test("the supplied 82-image core pack is optimized and demo-gallery assets stay separate", () => {
   const files = listFiles(assetRoot);
+  const catalogFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-catalog/"));
   const productFiles = files.filter(path => {
     const normalized = path.toLowerCase().replaceAll("\\", "/");
-    return !normalized.includes("/campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/");
+    return !normalized.includes("/campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/") && !normalized.includes("/shop-catalog/");
   });
+  assert.equal(catalogFiles.length, 1200);
+  assert.ok(catalogFiles.every(path => path.endsWith(".jpg")));
   assert.equal(productFiles.length, 82);
-  assert.equal(files.length, 148);
+  assert.equal(files.length, 1348);
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
   assert.deepEqual(
     readdirSync(assetRoot).sort(),
-    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-demo", "treino", "workout"],
+    ["campaign", "food", "ofertas", "produtos", "publicidade", "shop-catalog", "shop-demo", "treino", "workout"],
   );
 });
 
@@ -58,8 +61,8 @@ test("catalog, food, workout, and shop-offer records point to packaged assets", 
     ...restaurants.map(item => item.image),
     ...workoutCategories.map(category => category.image),
   ];
-  assert.equal(shopProducts.length, 50);
-  assert.equal(shopProducts.filter(product => product.sku).length, 25);
+  assert.equal(shopProducts.length, 400);
+  assert.equal(shopProducts.filter(product => product.sku).length, 0);
   assert.equal(new Set(shopProducts.map(product => product.id)).size, shopProducts.length);
   assert.equal(restaurants.length, 10);
   assert.equal(workoutCategories.length, 4);

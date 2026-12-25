@@ -1,24 +1,32 @@
 import { expect, test } from "@playwright/test";
 
-test("FortalShop displays submitted inspiration art as unverified references", async ({ page }) => {
+test("FortalShop displays supplied products with local photos and no invented prices", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/shop");
 
-  await expect(page.getByRole("heading", { name: "FortalShop", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Ideias para cada treino" })).toBeVisible();
-  const inspirationImages = page.locator(".shop-visual-inspiration-card img");
-  await expect(inspirationImages).toHaveCount(6);
-  await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
-  await expect(page.getByText(/não confirmam marca, estoque, preço, vendedor ou propriedades/)).toBeVisible();
-
+  await expect(page.getByRole("heading", { name: "Explore por coleção" })).toBeVisible();
+  await expect(page.locator(".shop-department-card")).toHaveCount(10);
   await expect(page.locator(".shop-product-card")).toHaveCount(24);
-  await expect(page.locator(".shop-catalog-count")).toContainText("268 produtos");
+  const productImages = page.locator(".shop-product-card img");
+  await expect(productImages).toHaveCount(24);
+  const imageSources = await productImages.evaluateAll(images => images.map(image => image.getAttribute("src")));
+  expect(imageSources.every(source => source?.includes("/assets/fortalfy/shop-catalog/"))).toBe(true);
+  await expect.poll(() => productImages.first().evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(page.locator(".shop-catalog-count")).toContainText("400 produtos");
+
   await expect(page.getByRole("button", { name: /Mostrar mais produtos/ })).toBeVisible();
   await page.getByRole("button", { name: /Mostrar mais produtos/ }).click();
   await expect(page.locator(".shop-product-card")).toHaveCount(48);
 
-  await page.getByRole("button", { name: "Explorar Faixas e elásticos no catálogo" }).click();
-  await expect(page.locator(".shop-categories").getByRole("button", { name: "Acessórios", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".shop-product-visual").first().click();
+  const productDialog = page.getByRole("dialog", { name: /^Produto / });
+  await expect(productDialog.locator(".shop-gallery-thumbnails button")).toHaveCount(3);
+  await expect(productDialog.getByRole("button", { name: "Preço não informado" })).toBeDisabled();
+  await expect(productDialog.getByText(/O HTML enviado não informa preço/)).toBeVisible();
+  await productDialog.getByRole("button", { name: "Fechar produto" }).click();
+
+  await page.locator(".shop-department-card").first().click();
+  await expect(page.locator(".shop-catalog-count")).toContainText("40 produtos");
 
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
