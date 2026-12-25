@@ -592,7 +592,6 @@ html[data-theme="blue"] #root :is(
 
 html[data-theme="blue"] #root :not(svg):not(path):not(img):not(video):not(picture):not(input):not(textarea):not(select):not(option) {
   color: #14284a !important;
-  opacity: 1 !important;
 }
 
 html[data-theme="blue"] #root :is(.logo-mark, .logo-word, .logo-word-main) {
@@ -880,4 +879,12 @@ html[data-theme="blue"] #root :is(
 html[data-theme="blue"] #root :is(img, video, picture) {
   filter: none !important;
   opacity: 1 !important;
+}
+
+@media (max-width: 360px) {
+  html[data-theme="blue"] #root :is(.mobile-app, .professional-root, .public-landing) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
 }
