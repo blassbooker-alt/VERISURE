@@ -596,7 +596,6 @@ html[data-theme="blue"] #root :not(svg):not(path):not(img):not(video):not(pictur
 
 html[data-theme="blue"] #root :is(.logo-mark, .logo-word, .logo-word-main) {
   color: #14284a !important;
-  opacity: 1 !important;
 }
 
 html[data-theme="blue"] #root .logo-accent {
@@ -886,5 +885,11 @@ html[data-theme="blue"] #root :is(img, video, picture) {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-theme="blue"] #root .mobile-header-brand .logo-word {
+    display: none !important;
   }
 }
