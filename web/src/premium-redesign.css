@@ -3848,3 +3848,36 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
 .shop-preview-checkout input, .shop-preview-checkout select { min-height: 44px; padding: 0 12px; color: var(--color-text-primary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 9px; font: inherit; }
 .shop-preview-checkout form > p { margin: 0; color: var(--color-text-secondary); font-size: .78rem; line-height: 1.5; }
 @media (max-width: 720px) { .shop-reference-banner { align-items: flex-start; flex-direction: column; gap: 5px; margin: 0 0 10px; padding: 10px 12px; } .shop-reference-banner strong { white-space: normal; } .shop-reference-banner span { text-align: left; font-size: .68rem; } }
+
+/* Stitch Drop 06 — primary FortalShop footwear collection */
+#root .shop-screen .shop-stitch-editorial { display: grid; gap: 18px; }
+#root .shop-screen .shop-stitch-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+#root .shop-screen .shop-stitch-heading .eyebrow,
+#root .shop-screen .shop-stitch-kicker { color: var(--ds-brand-primary, #315fd2); font-size: .62rem; font-weight: 750; letter-spacing: .13em; }
+#root .shop-screen .shop-stitch-heading h2 { margin: 5px 0 4px; color: var(--color-text-primary, #142847); font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -.035em; }
+#root .shop-screen .shop-stitch-heading p { margin: 0; color: var(--color-text-secondary, #526783); font-size: .88rem; }
+#root .shop-screen .shop-stitch-count { padding: 8px 11px; color: #304e7e; background: #eef3fb; border: 1px solid #dce5f3; border-radius: 999px; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+#root .shop-screen .shop-stitch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+#root .shop-screen .shop-stitch-card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #dbe3ef; border-radius: 17px; box-shadow: 0 8px 24px rgb(24 47 83 / 6%); }
+#root .shop-screen .shop-stitch-image { display: grid; place-items: center; aspect-ratio: 1.2; overflow: hidden; background: linear-gradient(145deg, #f7f9fc, #edf2f8); }
+#root .shop-screen .shop-stitch-image img { width: 100%; height: 100%; object-fit: contain; }
+#root .shop-screen .shop-stitch-info { padding: 14px 15px 15px; }
+#root .shop-screen .shop-stitch-info h3 { min-height: 2.7em; margin: 7px 0 4px; color: #142847; font-size: .88rem; line-height: 1.35; }
+#root .shop-screen .shop-stitch-info p { margin: 0; color: #60738e; font-size: .75rem; }
+#root .shop-screen .shop-stitch-thumbs { display: flex; gap: 7px; margin-top: 13px; }
+#root .shop-screen .shop-stitch-thumbs button { width: 46px; height: 42px; padding: 2px; overflow: hidden; background: #f5f7fb; border: 1px solid #dbe3ef; border-radius: 8px; cursor: pointer; }
+#root .shop-screen .shop-stitch-thumbs button.is-active { border: 2px solid #315fd2; }
+#root .shop-screen .shop-stitch-thumbs img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 980px) { #root .shop-screen .shop-stitch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #root .shop-screen .shop-stitch-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  #root .shop-screen .shop-stitch-heading h2 { font-size: 1.35rem; }
+  #root .shop-screen .shop-stitch-count { font-size: .67rem; }
+  #root .shop-screen .shop-stitch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #root .shop-screen .shop-stitch-card { border-radius: 13px; }
+  #root .shop-screen .shop-stitch-info { padding: 10px; }
+  #root .shop-screen .shop-stitch-info h3 { min-height: 3.8em; font-size: .77rem; }
+  #root .shop-screen .shop-stitch-info p { min-height: 2.5em; font-size: .68rem; }
+  #root .shop-screen .shop-stitch-kicker { font-size: .52rem; letter-spacing: .1em; }
+  #root .shop-screen .shop-stitch-thumbs button { width: 40px; height: 36px; }
+}

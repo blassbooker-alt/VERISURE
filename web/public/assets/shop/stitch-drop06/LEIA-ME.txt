@@ -1,0 +1,7 @@
+FORTALFY — DROP 06
+Pacote organizado a partir da tela exportada do projeto Stitch.
+
+Fotos reais encontradas e organizadas: 30
+Produtos com fotos: 10
+Cada pasta Produto contém 3 fotos. Quadros vazios não foram incluídos.
+Observação: as URLs individuais do HTML exigem a sessão autenticada do Google e retornaram a tela de login; por isso foram usados os arquivos visuais efetivamente presentes na exportação.
