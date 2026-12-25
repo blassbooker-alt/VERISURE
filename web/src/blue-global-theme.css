@@ -888,7 +888,7 @@ html[data-theme="blue"] #root :is(img, video, picture) {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   html[data-theme="blue"] #root .mobile-header {
     position: relative !important;
   }
