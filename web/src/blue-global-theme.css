@@ -944,3 +944,180 @@ html[data-theme="blue"] #root #fortalfy-desktop-navigation :is(a[aria-current="p
     display: none !important;
   }
 }
+
+/* Restore the shared app shell even when a route bundle omits legacy layout rules. */
+@media (min-width: 1024px) {
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) {
+    --fortalfy-nav-width: 82px;
+    display: grid !important;
+    grid-template-columns: var(--fortalfy-nav-width) minmax(0, 1fr) !important;
+    grid-template-rows: 72px minmax(calc(100dvh - 72px), auto) !important;
+    align-items: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen.navigation-expanded:not(.immersive-screen) {
+    --fortalfy-nav-width: 280px;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .mobile-header {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    position: sticky !important;
+    inset: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    width: 100% !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    margin: 0 !important;
+    padding: 0 32px 0 calc(var(--fortalfy-nav-width) + 24px) !important;
+    z-index: 50 !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .mobile-header > .mobile-header-brand {
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 auto 0 0 !important;
+    transform: none !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .mobile-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: auto !important;
+    margin-left: auto !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .screen-content {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 1540px !important;
+    margin: 0 auto !important;
+    padding: 30px clamp(24px, 3.2vw, 56px) 84px !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    position: sticky !important;
+    top: 72px !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: var(--fortalfy-nav-width) !important;
+    height: calc(100dvh - 72px) !important;
+    min-height: 520px !important;
+    margin: 0 !important;
+    padding: 20px 12px 24px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: none !important;
+    border: 0 !important;
+    border-right: 1px solid #d4deeb !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: 4px 0 18px rgb(20 40 74 / 6%) !important;
+    z-index: 40 !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item {
+    display: flex !important;
+    flex: 0 0 48px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    padding: 0 12px !important;
+    color: #344866 !important;
+    font-size: .82rem !important;
+    white-space: nowrap !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-icon {
+    display: grid !important;
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-indicator {
+    display: none !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active {
+    color: #ffffff !important;
+    background: #2855c5 !important;
+    border-radius: 11px !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active svg {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="blue"] #root .community-feed-screen .social-feed-authenticated {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px) !important;
+    gap: 28px !important;
+    width: min(100%, 1440px) !important;
+    max-width: 1440px !important;
+    margin: 18px auto 80px !important;
+    align-items: start !important;
+  }
+
+  html[data-theme="blue"] #root .community-feed-screen .social-feed-main,
+  html[data-theme="blue"] #root .community-feed-screen .social-feed-center-column {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  html[data-theme="blue"] #root .community-feed-screen .social-feed-side-panel {
+    display: grid !important;
+    position: sticky !important;
+    top: 92px !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .mobile-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    grid-template-areas: "leading brand actions" !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: max(env(safe-area-inset-top), 8px) 14px 8px !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .mobile-header > .drawer-trigger { grid-area: leading !important; justify-self: start !important; }
+  html[data-theme="blue"] #root .mobile-app .mobile-header > .mobile-header-brand { grid-area: brand !important; justify-self: center !important; }
+  html[data-theme="blue"] #root .mobile-app .mobile-header-actions {
+    grid-area: actions !important;
+    display: flex !important;
+    justify-self: end !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    width: auto !important;
+  }
+}
