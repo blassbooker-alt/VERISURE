@@ -1070,6 +1070,15 @@ html[data-theme="blue"] #root #fortalfy-desktop-navigation :is(a[aria-current="p
     color: #ffffff !important;
   }
 
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.navigation-expanded):not(.immersive-screen) > .bottom-nav .bottom-nav-item {
+    justify-content: center !important;
+    padding-inline: 4px !important;
+  }
+
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.navigation-expanded):not(.immersive-screen) > .bottom-nav .bottom-nav-item > span:not(.bottom-nav-icon) {
+    display: none !important;
+  }
+
   html[data-theme="blue"] #root .community-feed-screen .social-feed-authenticated {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(260px, 320px) !important;
