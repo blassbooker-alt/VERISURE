@@ -1,6 +1,6 @@
 export const THEME_PREFERENCE_KEY = "fortalfy.theme.guest.v2";
 export const THEME_METADATA_KEY = "fortalfy_theme_v2";
-export const THEME_PREFERENCES = ["blue", "light", "dark"];
+export const THEME_PREFERENCES = ["blue", "dark"];
 const DEFAULT_THEME_PREFERENCE = "blue";
 
 function browserStorage() {
@@ -8,7 +8,10 @@ function browserStorage() {
 }
 
 export function normalizeThemePreference(value) {
-  return THEME_PREFERENCES.includes(value) ? value : DEFAULT_THEME_PREFERENCE;
+  // The former light theme used the retired emerald palette. Keep the user's
+  // light preference, but move it to the current Fortalfy blue identity.
+  if (value === "dark") return "dark";
+  return DEFAULT_THEME_PREFERENCE;
 }
 
 export function resolveThemePreference(preference) {
@@ -40,7 +43,7 @@ export function applyThemePreference(preference, documentElement = globalThis.do
   const theme = resolveThemePreference(preference);
   if (documentElement) {
     documentElement.dataset.theme = theme;
-    documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
+  documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
   }
   return theme;
 }

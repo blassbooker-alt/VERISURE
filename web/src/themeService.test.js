@@ -17,11 +17,11 @@ function createStorage() {
 test("appearance defaults to Azul Fortalfy and preserves supported explicit choices", () => {
   assert.equal(normalizeThemePreference("invalid"), "blue");
   assert.equal(normalizeThemePreference("blue"), "blue");
-  assert.equal(normalizeThemePreference("light"), "light");
+  assert.equal(normalizeThemePreference("light"), "blue");
   assert.equal(normalizeThemePreference("dark"), "dark");
   assert.equal(normalizeThemePreference("system"), "blue");
   assert.equal(readThemePreference(createStorage()), "blue");
-  assert.equal(resolveThemePreference("light"), "light");
+  assert.equal(resolveThemePreference("light"), "blue");
   assert.equal(resolveThemePreference("dark"), "dark");
   assert.equal(resolveThemePreference("blue"), "blue");
 });
@@ -32,17 +32,17 @@ test("appearance persistence uses separate guest and per-account storage keys", 
   storage.setItem("fortalfy.theme.user.user-a.v1", "dark");
   assert.notEqual(themeStorageKey("user-a"), themeStorageKey("user-b"));
   assert.equal(saveLocalThemePreference("light", storage, "user-a"), true);
-  assert.equal(readThemePreference(storage, "user-a"), "light");
+  assert.equal(readThemePreference(storage, "user-a"), "blue");
   assert.equal(readThemePreference(storage, "user-b"), "blue");
   assert.equal(readThemePreference(storage), "blue");
 });
 
 test("account metadata takes precedence over its local fallback", () => {
   const storage = createStorage();
-  saveLocalThemePreference("light", storage, "user-a");
+  saveLocalThemePreference("blue", storage, "user-a");
   assert.equal(getAccountThemePreference({ id: "user-a", user_metadata: { fortalfy_theme_v2: "dark" } }, storage), "dark");
-  assert.equal(getAccountThemePreference({ id: "user-a", user_metadata: { fortalfy_theme_v2: "light" } }, storage), "light");
-  assert.equal(getAccountThemePreference({ id: "user-a", user_metadata: { fortalfy_theme: "dark" } }, storage), "light");
+  assert.equal(getAccountThemePreference({ id: "user-a", user_metadata: { fortalfy_theme_v2: "light" } }, storage), "blue");
+  assert.equal(getAccountThemePreference({ id: "user-a", user_metadata: { fortalfy_theme: "dark" } }, storage), "blue");
 });
 
 test("applying a preference updates the root theme without navigation or reload", () => {
@@ -52,8 +52,8 @@ test("applying a preference updates the root theme without navigation or reload"
   assert.equal(root.style.colorScheme, "light");
   root.dataset = {};
   root.style = {};
-  assert.equal(applyThemePreference("light", root), "light");
-  assert.deepEqual(root.dataset, { theme: "light" });
+  assert.equal(applyThemePreference("light", root), "blue");
+  assert.deepEqual(root.dataset, { theme: "blue" });
   assert.equal(root.style.colorScheme, "light");
 });
 
@@ -65,8 +65,8 @@ test("saving appearance writes locally and syncs non-sensitive account metadata"
   try {
     const result = await saveThemePreference({ auth: { updateUser: async value => { sent = value; return { error: null }; } } }, "user-a", "light");
     assert.deepEqual(result, { localSaved: true, synced: true });
-    assert.deepEqual(sent, { data: { fortalfy_theme_v2: "light" } });
-    assert.equal(readThemePreference(storage, "user-a"), "light");
+    assert.deepEqual(sent, { data: { fortalfy_theme_v2: "blue" } });
+    assert.equal(readThemePreference(storage, "user-a"), "blue");
   } finally {
     if (originalStorage === undefined) delete globalThis.localStorage;
     else Object.defineProperty(globalThis, "localStorage", { configurable: true, value: originalStorage });

@@ -1,13 +1,12 @@
-import { Check, Moon, Sun, Waves } from "lucide-react";
+import { Check, Moon, Waves } from "lucide-react";
 
 const themes = [
   { value: "blue", label: "Azul Fortalfy", description: "Base branca, azul-marinho e azul principal", icon: Waves },
-  { value: "light", label: "Emerald Claro", description: "Superfícies claras com identidade esmeralda", icon: Sun },
-  { value: "dark", label: "Emerald Profundo", description: "Fundo profundo e contraste elevado", icon: Moon },
+  { value: "dark", label: "Azul Noturno", description: "Fundo marinho com detalhes azuis", icon: Moon },
 ];
 
-export default function ThemeSettings({ value = "dark", onChange }) {
-  const ActiveIcon = value === "dark" ? Moon : value === "light" ? Sun : Waves;
+export default function ThemeSettings({ value = "blue", onChange }) {
+  const ActiveIcon = value === "dark" ? Moon : Waves;
   return <section className="theme-settings-card" aria-labelledby="appearance-heading">
     <div className="theme-settings-heading"><span className="theme-settings-icon"><ActiveIcon size={19} /></span><div><span className="eyebrow">PERSONALIZE SEU FORTALFY</span><h2 id="appearance-heading">Aparência</h2><p>Escolha o tema que prefere usar no app.</p></div></div>
     <div className="theme-choice-list" aria-label="Tema do aplicativo">

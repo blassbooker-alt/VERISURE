@@ -1,4 +1,4 @@
-/* Global Azul Fortalfy theme. Emerald remains available as a secondary accent. */
+/* Global Azul Fortalfy identity and accessible dark companion theme. */
 html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --ds-brunswick-green: #102a4c;
   --ds-emerald: #2767d8;
@@ -64,6 +64,141 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --color-info: #2767d8;
   color-scheme: light;
   background: #f3f7fc;
+}
+
+/* Azul Noturno keeps the same brand identity for accounts that prefer dark UI. */
+html[data-theme="dark"]:not([data-high-contrast="true"]) {
+  --ds-brunswick-green: #142440;
+  --ds-emerald: #4b86f5;
+  --ds-deep-emerald: #0b1322;
+  --ds-emerald-green: #285fc7;
+  --ds-gradient-green: #3475e8;
+  --ds-institutional-green: #3475e8;
+  --ds-polar: #17243a;
+  --ds-surface-white: #111b2d;
+  --ds-canvas: #0b1322;
+  --ds-soft-green: #17243a;
+  --ds-lime: #6a9bff;
+  --ds-text: #f2f5fb;
+  --ds-muted: #a8b4c8;
+  --ds-brand-deep: #0b1322;
+  --ds-brand-primary: #4b86f5;
+  --ds-brand-green: #4b86f5;
+  --ds-brand-lime: #6a9bff;
+  --ds-brand-soft: #17243a;
+  --ds-brand-canvas: #0b1322;
+  --ds-brand-ink: #f2f5fb;
+  --ds-brand-muted: #a8b4c8;
+  --ds-brand-border: #2a3952;
+  --ds-brand-shadow: 0 10px 30px rgb(0 0 0 / 22%);
+  --forest-950: #0b1322;
+  --forest-900: #111b2d;
+  --forest-800: #17243a;
+  --forest-700: #223653;
+  --emerald-500: #4b86f5;
+  --emerald-600: #3475e8;
+  --lime-500: #6a9bff;
+  --lime-400: #83acff;
+  --cream-50: #0b1322;
+  --sand-100: #17243a;
+  --ink-950: #f2f5fb;
+  --ink-700: #c1cad8;
+  --muted-500: #a8b4c8;
+  --success: #52c39a;
+  --info: #6a9bff;
+  --canvas: #0b1322;
+  --quiet: #a8b4c8;
+  --line: #2a3952;
+  --card: #111b2d;
+  --deep: #0b1322;
+  --forest: #111b2d;
+  --lime: #6a9bff;
+  --color-background: #0b1322;
+  --color-background-secondary: #111b2d;
+  --color-surface: #111b2d;
+  --color-surface-secondary: #17243a;
+  --color-surface-elevated: #18263d;
+  --color-text-primary: #f2f5fb;
+  --color-text-secondary: #c1cad8;
+  --color-text-tertiary: #a8b4c8;
+  --color-border: #2a3952;
+  --color-control-border: #3a4b67;
+  --color-primary: #4b86f5;
+  --color-primary-foreground: #ffffff;
+  --color-focus-ring: #83acff;
+  --color-success: #52c39a;
+  --color-warning: #e1a94f;
+  --color-error: #ef777c;
+  --color-info: #6a9bff;
+  color-scheme: dark;
+  background: #0b1322;
+  color: #f2f5fb;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) body,
+html[data-theme="dark"]:not([data-high-contrast="true"]) #root,
+html[data-theme="dark"]:not([data-high-contrast="true"]) .mobile-app,
+html[data-theme="dark"]:not([data-high-contrast="true"]) .professional-root {
+  color: #f2f5fb;
+  background: #0b1322;
+  background-image: none;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  .mobile-header, .desktop-header, .screen-header, .navigation-drawer,
+  .side-nav, .bottom-nav, .bottom-nav.is-fixed, .card, .surface, .panel,
+  .community-card, .feed-card, .post-card, .composer, .settings-card,
+  .modal, [role="dialog"], .story-strip, .story-card, .profile-card,
+  .shop-card, .restaurant-card, .product-card, .message-card, .notification-card
+) {
+  color: #f2f5fb;
+  background-color: #111b2d;
+  background-image: none;
+  border-color: #2a3952;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 18%);
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  .navigation-drawer, .side-nav, .desktop-nav, .sidebar, #fortalfy-desktop-navigation
+) {
+  background-color: #0f192a;
+  color: #e8edf6;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  button.primary, button.lime-button, .button.primary, .button.lime,
+  .primary-button, .publish-button, .action-primary, .nav-item.active,
+  .bottom-nav-item.active, .tab-button.active, [aria-current="page"]
+) {
+  color: #fff;
+  background: #3475e8;
+  border-color: #3475e8;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  input, textarea, select, .input, .textarea, .select, [role="textbox"]
+) {
+  color: #f2f5fb;
+  background: #0d1728;
+  border-color: #3a4b67;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  p, small, .muted, .secondary, .description, .helper-text, .meta, .timestamp
+) {
+  color: #b4bfd0;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) a,
+html[data-theme="dark"]:not([data-high-contrast="true"]) .accent,
+html[data-theme="dark"]:not([data-high-contrast="true"]) .eyebrow {
+  color: #83acff;
+}
+
+html[data-theme="dark"]:not([data-high-contrast="true"]) :is(
+  .navigation-drawer a, .side-nav a, .desktop-nav a, .sidebar a
+) {
+  color: #dbe5f4;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) body,
