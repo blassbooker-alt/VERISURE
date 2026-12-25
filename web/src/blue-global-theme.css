@@ -1804,3 +1804,168 @@ html[data-theme="blue"] #root .community-feed-screen .story-item {
     margin-top: 14px !important;
   }
 }
+/* FortalShop: broken partner media stays legible and honest instead of showing
+   a large empty tile or the browser's broken-image icon. */
+html[data-theme="blue"] #root .shop-product-visual > img,
+html[data-theme="blue"] #root .shop-search-suggestions img,
+html[data-theme="blue"] #root .shop-dialog-image,
+html[data-theme="blue"] #root .shop-cart-item > img,
+html[data-theme="blue"] #root .shop-gallery-thumbnails img {
+  object-fit: contain;
+  background: #f1f5fa;
+}
+html[data-theme="blue"] #root .shop-product-visual > img { padding: 8px; }
+
+/* Keep both notification destinations grouped under Settings. */
+html[data-theme="blue"] #root .settings-notification-group {
+  width: min(100%, 760px);
+  margin: 20px auto;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid #d8e2ef;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #f7faff);
+  box-shadow: 0 12px 32px #19365b0b;
+}
+html[data-theme="blue"] #root .settings-notification-group > div:first-child { margin-bottom: 14px; }
+html[data-theme="blue"] #root .settings-notification-group h2 { margin: 5px 0; color: #132b4c; font-size: 1.15rem; }
+html[data-theme="blue"] #root .settings-notification-group p { margin: 0; color: #4d6078; line-height: 1.5; }
+html[data-theme="blue"] #root .settings-notification-row {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 13px;
+  color: #142b4a;
+  text-decoration: none;
+  border: 1px solid #dce5f0;
+  border-radius: 13px;
+  background: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html[data-theme="blue"] #root .settings-notification-row:hover { border-color: #7da4e5; box-shadow: 0 7px 18px #1d4e9812; transform: translateY(-1px); }
+html[data-theme="blue"] #root .settings-notification-icon { width: 40px; height: 40px; display: grid; place-items: center; color: #245bc0; background: #edf3ff; border-radius: 12px; }
+html[data-theme="blue"] #root .settings-notification-row > span:nth-child(2) { display: grid; gap: 4px; }
+html[data-theme="blue"] #root .settings-notification-row strong { font-size: .9rem; }
+html[data-theme="blue"] #root .settings-notification-row small { color: #52657d; font-size: .78rem; }
+html[data-theme="blue"] #root .settings-notification-row > svg { color: #315e9e; }
+
+/* Feed attachments retain their full frame and never crop the caption/media edge. */
+html[data-theme="blue"] #root .community-feed-screen .social-media-grid {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  gap: 8px;
+  margin: 12px 0 0;
+  border-radius: 14px;
+}
+html[data-theme="blue"] #root .community-feed-screen .social-media-item,
+html[data-theme="blue"] #root .community-feed-screen .social-media-item > button {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf2f8;
+}
+html[data-theme="blue"] #root .community-feed-screen .social-media-item img,
+html[data-theme="blue"] #root .community-feed-screen .social-media-item video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(72vh, 760px);
+  object-fit: contain;
+  background: #edf2f8;
+}
+html[data-theme="blue"] #root .community-feed-screen .social-original-post .social-media-grid { margin-inline: 0; }
+@media (max-width: 767px) {
+  html[data-theme="blue"] #root .community-feed-screen .social-media-grid { gap: 5px; }
+  html[data-theme="blue"] #root .community-feed-screen .social-media-grid.count-1 .social-media-item img,
+  html[data-theme="blue"] #root .community-feed-screen .social-media-grid.count-1 .social-media-item video { max-height: 68vh; }
+}
+
+/* Live: clear editorial cards with readable controls and intact cover photos. */
+html[data-theme="blue"] #root .live-screen .live-feature {
+  overflow: hidden;
+  border: 1px solid #d6e1ef;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 40px #1c365a12;
+}
+html[data-theme="blue"] #root .live-screen .live-feature::after { display: none; }
+html[data-theme="blue"] #root .live-screen .live-feature > img { min-width: 0; object-fit: cover; }
+html[data-theme="blue"] #root .live-screen .live-feature-copy { position: relative; z-index: 1; margin: 0; padding: clamp(18px, 3vw, 32px); color: #142b4b; background: linear-gradient(135deg, #fff, #f2f6fd); }
+html[data-theme="blue"] #root .live-screen .live-feature-copy h2 { color: #142b4b; font-size: clamp(1.2rem, 2vw, 1.8rem); line-height: 1.2; }
+html[data-theme="blue"] #root .live-screen .live-feature-copy > p,
+html[data-theme="blue"] #root .live-screen .live-feature-meta { color: #4b607a; }
+html[data-theme="blue"] #root .live-screen .live-feature-badge { color: #174b9d; background: #eaf1ff; border: 1px solid #cbdaf4; }
+html[data-theme="blue"] #root .live-screen .live-event-card,
+html[data-theme="blue"] #root .live-screen .live-discovery-card { overflow: hidden; border: 1px solid #d9e3f0; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px #17365b0a; }
+html[data-theme="blue"] #root .live-screen .live-event-cover::after,
+html[data-theme="blue"] #root .live-screen .live-discovery-cover::after { display: none; }
+html[data-theme="blue"] #root .live-screen .live-event-topic,
+html[data-theme="blue"] #root .live-screen .live-event-access,
+html[data-theme="blue"] #root .live-screen .live-discovery-cover > span { color: #18304f; background: #fff; border: 1px solid #dbe5f1; box-shadow: 0 3px 10px #10284418; }
+html[data-theme="blue"] #root .live-screen .live-event-copy h3,
+html[data-theme="blue"] #root .live-screen .live-discovery-copy h3 { color: #142b4b; }
+html[data-theme="blue"] #root .live-screen .live-event-copy p,
+html[data-theme="blue"] #root .live-screen .live-event-datetime,
+html[data-theme="blue"] #root .live-screen .live-discovery-copy p { color: #536780; }
+html[data-theme="blue"] #root .live-screen .live-loading-grid .live-skeleton-card { border-color: #d7e1ee; background: linear-gradient(100deg, #eaf0f8 20%, #f8faff 40%, #eaf0f8 60%); background-size: 220% 100%; }
+html[data-theme="blue"] #root .app-loading {
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  color: #19375d;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0, #f4f7fc 56%, #eaf0f8 100%);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+html[data-theme="blue"] #root .app-loading::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  top: calc(50% - 46px);
+  left: calc(50% - 22px);
+  border: 4px solid #d4e1f4;
+  border-top-color: #2862c7;
+  border-radius: 50%;
+  animation: fortalfy-blue-loading 850ms linear infinite;
+}
+@keyframes fortalfy-blue-loading { to { transform: rotate(360deg); } }
+
+/* Mobile navigation: compact, safe-area aware and consistent across modules. */
+@media (max-width: 767px) {
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav {
+    width: calc(100% - 24px);
+    height: calc(68px + env(safe-area-inset-bottom));
+    left: 12px;
+    bottom: 8px;
+    padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
+    border: 1px solid #d7e2f0;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 12px 34px #102c501c;
+    backdrop-filter: blur(16px);
+  }
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item {
+    height: 54px;
+    gap: 3px;
+    border-radius: 15px;
+    color: #52657e;
+    font-size: clamp(.58rem, 2.6vw, .68rem);
+    font-weight: 650;
+  }
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active {
+    color: #174da8;
+    background: #eaf1ff;
+    box-shadow: inset 0 0 0 1px #d4e2fb;
+  }
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active::after { display: none; }
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-item.active .bottom-nav-icon svg { color: #2059bc; }
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) .bottom-nav-icon { width: 27px; height: 27px; }
+}
+@media (max-width: 380px) {
+  html[data-theme="blue"] #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav { width: calc(100% - 16px); left: 8px; }
+}

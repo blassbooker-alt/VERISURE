@@ -17,7 +17,9 @@ const navigationIcons = {
 const primaryTabs = MOBILE_PRIMARY_DESTINATIONS.map(tab => ({ ...tab, icon: navigationIcons[tab.icon] }));
 const navigationGroups = NAVIGATION_GROUPS.map(group => ({
   ...group,
-  items: group.items.map(item => ({ ...item, icon: navigationIcons[item.icon] })),
+  items: group.items
+    .filter(item => item.to !== "/notifications" && item.to !== "/settings/notifications")
+    .map(item => ({ ...item, icon: navigationIcons[item.icon] })),
 }));
 
 export function NavigationDrawer({ desktopOpen = false, onDesktopOpenChange }) {
