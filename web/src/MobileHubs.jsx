@@ -1,6 +1,6 @@
 import { useContext, useMemo, useState } from "react";
 import {
-  Activity, Apple, ArrowRight, Bell, BookOpen, Brush, Building2, ChevronRight, Clapperboard,
+  Activity, Apple, ArrowRight, Bell, BookOpen, Brush, Building2, CalendarDays, ChevronRight, CircleHelp, Clapperboard,
   Compass, Dumbbell, MessageCircle, Radio, Search, Send, ShoppingBag, Sparkles,
   Ticket, Utensils, UserRound, BriefcaseBusiness, Settings2, Wallet,
 } from "lucide-react";
@@ -12,6 +12,10 @@ import CommunityArena from "./CommunityArena.jsx";
 
 const icons = {
   activity: Activity,
+  agenda: CalendarDays,
+  calendar: CalendarDays,
+  connect: Activity,
+  ai: Sparkles,
   message: MessageCircle,
   play: Clapperboard,
   people: Compass,
@@ -42,7 +46,7 @@ export function ActivityHub() {
       <p>Registre o que você fez e acompanhe sua evolução no seu ritmo.</p>
       <nav className="hub-link-list" aria-label="Áreas de atividade">
         {ACTIVITY_DESTINATIONS.map(item => {
-          const Icon = icons[item.icon];
+          const Icon = icons[item.icon] || CircleHelp;
           return <Link className="hub-link-card" key={item.to} to={item.to}>
             <span className="hub-link-icon"><Icon size={25} aria-hidden="true" /></span>
             <span className="hub-link-copy"><strong>{item.label}</strong><small>{item.description}</small></span>
@@ -118,7 +122,7 @@ export function MoreHub() {
       <h2>{group.title}</h2>
       <div className="more-group-items">
         {group.items.map(item => {
-          const Icon = icons[item.icon];
+          const Icon = icons[item.icon] || CircleHelp;
           return <Link to={item.to} className="more-function-card" key={item.to}>
             <span className="more-function-icon"><Icon size={22} aria-hidden="true" /></span>
             <span className="more-function-copy"><strong>{item.label}</strong><small>{item.description}</small></span>
