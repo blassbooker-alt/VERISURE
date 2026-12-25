@@ -1224,6 +1224,72 @@ html[data-theme="blue"] #root .mobile-app .more-hub-screen .more-empty-state {
 }
 html[data-theme="blue"] #root .mobile-app .more-hub-screen .more-empty-state h2 { color: #14284a !important; }
 
+/* Keep the mobile side menu white across the app, including dark/system theme
+   selections. The high-contrast accessibility mode remains in charge when on. */
+@media (max-width: 1023px) {
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer {
+    color: #14284a !important;
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #d8e2ef !important;
+    box-shadow: 18px 0 48px rgb(16 42 76 / 20%) !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-heading {
+    padding: 2px 0 15px;
+    border-bottom: 1px solid #e2e8f1;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-heading .eyebrow {
+    color: #2459b8 !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-heading h2 {
+    color: #14284a !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-heading .icon-button {
+    color: #24476f !important;
+    background: #f3f6fb !important;
+    border: 1px solid #d7e2f0 !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group h3 {
+    color: #52657e !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a,
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a:not(.active) {
+    min-height: 58px;
+    color: #193452 !important;
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #e0e7f0 !important;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgb(20 43 75 / 4%) !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a:hover {
+    color: #174da8 !important;
+    background: #f5f8ff !important;
+    border-color: #c8d8f1 !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a.active {
+    color: #173d78 !important;
+    background: #eaf1ff !important;
+    border-color: #9db9e9 !important;
+    box-shadow: inset 3px 0 #2865ce, 0 3px 10px rgb(31 81 160 / 8%) !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a > svg {
+    color: #2767c8 !important;
+    opacity: 1 !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a strong {
+    color: #14284a !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-group a small {
+    color: #52657e !important;
+    opacity: 1 !important;
+  }
+  html:not([data-high-contrast="true"]) #root .mobile-app .navigation-drawer .drawer-account-link {
+    color: #28496f !important;
+    border-top-color: #dce5f0 !important;
+  }
+}
+
 /* Home contrast and layout correction: keep the global blue identity readable. */
 html[data-theme="blue"] #root .home-screen .home-context-card {
   min-height: 250px !important;
