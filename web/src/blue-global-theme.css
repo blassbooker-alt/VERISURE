@@ -1558,6 +1558,11 @@ html[data-theme="blue"] #root .mobile-app .bottom-nav-item.active .bottom-nav-ic
   color: #2855c5 !important;
   stroke: #2855c5 !important;
 }
+html[data-theme="blue"] #root .mobile-app .social-media-item,
+html[data-theme="blue"] #root .mobile-app .social-media-item > button,
+html[data-theme="blue"] #root .mobile-app .social-media-item video {
+  background-color: #eaf1fa !important;
+}
 
 /* Desktop Reels use a real portrait media column and a compact information rail. */
 @media (min-width: 761px) {
