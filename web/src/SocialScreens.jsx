@@ -40,6 +40,7 @@ import RestaurantPublicProfile from "./RestaurantPublicProfile.jsx";
 import useDialogAccessibility from "./useDialogAccessibility.js";
 
 const mediaUrl = path => path || "";
+const SOCIAL_VIDEO_PLACEHOLDER_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1920'%3E%3Crect width='1080' height='1920' fill='%23eaf1fa'/%3E%3Ccircle cx='540' cy='960' r='88' fill='%232855c5'/%3E%3Cpath d='M510 904v112l100-56z' fill='white'/%3E%3C/svg%3E";
 const REEL_SOUND_EVENT = "fortalfy:reel-sound";
 const REEL_AUTO_ADVANCE_EVENT = "fortalfy:reel-auto-advance";
 const REEL_SPEED_EVENT = "fortalfy:reel-speed";
@@ -1558,7 +1559,7 @@ function PostMedia({ media, onOpen, reelMode = false, reelActive = true, onReelW
   return <div ref={containerRef} className={`social-media-grid count-${Math.min(media.length, 4)}${hasVideo && !reelMode ? " has-landscape-video" : ""}`}>
     {media.slice(0, 4).map((item, index) => <div key={item.id || item.storage_path} className={`social-media-item${item.media_type === "video" && !reelMode ? " is-landscape-video" : ""}`}>
       {item.media_type === "video"
-        ? <><video src={reelActive ? item.url : undefined} controls={!reelMode} playsInline preload={reelActive && reelMode ? "metadata" : "none"} loop={reelMode && !autoAdvance} muted={reelMode ? true : undefined} tabIndex={reelMode ? 0 : undefined} aria-label={reelMode ? (isPlaying ? "Pausar vídeo do Reel" : "Reproduzir vídeo do Reel") : undefined} onError={() => { setIsPlaying(false); setMediaFailed(true); }} onCanPlay={() => setMediaFailed(false)} onEnded={reelMode && autoAdvance ? event => event.currentTarget.closest(".social-reel-card")?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" }) : undefined} onPlay={reelMode ? () => { setIsPlaying(true); setMediaFailed(false); } : undefined} onPause={reelMode ? () => setIsPlaying(false) : undefined} onClick={reelMode ? event => {
+        ? <><video src={reelActive ? item.url : undefined} poster={item.poster_url || item.thumbnail_url || SOCIAL_VIDEO_PLACEHOLDER_POSTER} controls={!reelMode} playsInline preload={reelActive && reelMode ? "metadata" : "none"} loop={reelMode && !autoAdvance} muted={reelMode ? true : undefined} tabIndex={reelMode ? 0 : undefined} aria-label={reelMode ? (isPlaying ? "Pausar vídeo do Reel" : "Reproduzir vídeo do Reel") : undefined} onError={() => { setIsPlaying(false); setMediaFailed(true); }} onCanPlay={() => setMediaFailed(false)} onEnded={reelMode && autoAdvance ? event => event.currentTarget.closest(".social-reel-card")?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" }) : undefined} onPlay={reelMode ? () => { setIsPlaying(true); setMediaFailed(false); } : undefined} onPause={reelMode ? () => setIsPlaying(false) : undefined} onClick={reelMode ? event => {
           const video = event.currentTarget;
           if (video.paused) video.play().catch(error => console.error("Não foi possível iniciar a reprodução do Reel.", error));
           else video.pause();
