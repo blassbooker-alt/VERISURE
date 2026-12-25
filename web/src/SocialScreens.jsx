@@ -1585,7 +1585,7 @@ function PostMedia({ media, onOpen, reelMode = false, reelActive = true, onReelW
             video?.play().catch(error => console.error("Não foi possível iniciar a reprodução do Reel.", error));
           }} aria-label="Reproduzir Reel"><Play size={27} fill="currentColor" /></button>}
           <button type="button" className="social-reel-sound" onClick={toggleReelSound} aria-label={soundEnabled ? "Desativar som do Reel" : "Ativar som do Reel"}>{soundEnabled ? <Volume2 size={21} /> : <VolumeX size={21} />}</button>
-        </>}</>}{!reelMode && mediaFailed && <button type="button" className="social-media-error" onClick={event => { event.stopPropagation(); const video = event.currentTarget.parentElement?.querySelector("video"); setMediaFailed(false); video?.load(); }} aria-label="Tentar carregar o vídeo novamente"><span>Não foi possível carregar o vídeo.</span><strong>Tentar novamente</strong></button>}
+        </>}{!reelMode && mediaFailed && <button type="button" className="social-media-error" onClick={event => { event.stopPropagation(); const video = event.currentTarget.parentElement?.querySelector("video"); setMediaFailed(false); video?.load(); }} aria-label="Tentar carregar o vídeo novamente"><span>Não foi possível carregar o vídeo.</span><strong>Tentar novamente</strong></button>}</>
         : <button type="button" onClick={() => onOpen(media, index)} aria-label={`Ampliar mídia ${index + 1}`}><img src={item.url} alt={`Mídia da publicação ${index + 1}`} loading="lazy" />{index === 3 && media.length > 4 && <span>+{media.length - 4}</span>}</button>}
     </div>)}
   </div>;
