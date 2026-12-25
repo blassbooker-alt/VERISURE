@@ -1547,3 +1547,57 @@ html[data-theme="blue"] #root .social-media-error strong {
   background: #2855c5 !important;
   border-radius: 999px !important;
 }
+
+/* Keep the active navigation glyph clear against its selected surface. */
+html[data-theme="blue"] #root .mobile-app .bottom-nav-item.active .bottom-nav-icon {
+  color: #2855c5 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="blue"] #root .mobile-app .bottom-nav-item.active .bottom-nav-icon svg {
+  color: #2855c5 !important;
+  stroke: #2855c5 !important;
+}
+
+/* Desktop Reels use a real portrait media column and a compact information rail. */
+@media (min-width: 761px) {
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reels-page .social-reels-list {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 18px 24px 28px !important;
+  }
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reels-page .social-reel-card {
+    --reel-frame-width: min(calc(min(100dvh - 186px, 790px) * 9 / 16), calc(100vw - 520px));
+    width: min(calc(var(--reel-frame-width) + 360px), calc(100vw - 48px)) !important;
+    height: min(calc(100dvh - 36px), 790px) !important;
+    min-height: 0 !important;
+    grid-template-columns: minmax(0, var(--reel-frame-width)) minmax(300px, 360px) !important;
+  }
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reel-card .social-media-grid {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+  }
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reel-card .social-media-item {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reel-card .social-media-item video,
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reel-card .social-media-item img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    background: #eaf1fa !important;
+  }
+  html[data-theme="blue"] #root .mobile-app.reels-app .social-reel-card .social-reel-view-count {
+    margin-top: 14px !important;
+  }
+}

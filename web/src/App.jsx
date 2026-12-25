@@ -161,7 +161,7 @@ function InstallHelpDialog({ onClose }) {
       <span className="eyebrow">FORTALFY NO SEU CELULAR</span>
       <h2 id="install-help-title">Adicione o app &agrave; sua tela inicial</h2>
       <p>Instale a Fortalfy para abrir em tela cheia e acessar mais r&aacute;pido.</p>
-      <ol><li><strong>iPhone ou iPad:</strong> toque em <b>Compartilhar</b> no Safari e escolha <b>Adicionar &agrave; Tela de In&iacute;cio</b>.</li><li><strong>Android:</strong> abra o menu <b>&$#8942;</b> do navegador e toque em <b>Instalar app</b> ou <b>Adicionar &agrave; tela inicial</b>.</li></ol>
+      <ol><li><strong>iPhone ou iPad:</strong> toque em <b>Compartilhar</b> no Safari e escolha <b>Adicionar &agrave; Tela de In&iacute;cio</b>.</li><li><strong>Android:</strong> abra o menu <b>&#8942;</b> do navegador e toque em <b>Instalar app</b> ou <b>Adicionar &agrave; tela inicial</b>.</li></ol>
       <button type="button" className="button primary install-help-done" onClick={onClose}>Entendi</button>
     </section>
   </div>;
