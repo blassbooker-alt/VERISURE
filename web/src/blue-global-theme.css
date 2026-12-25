@@ -2233,3 +2233,85 @@ html[data-theme="blue"] #root .app-loading::before {
     border-top-color: #dce5f0 !important;
   }
 }
+
+/* Mobile primary navigation: a single, balanced floating dock with a compact
+   selected state and visible labels for every destination. */
+@media (max-width: 767px) {
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav {
+    position: fixed !important;
+    z-index: 70 !important;
+    inset: auto auto calc(10px + env(safe-area-inset-bottom)) 50% !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: min(calc(100% - 24px), 520px) !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 6px !important;
+    overflow: visible !important;
+    transform: translateX(-50%) !important;
+    border: 1px solid #d5dfed !important;
+    border-radius: 24px !important;
+    background: rgb(255 255 255 / 97%) !important;
+    box-shadow: 0 10px 32px rgb(19 43 75 / 18%), 0 2px 7px rgb(19 43 75 / 8%) !important;
+    backdrop-filter: blur(18px) saturate(1.1) !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-indicator { display: none !important; }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item {
+    position: relative !important;
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    color: #50627a !important;
+    background: transparent !important;
+    font-size: clamp(9px, 2.65vw, 11px) !important;
+    font-weight: 650 !important;
+    line-height: 1.05 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item.active {
+    color: #174da8 !important;
+    background: #eaf1ff !important;
+    box-shadow: inset 0 0 0 1px #d1def5 !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-icon {
+    display: grid !important;
+    flex: 0 0 28px !important;
+    place-items: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    color: inherit !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: inherit !important;
+    stroke-width: 2 !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item > span:not(.bottom-nav-icon) {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item:active { transform: scale(.96) !important; }
+  html #root .mobile-app .app-screen:not(.immersive-screen) > .bottom-nav .bottom-nav-item:focus-visible {
+    outline: 3px solid #2865ce !important;
+    outline-offset: 2px !important;
+  }
+}
