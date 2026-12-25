@@ -36,7 +36,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --ink-950: #102a4c;
   --ink-700: #63758d;
   --muted-500: #63758d;
-  --success: #35a878;
+  --success: #3567a8;
   --info: #2767d8;
   --canvas: #f3f7fc;
   --quiet: #63758d;
@@ -58,7 +58,7 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) {
   --color-primary: #2767d8;
   --color-primary-foreground: #ffffff;
   --color-focus-ring: #2767d8;
-  --color-success: #35a878;
+  --color-success: #3567a8;
   --color-warning: #c27a16;
   --color-error: #c94b50;
   --color-info: #2767d8;
@@ -104,7 +104,7 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) {
   --ink-950: #f2f5fb;
   --ink-700: #c1cad8;
   --muted-500: #a8b4c8;
-  --success: #52c39a;
+  --success: #5283c3;
   --info: #6a9bff;
   --canvas: #0b1322;
   --quiet: #a8b4c8;
@@ -126,7 +126,7 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) {
   --color-primary: #4b86f5;
   --color-primary-foreground: #ffffff;
   --color-focus-ring: #83acff;
-  --color-success: #52c39a;
+  --color-success: #5283c3;
   --color-warning: #e1a94f;
   --color-error: #ef777c;
   --color-info: #6a9bff;
@@ -303,9 +303,9 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.eyebrow, .text-lin
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.success, .status-success, [data-status="success"]) {
-  color: #237052;
-  background: #eaf6f1;
-  border-color: #a9d8c5;
+  color: #234470;
+  background: #eaeff6;
+  border-color: #a9bdd8;
 }
 
 html[data-theme="blue"]:not([data-high-contrast="true"]) :is(.error, .status-error, [data-status="error"], [role="alert"]) {
@@ -531,4 +531,353 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutrition-screen
   line-height: 1.25;
   white-space: normal;
   text-overflow: clip;
+}
+
+/* App-wide light identity: final pass for every routed module. */
+html[data-theme="blue"] {
+  --color-background: #f3f6fb;
+  --color-background-secondary: #eaf0f8;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f7f9fc;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #14284a;
+  --color-text-secondary: #4f6078;
+  --color-text-tertiary: #52627a;
+  --color-border: #d4deeb;
+  --color-control-border: #aebdd0;
+  --color-primary: #2855c5;
+  --color-primary-foreground: #ffffff;
+  --color-focus-ring: #2855c5;
+  --color-success: #2855c5;
+  --color-info: #2855c5;
+  --ds-brand-deep: #14284a;
+  --ds-brand-primary: #2855c5;
+  --ds-brand-green: #2855c5;
+  --ds-brand-lime: #2855c5;
+  --ds-brand-soft: #e8effb;
+  --ds-brand-canvas: #f3f6fb;
+  --ds-brand-ink: #14284a;
+  --ds-brand-muted: #4f6078;
+  --ds-brand-border: #d4deeb;
+  --ds-brand-shadow: 0 10px 28px rgb(20 40 74 / 8%);
+  --premium-accent: #2855c5;
+  --premium-accent-soft: #e8effb;
+  --premium-card-fill: #ffffff;
+  --premium-border-soft: #d4deeb;
+  --premium-border-strong: #c3cfdf;
+  --premium-ink: #14284a;
+  --premium-muted: #4f6078;
+  --premium-shadow-sm: 0 4px 14px rgb(20 40 74 / 6%);
+  --premium-shadow-md: 0 10px 28px rgb(20 40 74 / 8%);
+  color-scheme: light;
+  color: #14284a;
+  background: #f3f6fb;
+}
+
+html[data-theme="blue"] body,
+html[data-theme="blue"] #root,
+html[data-theme="blue"] #root :is(.mobile-app, .professional-root, .screen-shell) {
+  color: #14284a;
+  background-color: #f3f6fb;
+  background-image: none;
+}
+
+html[data-theme="blue"] #root :is(
+  h1, h2, h3, h4, h5, h6, strong, b, dt, dd, legend, summary,
+  .title, .heading, .section-title, .card-title, .nav-label, .tab-label
+) {
+  color: #14284a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :not(svg):not(path):not(img):not(video):not(picture):not(input):not(textarea):not(select):not(option) {
+  color: #14284a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(.logo-mark, .logo-word, .logo-word-main) {
+  color: #14284a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root .logo-accent {
+  color: #2855c5 !important;
+}
+
+html[data-theme="blue"] #root .logo-symbol {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  p, small, time, label, li, figcaption, .muted, .secondary, .description,
+  .helper-text, .meta, .timestamp, .eyebrow, .section-kicker, .caption,
+  .story-item, .stories-media-nav a, .stories-media-nav span
+) {
+  color: #4f6078 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(a, .link, .text-link, .accent, .eyebrow, .section-kicker, .feed-link) {
+  color: #2855c5 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .mobile-header, .desktop-header, .screen-header, .navigation-drawer,
+  .side-nav, .desktop-nav, .sidebar, #fortalfy-desktop-navigation,
+  .bottom-nav, .bottom-nav.is-fixed, .mobile-navigation,
+  .card, [class$="-card"], [class*="-panel"], [class*="-surface"],
+  .community-card, .feed-card, .social-post-card, .composer, .settings-card,
+  .shop-product-card, .food-card, .home-context-card, .workout-panel,
+  .nutrition-menu-card, .partner-card, .professional-card, .theme-settings-card,
+  .academy-card, .message-card, .notification-card,
+  .stories-experience, .stories-media-nav, .stories-row, .feed-tabs,
+  .feed-filter-tabs, .food-search-hero, .gym-partnership-hero,
+  .pass-hero, .workout-hero, .partner-store-brand-showcase
+) {
+  color: #14284a !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #d4deeb !important;
+  box-shadow: 0 8px 24px rgb(20 40 74 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .navigation-drawer, .side-nav, .desktop-nav, .sidebar, #fortalfy-desktop-navigation
+) {
+  background-color: #ffffff !important;
+  color: #14284a !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .button.primary, button.primary, a.primary, .lime-button, button.lime-button,
+  a.lime-button, .primary-button, .publish-button, .action-primary,
+  .install-settings-button, .feed-create-fab, .food-order-button
+) {
+  color: #ffffff !important;
+  background: #2855c5 !important;
+  border-color: #2855c5 !important;
+  box-shadow: 0 5px 14px rgb(40 85 197 / 18%) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .button.subtle, .button.secondary, button.subtle, .tab-button, .nav-item,
+  .bottom-nav-item, .feed-tab, .filter-button
+) {
+  color: #14284a !important;
+  background: #ffffff !important;
+  border-color: #c3cfdf !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .nav-item.active, .bottom-nav-item.active, .bottom-nav-item.is-active,
+  .tab-button.active, .tab-button[aria-selected="true"],
+  .filter-button[aria-pressed="true"], .feed-tab[aria-selected="true"],
+  .studio-palette button.active, [aria-current="page"]
+) {
+  color: #214aa8 !important;
+  background: #e8effb !important;
+  border-color: #b8c9e8 !important;
+}
+
+html[data-theme="blue"] #root :is(input, textarea, select, .input, .textarea, .select, [role="textbox"]) {
+  color: #14284a !important;
+  background: #ffffff !important;
+  border-color: #aebdd0 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(input, textarea, select)::placeholder {
+  color: #52627a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid #2855c5 !important;
+  outline-offset: 2px !important;
+}
+
+html[data-theme="blue"] #root img,
+html[data-theme="blue"] #root video,
+html[data-theme="blue"] #root picture {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .home-context-shade, .food-featured-shade, .workout-hero-shade,
+  .live-topic-overlay, .gym-partnership-hero-shade,
+  .community-hub-feature-shade, .partner-store-brand-hero-shade,
+  .partner-store-brand-pillar-shade, .food-campaign-shade
+) {
+  display: none !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .home-context-copy, .food-featured-copy, .workout-hero-content,
+  .live-topic-title, .gym-partnership-hero-copy,
+  .community-hub-feature-copy, .partner-store-brand-hero-content,
+  .partner-store-brand-pillar-copy, .pass-hero-overlay,
+  .food-marketplace-hero-overlay
+) {
+  color: #14284a !important;
+  background: #ffffff !important;
+  border: 1px solid #d4deeb !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgb(20 40 74 / 10%) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .public-landing, .public-header, .home-hero, .home-manifesto,
+  .performance-hero, .workout-summary-panel, .workout-summary,
+  .shop-studio-cta, .creator-hero, .food-delivery-hero,
+  .food-featured-carousel, .food-showcase-banner, .food-area-control,
+  .food-featured-controls, .food-marketplace-intro, .food-discovery-controls,
+  .food-menu-heading, .food-menu-cart, .nutrition-overview-card,
+  .nutrition-side-card, .nutrition-week-card, .earnings-preview-card,
+  .earnings-summary-card, .profile-identity-card, .profile-edit-form,
+  .pro-profile-section, .pro-profile-hero, .gym-admin-form,
+  .gym-admin-record-list, .gym-admin-list, .community-hub-feature,
+  .partner-cta, .pass-plan, .pass-price-card, .story-viewer-panel,
+  .message-thread-panel, .notification-center-panel
+) {
+  color: #14284a !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #d4deeb !important;
+  box-shadow: 0 8px 24px rgb(20 40 74 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .food-delivery-copy h2, .food-featured-copy h2, .food-featured-copy p,
+  .food-featured-copy .eyebrow, .food-delivery-copy .eyebrow,
+  .food-screen .food-section-heading h2, .food-screen .food-marketplace-intro h2,
+  .food-screen .food-menu-heading h2, .food-screen .food-restaurant-copy strong,
+  .food-screen .food-item-description, .food-screen .food-restaurant-label,
+  .food-screen .food-showcase-banner, .food-screen .food-restaurant-copy small,
+  .food-screen .food-marketplace-intro p, .food-screen .food-section-heading > span,
+  .food-area-control, .food-area-control small, .food-area-control input,
+  .food-area-control button, .food-featured-controls, .food-featured-controls button,
+  .workout-hero-content h2, .workout-hero-content p,
+  .pass-hero-overlay h2, .pass-hero-overlay p,
+  .gym-partnership-hero-copy h2, .gym-partnership-hero-copy p,
+  .pro-profile-identity h1, .pro-profile-identity p,
+  .profile-account-note, .profile-cover-edit
+) {
+  color: #14284a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .food-area-control input, .food-screen .food-search-field input,
+  .food-screen .food-review-form input, .food-screen .food-review-form textarea,
+  .food-screen .food-review-form select, .gym-admin-form input,
+  .gym-admin-form textarea, .gym-admin-form select
+) {
+  background: #ffffff !important;
+  border-color: #aebdd0 !important;
+  color: #14284a !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .food-area-control input::placeholder, .food-screen input::placeholder,
+  .food-screen textarea::placeholder, .gym-admin-form input::placeholder,
+  .gym-admin-form textarea::placeholder
+) {
+  color: #52627a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .shop-curation-feature::after, .shop-curation-notes article::after,
+  .shop-campaign-hero::after, .shop-featured-shade,
+  .food-screen .food-marketplace-hero-overlay::before,
+  .food-screen .food-campaign-shade
+) {
+  display: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .shop-curation-feature-copy, .shop-curation-notes article > div,
+  .shop-campaign-copy, .shop-featured-copy, .food-marketplace-hero-overlay
+) {
+  color: #14284a !important;
+  background: #ffffff !important;
+  border: 1px solid #d4deeb !important;
+  border-radius: 14px !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="blue"] #root button:disabled,
+html[data-theme="blue"] #root [aria-disabled="true"] {
+  opacity: 0.82 !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .food-categories button::after, .food-categories button.active::after,
+  .gym-partnership-card-image::after, .story-viewer-shade
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="blue"] #root :is(
+  .food-category-label, .food-categories button > span,
+  .gym-partnership-card-image figcaption, .story-viewer-caption
+) {
+  color: #14284a !important;
+  background: #ffffff !important;
+  border: 1px solid #d4deeb !important;
+  opacity: 1 !important;
+}
+
+/* Keep legacy module skins from restoring the former emerald palette. */
+html[data-theme="blue"] #root :where(
+  [style*="background"], [class*="hero"], [class*="Hero"], [class*="banner"],
+  [class*="Banner"], [class*="story"], [class*="Story"], [class*="feed"],
+  [class*="Feed"], [class*="nav"], [class*="Nav"], [class*="tab"], [class*="Tab"],
+  [class*="card"], [class*="Card"], [class*="panel"], [class*="Panel"],
+  [class*="surface"], [class*="Surface"], [class*="modal"], [class*="Modal"]
+):not(img):not(video):not(picture):not(svg):not(canvas) {
+  color: #14284a;
+  border-color: #d4deeb;
+}
+
+html[data-theme="blue"] #root :is(
+  .hero, [class*="hero"], [class*="Hero"], [class*="banner"], [class*="Banner"],
+  [class*="story"], [class*="Story"], [class*="feed"], [class*="Feed"],
+  [class*="nav"], [class*="Nav"], [class*="tab"], [class*="Tab"],
+  [class*="card"], [class*="Card"], [class*="panel"], [class*="Panel"],
+  [class*="surface"], [class*="Surface"], [class*="modal"], [class*="Modal"]
+):not(img):not(video):not(picture):not(svg) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 8px 24px rgb(20 40 74 / 7%) !important;
+}
+
+html[data-theme="blue"] #root :is(button, [role="button"], a.button, .button) {
+  color: #214aa8 !important;
+  background-color: #eef3fb !important;
+  border-color: #c3cfdf !important;
+}
+
+html[data-theme="blue"] #root :is(
+  button.primary, .button.primary, a.button.primary, .publish-button,
+  .action-primary, .feed-create-fab, .food-order-button,
+  [aria-pressed="true"], [aria-selected="true"], [aria-current="page"]
+) {
+  color: #ffffff !important;
+  background-color: #2855c5 !important;
+  border-color: #2855c5 !important;
+}
+
+html[data-theme="blue"] #root :is(img, video, picture) {
+  filter: none !important;
+  opacity: 1 !important;
 }

@@ -58,9 +58,9 @@
 
 .mobile-app .community-feed-screen .social-filter-tabs button.active {
   border-radius: 999px;
-  color: #06271d;
-  background: #a8e96b;
-  box-shadow: 0 5px 15px rgb(112 194 66 / 20%);
+  color: #061427;
+  background: #6ba2e9;
+  box-shadow: 0 5px 15px rgb(66 121 194 / 20%);
 }
 
 .mobile-app .community-feed-screen .social-refresh {
@@ -182,12 +182,12 @@
   padding: 20px 22px;
   border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--feed-line));
   border-radius: 22px;
-  background: radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 40%), linear-gradient(125deg, color-mix(in srgb, var(--color-surface) 92%, #0c3527 8%), var(--color-surface));
+  background: radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 40%), linear-gradient(125deg, color-mix(in srgb, var(--color-surface) 92%, #0c1e35 8%), var(--color-surface));
   box-shadow: 0 14px 34px rgb(0 0 0 / 16%);
 }
 
 .mobile-app .app-screen .screen-content.community-feed-screen .social-feed-authenticated .social-feed-header .eyebrow {
-  color: #b8e96d;
+  color: #6da3e9;
   font-size: .62rem;
   font-weight: 850;
   letter-spacing: .14em;
@@ -309,9 +309,9 @@
 .mobile-app .app-screen .screen-content.community-feed-screen .social-filter-tabs button.active {
   min-width: max-content;
   border-radius: 11px;
-  color: #09261c;
-  background: #b8e96d;
-  box-shadow: 0 5px 16px rgb(123 184 67 / 22%);
+  color: #091626;
+  background: #6da3e9;
+  box-shadow: 0 5px 16px rgb(67 118 184 / 22%);
 }
 
 .mobile-app .app-screen .screen-content.community-feed-screen .social-create-post {
@@ -886,8 +886,8 @@
 .mobile-app .community-feed-screen .social-filter-tabs button.active {
   border-radius: 999px;
   min-width: 88px;
-  color: #06271d;
-  background: #a8e96b;
+  color: #061427;
+  background: #6ba2e9;
 }
 
 .mobile-app .community-feed-screen .social-create-post .social-create-text textarea {
@@ -979,8 +979,8 @@
 .mobile-app .app-screen .screen-content.community-feed-screen .stories-row .story-add-own {
   width: 21px;
   height: 21px;
-  color: #073428;
-  background: #a8ef32;
+  color: #071a34;
+  background: #3684eb;
   border: 3px solid var(--color-surface);
   border-radius: 50%;
   box-shadow: 0 2px 7px rgb(0 0 0 / 28%);
@@ -1005,9 +1005,9 @@
 }
 
 .mobile-app .app-screen .screen-content.community-feed-screen .social-filter-tabs button.active {
-  color: #08261d;
-  background: #a8ef32;
-  border: 1px solid #a8ef32;
+  color: #081526;
+  background: #3684eb;
+  border: 1px solid #3684eb;
   border-radius: 10px;
   box-shadow: none;
   outline: none;

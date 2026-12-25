@@ -1763,7 +1763,7 @@ function CreatePost({ client, userId, profile, onPublished, notify, videosOnly =
 function FeedComposerDialog({ client, userId, profile, notify, onClose, onPublished }) {
   const dialogRef = useDialogAccessibility(onClose);
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width:760px)").matches;
-  return createPortal(<div className="feed-composer-backdrop" style={{position:"fixed",inset:0,zIndex:100,display:"grid",placeItems:isMobile?"end center":"center",padding:isMobile?0:16,background:"rgba(2,12,8,.52)",backdropFilter:"none"}} onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+  return createPortal(<div className="feed-composer-backdrop" style={{position:"fixed",inset:0,zIndex:100,display:"grid",placeItems:isMobile?"end center":"center",padding:isMobile?0:16,background:"rgba(20,40,74,.24)",backdropFilter:"none"}} onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={dialogRef} className="feed-composer-dialog" style={{width:isMobile?"100%":"min(560px, calc(100vw - 32px))",maxHeight:isMobile?"92dvh":"82dvh",overflowY:"auto",border:"1px solid var(--color-border)",borderRadius:isMobile?"18px 18px 0 0":"18px",background:"var(--color-surface)",boxShadow:"0 18px 50px rgba(0,0,0,.42)"}} role="dialog" aria-modal="true" aria-label="Criar publicação" tabIndex={-1}>
       <header><button type="button" onClick={onClose} aria-label="Fechar criação"><X size={21} /></button><h2>Criar publicação</h2><span aria-hidden="true" /></header>
       <CreatePost client={client} userId={userId} profile={profile} notify={notify} onPublished={onPublished} />

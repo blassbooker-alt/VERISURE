@@ -161,7 +161,7 @@ function InstallHelpDialog({ onClose }) {
       <span className="eyebrow">FORTALFY NO SEU CELULAR</span>
       <h2 id="install-help-title">Adicione o app &agrave; sua tela inicial</h2>
       <p>Instale a Fortalfy para abrir em tela cheia e acessar mais r&aacute;pido.</p>
-      <ol><li><strong>iPhone ou iPad:</strong> toque em <b>Compartilhar</b> no Safari e escolha <b>Adicionar &agrave; Tela de In&iacute;cio</b>.</li><li><strong>Android:</strong> abra o menu <b>&#8942;</b> do navegador e toque em <b>Instalar app</b> ou <b>Adicionar &agrave; tela inicial</b>.</li></ol>
+      <ol><li><strong>iPhone ou iPad:</strong> toque em <b>Compartilhar</b> no Safari e escolha <b>Adicionar &agrave; Tela de In&iacute;cio</b>.</li><li><strong>Android:</strong> abra o menu <b>&#8942NaN;</b> do navegador e toque em <b>Instalar app</b> ou <b>Adicionar &agrave; tela inicial</b>.</li></ol>
       <button type="button" className="button primary install-help-done" onClick={onClose}>Entendi</button>
     </section>
   </div>;
@@ -1129,7 +1129,7 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
 
   return <Screen title="Meu perfil" subtitle="SUA JORNADA, SUAS CONQUISTAS" className="profile-screen" action={() => notify("A central de notificações ainda não está conectada a uma conta. Nenhuma notificação foi carregada.")}>
     <section className="profile-identity-card">
-      <div className={`profile-cover ${user.cover ? "has-cover" : ""}`} style={user.cover ? { backgroundImage: `linear-gradient(90deg, #0b3024b8, #0b302433), url("${user.cover}")` } : undefined}>
+      <div className={`profile-cover ${user.cover ? "has-cover" : ""}`} style={user.cover ? { backgroundImage: `url("${user.cover}")` } : undefined}>
         <span className="profile-account-note"><ShieldCheck size={14} /> PERFIL NESTE APARELHO</span>
       </div>
       <div className="profile-identity-body">
@@ -1175,7 +1175,7 @@ function ProfileScreen({ notify, user, setUser, posts, savePosts }) {
 
     {editOpen && <Modal title="Editar perfil" onClose={closeEditor}><form className="profile-edit-form" onSubmit={saveProfile}>
       <div className="profile-image-edit">
-        <label className="profile-cover-edit" style={draft.cover ? { backgroundImage: `linear-gradient(#082d2080,#082d2040),url("${draft.cover}")` } : undefined}><input type="file" accept="image/*" onChange={event => handleImageFile(event, "cover")} /><Camera size={16} /> Adicionar capa</label>
+        <label className="profile-cover-edit" style={draft.cover ? { backgroundImage: `url("${draft.cover}")` } : undefined}><input type="file" accept="image/*" onChange={event => handleImageFile(event, "cover")} /><Camera size={16} /> Adicionar capa</label>
         <label className="profile-avatar-edit"><input type="file" accept="image/*" onChange={event => handleImageFile(event, "avatar")} />{draft.avatar ? <img src={draft.avatar} alt="Prévia da foto de perfil" /> : <ProfileAvatar user={draft} />}<span><Camera size={13} /></span></label>
       </div>
       <label className="profile-field">Nome de exibição<input autoComplete="name" value={draft.name} maxLength={50} onChange={event => setDraft(current => ({ ...current, name: event.target.value }))} required /></label>
@@ -1382,8 +1382,8 @@ function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, clie
   const proteinShare = macroEnergy ? macros[0].value * 4 / macroEnergy * 100 : 0;
   const carbShare = macroEnergy ? (macros[0].value * 4 + macros[1].value * 4) / macroEnergy * 100 : proteinShare;
   const distributionStyle = { background: macroEnergy
-    ? `conic-gradient(#c8f52e 0 ${proteinShare}%, #54bd78 ${proteinShare}% ${carbShare}%, #a3c66c ${carbShare}% 100%)`
-    : "#203629" };
+    ? `conic-gradient(#2855c5 0 ${proteinShare}%, #6f91d4 ${proteinShare}% ${carbShare}%, #a9bee7 ${carbShare}% 100%)`
+    : "#dce5f1" };
   const weekStartDate = new Date(selectedDateObj);
   weekStartDate.setDate(weekStartDate.getDate() - ((weekStartDate.getDay() + 6) % 7));
   const monthStartDate = new Date(selectedDateObj.getFullYear(), selectedDateObj.getMonth(), 1);
