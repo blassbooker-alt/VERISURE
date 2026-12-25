@@ -479,8 +479,8 @@ export const importedCatalogCollections = collectionDefinitions.map(collection =
       gallery,
       price: null,
       isCatalog: true,
-      description: product.specs.join(" ? "),
-      detail: "O arquivo original n?o informa pre?o. Consulte a loja para confirmar valores e disponibilidade.",
+      description: product.specs.join(" · "),
+      detail: "O arquivo original não informa preço. Consulte a loja para confirmar valores e disponibilidade.",
       tag: collection.title,
     };
   }),
