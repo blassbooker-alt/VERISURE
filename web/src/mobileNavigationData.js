@@ -1,9 +1,9 @@
 const navigationItems = [
   { to: "/home", label: "Início", detail: "Seu resumo e próximo passo", icon: "home", desktopGroup: "Hoje", primaryOrder: 0 },
-  { to: "/workout", label: "Treinos", detail: "Registre suas atividades", icon: "workout", desktopGroup: "Hoje", primaryOrder: 1, activityHub: true },
+  { to: "/activity", label: "Rotina", detail: "Treinos, alimentação e progresso", icon: "activity", desktopGroup: "Hoje", primaryOrder: 1, activityHub: true },
   { to: "/nutrition", label: "Cardápio", detail: "Veja seu plano e acompanhe alimentação e água", icon: "nutrition", desktopGroup: "Hoje", primaryOrder: 2, activityHub: true },
   { to: "/progress", label: "Meu progresso", detail: "Veja seu histórico e suas metas", icon: "activity", desktopGroup: "Hoje", activityHub: true },
-  { to: "/community", label: "Central da comunidade", detail: "Acesse as áreas sociais", icon: "community", desktopGroup: "Comunidade", primaryOrder: 3 },
+  { to: "/community", label: "Comunidade", detail: "Acesse as áreas sociais", icon: "community", desktopGroup: "Comunidade", primaryOrder: 2 },
   { to: "/feed", label: "Feed", detail: "Publicações da comunidade", icon: "message", desktopGroup: "Comunidade", communityHub: true },
   { to: "/reels", label: "FortalReels", detail: "Vídeos curtos de treino e bem-estar", icon: "play", desktopGroup: "Comunidade", communityHub: true },
   { to: "/communities", label: "Fortal Comunidades", detail: "Grupos públicos e privados", icon: "people", desktopGroup: "Comunidade", communityHub: true },
@@ -35,7 +35,7 @@ const navigationItems = [
   { to: "/partner/manage", label: "Gestão de parceiros", detail: "Cadastros e estabelecimentos", icon: "building", desktopGroup: "Conta" },
   { to: "/partner/checkins", label: "Acessos FortalPass", detail: "Registros da sua academia", icon: "ticket", desktopGroup: "Conta" },
   { to: "/earnings", label: "Ganhos", detail: "Resumo de pagamentos e repasses", icon: "wallet", desktopGroup: "Conta" },
-  { to: "/more", label: "Mais", detail: "Outras áreas do Fortalfy", icon: "more", primaryOrder: 4 },
+  { to: "/more", label: "Descobrir", detail: "Encontre recursos e parceiros", icon: "more", primaryOrder: 3 },\n  { to: "/profile", label: "Conta", detail: "Perfil e configurações", icon: "user", primaryOrder: 4, desktopGroup: "Conta" },
 ];
 
 const groupBy = (items, key, labelKey = "label") => {
@@ -87,10 +87,10 @@ export const COMMUNITY_DESTINATIONS = navigationItems
   }));
 
 const PRIMARY_ROUTE_GROUPS = [
-  { destination: "/workout", routes: ["/workout", "/progress", "/trainer", "/checkin"] },
+  { destination: "/activity", routes: ["/workout", "/progress", "/trainer", "/checkin"] },
   { destination: "/nutrition", routes: ["/nutrition", "/curated"] },
   { destination: "/community", routes: ["/community", "/feed", "/reels", "/people", "/messages", "/live", "/stories", "/communities", "/challenges"] },
-  { destination: "/more", routes: ["/more", "/activity", "/food", "/pass", "/shop", "/cart", "/partner", "/creator", "/campaigns", "/academy", "/studio", "/hire", "/profile", "/settings", "/notifications", "/earnings", "/professional", "/admin"] },
+  { destination: "/profile", routes: ["/profile", "/settings", "/notifications", "/earnings", "/professional", "/admin"] },\n  { destination: "/more", routes: ["/more", "/activity", "/food", "/pass", "/shop", "/cart", "/partner", "/creator", "/campaigns", "/academy", "/studio", "/hire", "/profile", "/settings", "/notifications", "/earnings", "/professional", "/admin"] },
 ];
 
 export function getMobilePrimaryDestination(pathname) {
