@@ -17,6 +17,7 @@ import "./visual-refinements.css";
 import "./global-blue-redesign.css";
 import "./blue-global-theme.css";
 import "./fortalshop-marketplace.css";
+import "./food-marketplace-upgrade.css";
 
 initializeThemePreference();
 initializeAccessibilityPreferences();
