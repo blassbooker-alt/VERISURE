@@ -116,7 +116,7 @@ export default function BottomNav({ desktopExpanded = false, onNotificationsOpen
   }, []);
   const expanded = desktop && desktopExpanded;
   const normalizedQuery = navigationQuery.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
-  const filteredGroups = normalizedQuery ? visibleGroups.map(group => ({ ...group, items: group.items.filter(item => `${item.label} ${item.detail || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").includes(normalizedQuery)) })).filter(group => group.items.length) : visibleGroups;
+  const filteredGroups = normalizedQuery ? visibleGroups.map(group => ({ ...group, items: group.items.filter(item => `${item.label} ${item.detail || ""} ${(item.terms || []).join(" ")}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").includes(normalizedQuery)) })).filter(group => group.items.length) : visibleGroups;
   const activeGroup = visibleGroups.find(group => group.items.some(item => location.pathname === item.to || (item.to !== "/" && location.pathname.startsWith(`${item.to}/`))))?.title;
   const active = getMobilePrimaryDestination(location.pathname);
   const activeIndex = primaryTabs.findIndex(tab => tab.to === active);
