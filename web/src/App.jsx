@@ -471,12 +471,18 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
       <header className="home-welcome">
         <span className="eyebrow">SUA JORNADA FORTALFY</span>
         <h1>{firstName ? <>{greeting}, <strong>{firstName}</strong></> : "Bem-vindo à Fortalfy"}</h1>
-        <p>Seu próximo passo começa hoje.</p>
+        <p>Movimento, rotina e atitude — tudo no seu ritmo.</p>
       </header>
-      <section className="home-context-card" aria-labelledby="home-context-title">
-        <img src={FORTALFY_VISUAL_ASSETS.homeWellness.src} alt={FORTALFY_VISUAL_ASSETS.homeWellness.alt} aria-hidden="true" width={FORTALFY_VISUAL_ASSETS.homeWellness.width} height={FORTALFY_VISUAL_ASSETS.homeWellness.height} fetchpriority="high" decoding="async" />
-        <span className="home-context-shade" />
-        <div className="home-context-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-context-title">{nextStep.title}</h2><p>{nextStep.description}</p><Link to={nextStep.to} className="button lime-button">{nextStep.label} <ArrowRight size={16} /></Link></div>
+      <section className="home-shop-banner" aria-label="Coleção exclusiva Fortalfy">
+        <Link to="/shop" className="home-shop-banner-link" aria-label="Abrir FortalShop e conferir a coleção exclusiva">
+          <img src="/assets/fortalfy-home-collection-banner.jpeg" alt="Coleção esportiva Fortalfy: modelos com conjuntos brancos sobre fundo azul. A imagem anuncia a coleção exclusiva." width="1376" height="768" fetchpriority="high" decoding="async" />
+          <span className="home-shop-banner-action">Abrir FortalShop <ArrowUpRight size={17} aria-hidden="true" /></span>
+        </Link>
+      </section>
+      <section className="home-next-step-card" aria-labelledby="home-context-title">
+        <span className="home-next-step-icon"><nextStep.icon size={25} aria-hidden="true" /></span>
+        <div className="home-context-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-context-title">{nextStep.title}</h2><p>{nextStep.description}</p></div>
+        <Link to={nextStep.to} className="button primary home-next-step-action">{nextStep.label} <ArrowRight size={16} /></Link>
       </section>
       <section className="home-performance home-clean-performance" aria-labelledby="home-performance-title">
         <div className="home-section-heading"><span className="eyebrow">SEU DESEMPENHO</span><h2 id="home-performance-title">Atividade registrada</h2></div>
