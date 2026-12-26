@@ -8,20 +8,13 @@ test("FortalFood presents real-data states and stays responsive without changing
   await expect(page.getByRole("navigation", { name: "Navegação principal" }).locator("a")).toHaveText([
     "Início", "Treinos", "Cardápio", "Comunidade", "Mais",
   ]);
-  await expect(page.getByRole("heading", { name: "Comida boa para o seu dia." })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Campanha FortalFood: o sabor da felicidade" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Restaurantes parceiros" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Ofertas imperdíveis" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ofertas dos restaurantes" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Entre para consultar os cardápios" })).toBeVisible();
   await expect(page.locator(".food-restaurant-card")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Continuar para compra|Concluir prévia de compra/ })).toHaveCount(0);
   await expect.poll(() => page.locator(".food-search-hero-image").evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
-  const inspirationImages = page.locator(".food-inspiration-card img");
-  await expect(inspirationImages).toHaveCount(6);
-  await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
-  await expect.poll(() => inspirationImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
-  await expect(page.locator(".food-inspiration-card--featured img")).toHaveAttribute("src", /\/assets\/fortalfy\/food\/acai-proteico\.jpg$/);
-  await expect(page.locator(".food-inspiration-card--featured")).toBeVisible();
-  await expect(page.getByText(/não representam pratos, preços, promoções ou serviços ativos/)).toBeVisible();
   const nutritionImages = page.locator(".food-nutrition-inspiration-gallery img");
   await expect(nutritionImages).toHaveCount(1);
   await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);

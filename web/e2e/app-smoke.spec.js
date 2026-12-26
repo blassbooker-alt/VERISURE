@@ -206,7 +206,7 @@ test("workout experience uses submitted imagery and real destinations without ov
   const heroImage = page.locator(".workout-hero-image");
 
   await expect(heroImage).toBeVisible();
-  await expect(heroImage).toHaveAttribute("src", /user-submitted\/shop\/shop-bands\.jpg$/);
+  await expect(heroImage).toHaveAttribute("src", /workout_hero_treinos_mobile_3_4\.jpeg$/);
   await expect(heroImage).toHaveAttribute("width", /^\d+$/);
   await expect(heroImage).toHaveAttribute("height", /^\d+$/);
   await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
