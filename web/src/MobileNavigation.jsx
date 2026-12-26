@@ -1,4 +1,4 @@
-import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio, Wallet } from "lucide-react";
+import { Activity, Apple, Bell, BookOpen, Brush, Building2, ChevronDown, Clapperboard, Dumbbell, Home, Menu, MessageCircle, MoreHorizontal, ShoppingBag, Sparkles, Utensils, X, Ticket, UserRound, Users, Settings2, Compass, Radio, Wallet, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -103,6 +103,7 @@ export function NavigationDrawer({ desktopOpen = false, onDesktopOpenChange }) {
 export default function BottomNav({ desktopExpanded = false, onNotificationsOpen }) {
   const [desktop, setDesktop] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
   const [expandedGroups, setExpandedGroups] = useState({});
+  const [navigationQuery, setNavigationQuery] = useState("");
   const location = useLocation();
   const profile = useContext(NavigationProfileContext);
   const visibleGroups = useMemo(() => filterNavigationGroups(navigationGroups, profile), [profile]);
@@ -114,11 +115,13 @@ export default function BottomNav({ desktopExpanded = false, onNotificationsOpen
     return () => media.removeEventListener?.("change", update);
   }, []);
   const expanded = desktop && desktopExpanded;
+  const normalizedQuery = navigationQuery.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
+  const filteredGroups = normalizedQuery ? visibleGroups.map(group => ({ ...group, items: group.items.filter(item => `${item.label} ${item.detail || ""}`.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt-BR").includes(normalizedQuery)) })).filter(group => group.items.length) : visibleGroups;
   const activeGroup = visibleGroups.find(group => group.items.some(item => location.pathname === item.to || (item.to !== "/" && location.pathname.startsWith(`${item.to}/`))))?.title;
   const active = getMobilePrimaryDestination(location.pathname);
   const activeIndex = primaryTabs.findIndex(tab => tab.to === active);
-  const renderDesktopGroups = () => visibleGroups.map(group => {
-    const groupOpen = expandedGroups[group.title] ?? (group.title === "Hoje" || group.title === activeGroup);
+  const renderDesktopGroups = () => filteredGroups.map(group => {
+    const groupOpen = normalizedQuery.length > 0 || (expandedGroups[group.title] ?? (group.title === "Hoje" || group.title === activeGroup));
     const groupId = `desktop-nav-group-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     return <section className={`desktop-nav-group${groupOpen ? " is-open" : ""}${group.title === activeGroup ? " has-active-route" : ""}`} key={group.title}>
       <button type="button" className="desktop-nav-group-toggle" aria-expanded={groupOpen} aria-controls={groupId} onClick={() => setExpandedGroups(current => ({ ...current, [group.title]: !groupOpen }))}>
