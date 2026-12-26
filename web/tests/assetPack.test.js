@@ -35,7 +35,7 @@ test("the supplied 82-image core pack is optimized and demo-gallery assets stay 
   assert.equal(productFiles.length, 69);
   assert.equal(shopCampaignFiles.length, 2);
   assert.ok(shopCampaignFiles.every(path => path.endsWith(".jpeg") && statSync(path).size < 400 * 1024));
-  assert.equal(files.length, 1363);
+  assert.equal(files.length, 1364);
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
@@ -76,6 +76,7 @@ test("the login and shop campaign banners are available as packaged assets", () 
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-a.jpg");
   assertPublicAsset("/assets/fortalfy/publicidade/banner-app-papagaio-b.jpg");
   assertPublicAsset("/assets/fortalfy/publicidade/fortalfy-banner-conjunto-fitness-branco.jpeg");
+  assertPublicAsset("/assets/fortalfy/publicidade/banner-fortalfood-felicidade.jpeg");
   assertPublicAsset("/assets/fortalfy/publicidade/fortalfy-login-acai-felicidade.jpeg");
   assertPublicAsset("/assets/fortalfy/shop-campaign/studio-hydration-hero.jpeg");
   assertPublicAsset("/assets/fortalfy/shop-campaign/studio-bottle-wind-hero.jpeg");
