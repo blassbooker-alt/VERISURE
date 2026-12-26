@@ -18267,3 +18267,16 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     outline-offset: -3px;
   }
 }
+
+
+/* Navigation refresh: searchable, calmer desktop sidebar. */
+.desktop-nav-search { min-height: 42px; display: flex; align-items: center; gap: 9px; margin: 2px 2px 5px; padding: 0 11px; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.desktop-nav-search:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent); }
+.desktop-nav-search svg { flex: 0 0 auto; }
+.desktop-nav-search input { width: 100%; min-width: 0; height: 40px; padding: 0; color: var(--color-text-primary); border: 0; outline: 0; background: transparent; font: inherit; font-size: .82rem; }
+.desktop-nav-search input::placeholder { color: var(--color-text-secondary); opacity: .85; }
+.desktop-nav-no-results { margin: 4px 9px; color: var(--color-text-secondary); font-size: .76rem; line-height: 1.45; }
+@media (min-width: 1024px) {
+  .mobile-app .app-screen.navigation-expanded:not(.immersive-screen) > .bottom-nav { overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-app .app-screen.navigation-expanded:not(.immersive-screen) > .bottom-nav .desktop-nav-group-toggle { letter-spacing: .075em; }
+}
