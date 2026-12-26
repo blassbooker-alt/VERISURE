@@ -18311,3 +18311,8 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .home-shop-banner-link img, .home-shop-banner-link::after { transition: none; }
 }
+
+@media (min-width: 761px) {
+  .mobile-app .home-screen .home-shop-banner,
+  .mobile-app .home-screen .home-next-step-card { grid-column: 1 / -1; }
+}
