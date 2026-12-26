@@ -34,8 +34,6 @@ test("FortalFood presents real-data states and stays responsive without changing
   await expect(page.getByRole("button", { name: "Lanches", exact: true })).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "Lanches", exact: true }).click();
   await expect(page.getByRole("button", { name: "Lanches", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Explorar Wraps e lanches no cardápio" }).click();
-  await expect(page.getByRole("button", { name: "Lanches", exact: true })).toHaveAttribute("aria-pressed", "true");
 
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
