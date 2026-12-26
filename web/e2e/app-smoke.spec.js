@@ -58,6 +58,38 @@ test("public landing wordmark keeps the blue Fortalfy identity", async ({ page }
   expect(logoColors.accent).toBe("rgb(39, 103, 216)");
 });
 
+test("home displays the exclusive collection banner and opens FortalShop", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/home");
+
+  const banner = page.getByRole("link", { name: "Conhecer a coleção exclusiva na FortalShop" });
+  await expect(banner).toBeVisible();
+  await expect(banner.locator("img")).toHaveAttribute("src", /fortalfy-banner-conjunto-fitness-branco\.jpeg$/);
+  await expect.poll(() => banner.locator("img").evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(page.getByRole("heading", { name: "Tudo que acompanha sua jornada" })).toBeVisible();
+  await expect(page.locator(".home-ecosystem .module-card")).toHaveCount(3);
+  await expect(page.locator(".home-featured-card")).toHaveCount(4);
+  await page.getByRole("searchbox").fill("shop");
+  await expect(page.getByRole("link", { name: /FortalShop Coleções esportivas/ })).toBeVisible();
+  await page.getByRole("button", { name: "Limpar busca da tela inicial" }).click();
+
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+      bannerWidth: document.querySelector(".home-shop-banner")?.getBoundingClientRect().width,
+    }));
+    expect(dimensions.documentWidth, `horizontal overflow on home at ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
+    expect(dimensions.bannerWidth).toBeGreaterThan(200);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await banner.click();
+  await expect(page).toHaveURL(/#\/shop$/);
+  await expect(page).toHaveTitle(/FortalShop/);
+});
+
 test("app mobile header centers the symbol-only logo with navigation actions", async ({ page }) => {
   await page.goto("/#/workout");
 
@@ -98,6 +130,35 @@ test("cardápio presents professional plan, hydration, and a readable consumptio
       viewportWidth: document.documentElement.clientWidth,
     }));
     expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  }
+});
+
+test("Fortalfy Live uses the complete new thematic cover set without legacy images", async ({ page }) => {
+  await page.goto("/#/live");
+
+  await expect(page.getByRole("heading", { name: "Fortalfy Live", exact: true })).toBeVisible();
+  const featureImage = page.locator(".live-feature > img");
+  await expect(featureImage).toHaveAttribute("src", /live-destaque|fortalfy-live-hero|live-tema/);
+  await expect(featureImage).toBeVisible();
+  await expect(page.locator(".live-topic-card img")).toHaveCount(6);
+
+  const liveSources = await page.locator(".live-feature > img, .live-discovery-cover img, .live-topic-card img").evaluateAll(images =>
+    images.map(image => image.getAttribute("src")),
+  );
+  expect(liveSources.every(source => source?.includes("/assets/live/catalog/"))).toBe(true);
+  expect(liveSources.some(source => /fortalfy_live_(01|02|03|04|05|06|07|08|09|10)|fortalfy_live_online_|fortalfy-live-oficial/.test(source || ""))).toBe(false);
+
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+      featureRatio: (() => {
+        const box = document.querySelector(".live-feature")?.getBoundingClientRect();
+        return box ? box.width / box.height : 0;
+      })(),
+    }));
+    expect(dimensions.documentWidth, `horizontal overflow on Live at ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
   }
 });
 

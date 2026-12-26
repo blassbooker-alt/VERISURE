@@ -7,7 +7,7 @@ test("FortalShop funciona como catálogo responsivo sem simular uma compra", asy
   await expect(page.getByRole("heading", { name: "Movimento com mais atitude." })).toBeVisible();
   await expect(page.locator(".shop-header")).toBeVisible();
   await expect(page.locator(".shop-store-nav")).toBeHidden();
-  const heroImage = page.getByRole("img", { name: "Atleta Fortalfy com óculos esportivos e garrafa de hidratação" });
+  const heroImage = page.getByRole("img", { name: "Duas pessoas usando a coleção esportiva Fortalfy" });
   await expect(heroImage).toBeVisible();
   await expect.poll(() => heroImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
 
@@ -16,6 +16,8 @@ test("FortalShop funciona como catálogo responsivo sem simular uma compra", asy
   await expect(page.locator(".shop-catalog-count")).toContainText("24 de 400");
   await expect(page.locator(".shop-product-tag, .shop-photo-count, .shop-product-rating, .shop-installment")).toHaveCount(0);
   await expect(page.locator(".shop-price-line, .shop-buy-button, .shop-cart-button")).toHaveCount(0);
+  await expect(page.locator(".shop-catalog-notice")).toContainText("Esta página é um catálogo");
+  await expect(page.locator(".shop-product-catalog-state")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Comprar|Adicionar à sacola|Finalizar compra/ })).toHaveCount(0);
   await expect(page.locator('.shop-sort option[value="price-asc"]')).toHaveCount(0);
 
@@ -65,17 +67,25 @@ test("FortalShop funciona como catálogo responsivo sem simular uma compra", asy
   await expect(page.locator(".shop-product-visual .shop-image-fallback").first()).toBeVisible();
   await expect(page.locator(".shop-product-visual .shop-image-fallback").first()).toHaveText("Foto indisponível");
 
-  for (const [width, expectedColumns] of [[360, 2], [390, 2], [768, 3], [1024, 3], [1280, 4], [1440, 4]]) {
+  for (const [width, expectedColumns] of [[360, 2], [390, 2], [768, 3], [848, 3], [1024, 3], [1280, 4], [1440, 4]]) {
     await page.setViewportSize({ width, height: 844 });
     const dimensions = await page.evaluate(() => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,
       productColumns: getComputedStyle(document.querySelector(".shop-product-grid")).gridTemplateColumns.split(" ").length,
       storeNavigationVisible: getComputedStyle(document.querySelector(".shop-store-nav")).display !== "none",
+      productNameSize: parseFloat(getComputedStyle(document.querySelector(".shop-product-name")).fontSize),
+      actionHeight: document.querySelector(".shop-product-action")?.getBoundingClientRect().height,
+      activeFiltersOverflow: getComputedStyle(document.querySelector(".shop-active-filters")).overflowX,
     }));
     expect(dimensions.documentWidth, `estouro horizontal da FortalShop a ${width}px`).toBeLessThanOrEqual(dimensions.viewportWidth);
     expect(dimensions.productColumns, `colunas de produto da FortalShop a ${width}px`).toBe(expectedColumns);
     expect(dimensions.storeNavigationVisible).toBe(width > 650);
+    if (width <= 767) {
+      expect(dimensions.productNameSize).toBeGreaterThanOrEqual(14);
+      expect(dimensions.actionHeight).toBeGreaterThanOrEqual(44);
+      expect(dimensions.activeFiltersOverflow).not.toBe("visible");
+    }
   }
 });
 

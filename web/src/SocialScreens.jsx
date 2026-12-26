@@ -28,7 +28,7 @@ import {
   signMedia, updateComment, updatePost, uploadProfileImage,
 } from "./socialService.js";
 import {
-  createAccount, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifyRecoveryOtp, verifySignupOtp,
+  createAccount, getAuthProviderDisabledMessage, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, resendSignupOtp, saveOnboarding, signInWithGoogle, verifyRecoveryOtp, verifySignupOtp,
   AUTH_SCREEN_ENABLED, validateOnboarding, validateSignup,
 } from "./authService.js";
 import {
@@ -180,6 +180,8 @@ function ProfileImageCropPreview({ imageDraft, setImageDraft }) {
 function getAuthEmailFailureMessage(error, fallback) {
   const message = [error?.message, error?.msg, error?.details].filter(Boolean).join(" ").toLowerCase();
   const code = String(error?.code || "").toLowerCase();
+  const providerDisabledMessage = getAuthProviderDisabledMessage(error);
+  if (providerDisabledMessage) return providerDisabledMessage;
   if (code === "email_address_not_authorized" || /email address not authorized|recipient.*not authorized/.test(message)) {
     return "O Supabase recusou o destinat\u00e1rio. A equipe precisa revisar o SMTP e a autoriza\u00e7\u00e3o do remetente no painel Supabase.";
   }
@@ -465,7 +467,10 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
         });
         if (error) {
           const errText = (error.message || "").toLowerCase();
-          if (errText.includes("invalid login credentials") || error.code === "invalid_credentials") {
+          const providerDisabledMessage = getAuthProviderDisabledMessage(error);
+          if (providerDisabledMessage) {
+            setMessage(providerDisabledMessage);
+          } else if (errText.includes("invalid login credentials") || error.code === "invalid_credentials") {
             setMessage("Não foi possível entrar. Verifique seu e-mail e sua senha.");
           } else if (errText.includes("email not confirmed")) {
             setMessage("Seu e-mail ainda precisa de confirmação. Informe o código recebido ou solicite outro.");
@@ -618,21 +623,13 @@ function EnabledSocialAuth({ client, configured, notify, recovery = false, onRec
         {/* Left Column: Brand Showcase */}
         <aside className={`social-auth-showcase has-auth-art${mode === "signup" && fields.kind !== "cliente" ? " professional-auth-art" : ""}`}>
           <picture className="auth-welcome-picture">
-            <source media="(max-width: 767px)" srcSet={credibilityPackAsset("21-empty-feed-illustration.png")} />
+            <source media="(max-width: 767px)" srcSet="/assets/fortalfy/publicidade/fortalfy-login-acai-felicidade.jpeg" />
             <img
               className="auth-welcome-art"
-              src={credibilityPackAsset("21-empty-feed-illustration.png")}
-              alt="Ilustração Fortalfy de uma jornada de bem-estar, sem representar pessoas reais."
+              src="/assets/fortalfy/publicidade/fortalfy-login-acai-felicidade.jpeg"
+              alt="Mulher sorrindo ao comer uma tigela de açaí com frutas em campanha Fortalfy."
             />
           </picture>
-          <div className="showcase-brand-header">
-            <Brand light />
-            <span className="showcase-pill">COMUNIDADE &amp; BEM-ESTAR</span>
-          </div>
-          <div className="showcase-content">
-            <h2>Bem-vindo à Fortalfy</h2>
-            <p>Seu movimento. Sua comunidade. Seu próximo passo.</p>
-          </div>
         </aside>
 
         {/* Right Column: Interactive Auth Hub */}

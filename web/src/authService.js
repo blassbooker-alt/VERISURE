@@ -75,6 +75,18 @@ export function isExistingEmailSignup(data) {
   return Boolean(!data?.session && data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0);
 }
 
+export function getAuthProviderDisabledMessage(error) {
+  const message = [error?.message, error?.msg, error?.details]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  if (/email (signups?|logins?|auth)|email provider|signup.*disabled|signups? are disabled|provider is disabled/.test(message)
+    && /disabled|not enabled|not allowed|provider/.test(message)) {
+    return "O login por e-mail está desativado no painel do Supabase. Ative Email em Authentication > Providers e confira a configuração de URLs.";
+  }
+  return "";
+}
+
 export async function loadUserPreferences(client, userId) {
   if (!client || !userId || isDemoUser(userId)) throw new Error("Entre com uma conta real para carregar suas preferências.");
 

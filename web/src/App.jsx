@@ -417,10 +417,15 @@ const USER_SUBMITTED_FOOD_INSPIRATIONS = [
   ["food-delivery.jpg", "Refeição"],
   ["food-acai.jpg", "Açaí"],
 ].map(([filename, title]) => ({ image: publicAsset(`user-submitted/food/${filename}`), title }));
-const USER_SUBMITTED_GALLERY = [...USER_SUBMITTED_INSPIRATIONS, ...USER_SUBMITTED_FOOD_INSPIRATIONS]
+const USER_SUBMITTED_GALLERY = [
+  { image: publicAsset("fortalfy/campaign-refresh/campaigns_campanha_oficial_marca_16_9.jpeg"), title: "Campanha oficial da marca", number: "00" },
+  ...USER_SUBMITTED_INSPIRATIONS,
+  ...USER_SUBMITTED_FOOD_INSPIRATIONS,
+]
   .map((item, index) => ({ ...item, number: String(index + 1).padStart(2, "0") }));
 
 function HomeScreen({ activity, session, profile: accountProfile, activityError, activityStatus }) {
+  const [homeSearch, setHomeSearch] = useState("");
   const metadata = session?.user?.user_metadata || {};
   const displayName = accountProfile?.display_name || metadata.display_name || metadata.full_name || metadata.name || "";
   const firstName = displayName.trim().split(/\s+/)[0];
@@ -466,6 +471,20 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
       icon: Utensils,
     })),
   ].sort((first, second) => second.date.localeCompare(first.date)).slice(0, 3);
+  const homeDestinations = [
+    { label: "Treinos", description: "Registrar atividade e modalidades", to: "/workout", icon: Dumbbell, keywords: "treino atividade exercício musculação" },
+    { label: "Cardápio", description: "Nutrição e registro de consumo", to: "/nutrition", icon: Apple, keywords: "alimentação refeição água dieta nutrição" },
+    { label: "FortalShop", description: "Coleções esportivas e produtos", to: "/shop", icon: ShoppingBag, keywords: "loja shop roupas acessórios esportivos" },
+    { label: "FortalFood", description: "Restaurantes e cardápios", to: "/food", icon: Utensils, keywords: "comida restaurante prato delivery" },
+    { label: "FortalPass", description: "Academias e profissionais", to: "/pass", icon: MapPin, keywords: "academia pass personal nutricionista" },
+    { label: "Comunidade", description: "Feed, pessoas e mensagens", to: "/feed", icon: Users, keywords: "feed social comunidade pessoas conversar" },
+    { label: "FortalReels", description: "Vídeos curtos da comunidade", to: "/reels", icon: Play, keywords: "vídeo reels reel shorts" },
+    { label: "Meu progresso", description: "Histórico e evolução registrada", to: "/progress", icon: Activity, keywords: "progresso histórico atividade resultado" },
+  ];
+  const normalizedHomeSearch = homeSearch.trim().toLocaleLowerCase("pt-BR");
+  const homeSearchResults = normalizedHomeSearch
+    ? homeDestinations.filter(item => `${item.label} ${item.description} ${item.keywords}`.toLocaleLowerCase("pt-BR").includes(normalizedHomeSearch)).slice(0, 6)
+    : [];
   return <Screen className="home-screen">
     <div className="screen-inner home-inner">
       <header className="home-welcome">
@@ -473,10 +492,101 @@ function HomeScreen({ activity, session, profile: accountProfile, activityError,
         <h1>{firstName ? <>{greeting}, <strong>{firstName}</strong></> : "Bem-vindo à Fortalfy"}</h1>
         <p>Seu próximo passo começa hoje.</p>
       </header>
+      <section className="home-discovery-search" aria-label="Busca rápida na Fortalfy">
+        <label htmlFor="home-global-search">
+          <Search size={20} aria-hidden="true" />
+          <input
+            id="home-global-search"
+            type="search"
+            value={homeSearch}
+            onChange={event => setHomeSearch(event.target.value)}
+            placeholder="O que você quer explorar?"
+            autoComplete="off"
+          />
+          {homeSearch && <button type="button" aria-label="Limpar busca da tela inicial" onClick={() => setHomeSearch("")}><X size={17} /></button>}
+        </label>
+        {normalizedHomeSearch && <div className="home-search-results" role="list" aria-label="Resultados da busca">
+          {homeSearchResults.length ? homeSearchResults.map(item => {
+            const Icon = item.icon;
+            return <Link key={item.to} to={item.to}>
+              <span><Icon size={18} /></span>
+              <span><strong>{item.label}</strong><small>{item.description}</small></span>
+              <ChevronRight size={17} />
+            </Link>;
+          }) : <p role="status">Nenhum destino encontrado para “{homeSearch.trim()}”.</p>}
+        </div>}
+      </section>
       <section className="home-context-card" aria-labelledby="home-context-title">
         <img src={FORTALFY_VISUAL_ASSETS.homeWellness.src} alt={FORTALFY_VISUAL_ASSETS.homeWellness.alt} aria-hidden="true" width={FORTALFY_VISUAL_ASSETS.homeWellness.width} height={FORTALFY_VISUAL_ASSETS.homeWellness.height} fetchpriority="high" decoding="async" />
         <span className="home-context-shade" />
         <div className="home-context-copy"><span className="eyebrow">SEU PRÓXIMO PASSO</span><h2 id="home-context-title">{nextStep.title}</h2><p>{nextStep.description}</p><Link to={nextStep.to} className="button lime-button">{nextStep.label} <ArrowRight size={16} /></Link></div>
+      </section>
+      <Link className="home-shop-banner" to="/shop" aria-label="Conhecer a coleção exclusiva na FortalShop">
+        <img src={publicAsset("fortalfy/publicidade/fortalfy-banner-conjunto-fitness-branco.jpeg")} alt="Coleção exclusiva Fortalfy de conjunto fitness branco" loading="eager" decoding="async" />
+        <span className="home-shop-banner-copy">
+          <span>FORTALSHOP · COLEÇÃO EXCLUSIVA</span>
+          <strong>Seu movimento com mais estilo</strong>
+          <small>Conhecer a coleção <ArrowRight size={15} /></small>
+        </span>
+      </Link>
+      <section className="home-ecosystem" id="home-discovery" aria-labelledby="home-ecosystem-title">
+        <div className="module-catalog-heading">
+          <span className="eyebrow">EXPLORE A FORTALFY</span>
+          <h2 id="home-ecosystem-title">Tudo que acompanha sua jornada</h2>
+          <p>Treino, alimentação, parceiros e comunidade em uma experiência integrada.</p>
+        </div>
+        <div className="module-catalog-grid">
+          <Link className="module-card module-card-shop" to="/shop" aria-label="Abrir FortalShop">
+                <img src={publicAsset("fortalfy/campaign-refresh/sport_pro_03_conjunto_agasalho_editorial_16_9.jpeg")} alt="" loading="lazy" />
+            <span className="module-card-shade" />
+            <span className="module-card-top"><span>FORTALSHOP</span><span className="module-card-arrow"><ArrowUpRight size={18} /></span></span>
+            <span className="module-card-copy"><small>COLEÇÃO EXCLUSIVA</small><strong>Vista sua próxima conquista</strong><span>Explore as coleções esportivas cadastradas no catálogo FortalShop.</span></span>
+          </Link>
+          <Link className="module-card module-card-community" to="/food" aria-label="Abrir FortalFood">
+            <img src={publicAsset("fortalfy/food/bowl-proteico-frango.jpg")} alt="" loading="lazy" />
+            <span className="module-card-shade" />
+            <span className="module-card-top"><span>FORTALFOOD</span><span className="module-card-arrow"><ArrowUpRight size={18} /></span></span>
+            <span className="module-card-copy"><small>ALIMENTAÇÃO</small><strong>Escolhas para o seu dia</strong><span>Explore cardápios publicados por parceiros.</span></span>
+          </Link>
+          <Link className="module-card module-card-progress" to="/pass" aria-label="Abrir FortalPass">
+            <img src={publicAsset("fortalfy/publicidade/03-fortalpass-academia.jpg")} alt="" loading="lazy" />
+            <span className="module-card-shade" />
+            <span className="module-card-top"><span>FORTALPASS</span><span className="module-card-arrow"><ArrowUpRight size={18} /></span></span>
+            <span className="module-card-copy"><small>PARCEIRAS E PROFISSIONAIS</small><strong>Encontre seu próximo apoio</strong><span>Conheça academias e profissionais aprovados.</span></span>
+          </Link>
+        </div>
+      </section>
+      <section className="home-featured" aria-labelledby="home-featured-title">
+        <div className="home-section-heading">
+          <span className="eyebrow">EM DESTAQUE</span>
+          <h2 id="home-featured-title">Continue explorando</h2>
+        </div>
+        <div className="home-featured-grid">
+          <Link className="home-featured-card" to="/workout">
+            <img src={publicAsset("fortalfy/campaign-refresh/workout_hero_treinos_mobile_3_4.jpeg")} alt="" loading="lazy" />
+            <span className="home-featured-label">TREINO</span>
+            <strong>Construa sua rotina no seu ritmo</strong>
+            <span className="home-featured-arrow"><ArrowRight size={16} /></span>
+          </Link>
+          <Link className="home-featured-card" to="/feed">
+            <img src={publicAsset("fortalfy/campaign-refresh/feed_conte_do_oficial_fortalfy_3_4.jpeg")} alt="" loading="lazy" />
+            <span className="home-featured-label">COMUNIDADE</span>
+            <strong>Converse, compartilhe e evolua</strong>
+            <span className="home-featured-arrow"><ArrowRight size={16} /></span>
+          </Link>
+          <Link className="home-featured-card" to="/food">
+            <img src={publicAsset("fortalfy/publicidade/02-fortalfood-combo-saudavel.jpg")} alt="" loading="lazy" />
+            <span className="home-featured-label">FORTALFOOD</span>
+            <strong>Descubra novas escolhas</strong>
+            <span className="home-featured-arrow"><ArrowRight size={16} /></span>
+          </Link>
+          <Link className="home-featured-card" to="/shop">
+            <img src={publicAsset("fortalfy/campaign-refresh/sport_pro_01_corta_vento_culos_estilo_oq.jpeg")} alt="" loading="lazy" />
+            <span className="home-featured-label">FORTALSHOP</span>
+            <strong>Estilo para o seu próximo passo</strong>
+            <span className="home-featured-arrow"><ArrowRight size={16} /></span>
+          </Link>
+        </div>
       </section>
       <section className="home-performance home-clean-performance" aria-labelledby="home-performance-title">
         <div className="home-section-heading"><span className="eyebrow">SEU DESEMPENHO</span><h2 id="home-performance-title">Atividade registrada</h2></div>
@@ -698,10 +808,10 @@ function FoodScreen({ client, configured, session }) {
   }, [loading, restaurantQueryId, items]);
   const featuredItems = catalogItems.filter(item => item.image).slice(0, 4);
   const foodInspiration = [
-    { id: "acai", label: "Açaí e bowls", target: "dessert", image: publicAsset("fortalfy/food/acai-proteico.jpg"), featured: true },
+    { id: "acai", label: "Bowls", target: "dessert", image: publicAsset("fortalfy/campaign-refresh/food_categoria_bowls_1_1.jpeg"), featured: true },
     { id: "wrap", label: "Wraps e lanches", target: "snack", image: publicAsset("fortalfy/food/wrap-frango.jpg") },
     { id: "shake", label: "Shakes", target: "drink", image: publicAsset("fortalfy/food/smoothie-verde.jpg") },
-    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: publicAsset("fortalfy/food/bowl-proteico-frango.jpg") },
+    { id: "bowl", label: "Pratos equilibrados", target: "healthy", image: publicAsset("fortalfy/campaign-refresh/food_categoria_pratos_1_1.jpeg") },
     { id: "pancake", label: "Café da manhã", target: "breakfast", image: publicAsset("fortalfy/food/pan-ca-proteica.jpg") },
     { id: "partners", label: "Restaurantes parceiros", target: "partners", image: publicAsset("credibility-pack/19-food-partner-cover.png") },
   ];
@@ -1600,25 +1710,25 @@ function AcademyScreen({ client }) {
   const [courses, setCourses] = useState([]);
   useEffect(() => { let active = true; loadCreatorCourses(client).then(data => { if (active) setCourses(data); }).catch(error => console.error("Não foi possível carregar cursos publicados.", error)); return () => { active = false; }; }, [client]);
   return <Screen title="Fortalfy Academy" subtitle="CURSOS E APRENDIZADO" className="academy-screen">
-    <div className="academy-banner"><img className="academy-creator-art" src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração da marca Fortalfy; não representa creators reais." /><span className="academy-cap"><Play size={20} /></span><span className="eyebrow">FORTALFY ACADEMY</span><h2>Aprenda no seu ritmo.</h2><p>Cursos e aulas aparecerão aqui quando forem publicados por profissionais.</p></div>
+    <div className="academy-banner"><img className="academy-creator-art" src={publicAsset("fortalfy/campaign-refresh/academy_hero_editorial_instrutor_16_9.jpeg")} alt="Instrutora usando uniforme esportivo Fortalfy." /><span className="academy-cap"><Play size={20} /></span><span className="eyebrow">FORTALFY ACADEMY</span><h2>Aprenda no seu ritmo.</h2><p>Cursos e aulas aparecerão aqui quando forem publicados por profissionais.</p></div>
     {courses.length > 0 && <><SponsoredCreative src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Academia Fortalfy: aprenda a criar melhor com conteúdo, edição e marca pessoal." label="Academia Fortalfy" to="/academy" className="academy-course-creative" /><div className="academy-course-list">{courses.map(course => <article className="dash-panel" key={course.id}><span className="eyebrow">CURSO PUBLICADO</span><h2>{course.title}</h2><p>{course.summary || "Descrição não informada pelo instrutor."}</p><p>{course.price_cents === 0 ? "Gratuito" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: course.currency || "BRL" }).format(course.price_cents / 100)}</p></article>)}</div></>}
     <div className="empty-state" hidden={courses.length > 0}><CircleHelp size={24} /><h3>Nenhum curso publicado</h3><p>A Academy ainda não possui cursos disponíveis. Não há aulas, preços ou certificados fictícios.</p><Link to="/pass" className="button subtle">Conhecer profissionais <ArrowRight size={16} /></Link></div>
   </Screen>;
 }
 
 const LIVE_TOPICS = [
-  { label: "Treino", category: "treino", image: "fortalfy_live_online_04_functional_training.jpg", imageAlt: "Treinadora demonstra um exercício com kettlebell em uma aula transmitida", terms: ["treino", "exercício", "musculação", "corrida", "pilates", "yoga"] },
-  { label: "Nutrição", category: "nutricao", image: "fortalfy_live_online_03_sports_nutrition.jpg", imageAlt: "Nutricionista apresenta uma refeição saudável durante uma transmissão", terms: ["nutrição", "nutri", "alimentação", "dieta"] },
-  { label: "Emagrecimento", category: "emagrecimento", image: "fortalfy_live_09_interactive_class.jpg", imageAlt: "Instrutora conduz uma aula interativa com participantes da academia", terms: ["emagrecimento", "emagrecer", "peso"] },
-  { label: "Hipertrofia", category: "hipertrofia", image: "fortalfy_live_03_coach_teaching_lift.jpg", imageAlt: "Treinador orienta uma aluna durante um levantamento com barra", terms: ["hipertrofia", "massa", "muscular", "força"] },
-  { label: "Saúde e bem-estar", category: "saude_bem_estar", image: "fortalfy_live_05_athlete_interview.jpg", imageAlt: "Atleta conversa com uma entrevistadora após o treino", terms: ["saúde", "bem-estar", "mobilidade", "recuperação"] },
-  { label: "Marketing fitness", category: "marketing_fitness", image: "fortalfy_live_online_05_academy_business.jpg", imageAlt: "Personal trainer grava conteúdo sobre gestão de academia", terms: ["marketing", "negócio", "conteúdo", "creator"] },
+  { label: "Treino", category: "treino", image: "live-tema-treino.webp", imageAlt: "Instrutor Fortalfy posando em ambiente de treino", terms: ["treino", "exercício", "musculação", "corrida", "pilates", "yoga"] },
+  { label: "Nutrição", category: "nutricao", image: "live-tema-nutricao.webp", imageAlt: "Profissional Fortalfy posando em uma cozinha com alimentos frescos", terms: ["nutrição", "nutri", "alimentação", "dieta"] },
+  { label: "Emagrecimento", category: "emagrecimento", image: "live-tema-emagrecimento.webp", imageAlt: "Pessoa Fortalfy posando ao ar livre em ambiente de bem-estar", terms: ["emagrecimento", "emagrecer", "peso"] },
+  { label: "Hipertrofia", category: "hipertrofia", image: "live-tema-hipertrofia.webp", imageAlt: "Apresentador Fortalfy posando com equipamento de transmissão", terms: ["hipertrofia", "massa", "muscular", "força"] },
+  { label: "Saúde e bem-estar", category: "saude_bem_estar", image: "live-tema-saude-bem-estar.webp", imageAlt: "Profissional Fortalfy posando em ambiente realista de podcast", terms: ["saúde", "bem-estar", "mobilidade", "recuperação"] },
+  { label: "Marketing fitness", category: "marketing_fitness", image: "live-tema-marketing-fitness.webp", imageAlt: "Profissional Fortalfy posando em um estúdio de criação de conteúdo", terms: ["marketing", "negócio", "conteúdo", "creator"] },
 ];
 const LIVE_FILTERS = ["Todas", "Ao vivo agora", "Gratuitas", "Pagas", "Agendadas", "Minhas inscrições"];
 const LIVE_DISCOVERY_CARDS = [
-  { label: "NUTRIÇÃO", topic: "Nutrição", title: "Nutrição para sua rotina", image: "fortalfy_live_02_podcast_nutrition.jpg", imageAlt: "Podcast sobre nutrição com uma nutricionista e alimentos frescos" },
-  { label: "TREINO", topic: "Treino", title: "Treino com orientação", image: "fortalfy_live_03_coach_teaching_lift.jpg", imageAlt: "Treinador orienta uma aluna durante um exercício com barra" },
-  { label: "MARKETING", topic: "Marketing fitness", title: "Marketing fitness", image: "fortalfy_live_08_fitness_marketing.jpg", imageAlt: "Profissional grava uma conversa sobre marketing fitness" },
+  { label: "NUTRIÇÃO", topic: "Nutrição", title: "Nutrição para sua rotina", image: "live-destaque-nutricao.webp", imageAlt: "Profissional Fortalfy posando ao lado de uma mesa com alimentos frescos" },
+  { label: "TREINO", topic: "Treino", title: "Treino com orientação", image: "live-destaque-treino.webp", imageAlt: "Personal Fortalfy posando em uma academia limpa" },
+  { label: "MARKETING", topic: "Marketing fitness", title: "Marketing fitness", image: "live-destaque-marketing.webp", imageAlt: "Criador Fortalfy posando ao lado de um celular em tripé" },
 ];
 const liveCatalogAsset = filename => `${import.meta.env.BASE_URL}assets/live/catalog/${filename}`;
 function liveTopicFor(event) {
@@ -1729,7 +1839,7 @@ function LiveScreen({ client, session, notify }) {
       <aside className="live-detail-support"><h3>Informações da transmissão</h3><p>{selectedLive.participant_information || "O link de acesso será disponibilizado quando a Fortalfy conectar um serviço de transmissão ao evento."}</p><p><strong>Cancelamento:</strong> {selectedLive.cancellation_policy || "Consulte o profissional responsável para orientações sobre cancelamento e reagendamento."}</p><p>Para dúvidas sobre a agenda, consulte o perfil do profissional responsável.</p></aside>
     </section> : <div className="live-empty-state"><CircleHelp size={26}/><h2>Transmissão não encontrada</h2><p>Ela pode ter sido encerrada, cancelada ou não estar publicada para o público.</p><button className="button subtle" onClick={() => navigate("/live")}>Voltar ao catálogo</button></div> : <>
       <section className={`live-feature${featuredLive ? " has-event" : ""}`}>
-        <img src={featuredLive ? liveImage(featuredLive) : "/assets/live/fortalfy-live-oficial.png"} alt={featuredLive ? `Imagem ilustrativa: ${liveTopicFor(featuredLive).label}` : "Fortalfy Live: profissionais de treino e nutrição"} loading={featuredLive ? "lazy" : "eager"}/>
+        <img src={featuredLive ? liveImage(featuredLive) : liveCatalogAsset("fortalfy-live-hero.webp")} alt={featuredLive ? `Capa ilustrativa Fortalfy Live: ${liveTopicFor(featuredLive).label}` : "Personal Fortalfy posando em estúdio fitness"} loading={featuredLive ? "lazy" : "eager"}/>
         <div className="live-feature-copy">{featuredLive ? <><span className="live-feature-badge"><span/> PRÓXIMA TRANSMISSÃO</span><h2>{featuredLive.title}</h2><p>com {instructorName(featuredLive)}</p><div className="live-feature-meta"><span><CalendarDays size={14}/>{liveDateLabel(featuredLive.starts_at, { day: "2-digit", month: "long" })}</span><span><Clock3 size={14}/>{liveDateLabel(featuredLive.starts_at, { hour: "2-digit", minute: "2-digit" })}</span><span className="live-feature-free">{Number(featuredLive.price_cents) > 0 ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(featuredLive.price_cents / 100) : "Gratuita"}</span></div><Link className="button primary" to={`/live/${featuredLive.id}`}>Ver transmissão <ArrowRight size={16}/></Link></> : <><span className="live-feature-badge"><span/> AGENDA FORTALFY</span><h2>Aprenda com especialistas Fortalfy</h2><p>Treino, nutrição e bem-estar ao vivo.</p><button type="button" className="button primary" onClick={() => document.getElementById("live-catalog")?.scrollIntoView({ behavior: "smooth" })}>Explorar transmissões <ArrowRight size={16}/></button></>}</div>
       </section>
 
@@ -2038,7 +2148,7 @@ function LivePassScreen({ client, session, notify }) {
   };
 
   return <Screen title="FortalPass" subtitle="MOVIMENTO E CUIDADO PERTO DE VOCÊ" location className="pass-screen">
-    <section className="pass-hero"><div><span className="eyebrow">{catalogMode === "demo" ? "FORTALPASS · PRÉVIA PARA O CLIENTE" : "FORTALPASS · REDE PARCEIRA"}</span><h2>Sua rede de academias</h2><p>{catalogMode === "demo" ? "Encontre espaços e explore os detalhes disponíveis." : "Conecte-se às academias parceiras, treine com mais praticidade e consulte os benefícios cadastrados."}</p><div className="pass-hero-stats"><span><strong>{catalogMode === "demo" ? demoNetworks.length : partners.filter(item => item.kind === "academia").length}</strong> {catalogMode === "demo" ? "redes para apresentação" : "academias parceiras"}</span><span><MapPin size={15}/> Busca por proximidade</span><span><ShieldCheck size={15}/> {catalogMode === "demo" ? "Prévia ilustrativa" : "Cadastros aprovados"}</span></div></div><Brand /></section>
+    <section className="pass-hero"><div><span className="eyebrow">{catalogMode === "demo" ? "FORTALPASS · PRÉVIA PARA O CLIENTE" : "FORTALPASS · REDE PARCEIRA"}</span><h2>Sua rede de academias</h2><p>{catalogMode === "demo" ? "Encontre espaços e explore os detalhes disponíveis." : "Conecte-se às academias parceiras, treine com mais praticidade e consulte os benefícios cadastrados."}</p><div className="pass-hero-stats"><span><strong>{catalogMode === "demo" ? demoNetworks.length : partners.filter(item => item.kind === "academia").length}</strong> {catalogMode === "demo" ? "redes para apresentação" : "academias parceiras"}</span><span><MapPin size={15}/> Busca por proximidade</span><span><ShieldCheck size={15}/> {catalogMode === "demo" ? "Prévia ilustrativa" : "Cadastros aprovados"}</span></div></div><img className="pass-hero-image" src={publicAsset("fortalfy/campaign-refresh/pass_hero_descoberta_mobile_3_4.jpeg")} alt="Pessoa usando roupa esportiva Fortalfy em ambiente de descoberta" loading="eager" /></section>
     <div className="pass-marketplace-shell"><aside className="pass-filters-panel">
       <label className="pass-filter-label"><Search size={14}/><span>Buscar academias</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Nome, cidade, bairro..." /></label>
       <button type="button" className="pass-location-button" onClick={requestLocation}><MapPin size={15}/>{location ? "Localização ativada" : "Usar minha localização"}</button>

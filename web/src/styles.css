@@ -16968,6 +16968,85 @@ html[data-theme="dark"]:not([data-high-contrast="true"]) .mobile-app :is(input:n
 .home-context-copy h2 { margin: 7px 0; font-size: clamp(1.45rem, 6vw, 2.15rem); line-height: 1.08; letter-spacing: -.045em; }
 .home-context-copy p { margin: 0 0 15px; color: #edf0f5; font-size: .94rem; line-height: 1.5; }
 .home-context-copy .button { min-height: 46px; }
+.home-shop-banner {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 7;
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  background: #10182d;
+  border: 1px solid #dce2eb;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgb(16 24 45 / 10%);
+  isolation: isolate;
+  text-decoration: none;
+}
+.home-shop-banner::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgb(16 24 45 / 8%) 0%, rgb(16 24 45 / 0%) 62%, rgb(16 24 45 / 18%) 100%);
+  pointer-events: none;
+}
+.home-shop-banner > img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .35s ease;
+}
+.home-shop-banner-copy {
+  position: absolute;
+  z-index: 2;
+  right: clamp(18px, 3vw, 34px);
+  bottom: clamp(16px, 3vw, 28px);
+  max-width: 270px;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  text-align: right;
+  text-shadow: 0 2px 14px rgb(16 24 45 / 55%);
+}
+.home-shop-banner-copy > span {
+  font-size: .65rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+.home-shop-banner-copy > strong {
+  max-width: 250px;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.home-shop-banner-copy > small {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  padding: 0 12px;
+  color: #10182d;
+  background: #fff;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 820;
+  text-shadow: none;
+}
+.home-shop-banner:hover > img,
+.home-shop-banner:focus-visible > img {
+  transform: scale(1.018);
+}
+.home-shop-banner:focus-visible {
+  outline: 3px solid #2855c5;
+  outline-offset: 3px;
+}
 .home-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin-bottom: 12px; }
 .home-section-heading .eyebrow { flex-basis: 100%; }
 .home-section-heading h2 { margin: 0; color: #121c28; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.035em; }
@@ -18265,5 +18344,690 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     border-radius: 10px;
     outline: 2px solid #1462c8;
     outline-offset: -3px;
+  }
+}
+
+/* Home campaign banner: premium sports imagery with direct FortalShop entry. */
+@media (max-width: 760px) {
+  .mobile-app .home-screen .home-shop-banner {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 8.2;
+    min-height: 178px;
+    border-radius: 17px;
+  }
+
+  .mobile-app .home-screen .home-shop-banner-copy {
+    right: 12px;
+    bottom: 12px;
+    max-width: 210px;
+  }
+
+  .mobile-app .home-screen .home-shop-banner-copy > span,
+  .mobile-app .home-screen .home-shop-banner-copy > strong {
+    display: none;
+  }
+
+  .mobile-app .home-screen .home-shop-banner-copy > small {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 10px;
+    font-size: .65rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mobile-app .home-screen .home-shop-banner {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .mobile-app .home-screen .home-performance {
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .routine-pulse {
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .home-shortcuts {
+    grid-row: 5;
+  }
+
+  .mobile-app .home-screen .home-recent-activity {
+    grid-row: 6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .home-screen .home-shop-banner {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .mobile-app .home-screen .home-performance {
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .routine-pulse {
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .home-shortcuts {
+    grid-row: 5;
+  }
+
+  .mobile-app .home-screen .home-recent-activity {
+    grid-row: 6;
+  }
+}
+
+/* Complete home experience */
+.mobile-app .home-screen .home-discovery-search {
+  position: relative;
+  z-index: 8;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.mobile-app .home-screen .home-discovery-search > label {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 0 16px;
+  color: #697386;
+  background: #fff;
+  border: 1px solid #dce2eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgb(16 24 45 / 7%);
+}
+
+.mobile-app .home-screen .home-discovery-search > label:focus-within {
+  border-color: #2855c5;
+  box-shadow: 0 0 0 3px rgb(40 85 197 / 12%), 0 10px 28px rgb(16 24 45 / 8%);
+}
+
+.mobile-app .home-screen .home-discovery-search input {
+  min-width: 0;
+  min-height: 52px;
+  flex: 1;
+  color: #10182d;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: .92rem;
+}
+
+.mobile-app .home-screen .home-discovery-search input::placeholder {
+  color: #7a8392;
+}
+
+.mobile-app .home-screen .home-discovery-search label > button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #697386;
+  background: #f0f3f8;
+  border: 0;
+  border-radius: 12px;
+}
+
+.mobile-app .home-screen .home-search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #dce2eb;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgb(16 24 45 / 16%);
+}
+
+.mobile-app .home-screen .home-search-results a {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  color: #10182d;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.mobile-app .home-screen .home-search-results a:hover {
+  background: #f0f3f8;
+}
+
+.mobile-app .home-screen .home-search-results a > span:first-child {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #2855c5;
+  background: #edf2fb;
+  border-radius: 11px;
+}
+
+.mobile-app .home-screen .home-search-results a > span:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.mobile-app .home-screen .home-search-results strong {
+  font-size: .82rem;
+}
+
+.mobile-app .home-screen .home-search-results small {
+  overflow: hidden;
+  color: #697386;
+  font-size: .68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-app .home-screen .home-search-results > p {
+  margin: 0;
+  padding: 14px;
+  color: #697386;
+  font-size: .78rem;
+}
+
+.mobile-app .home-screen .home-ecosystem,
+.mobile-app .home-screen .home-featured {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.mobile-app .home-screen .home-ecosystem .module-catalog-heading {
+  max-width: 760px;
+  margin-bottom: 14px;
+}
+
+.mobile-app .home-screen .home-ecosystem .module-catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+
+.mobile-app .home-screen .home-ecosystem .module-card {
+  min-height: 220px;
+  border-radius: 18px;
+}
+
+.mobile-app .home-screen .home-ecosystem .module-card:nth-child(1) {
+  grid-column: 1 / -1;
+  min-height: 300px;
+}
+
+.mobile-app .home-screen .home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mobile-app .home-screen .home-featured-card {
+  min-height: 220px;
+  border-radius: 16px;
+}
+
+@media (max-width: 760px) {
+  .mobile-app .home-screen .home-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-app .home-screen .home-welcome {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .mobile-app .home-screen .home-discovery-search {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .mobile-app .home-screen .home-context-card {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .mobile-app .home-screen .home-shop-banner {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .home-ecosystem {
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .mobile-app .home-screen .home-featured {
+    grid-column: 1;
+    grid-row: 6;
+  }
+
+  .mobile-app .home-screen .home-performance,
+  .mobile-app .home-screen .routine-pulse,
+  .mobile-app .home-screen .home-shortcuts,
+  .mobile-app .home-screen .home-recent-activity {
+    grid-column: 1;
+  }
+
+  .mobile-app .home-screen .home-performance { grid-row: 7; }
+  .mobile-app .home-screen .routine-pulse { grid-row: 8; }
+  .mobile-app .home-screen .home-shortcuts { grid-row: 9; }
+  .mobile-app .home-screen .home-recent-activity { grid-row: 10; }
+
+  .mobile-app .home-screen .home-discovery-search > label {
+    min-height: 52px;
+    border-radius: 14px;
+  }
+
+  .mobile-app .home-screen .home-ecosystem .module-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-app .home-screen .home-ecosystem .module-card {
+    min-height: 190px;
+  }
+
+  .mobile-app .home-screen .home-ecosystem .module-card:nth-child(1) {
+    min-height: 250px;
+  }
+
+  .mobile-app .home-screen .home-featured-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 2px 2px 10px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mobile-app .home-screen .home-featured-card {
+    min-height: 190px;
+    flex: 0 0 min(76vw, 280px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 761px) {
+  .mobile-app .home-screen .home-discovery-search {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .mobile-app .home-screen .home-context-card {
+    grid-row: 2;
+  }
+
+  .mobile-app .home-screen .home-shop-banner {
+    grid-row: 4;
+  }
+
+  .mobile-app .home-screen .home-ecosystem {
+    grid-row: 5;
+  }
+
+  .mobile-app .home-screen .home-featured {
+    grid-row: 6;
+  }
+
+  .mobile-app .home-screen .home-performance {
+    grid-column: 1 / span 6;
+    grid-row: 7;
+  }
+
+  .mobile-app .home-screen .routine-pulse {
+    grid-column: 7 / -1;
+    grid-row: 7;
+  }
+
+  .mobile-app .home-screen .home-shortcuts {
+    grid-column: 1 / -1;
+    grid-row: 8;
+  }
+
+  .mobile-app .home-screen .home-recent-activity {
+    grid-column: 1 / -1;
+    grid-row: 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-app .home-screen .home-ecosystem .module-catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-app .home-screen .home-ecosystem .module-card:nth-child(1) {
+    grid-column: span 1;
+    min-height: 300px;
+  }
+
+  .mobile-app .home-screen .home-ecosystem .module-card:nth-child(2),
+  .mobile-app .home-screen .home-ecosystem .module-card:nth-child(3) {
+    min-height: 300px;
+  }
+}
+
+/* Approved campaign-refresh assets */
+.mobile-app .pass-screen .pass-hero {
+  position: relative;
+  isolation: isolate;
+  background: #10182d;
+}
+
+.mobile-app .pass-screen .pass-hero::before {
+  z-index: 2;
+  background: linear-gradient(90deg, rgb(16 24 45 / 96%) 0%, rgb(16 24 45 / 82%) 48%, transparent 82%);
+}
+
+.mobile-app .pass-screen .pass-hero > div {
+  z-index: 3;
+}
+
+.mobile-app .pass-screen .pass-hero .pass-hero-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 auto;
+  width: 54%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.mobile-app .workout-screen .workout-hero > img,
+.mobile-app .academy-screen .academy-creator-art,
+.mobile-app .home-screen .home-context-card > img {
+  object-fit: cover;
+}
+
+.mobile-app .workout-screen .workout-hero > img {
+  object-position: 50% 32%;
+}
+
+.mobile-app .academy-screen .academy-creator-art {
+  min-height: 230px;
+  max-height: 360px;
+  object-position: 50% 22%;
+}
+
+@media (max-width: 767px) {
+  .mobile-app .pass-screen .pass-hero {
+    min-height: 250px;
+  }
+
+  .mobile-app .pass-screen .pass-hero::before {
+    background: linear-gradient(90deg, rgb(16 24 45 / 94%) 0%, rgb(16 24 45 / 68%) 58%, rgb(16 24 45 / 18%) 100%);
+  }
+
+  .mobile-app .pass-screen .pass-hero .pass-hero-image {
+    width: 72%;
+    object-position: 50% 22%;
+  }
+
+  .mobile-app .workout-screen .workout-hero {
+    min-height: 270px;
+  }
+
+  .mobile-app .workout-screen .workout-hero > img {
+    object-position: 50% 24%;
+  }
+
+  .mobile-app .academy-screen .academy-creator-art {
+    min-height: 210px;
+    max-height: 260px;
+  }
+}
+
+/* Fortalfy Live: approved panoramic hero and 4:3 thematic covers */
+.mobile-app .live-screen .live-feature {
+  aspect-ratio: 16 / 7;
+  min-height: 280px;
+  max-height: 360px;
+  overflow: hidden;
+  background: #10182d;
+}
+
+.mobile-app .live-screen .live-feature > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.mobile-app .live-screen .live-feature-copy {
+  z-index: 3;
+  max-width: 520px;
+  padding: clamp(20px, 4vw, 42px);
+}
+
+.mobile-app .live-screen .live-feature::after {
+  z-index: 2;
+  background: linear-gradient(90deg, rgb(16 24 45 / 96%) 0%, rgb(16 24 45 / 74%) 48%, transparent 82%);
+}
+
+.mobile-app .live-screen .live-discovery-cover,
+.mobile-app .live-screen .live-topic-card {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+}
+
+.mobile-app .live-screen .live-discovery-cover > img,
+.mobile-app .live-screen .live-topic-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.mobile-app .live-screen .live-topic-card {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.mobile-app .live-screen .live-topic-title {
+  z-index: 3;
+}
+
+@media (max-width: 767px) {
+  .mobile-app .live-screen .live-feature {
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    max-height: 250px;
+  }
+
+  .mobile-app .live-screen .live-feature > img {
+    object-position: 58% 38%;
+  }
+
+  .mobile-app .live-screen .live-feature-copy {
+    max-width: 72%;
+    padding: 18px 16px;
+  }
+
+  .mobile-app .live-screen .live-feature-copy h2 {
+    font-size: 1.35rem;
+  }
+
+  .mobile-app .live-screen .live-feature-copy p {
+    font-size: .72rem;
+  }
+
+  .mobile-app .live-screen .live-discovery-cover,
+  .mobile-app .live-screen .live-topic-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .mobile-app .live-screen .live-discovery-cover > img,
+  .mobile-app .live-screen .live-topic-card > img {
+    object-position: 50% 30%;
+  }
+}
+
+/* Fortalfy Live: clean search control */
+.mobile-app .live-screen .live-page-intro {
+  align-items: center;
+}
+
+.mobile-app .live-screen .live-page-intro .live-search {
+  width: min(360px, 42%);
+  min-height: 44px;
+  height: 44px;
+  flex: 0 1 360px;
+  gap: 9px;
+  margin: 0 0 0 auto;
+  padding: 0 14px;
+  color: #697386;
+  background: #fff;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(16 24 45 / 7%);
+}
+
+.mobile-app .live-screen .live-page-intro .live-search:focus-within {
+  border-color: #2855c5;
+  box-shadow: 0 0 0 3px rgb(40 85 197 / 12%);
+}
+
+.mobile-app .live-screen .live-page-intro .live-search > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: #697386;
+}
+
+.mobile-app .live-screen .live-page-intro .live-search input {
+  height: 42px;
+  color: #10182d;
+  background: transparent;
+  font-size: .82rem;
+}
+
+.mobile-app .live-screen .live-page-intro .live-search input::placeholder {
+  color: #697386;
+  opacity: 1;
+}
+
+@media (max-width: 620px) {
+  .mobile-app .live-screen .live-page-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-app .live-screen .live-page-intro .live-search {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin: 0;
+    padding-inline: 14px;
+    border-radius: 12px;
+  }
+
+  .mobile-app .live-screen .live-page-intro .live-search input {
+    height: 46px;
+    font-size: .84rem;
+  }
+}
+
+/* Login editorial: use the approved vertical campaign art */
+.social-auth-showcase.has-auth-art .auth-welcome-picture {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10182d;
+}
+
+.social-auth-showcase.has-auth-art .auth-welcome-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+  object-position: 50% 50%;
+  background: #10182d;
+}
+
+.social-auth-showcase.has-auth-art::before {
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(16 24 45 / 18%) 0%, transparent 28%, transparent 72%, rgb(16 24 45 / 22%) 100%);
+}
+
+@media (max-width: 767px) {
+  .social-auth-showcase.has-auth-art {
+    min-height: 260px;
+    height: clamp(260px, 34vh, 340px);
+  }
+
+  .social-auth-showcase.has-auth-art .auth-welcome-art {
+    object-position: 50% 50%;
+  }
+}
+
+/* Login panel uses the 9:16 artwork at its native proportions */
+.app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art {
+  width: min(100%, 420px);
+  min-width: 0;
+  min-height: 640px;
+  height: 640px;
+  max-height: calc(100dvh - 48px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  padding: 0;
+  background: #10182d;
+  border: 0;
+  border-radius: 22px;
+}
+
+.app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art .auth-welcome-picture,
+.app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art .auth-welcome-art {
+  border-radius: 22px;
+}
+
+.app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art .auth-welcome-art {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+@media (min-width: 768px) {
+  .app-screen:has(.social-auth-hero-container) .social-auth-split {
+    grid-template-columns: minmax(300px, 420px) minmax(420px, 560px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art {
+    width: min(100%, 390px);
+    min-height: 260px;
+    height: min(340px, 36vh);
+    max-height: none;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art .auth-welcome-picture,
+  .app-screen:has(.social-auth-hero-container) .social-auth-showcase.has-auth-art .auth-welcome-art {
+    border-radius: 0 0 18px 18px;
   }
 }
