@@ -2,11 +2,11 @@ import { credibilityPackAsset, publicAsset } from "./assetPath.js";
 
 export const FORTALFY_VISUAL_ASSETS = Object.freeze({
   homeWellness: Object.freeze({
-    src: credibilityPackAsset("21-empty-feed-illustration.png"),
-    alt: "",
-    decorative: true,
-    width: 1184,
-    height: 864,
+    src: publicAsset("fortalfy/campaign-refresh/home_hero_editorial_desktop_16_9.jpeg"),
+    alt: "Homem e mulher usando a coleção esportiva da Fortalfy.",
+    decorative: false,
+    width: 1600,
+    height: 900,
   }),
   communityJourney: Object.freeze({
     src: credibilityPackAsset("21-empty-feed-illustration.png"),
@@ -18,11 +18,11 @@ export const FORTALFY_VISUAL_ASSETS = Object.freeze({
 
 export const FORTALFY_WORKOUT_ASSETS = Object.freeze({
   hero: Object.freeze({
-    src: publicAsset("user-submitted/shop/shop-bands.jpg"),
-    alt: "Faixas elásticas de treino em tons verde e preto.",
-    width: 540,
-    height: 360,
-    source: "User-provided",
+    src: publicAsset("fortalfy/campaign-refresh/workout_hero_treinos_mobile_3_4.jpeg"),
+    alt: "Homem com camiseta esportiva Fortalfy em ambiente de treino.",
+    width: 1200,
+    height: 1600,
+    source: "Fortalfy editorial campaign",
   }),
   strength: Object.freeze({
     src: publicAsset("user-submitted/shop/shop-bands.jpg"),

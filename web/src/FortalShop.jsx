@@ -28,6 +28,22 @@ function ShopCatalogImage({ src, alt, className = "", loading = "lazy" }) {
   return <img className={className} src={src} alt={alt} loading={loading} decoding="async" onError={() => setFailed(true)} />;
 }
 
+function formatCatalogProductName(name) {
+  const text = String(name || "").trim();
+  const variantMatch = text.match(/\(([^)]*)\)\s*$/);
+  const variant = variantMatch ? variantMatch[1].replace(/\s*\/\s*/g, " · ") : "";
+  const withoutVariant = variantMatch ? text.slice(0, variantMatch.index).trim() : text;
+  const quotedMatch = withoutVariant.match(/^(.+?)\s+"([^"]+)"/);
+  if (quotedMatch) {
+    const kind = quotedMatch[1].trim();
+    const model = quotedMatch[2]
+      .toLocaleLowerCase("pt-BR")
+      .replace(/\b\w/g, letter => letter.toLocaleUpperCase("pt-BR"));
+    return { title: `${kind} ${model}`, variant };
+  }
+  return { title: withoutVariant, variant };
+}
+
 function ShopSearchBox({ id, search, onSearchChange, suggestions, searchFocused, setSearchFocused, activeSuggestion, setActiveSuggestion, onSelectSuggestion }) {
   const handleKeyDown = event => {
     if (event.key === "Escape") {
@@ -52,11 +68,14 @@ function ShopSearchBox({ id, search, onSearchChange, suggestions, searchFocused,
       <input id={id} type="search" value={search} onFocus={() => setSearchFocused(true)} onChange={event => { onSearchChange(event.target.value); setActiveSuggestion(0); }} onKeyDown={handleKeyDown} placeholder="Buscar produto ou coleção" autoComplete="off" aria-label="Buscar produtos" aria-controls={suggestions.length ? `${id}-suggestions` : undefined} aria-activedescendant={searchFocused && suggestions.length ? `${id}-suggestion-${suggestions[activeSuggestion]?.id}` : undefined} aria-expanded={searchFocused && suggestions.length > 0} role="combobox" aria-autocomplete="list" />
       {search && <button className="shop-search-clear" type="button" onClick={() => { onSearchChange(""); setActiveSuggestion(0); }} aria-label="Limpar busca"><X size={17} /></button>}
     </label>
-    {searchFocused && suggestions.length > 0 && <div className="shop-search-suggestions" id={`${id}-suggestions`} role="listbox" aria-label="Sugestões de produtos">{suggestions.map((product, index) => <button key={product.id} id={`${id}-suggestion-${product.id}`} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={event => event.preventDefault()} onClick={() => onSelectSuggestion(product)}>
+    {searchFocused && suggestions.length > 0 && <div className="shop-search-suggestions" id={`${id}-suggestions`} role="listbox" aria-label="Sugestões de produtos">{suggestions.map((product, index) => {
+      const identity = formatCatalogProductName(product.name);
+      return <button key={product.id} id={`${id}-suggestion-${product.id}`} type="button" role="option" aria-selected={activeSuggestion === index} onMouseDown={event => event.preventDefault()} onClick={() => onSelectSuggestion(product)}>
       <ShopCatalogImage src={product.image} alt="" />
-      <span><strong>{product.name}</strong><small>Coleção {getShopCollectionLabel(getShopDepartment(product))}</small></span>
+      <span><strong>{identity.title}</strong><small>{identity.variant || getShopCollectionLabel(getShopDepartment(product))}</small></span>
       <ChevronRight size={16} />
-    </button>)}</div>}
+    </button>;
+    })}</div>}
   </div>;
 }
 
@@ -77,6 +96,7 @@ function ShopDialog({ product, onClose }) {
   const dialogRef = useDialogAccessibility(onClose);
   const zoomDialogRef = useDialogAccessibility(() => setZoomOpen(false), { active: zoomOpen });
   if (!product) return null;
+  const identity = formatCatalogProductName(product.name);
   return <div className="modal-scrim shop-scrim" role="presentation" onMouseDown={event => event.target === event.currentTarget && onClose()}>
     <section ref={dialogRef} tabIndex={-1} className="modal-card shop-dialog shop-product-dialog" role="dialog" aria-modal="true" aria-label={"Produto " + product.name}>
       <div className="shop-detail-topbar"><span className="eyebrow">DETALHES DO PRODUTO</span><button className="icon-button" aria-label="Fechar produto" onClick={onClose}><X size={18} /></button></div>
@@ -87,13 +107,14 @@ function ShopDialog({ product, onClose }) {
         </div>
         <div className="shop-detail-information">
           <span className="shop-detail-category">{getShopCollectionLabel(getShopDepartment(product))}</span>
-          <h2>{product.name}</h2>
+          <h2>{identity.title}</h2>
+          {identity.variant && <p className="shop-detail-variant">{identity.variant}</p>}
           <div className="shop-catalog-status" role="note"><Info size={19} /><span><strong>Catálogo de produtos</strong><small>Preços e disponibilidade ainda não cadastrados. A compra não está habilitada.</small></span></div>
           <div className="shop-detail-actions"><button className="button subtle" onClick={onClose}>Continuar explorando</button></div>
           {product.specs?.length > 0 && <div className="shop-detail-description"><h3>Detalhes cadastrados</h3><ul>{product.specs.map(spec => <li key={spec}>{spec}</li>)}</ul></div>}
         </div>
       </div>
-      {zoomOpen && <div className="shop-image-zoom" role="presentation" onMouseDown={event => event.target === event.currentTarget && setZoomOpen(false)}><section ref={zoomDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={"Imagem ampliada: " + product.name}><button type="button" aria-label="Fechar imagem ampliada" onClick={() => setZoomOpen(false)}><X size={21} /></button><ShopCatalogImage src={activeImage || product.image} alt={product.imageAlt || product.name} loading="eager" /><p>{product.name} · {getShopCollectionLabel(getShopDepartment(product))}</p></section></div>}
+      {zoomOpen && <div className="shop-image-zoom" role="presentation" onMouseDown={event => event.target === event.currentTarget && setZoomOpen(false)}><section ref={zoomDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={"Imagem ampliada: " + identity.title}><button type="button" aria-label="Fechar imagem ampliada" onClick={() => setZoomOpen(false)}><X size={21} /></button><ShopCatalogImage src={activeImage || product.image} alt={identity.variant ? `${identity.title}, ${identity.variant}` : identity.title} loading="eager" /><p>{identity.title}{identity.variant ? ` · ${identity.variant}` : ""}</p></section></div>}
     </section>
   </div>;
 }
@@ -200,8 +221,8 @@ export default function FortalShop({ notify }) {
         </div>
       </nav>
       <section className="shop-search-panel" aria-label="Apresentação da FortalShop">
-        <div className="shop-intro-copy"><span className="eyebrow">FORTALSHOP <i aria-hidden="true">/</i> FORTALFY</span><h1 className="shop-search-title">Movimento com mais atitude.</h1><p>Explore os produtos e as coleções do catálogo FortalShop.</p><button type="button" className="shop-hero-cta" onClick={() => scrollToSection("shop-products")}>Ver produtos <ArrowRight size={17} /></button></div>
-        <figure className="shop-hero-visual"><ShopCatalogImage src="/assets/fortalfy/shop-campaign/studio-hydration-hero.jpeg" alt="Atleta Fortalfy com óculos esportivos e garrafa de hidratação" loading="eager" /><figcaption><span>FORTALFY · STUDIO</span><strong>Seu ritmo. Seu movimento.</strong></figcaption></figure>
+        <div className="shop-intro-copy"><span className="eyebrow">FORTALSHOP FORTALFY</span><h1 className="shop-search-title">Movimento com mais atitude.</h1><p>Peças escolhidas para acompanhar cada ritmo. Explore o catálogo completo de roupas, acessórios e equipamentos.</p><button type="button" className="shop-hero-cta" onClick={() => scrollToSection("shop-products")}>Ver produtos <ArrowRight size={17} /></button></div>
+        <figure className="shop-hero-visual"><ShopCatalogImage src="/assets/fortalfy/campaign-refresh/shop_hero_campanha_varejo_16_9.jpeg" alt="Duas pessoas usando a coleção esportiva Fortalfy" loading="eager" /><figcaption><span>FORTALSHOP · COLEÇÃO FORTALFY</span><strong>Seu ritmo. Seu movimento.</strong></figcaption></figure>
         <div className="shop-hero-search"><ShopSearchBox id="shop-search-input" search={search} onSearchChange={setSearch} suggestions={searchSuggestions} searchFocused={searchFocused} setSearchFocused={setSearchFocused} activeSuggestion={activeSuggestion} setActiveSuggestion={setActiveSuggestion} onSelectSuggestion={selectSuggestion} /></div>
       </section>
       <section className="shop-collection-nav" aria-label="Navegação por coleção">
@@ -220,6 +241,7 @@ export default function FortalShop({ notify }) {
           <div><span className="eyebrow">CATÁLOGO FORTALSHOP</span><h2>{favoritesOnly ? "Meus favoritos" : visibleProducts.length > 0 ? category === "Todas" ? "Todos os produtos" : getShopCollectionLabel(category) : "Nenhum produto encontrado"}</h2><p>{favoritesOnly ? "Favoritos salvos neste navegador." : "Explore os itens cadastrados no catálogo."}</p></div>
           <span className="shop-catalog-count" role="status" aria-live="polite">{pagedVisibleProducts.length} de {visibleProducts.length} produtos</span>
         </div>
+        <aside className="shop-catalog-notice" role="note"><Info size={17} /><span>Esta página é um catálogo. Preço, estoque, entrega e compra ainda não estão disponíveis.</span></aside>
         <div className="shop-catalog-toolbar">
           <aside className="shop-filter-panel">
             <div className="shop-filter-heading"><strong>Refinar catálogo</strong><span>{categories.length - 1} coleções</span></div>
@@ -238,15 +260,32 @@ export default function FortalShop({ notify }) {
           {activeFilterCount > 0 && <button type="button" className="shop-clear-active-filters" onClick={clearFilters}>Limpar tudo</button>}
         </div>
         {pagedVisibleProducts.length ? <>
-          <div className="shop-product-grid">{pagedVisibleProducts.map(product => <article className="shop-product-card" key={product.id}>
+          <div className="shop-product-grid">{pagedVisibleProducts.map(product => {
+            const identity = formatCatalogProductName(product.name);
+            return <article className="shop-product-card" key={product.id}>
             <button type="button" className="shop-product-visual" onClick={() => setSelectedProduct(product)} aria-label={"Ver detalhes de " + product.name}><ShopCatalogImage src={product.image} alt={product.imageAlt || product.name} /></button>
             <div className="shop-product-info">
               <div className="shop-product-meta"><span className="shop-product-category">{getShopCollectionLabel(getShopDepartment(product))}</span><button type="button" className={`shop-product-favorite${favorites.includes(product.id) ? " is-favorite" : ""}`} aria-label={`${favorites.includes(product.id) ? "Remover dos" : "Adicionar aos"} favoritos: ${product.name}`} aria-pressed={favorites.includes(product.id)} onClick={() => toggleFavorite(product)}><Heart size={17} fill={favorites.includes(product.id) ? "currentColor" : "none"} /></button></div>
-              <button type="button" className="shop-product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button>
-              <p className="shop-product-catalog-state">Preço e disponibilidade não cadastrados</p>
-              <button type="button" className="shop-product-action" onClick={() => setSelectedProduct(product)}>Ver detalhes <ArrowRight size={16} /></button>
+              <button type="button" className="shop-product-name" onClick={() => setSelectedProduct(product)}>{identity.title}</button>
+              {identity.variant && <p className="shop-product-variant">{identity.variant}</p>}
+              <button
+                type="button"
+                className="shop-product-action"
+                ref={element => {
+                  if (!element) return;
+                  element.style.setProperty("color", "#fff", "important");
+                  element.style.setProperty("background", "#2855c5", "important");
+                  element.style.setProperty("border-color", "#2855c5", "important");
+                }}
+                onPointerEnter={event => event.currentTarget.style.setProperty("background", "#1f46a8", "important")}
+                onPointerLeave={event => event.currentTarget.style.setProperty("background", "#2855c5", "important")}
+                onClick={() => setSelectedProduct(product)}
+              >
+                Ver detalhes <ArrowRight size={16} />
+              </button>
             </div>
-          </article>)}</div>
+          </article>;
+          })}</div>
           {visibleProductLimit < visibleProducts.length && <div className="shop-load-more"><button type="button" className="button subtle" onClick={() => setVisibleProductLimit(limit => limit + 24)}>Mostrar mais produtos <span>{pagedVisibleProducts.length} de {visibleProducts.length}</span></button></div>}
         </> : <div className="shop-empty-premium"><span className="eyebrow">CATÁLOGO FORTALSHOP</span><h3>{favoritesOnly && favorites.length === 0 ? "Nenhum favorito salvo" : "Nenhum produto encontrado"}</h3><p>{favoritesOnly && favorites.length === 0 ? "Use o coração nos cards para salvar itens neste navegador." : "Revise a busca ou os filtros selecionados."}</p><button className="button subtle" type="button" onClick={clearFilters}>Limpar filtros</button></div>}
       </section>

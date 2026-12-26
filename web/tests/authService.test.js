@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  AUTH_SCREEN_ENABLED, createAccount, isDemoUser, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, saveOnboarding, signInWithGoogle,
+  AUTH_SCREEN_ENABLED, createAccount, getAuthProviderDisabledMessage, isDemoUser, isExistingEmailSignup, isUsernameAvailabilityFunctionMissing, loadUserPreferences, saveOnboarding, signInWithGoogle,
   resendSignupOtp, validateOnboarding, validateSignup, verifySignupOtp,
 } from "../src/authService.js";
 
@@ -21,6 +21,18 @@ const validFields = {
 test("auth screen is enabled without changing auth service contracts", () => {
   assert.equal(AUTH_SCREEN_ENABLED, true);
   assert.equal(typeof createAccount, "function");
+});
+
+test("auth provider disabled errors direct users to enable Email in Supabase", () => {
+  assert.match(
+    getAuthProviderDisabledMessage({ message: "Email logins are disabled" }),
+    /login por e-mail está desativado/i,
+  );
+  assert.match(
+    getAuthProviderDisabledMessage({ message: "Email signups are disabled" }),
+    /login por e-mail está desativado/i,
+  );
+  assert.equal(getAuthProviderDisabledMessage({ message: "Invalid login credentials" }), "");
 });
 
 test("signup validates username, birth date, goals, interests, and consent", () => {
