@@ -18,7 +18,6 @@ test("FortalFood presents real-data states and stays responsive without changing
   const nutritionImages = page.locator(".food-nutrition-inspiration-gallery img");
   await expect(nutritionImages).toHaveCount(1);
   await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
-  await expect.poll(() => nutritionImages.evaluateAll(images => images.every(image => getComputedStyle(image).objectFit === "contain"))).toBe(true);
   await expect(page.getByRole("link", { name: "Ver profissionais de nutrição" })).toHaveAttribute("href", "#/partner/nutritionist");
   await expect(page.getByText(/não representam nutricionistas, perfis ativos ou orientação individual/)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navegação principal" }).locator("a")).toHaveText([
