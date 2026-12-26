@@ -19031,3 +19031,177 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
     border-radius: 0 0 18px 18px;
   }
 }
+
+/* FortalShop campaign card: a compact navy glass panel over the banner art. */
+#root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy {
+  right: clamp(16px, 3vw, 30px) !important;
+  bottom: clamp(16px, 3vw, 28px) !important;
+  transform: translateY(-18px) !important;
+  width: min(360px, calc(100% - 32px)) !important;
+  max-width: 360px !important;
+  gap: 8px !important;
+  justify-items: start !important;
+  padding: clamp(16px, 2.2vw, 24px) !important;
+  color: #fff !important;
+  text-align: left !important;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 25%) !important;
+  background: linear-gradient(135deg, rgb(5 22 47 / 91%), rgb(10 48 91 / 82%)) !important;
+  border: 1px solid rgb(255 255 255 / 36%) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 34px rgb(0 11 29 / 30%), inset 0 1px rgb(255 255 255 / 14%) !important;
+  backdrop-filter: blur(14px) !important;
+}
+#root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > span {
+  color: #a9ceff !important;
+  font-size: .625rem !important;
+  font-weight: 850 !important;
+  letter-spacing: .13em !important;
+}
+#root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > strong {
+  max-width: 15ch !important;
+  color: #fff !important;
+  font-size: clamp(1.15rem, 2.5vw, 1.8rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.035em !important;
+}
+#root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > small {
+  min-height: 38px !important;
+  gap: 9px !important;
+  margin-top: 5px !important;
+  padding: 0 14px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #347ee8, #1c59bb) !important;
+  border: 1px solid rgb(255 255 255 / 30%) !important;
+  box-shadow: 0 6px 16px rgb(0 20 55 / 30%) !important;
+  text-shadow: none !important;
+}
+@media (max-width: 760px) {
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy {
+    right: 12px !important;
+    bottom: 12px !important;
+    transform: translateY(-12px) !important;
+    width: min(250px, calc(100% - 24px)) !important;
+    max-width: 250px !important;
+    gap: 6px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+  }
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > span,
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > strong { display: grid !important; }
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > span { font-size: .5rem !important; }
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > strong { font-size: 1rem !important; }
+  #root .mobile-app .home-screen a.home-shop-banner .home-shop-banner-copy > small { min-height: 34px !important; margin-top: 2px !important; font-size: .65rem !important; }
+}
+
+/* FortalPass marketplace: crisp hierarchy, clear demo notice and accessible contrast. */
+#root .mobile-app .pass-screen .pass-hero {
+  min-height: 292px;
+  margin-bottom: 18px;
+  padding: clamp(24px, 3vw, 40px);
+  color: #f8fbff;
+  background: #071a31;
+  border: 1px solid #173253;
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgb(8 28 54 / 14%);
+}
+#root .mobile-app .pass-screen .pass-hero::before {
+  z-index: 2;
+  background: linear-gradient(90deg, rgb(5 18 37 / 98%) 0%, rgb(5 18 37 / 92%) 40%, rgb(5 18 37 / 55%) 67%, rgb(5 18 37 / 6%) 100%);
+  pointer-events: none;
+}
+#root .mobile-app .pass-screen .pass-hero::after {
+  z-index: 2;
+  background: linear-gradient(0deg, rgb(4 17 36 / 30%), transparent 52%);
+  pointer-events: none;
+}
+#root .mobile-app .pass-screen .pass-hero > div { z-index: 3; max-width: 650px; }
+#root .mobile-app .pass-screen .pass-hero .eyebrow { color: #a9ceff !important; font-weight: 850; letter-spacing: .14em; }
+#root .mobile-app .pass-screen .pass-hero h2 { color: #fff !important; font-size: clamp(2rem, 3.3vw, 3rem); letter-spacing: -.045em; }
+#root .mobile-app .pass-screen .pass-hero p { max-width: 550px; color: #e2ecf8 !important; font-size: .96rem; line-height: 1.55; }
+#root .mobile-app .pass-screen .pass-hero-stats { gap: 8px; margin-top: 20px; }
+#root .mobile-app .pass-screen .pass-hero-stats > span {
+  min-height: 36px;
+  padding: 7px 11px;
+  color: #e6effb;
+  background: rgb(9 31 59 / 76%);
+  border: 1px solid rgb(193 216 247 / 28%);
+  border-radius: 999px;
+  font-size: .72rem;
+}
+#root .mobile-app .pass-screen .pass-hero-stats strong { color: #fff; }
+#root .mobile-app .pass-screen .pass-hero-stats svg { color: #8dbbff; }
+#root .mobile-app .pass-screen .pass-marketplace-shell { grid-template-columns: minmax(220px, 250px) minmax(0, 1fr) minmax(230px, 270px); gap: 16px; }
+#root .mobile-app .pass-screen .pass-filters-panel,
+#root .mobile-app .pass-screen .pass-discovery,
+#root .mobile-app .pass-screen .pass-account-panel > section {
+  color: #172a43;
+  background: #fff;
+  border: 1px solid #dce6f1;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgb(14 42 78 / 7%);
+}
+#root .mobile-app .pass-screen .pass-filters-panel { gap: 14px; padding: 16px; }
+#root .mobile-app .pass-screen .pass-filters-panel .pass-filter-label { color: #50627a; font-weight: 700; }
+#root .mobile-app .pass-screen .pass-filters-panel input:not([type=radio]),
+#root .mobile-app .pass-screen .pass-filters-panel select {
+  min-height: 42px;
+  color: #172a43;
+  background: #f8fbff;
+  border: 1px solid #d7e1ee;
+  border-radius: 10px;
+}
+#root .mobile-app .pass-screen .pass-filters-panel :is(input, select):focus-visible { outline: 2px solid #4c8fe6; outline-offset: 2px; }
+#root .mobile-app .pass-screen .pass-discovery { padding: 18px; }
+#root .mobile-app .pass-screen .pass-discovery .partner-discovery-heading :is(.eyebrow, h2, p) { color: #172a43 !important; }
+#root .mobile-app .pass-screen .pass-discovery .partner-discovery-heading .eyebrow { color: #285f9f !important; }
+#root .mobile-app .pass-screen .pass-discovery .partner-discovery-heading p { color: #63748a !important; }
+#root .mobile-app .pass-screen .pass-tabs { gap: 5px; padding: 5px; background: #f1f5fa; border: 1px solid #e0e8f1; border-radius: 12px; }
+#root .mobile-app .pass-screen .pass-tabs button { min-height: 40px; color: #51637b; border-radius: 9px; }
+#root .mobile-app .pass-screen .pass-tabs button.active { color: #fff; background: linear-gradient(135deg, #397de0, #2059b8); box-shadow: 0 4px 12px rgb(31 89 184 / 20%); }
+#root .mobile-app .pass-screen .pass-tabs .pass-map-toggle { color: #245ca8; }
+#root .mobile-app .pass-screen .pass-catalog-switch button { min-height: 40px; color: #425873; background: #f5f8fc; border-color: #dce5f0; border-radius: 10px; }
+#root .mobile-app .pass-screen .pass-catalog-switch button.active { color: #fff; background: #245fc1; border-color: #245fc1; }
+#root .mobile-app .pass-screen .pass-demo-disclosure {
+  color: #244a78;
+  background: #eef5ff;
+  border: 1px solid #d1e1f7;
+  border-radius: 12px;
+}
+#root .mobile-app .pass-screen .pass-demo-disclosure svg { color: #2866bf; }
+#root .mobile-app .pass-screen .pass-demo-network-card {
+  padding: 12px;
+  color: #172a43;
+  background: #fff;
+  border: 1px solid #dce6f1;
+  border-radius: 14px;
+  box-shadow: 0 5px 16px rgb(14 42 78 / 5%);
+}
+#root .mobile-app .pass-screen .pass-demo-network-card > img { border-radius: 10px; }
+#root .mobile-app .pass-screen .pass-demo-network-card > div > span { color: #345e91; background: #eef5ff; border-color: #d7e5f6; }
+#root .mobile-app .pass-screen .pass-demo-network-card h3 { color: #172a43; font-size: 1rem; }
+#root .mobile-app .pass-screen .pass-demo-network-card p { color: #66778d; }
+#root .mobile-app .pass-screen .pass-account-panel > section { padding: 16px; }
+@media (max-width: 1040px) {
+  #root .mobile-app .pass-screen .pass-marketplace-shell { grid-template-columns: minmax(210px, 250px) minmax(0, 1fr); }
+  #root .mobile-app .pass-screen .pass-account-panel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 700px) {
+  #root .mobile-app .pass-screen .pass-hero { min-height: 260px; padding: 20px; border-radius: 18px; }
+  #root .mobile-app .pass-screen .pass-hero::before { background: linear-gradient(90deg, rgb(5 18 37 / 97%) 0%, rgb(5 18 37 / 86%) 56%, rgb(5 18 37 / 45%) 100%); }
+  #root .mobile-app .pass-screen .pass-hero h2 { font-size: 1.75rem; }
+  #root .mobile-app .pass-screen .pass-hero p { max-width: 34ch; font-size: .84rem; }
+  #root .mobile-app .pass-screen .pass-marketplace-shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #root .mobile-app .pass-screen .pass-account-panel { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+  #root .mobile-app .pass-screen .pass-discovery { padding: 14px; }
+  #root .mobile-app .pass-screen .pass-demo-network-card { grid-template-columns: 76px minmax(0, 1fr) 32px; }
+}
+#root .mobile-app .pass-screen .pass-hero-stats { background: transparent !important; }
+#root .mobile-app .pass-screen .pass-hero-stats > span {
+  color: #e8f2ff !important;
+  background: rgb(7 25 49 / 85%) !important;
+  border-color: rgb(193 216 247 / 38%) !important;
+}
+#root .mobile-app .pass-screen .pass-hero-stats strong { color: #fff !important; }
+#root .mobile-app .pass-screen .pass-tabs button.active { color: #fff !important; }
+#root .mobile-app .pass-screen .pass-catalog-switch button.active { color: #fff !important; }
+#root .mobile-app .pass-screen .pass-demo-disclosure { color: #244a78 !important; }

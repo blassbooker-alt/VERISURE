@@ -1538,7 +1538,7 @@ function NutritionScreen({ notify, onActivity, onRefreshActivity, activity, clie
   };
   return <Screen title="Cardápio" subtitle="PRESCRIÇÃO, REGISTROS E ACOMPANHAMENTO" className="nutrition-screen">
     <section className="nutrition-menu-hero">
-      <div className="nutrition-menu-hero-copy"><span className="eyebrow"><Utensils size={14} /> SUA ROTINA ALIMENTAR</span><h2>O que comer, registrado e acompanhado em um só lugar.</h2><p>Consulte as recomendações da sua nutricionista por refeição e mantenha seu histórico atualizado.</p><div className="nutrition-menu-hero-points"><span><BadgeCheck size={15} /> Plano individual</span><span><Droplet size={15} /> Água e alimentação</span></div></div>
+      <div className="nutrition-menu-hero-copy"><span className="eyebrow"><Utensils size={14} /> SUA ROTINA ALIMENTAR</span><h2>Sua alimentação, com clareza e acompanhamento.</h2><p>Consulte o plano da nutricionista, registre suas refeições e acompanhe a hidratação.</p><div className="nutrition-menu-hero-points"><span><BadgeCheck size={15} /> Plano individual</span><span><Droplet size={15} /> Água e alimentação</span></div></div>
       <button type="button" className="button lime-button nutrition-menu-hero-action" onClick={openNutritionLog}><Plus size={17} /> Registrar consumo</button>
     </section>
     <section className="nutrition-prescribed-plan">
@@ -2092,9 +2092,9 @@ function LivePassScreen({ client, session, notify }) {
 
   const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
   const demoNetworks = [
-    { id: "demo-smart-fit", name: "Smart Fit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
-    { id: "demo-bluefit", name: "Bluefit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
-    { id: "demo-bodytech", name: "Bodytech", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: credibilityPackAsset("21-empty-feed-illustration.png"), latitude: null, longitude: null, demo: true },
+    { id: "demo-smart-fit", name: "Smart Fit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: publicAsset("fortalfy/campaign-refresh/academy_hero_editorial_instrutor_16_9.jpeg"), latitude: null, longitude: null, demo: true },
+    { id: "demo-bluefit", name: "Bluefit", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: publicAsset("fortalfy/campaign-refresh/pass_hero_descoberta_mobile_3_4.jpeg"), latitude: null, longitude: null, demo: true },
+    { id: "demo-bodytech", name: "Bodytech", kind: "academia", address: "", city: "", bio: "Prévia de apresentação. Unidade e parceria FortalPass não confirmadas.", modalities: [], openingHours: {}, avatar: publicAsset("fortalfy/campaign-refresh/sport_pro_03_conjunto_agasalho_editorial_16_9.jpeg"), latitude: null, longitude: null, demo: true },
   ];
   const catalog = catalogMode === "demo" ? demoNetworks : partners;
   const cities = [...new Set(catalog.map(partner => partner.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
