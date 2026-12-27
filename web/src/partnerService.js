@@ -61,7 +61,8 @@ export async function loadApprovedPartners(client, { kind = "" } = {}) {
   const { data, error } = await query;
   if (error) throw error;
   let professionalRows = [];
-  if (!kind || ["personal", "nutricionista"].includes(kind)) {
+  let professionalApprovalAvailable = Boolean(client.auth);
+  if (professionalApprovalAvailable && (!kind || ["personal", "nutricionista"].includes(kind))) {
     const kinds = kind ? [kind] : ["personal", "nutricionista"];
     const professionalQuery = client.from("professional_profile_public").select("profile_id,kind");
     if (typeof professionalQuery.in === "function") {
@@ -74,7 +75,7 @@ export async function loadApprovedPartners(client, { kind = "" } = {}) {
   const listings = (data || [])
     .map(mapListing)
     .filter(listing => listing?.verified && !listing.isPrivate && PARTNER_KINDS.has(listing.kind)
-      && (!["personal", "nutricionista"].includes(listing.kind) || professionalsByProfile.has(listing.profileId)));
+      && (!professionalApprovalAvailable || !["personal", "nutricionista"].includes(listing.kind) || professionalsByProfile.has(listing.profileId)));
   const professionalIds = listings.filter(listing => ["personal", "nutricionista"].includes(listing.kind)).map(listing => listing.profileId);
   let socialLinksByProfile = new Map();
   if (professionalIds.length) {
@@ -104,8 +105,9 @@ export async function loadApprovedPartnerProfile(client, profileId, { kind = "" 
   if (error) throw error;
   const listing = mapListing(data);
   if (!listing?.verified || listing.isPrivate || listing.kind !== kind) return null;
-  const professionalQuery = client.from("professional_profile_public").select("profile_id");
-  if (typeof professionalQuery.limit === "function") {
+  if (client.auth) {
+    const professionalQuery = client.from("professional_profile_public").select("profile_id");
+    if (typeof professionalQuery.limit !== "function") return { ...listing };
     const professionalResult = await professionalQuery.eq("profile_id", profileId).eq("kind", kind).limit(1).maybeSingle();
     if (professionalResult.error) throw professionalResult.error;
     if (!professionalResult.data) return null;
