@@ -4210,3 +4210,56 @@ html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hov
   #root .shop-screen .shop-dialog-image-trigger { height: clamp(330px, 54dvh, 460px); }
   #root .shop-screen .shop-detail-information { padding-inline: 16px; }
 }
+
+/* High-contrast Fortalfy product detail */
+#root .shop-screen .shop-product-dialog { border-color: #18375d; }
+#root .shop-screen .shop-detail-topbar {
+  color: #f7faff; border-color: rgb(255 255 255 / 10%);
+  background: #0b1b32;
+}
+#root .shop-screen .shop-detail-topbar .eyebrow { color: #a8c4f5; }
+#root .shop-screen .shop-detail-topbar .icon-button {
+  color: #e8f0ff; border-color: rgb(255 255 255 / 16%); background: rgb(255 255 255 / 8%);
+}
+#root .shop-screen .shop-detail-topbar .icon-button:hover { background: rgb(255 255 255 / 15%); }
+#root .shop-screen .shop-detail-gallery {
+  background: linear-gradient(145deg, #f2f6fc 0%, #e4ebf5 100%);
+}
+#root .shop-screen .shop-dialog-image-trigger {
+  border-color: #fff; background: #fff;
+  box-shadow: 0 18px 42px rgb(17 39 69 / 14%);
+}
+#root .shop-screen .shop-detail-information {
+  color: #f5f8ff;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(47 91 176 / 30%), transparent 40%),
+    linear-gradient(150deg, #102744 0%, #0b1b32 70%, #081629 100%);
+}
+#root .shop-screen .shop-detail-category {
+  color: #dbe8ff; border: 1px solid rgb(154 187 255 / 24%);
+  background: rgb(55 99 190 / 28%);
+}
+#root .shop-screen .shop-detail-information > h2 { color: #fff; }
+#root .shop-screen .shop-detail-variant { color: #bdcbe0; }
+#root .shop-screen .shop-catalog-status {
+  color: #a9c5ff; border-color: rgb(176 199 239 / 17%);
+  background: rgb(255 255 255 / 7%);
+}
+#root .shop-screen .shop-catalog-status strong { color: #f3f7ff; }
+#root .shop-screen .shop-catalog-status small { color: #bdcbe0; }
+#root .shop-screen .shop-detail-actions .button {
+  color: #fff; background: #3268df;
+  box-shadow: 0 10px 24px rgb(28 82 197 / 32%);
+}
+#root .shop-screen .shop-detail-actions .button:hover { background: #4078f1; }
+#root .shop-screen .shop-detail-description { border-color: rgb(204 220 247 / 17%); }
+#root .shop-screen .shop-detail-description h3 { color: #a9c5ff; }
+#root .shop-screen .shop-detail-description li { color: #c4d1e4; }
+@media (max-width: 767px) {
+  #root .shop-screen .shop-detail-topbar { background: #0b1b32; }
+  #root .shop-screen .shop-detail-information {
+    background:
+      radial-gradient(ellipse at 100% 0%, rgb(47 91 176 / 27%), transparent 42%),
+      linear-gradient(150deg, #102744 0%, #0b1b32 70%, #081629 100%);
+  }
+}
