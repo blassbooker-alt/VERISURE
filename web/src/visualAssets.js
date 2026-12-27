@@ -10,7 +10,7 @@ export const FORTALFY_VISUAL_ASSETS = Object.freeze({
   }),
   communityJourney: Object.freeze({
     src: publicAsset("fortalfy/generated/community-group-phone.jpg"),
-    alt: "Foto ilustrativa de praticantes usando roupas Fortalfy em uma academia de Fortaleza.",
+    alt: "Ilustração fotográfica de praticantes usando roupas Fortalfy em uma academia de Fortaleza.",
     width: 1536,
     height: 1024,
   }),
