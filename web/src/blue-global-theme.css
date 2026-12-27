@@ -4019,3 +4019,211 @@ html[data-theme="blue"] #root .app-loading::before {
 #root img[src*="/assets/fortalfy/generated/"] {
   object-position: center 20% !important;
 }
+
+
+/* Fortal Personal and Nutrition directories: align both with the blue, light Fortalfy system. */
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen {
+  --nutritionist-lime: #2f6bd2;
+  --nutritionist-ink: #102a4c;
+  --nutritionist-card: #ffffff;
+  --nutritionist-muted: #64758b;
+  color: #102a4c;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-directory {
+  color: #102a4c;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero {
+  min-height: 230px;
+  padding: clamp(22px, 3vw, 36px);
+  background: linear-gradient(112deg, #0b1d36 0%, #123767 62%, #1c4d86 100%);
+  border: 1px solid #284d7a;
+  border-radius: 24px;
+  box-shadow: 0 18px 44px rgb(16 42 76 / 16%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero::before {
+  background: radial-gradient(ellipse at 76% 45%, rgb(109 169 255 / 23%), transparent 38%), linear-gradient(90deg, #091a31 0%, transparent 80%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero h1 em,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-copy > .eyebrow {
+  color: #a9ceff;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-copy > p {
+  color: #d7e4f5;
+  font-size: .9rem;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-trust-points span {
+  color: #edf4ff;
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(198 220 255 / 22%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-aside {
+  color: #c7ddff;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-search {
+  color: #365273;
+  background: #ffffff;
+  border-color: #d4e0ef;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 6%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-search input {
+  color: #102a4c;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-search input::placeholder {
+  color: #74849a;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-search > button {
+  color: #17447c;
+  background: #edf4fc;
+  border-color: #d2e0f2;
+  font-weight: 700;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-quick-filters button {
+  color: #25466e;
+  background: #ffffff;
+  border-color: #d4e0ef;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-quick-filters button.active {
+  color: #ffffff;
+  background: #2f67ce;
+  border-color: #2f67ce;
+  box-shadow: 0 5px 14px rgb(47 103 206 / 21%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-panel,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-info-rail > section {
+  color: #173557;
+  background: #ffffff;
+  border-color: #d7e2f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgb(16 42 76 / 6%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-panel h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-results-heading h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-next-card h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-join-card h2,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-list-heading h3 {
+  color: #102a4c;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-panel > label,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-results-heading > label {
+  color: #52677f;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-panel select,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-panel input,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-results-heading select {
+  color: #173557;
+  background: #f7faff;
+  border-color: #d3dfed;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card {
+  background: linear-gradient(135deg, #ffffff, #f9fbff);
+  border-color: #d7e2f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(16 42 76 / 7%);
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-photo {
+  background: #e9f0f8;
+  border-radius: 11px;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-name h3 {
+  color: #102a4c;
+  font-size: .95rem;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-specialty {
+  color: #2b5e9e;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-bio,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-demo-detail,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-credential-note,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-results-heading p,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-demo-heading p,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-next-card li small,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-join-card p,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-privacy-card p {
+  color: #5d7088;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-tags span {
+  color: #24548d;
+  background: #edf4fc;
+  border: 1px solid #d6e5f7;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-demo-label,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-verified-label,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-approved-photo-label {
+  color: #194d8b;
+  background: #eaf2fc;
+  border-color: #cfe0f5;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-actions .button.primary {
+  color: #ffffff;
+  background: #2f67ce;
+  border-color: #2f67ce;
+  border-radius: 10px;
+  font-weight: 750;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-actions .button.subtle {
+  color: #194777;
+  background: #f4f8fd;
+  border-color: #d2dfef;
+  border-radius: 10px;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-actions .button:disabled {
+  color: #64758b;
+  background: #edf1f6;
+  border-color: #d8e1eb;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-empty-approved,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-filter-note,
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-privacy-card {
+  color: #315477;
+  background: #f2f7fd;
+  border-color: #d7e3f1;
+}
+html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-next-card li strong {
+  color: #173557;
+}
+@media (max-width: 760px) {
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero {
+    min-height: 250px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-copy {
+    max-width: 88%;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.25rem);
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-photo {
+    right: 0;
+    width: 57%;
+    max-width: 220px;
+    opacity: .27;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-hero-aside {
+    display: none;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-trust-points {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-results-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-directory-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-discovery-screen .nutritionist-card-photo {
+    width: 82px;
+    height: 96px;
+  }
+}
