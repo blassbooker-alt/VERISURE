@@ -4013,3 +4013,9 @@ html[data-theme="blue"] #root .app-loading::before {
 #root .mobile-app .nutrition-screen .nutrition-menu-hero .nutrition-menu-hero-copy p { color: #e3edf8 !important; }
 #root .mobile-app .nutrition-screen .nutrition-menu-hero-points > span { background: rgb(10 33 63 / 88%) !important; }
 
+
+
+/* Keep the newer Fortalfy photos consistently framed, with headroom on responsive crops. */
+#root img[src*="/assets/fortalfy/generated/"] {
+  object-position: center 20% !important;
+}
