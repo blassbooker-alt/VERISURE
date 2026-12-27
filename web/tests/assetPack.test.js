@@ -24,9 +24,11 @@ function assertPublicAsset(url) {
 
 test("the supplied 82-image core pack is optimized and demo-gallery assets stay separate", () => {
   const files = listFiles(assetRoot);
+  const generatedFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/generated/"));
+  const coreFiles = files.filter(path => !path.toLowerCase().replaceAll("\\", "/").includes("/generated/"));
   const catalogFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-catalog/"));
   const shopCampaignFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-campaign/"));
-  const productFiles = files.filter(path => {
+  const productFiles = coreFiles.filter(path => {
     const normalized = path.toLowerCase().replaceAll("\\", "/");
     return !normalized.includes("/campaign/") && !normalized.includes("/campaign-refresh/") && !normalized.includes("/publicidade/") && !normalized.includes("/shop-campaign/") && !normalized.includes("/shop-demo/") && !normalized.includes("/workout/") && !normalized.includes("/shop-catalog/");
   });
@@ -35,13 +37,15 @@ test("the supplied 82-image core pack is optimized and demo-gallery assets stay 
   assert.equal(productFiles.length, 69);
   assert.equal(shopCampaignFiles.length, 2);
   assert.ok(shopCampaignFiles.every(path => path.endsWith(".jpeg") && statSync(path).size < 400 * 1024));
-  assert.equal(files.length, 1365);
+  assert.equal(coreFiles.length, 1365);
+  assert.equal(generatedFiles.length, 8);
+  assert.ok(generatedFiles.every(path => path.endsWith(".jpg") && statSync(path).size < 400 * 1024));
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
   assert.deepEqual(
     readdirSync(assetRoot).sort(),
-    ["campaign", "campaign-refresh", "food", "ofertas", "produtos", "publicidade", "shop-campaign", "shop-catalog", "shop-demo", "treino", "workout"],
+    ["campaign", "campaign-refresh", "food", "generated", "ofertas", "produtos", "publicidade", "shop-campaign", "shop-catalog", "shop-demo", "treino", "workout"],
   );
 });
 
