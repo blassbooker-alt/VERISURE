@@ -4227,3 +4227,8 @@ html[data-theme="blue"]:not([data-high-contrast="true"]) #root .nutritionist-dis
     height: 96px;
   }
 }
+
+
+#root img[src*="/assets/fortalfy/professionals/"] {
+  object-position: center 18% !important;
+}
