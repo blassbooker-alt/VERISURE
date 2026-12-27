@@ -1,4 +1,4 @@
-import { credibilityPackAsset, fortalfyAsset, publicAsset } from "./assetPath.js";
+import { fortalfyAsset, publicAsset } from "./assetPath.js";
 
 export const profile = {
   name: "Leblonjr",
@@ -10,12 +10,12 @@ export const profile = {
 export const gyms = [
   {
     name: "IronFit Premium Aldeota",
-    image: credibilityPackAsset("21-empty-feed-illustration.png"),
+    image: publicAsset("fortalfy/generated/gym-interior-phone.jpg"),
     tags: ["Musculação", "Funcional", "Mobilidade"],
   },
   {
     name: "Studio Viva Meireles",
-    image: credibilityPackAsset("21-empty-feed-illustration.png"),
+    image: publicAsset("fortalfy/generated/gym-interior-phone.jpg"),
     tags: ["Treino funcional", "Pilates", "Aulas coletivas"],
   },
 ];
