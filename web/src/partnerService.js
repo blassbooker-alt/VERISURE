@@ -30,6 +30,16 @@ function mapListing(row) {
   };
 }
 
+async function hasAuthenticatedViewer(client) {
+  if (typeof client?.auth?.getSession !== "function") return false;
+  try {
+    const { data } = await client.auth.getSession();
+    return Boolean(data?.session?.user?.id);
+  } catch {
+    return false;
+  }
+}
+
 export function distanceKm(from, to) {
   const coordinates = [from?.latitude, from?.longitude, to?.latitude, to?.longitude];
   if (!coordinates.every(Number.isFinite)
@@ -78,7 +88,7 @@ export async function loadApprovedPartners(client, { kind = "" } = {}) {
       && (!professionalApprovalAvailable || !["personal", "nutricionista"].includes(listing.kind) || professionalsByProfile.has(listing.profileId)));
   const professionalIds = listings.filter(listing => ["personal", "nutricionista"].includes(listing.kind)).map(listing => listing.profileId);
   let socialLinksByProfile = new Map();
-  if (professionalIds.length) {
+  if (professionalIds.length && await hasAuthenticatedViewer(client)) {
     const linksQuery = client.from("professional_profile_links").select("id,profile_id,label,url,link_type");
     if (typeof linksQuery.in === "function") {
       const linksResult = await linksQuery.in("profile_id", professionalIds).eq("is_public", true).in("link_type", ["social", "official"]);
@@ -111,8 +121,9 @@ export async function loadApprovedPartnerProfile(client, profileId, { kind = "" 
     const professionalResult = await professionalQuery.eq("profile_id", profileId).eq("kind", kind).limit(1).maybeSingle();
     if (professionalResult.error) throw professionalResult.error;
     if (!professionalResult.data) return null;
-    listing.socialLinks = (await loadProfileLinks(client, profileId))
-      .filter(link => link.link_type === "social" || link.link_type === "official");
+    listing.socialLinks = await hasAuthenticatedViewer(client)
+      ? (await loadProfileLinks(client, profileId)).filter(link => link.link_type === "social" || link.link_type === "official")
+      : [];
   }
   const [avatar, cover] = await Promise.all([
     signMedia(client, listing.avatar),
