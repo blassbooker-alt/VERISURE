@@ -1,9 +1,10 @@
+import DirectoryHero from "./DirectoryHero.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, BadgeCheck, CalendarDays, CheckCircle2, CircleAlert, Clock3,
-  Dumbbell, Search, ShieldCheck, SlidersHorizontal, Sparkles, UserRound, X,
+  ArrowRight, BadgeCheck, CalendarDays, CircleAlert, Clock3,
+  Dumbbell, Search, ShieldCheck, Sparkles, UserRound, X,
 } from "lucide-react";
 import { getErrorMessage } from "./socialService.js";
 import { loadApprovedPartners } from "./partnerService.js";
@@ -116,11 +117,15 @@ export default function PersonalDirectory({ client, session, notify }) {
   const clearFilters = () => { setSearch(""); setCity(""); setFocus(""); setMode("todos"); setSort("relevance"); };
 
   return <div className="nutritionist-directory personal-directory">
-    <section className="nutritionist-hero"><div className="nutritionist-hero-copy"><span className="eyebrow"><Dumbbell size={14} /> TREINO · PROFISSIONAIS</span><h1>Encontre seu <em>personal</em></h1><p>Compare perfis aprovados, acompanhe o trabalho de cada profissional e peça um atendimento pelo app.</p><div className="nutritionist-trust-points"><span><ShieldCheck size={15} /> Registro analisado</span><span><CalendarDays size={15} /> Pedido pelo app</span><span><CheckCircle2 size={15} /> Conexão com consentimento</span></div></div><div className="nutritionist-hero-photo professional-directory-hero-photo" aria-hidden="true"><img className="professional-directory-hero-image" src={`${import.meta.env.BASE_URL}assets/professional-directory/personal-directory-hero-v2.jpg`} alt="" /><img className="professional-hero-uniform-logo professional-hero-logo-trainer" src={`${import.meta.env.BASE_URL}assets/fortalfy-symbol-official.png`} alt="" /><img className="professional-hero-uniform-logo professional-hero-logo-athlete" src={`${import.meta.env.BASE_URL}assets/fortalfy-symbol-official.png`} alt="" /></div><div className="professional-directory-hero-copy"><span className="eyebrow"><Dumbbell size={14} /> PROFISSIONAIS FORTALFY</span><h2>Treino com orientação e confiança.</h2><p>Conheça os profissionais, veja como funciona o acompanhamento e encontre alguém alinhado aos seus objetivos.</p><Link className="professional-directory-hero-cta" to="/professional?category=personal">Sou personal trainer <ArrowRight size={17} /></Link></div></section>
-
-    <label className="nutritionist-search"><Search size={18} /><span className="sr-only">Buscar personal trainers</span><input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome, modalidade ou cidade..." /><button type="button" onClick={() => setShowFilters(value => !value)} aria-expanded={showFilters}><SlidersHorizontal size={15} /> Filtros</button></label>
-    <div className="nutritionist-quick-filters" role="group" aria-label="Modalidade de atendimento">{[["todos", "Todos"], ["online", "Online"], ["presencial", "Presencial"]].map(([value, label]) => <button type="button" key={value} className={mode === value ? "active" : ""} aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}</div>
-
+    <DirectoryHero
+      category="personal"
+      search={search}
+      onSearch={setSearch}
+      mode={mode}
+      onMode={setMode}
+      showFilters={showFilters}
+      onToggleFilters={() => setShowFilters(value => !value)}
+    />
     <div className="nutritionist-directory-layout">
       <aside className={`nutritionist-filter-panel${showFilters ? " is-open" : ""}`}>
         <header><h2>Refinar busca</h2><button type="button" onClick={clearFilters}>Limpar</button></header>

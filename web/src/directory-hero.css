@@ -1,0 +1,159 @@
+.nutritionist-directory { container: directory / inline-size; }
+.directory-intro {
+  --directory-bg: #fff;
+  --directory-title: #10284a;
+  --directory-accent: #2855c5;
+  --directory-body: #475e7b;
+  --directory-fade: #ffffffeb;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 7px 24px #102a4c0e, 0 0 0 1px #102a4c12;
+}
+html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-banner {
+  position: relative;
+  isolation: isolate;
+  background: var(--directory-bg) !important;
+}
+.directory-photo {
+  position: absolute;
+  inset: 0 0 0 44%;
+  container-type: size;
+  overflow: hidden;
+}
+.directory-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--directory-bg), transparent 32%);
+}
+.directory-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-29%, -44%);
+  mask-image: linear-gradient(90deg, transparent, black 22%);
+  max-width: none !important;
+  width: max(100cqw, 128cqh);
+  aspect-ratio: 3 / 4;
+}
+.directory-photo--nutritionist .directory-frame {
+  width: clamp(168cqh, 110cqw, 205cqh);
+  aspect-ratio: 600 / 817;
+  transform: translate(-35%, -44%);
+}
+#root .directory-frame img { display: block; width: 100%; height: 100% !important; max-height: none; }
+html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-copy {
+  position: relative;
+  width: 54%;
+  padding: clamp(28px, 3.6cqi, 56px) 0 clamp(30px, 3.8cqi, 58px) 4cqi;
+  background: transparent !important;
+  & .directory-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: .76rem;
+    font-weight: 750;
+    color: var(--directory-accent) !important;
+  }
+  & .directory-category svg { color: var(--directory-accent) !important; }
+  & h1 {
+    font-size: clamp(2rem, 4.35cqi, 4.1rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    margin: 15px 0;
+    color: var(--directory-title) !important;
+  }
+  & strong { display: block; font-weight: inherit; color: var(--directory-accent) !important; }
+  & p {
+    max-width: min(94%, 44ch);
+    margin: 0;
+    font-size: clamp(.94rem, 1.4cqi, 1.14rem);
+    line-height: 1.55;
+    color: var(--directory-body) !important;
+  }
+  & .nutritionist-search {
+    max-width: 560px;
+    min-height: 56px;
+    padding: 6px 7px 6px 16px;
+    border: 1px solid #cbd9ed !important;
+    background: white !important;
+    margin: 26px 0 0;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px #12355c10 !important;
+  }
+  & .nutritionist-search input { color: #102a4c !important; font-size: .95rem; height: 42px; }
+  & .nutritionist-search input::placeholder { color: #566782 !important; }
+  & .nutritionist-search button {
+    flex-shrink: 0;
+    border: 0;
+    background: #2855cc !important;
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: .9rem;
+  }
+  & .nutritionist-search button svg { filter: brightness(0) invert(1) !important; }
+  & .nutritionist-search button :is(span, svg) { color: white !important; }
+  & .nutritionist-search button:is(:hover, [aria-expanded="true"]) { background: #193e9d !important; }
+  & .nutritionist-search:focus-within { outline: 3px solid #91c3ff; outline-offset: 3px; }
+}
+.directory-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4cqi;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-tools {
+  & .nutritionist-quick-filters { margin: 0; padding: 0; gap: 7px; }
+  & button { border-radius: 999px; min-height: 40px; font-weight: 650; font-size: .88rem; padding: 0 18px; }
+  & a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 700; font-size: .9rem; text-decoration: none; }
+  & a:hover { text-decoration: underline; }
+}
+html[data-theme="blue"] #root .directory-intro .directory-tools {
+  background: white !important;
+  border-top: 1px solid #e7edf6;
+  & button.active { background: #eaf1ff !important; color: #204ebc !important; border-color: #adc8ff !important; box-shadow: none; }
+  & a { color: #204ebc !important; }
+}
+@container directory (max-width: 760px) {
+  .directory-intro { border-radius: 19px; }
+  html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-banner { padding-top: 62cqi; }
+  .directory-photo { inset: 0 0 auto; height: 69cqi; }
+  .directory-photo::after { background: linear-gradient(transparent 65%, var(--directory-fade) 91%, var(--directory-bg)); }
+  .personal-directory .directory-photo::after { background: linear-gradient(transparent 78%, var(--directory-fade) 92%, var(--directory-bg)); }
+  .directory-photo .directory-frame { width: 100cqw; mask-image: none; }
+
+  .directory-photo--personal .directory-frame { width: 112cqw; transform: translate(-45%, -44%); }
+  .directory-photo--nutritionist .directory-frame { width: 130cqw; transform: translate(-40%, -44%); }
+  html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-copy {
+    width: 100%;
+    padding: 0 5cqi 22px;
+    & h1 { margin: 9px 0; font-size: clamp(1.7rem, 8.4cqi, 2.4rem); }
+    & p { font-size: .91rem; max-width: none; }
+    & .nutritionist-search { margin-top: 17px; padding: 5px 6px 5px 11px; min-height: 50px; gap: 7px; max-width: none; }
+    & .nutritionist-search input { font-size: .85rem; }
+    & .nutritionist-search button { padding: 0 13px; }
+  }
+  html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-tools { padding: 14px 5cqi 8px; justify-content: center; }
+}
+@container directory (max-width: 530px) {
+  .directory-copy .nutritionist-search button span { display: none; }
+  html #root .nutritionist-discovery-screen .nutritionist-directory .directory-intro .directory-tools {
+    & .nutritionist-quick-filters { width: 100%; }
+    & button { padding: 0 8px; flex: 1 0 auto; font-size: .82rem; }
+  }
+}
+html[data-theme="dark"] .directory-intro,
+html[data-high-contrast="true"] .directory-intro {
+  --directory-bg: #0b2044;
+  --directory-title: white;
+  --directory-accent: #91c3ff;
+  --directory-body: #e1ebfc;
+  --directory-fade: #0b2044eb;
+}

@@ -1,9 +1,10 @@
+import DirectoryHero from "./DirectoryHero.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
-  Apple, ArrowRight, BadgeCheck, CalendarDays, CheckCircle2, CircleAlert,
-  Search, ShieldCheck, SlidersHorizontal, Sparkles, UserRound,
+  Apple, ArrowRight, BadgeCheck, CalendarDays, CircleAlert,
+  Search, ShieldCheck, Sparkles, UserRound,
   Utensils, X,
 } from "lucide-react";
 import { getErrorMessage } from "./socialService.js";
@@ -115,11 +116,15 @@ export default function NutritionistDirectory({ client, session, notify }) {
   const clearFilters = () => { setSearch(""); setCity(""); setSpecialty(""); setMode("todos"); setSort("relevance"); };
 
   return <div className="nutritionist-directory">
-    <section className="nutritionist-hero"><div className="nutritionist-hero-copy"><span className="eyebrow"><Apple size={14} /> NUTRIÇÃO · PROFISSIONAIS</span><h1>Encontre seu <em>nutricionista</em></h1><p>Compare especialidades, confira os dados aprovados e solicite uma consulta com clareza.</p><div className="nutritionist-trust-points"><span><ShieldCheck size={15} /> Registro analisado</span><span><CalendarDays size={15} /> Consulta pelo app</span><span><CheckCircle2 size={15} /> Conexão com consentimento</span></div></div><div className="nutritionist-hero-photo professional-directory-hero-photo" aria-hidden="true"><img className="professional-directory-hero-image" src={`${import.meta.env.BASE_URL}assets/professional-directory/nutritionist-directory-hero-v2.jpg`} alt="" /><img className="professional-hero-uniform-logo professional-hero-logo-nutritionist" src={`${import.meta.env.BASE_URL}assets/fortalfy-symbol-official.png`} alt="" /></div><div className="professional-directory-hero-copy"><span className="eyebrow"><Apple size={14} /> PROFISSIONAIS FORTALFY</span><h2>Nutrição próxima, com credibilidade.</h2><p>Compare especialidades, entenda as etapas do acompanhamento e peça uma consulta com clareza.</p><Link className="professional-directory-hero-cta" to="/professional?category=nutritionist">Sou nutricionista <ArrowRight size={17} /></Link></div></section>
-
-    <label className="nutritionist-search"><Search size={18} /><span className="sr-only">Buscar nutricionista</span><input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome, especialidade ou cidade..." /><button type="button" onClick={() => setShowFilters(value => !value)} aria-expanded={showFilters}><SlidersHorizontal size={15} /> Filtros</button></label>
-    <div className="nutritionist-quick-filters" role="group" aria-label="Modalidade de atendimento">{[["todos", "Todos"], ["online", "Online"], ["presencial", "Presencial"]].map(([value, label]) => <button type="button" key={value} className={mode === value ? "active" : ""} aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}</div>
-
+    <DirectoryHero
+      category="nutritionist"
+      search={search}
+      onSearch={setSearch}
+      mode={mode}
+      onMode={setMode}
+      showFilters={showFilters}
+      onToggleFilters={() => setShowFilters(value => !value)}
+    />
     <div className="nutritionist-directory-layout">
       <aside className={`nutritionist-filter-panel${showFilters ? " is-open" : ""}`}>
         <header><h2>Refinar busca</h2><button type="button" onClick={clearFilters}>Limpar</button></header>
