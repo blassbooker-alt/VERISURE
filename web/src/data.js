@@ -15,7 +15,7 @@ export const gyms = [
   },
   {
     name: "Studio Viva Meireles",
-    image: credibilityPackAsset("21-empty-feed-illustration.png"),
+    image: publicAsset("fortalfy/generated/gym-interior-phone.jpg"),
     tags: ["Treino funcional", "Pilates", "Aulas coletivas"],
   },
 ];
