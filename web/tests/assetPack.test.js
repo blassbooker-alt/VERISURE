@@ -25,7 +25,11 @@ function assertPublicAsset(url) {
 test("the supplied 82-image core pack is optimized and demo-gallery assets stay separate", () => {
   const files = listFiles(assetRoot);
   const generatedFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/generated/"));
-  const coreFiles = files.filter(path => !path.toLowerCase().replaceAll("\\", "/").includes("/generated/"));
+  const professionalFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/professionals/"));
+  const coreFiles = files.filter(path => {
+    const normalized = path.toLowerCase().replaceAll("\\", "/");
+    return !normalized.includes("/generated/") && !normalized.includes("/professionals/");
+  });
   const catalogFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-catalog/"));
   const shopCampaignFiles = files.filter(path => path.toLowerCase().replaceAll("\\", "/").includes("/shop-campaign/"));
   const productFiles = coreFiles.filter(path => {
@@ -40,12 +44,14 @@ test("the supplied 82-image core pack is optimized and demo-gallery assets stay 
   assert.equal(coreFiles.length, 1365);
   assert.equal(generatedFiles.length, 8);
   assert.ok(generatedFiles.every(path => path.endsWith(".jpg") && statSync(path).size < 400 * 1024));
+  assert.equal(professionalFiles.length, 18);
+  assert.ok(professionalFiles.every(path => path.endsWith(".jpg") && statSync(path).size < 400 * 1024));
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
   assert.deepEqual(
     readdirSync(assetRoot).sort(),
-    ["campaign", "campaign-refresh", "food", "generated", "ofertas", "produtos", "publicidade", "shop-campaign", "shop-catalog", "shop-demo", "treino", "workout"],
+    ["campaign", "campaign-refresh", "food", "generated", "ofertas", "produtos", "professionals", "publicidade", "shop-campaign", "shop-catalog", "shop-demo", "treino", "workout"],
   );
 });
 
