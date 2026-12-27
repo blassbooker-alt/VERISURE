@@ -4285,3 +4285,45 @@ html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hov
     background-position: center;
   }
 }
+
+/* Enforce readable text over the supplied wallpaper in the blue theme */
+html[data-theme="blue"] #root .shop-screen .shop-detail-topbar .eyebrow {
+  color: #e1ecff !important;
+  -webkit-text-fill-color: #e1ecff !important;
+}
+html[data-theme="blue"] #root .shop-screen .shop-detail-category {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  border-color: rgb(191 214 255 / 45%) !important;
+  background: rgb(27 73 151 / 78%) !important;
+}
+html[data-theme="blue"] #root .shop-screen .shop-detail-information > h2 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 2px 14px rgb(0 10 25 / 28%);
+}
+html[data-theme="blue"] #root .shop-screen .shop-detail-variant {
+  color: #e0eaff !important;
+  -webkit-text-fill-color: #e0eaff !important;
+}
+html[data-theme="blue"] #root .shop-screen .shop-detail-description h3 {
+  color: #d2e1ff !important;
+  -webkit-text-fill-color: #d2e1ff !important;
+}
+html[data-theme="blue"] #root .shop-screen .shop-detail-description li {
+  color: #edf3ff !important;
+  -webkit-text-fill-color: #edf3ff !important;
+  text-shadow: 0 1px 8px rgb(0 10 25 / 28%);
+}
+#root .shop-screen .shop-detail-information {
+  background-image:
+    linear-gradient(115deg, rgb(4 17 36 / 87%) 0%, rgb(6 24 49 / 89%) 54%, rgb(5 18 37 / 92%) 100%),
+    url("/fortalfy-product-wallpaper.jpeg");
+}
+@media (max-width: 767px) {
+  #root .shop-screen .shop-detail-information {
+    background-image:
+      linear-gradient(145deg, rgb(4 17 36 / 87%) 0%, rgb(6 24 49 / 89%) 60%, rgb(5 18 37 / 92%) 100%),
+      url("/fortalfy-product-wallpaper.jpeg");
+  }
+}
