@@ -1089,11 +1089,11 @@ html[data-theme="blue"] #root .mobile-app .home-screen .home-featured-arrow {
 #root .mobile-app .home-screen .home-shop-banner-copy {
   right: clamp(16px, 3vw, 30px);
   bottom: clamp(16px, 3vw, 28px);
-  width: min(360px, calc(100% - 32px));
-  max-width: 360px;
-  gap: 8px;
+  width: min(320px, calc(100% - 32px));
+  max-width: 320px;
+  gap: 7px;
   justify-items: start;
-  padding: clamp(16px, 2.2vw, 24px);
+  padding: clamp(14px, 1.8vw, 20px);
   color: #fff;
   text-align: left;
   text-shadow: 0 1px 8px rgb(0 0 0 / 25%);
@@ -1112,7 +1112,7 @@ html[data-theme="blue"] #root .mobile-app .home-screen .home-featured-arrow {
 #root .mobile-app .home-screen .home-shop-banner-copy > strong {
   max-width: 15ch;
   color: #fff;
-  font-size: clamp(1.15rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
   line-height: 1.08;
   letter-spacing: -.035em;
 }
@@ -1131,17 +1131,17 @@ html[data-theme="blue"] #root .mobile-app .home-screen .home-featured-arrow {
   #root .mobile-app .home-screen .home-shop-banner-copy {
     right: 12px;
     bottom: 12px;
-    width: min(250px, calc(100% - 24px));
-    max-width: 250px;
-    gap: 6px;
-    padding: 12px 14px;
+    width: min(210px, calc(100% - 24px));
+    max-width: 210px;
+    gap: 5px;
+    padding: 10px 12px;
     border-radius: 14px;
   }
   #root .mobile-app .home-screen .home-shop-banner-copy > span,
   #root .mobile-app .home-screen .home-shop-banner-copy > strong { display: grid; }
-  #root .mobile-app .home-screen .home-shop-banner-copy > span { font-size: .5rem; }
-  #root .mobile-app .home-screen .home-shop-banner-copy > strong { font-size: 1rem; }
-  #root .mobile-app .home-screen .home-shop-banner-copy > small { min-height: 34px; margin-top: 2px; font-size: .65rem; }
+  #root .mobile-app .home-screen .home-shop-banner-copy > span { font-size: .46rem; }
+  #root .mobile-app .home-screen .home-shop-banner-copy > strong { font-size: .88rem; }
+  #root .mobile-app .home-screen .home-shop-banner-copy > small { min-height: 30px; margin-top: 1px; padding-inline: 11px; font-size: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="blue"] #root .mobile-app .home-screen .home-ecosystem .module-card,
