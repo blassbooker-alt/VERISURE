@@ -3081,6 +3081,163 @@ html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hov
   }
 }
 
+/* Product details: clearer editorial hierarchy and a larger mobile product view. */
+#root .shop-screen .shop-product-dialog {
+  border: 1px solid #d8e2f0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgb(17 36 66 / 22%);
+}
+#root .shop-screen .shop-detail-topbar {
+  height: 64px;
+  padding-inline: 22px;
+  background: linear-gradient(180deg, #fff, #fbfcff);
+}
+#root .shop-screen .shop-detail-topbar .eyebrow {
+  color: #48617f;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+#root .shop-screen .shop-detail-topbar .icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: #244a8b;
+  background: #f2f6fc;
+  transition: background .18s ease, transform .18s ease;
+}
+#root .shop-screen .shop-detail-topbar .icon-button:hover {
+  transform: translateY(-1px);
+  background: #e8f0fc;
+}
+#root .shop-screen .shop-product-detail-layout {
+  min-height: 520px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+}
+#root .shop-screen .shop-detail-gallery {
+  justify-content: center;
+  padding: 22px;
+  background: linear-gradient(145deg, #f3f6fb, #eaf0f8);
+}
+#root .shop-screen .shop-dialog-image-trigger {
+  min-height: 410px;
+  padding: 16px;
+  background: #fff;
+  border-color: #dce5f1;
+  box-shadow: 0 10px 28px rgb(32 56 91 / 7%);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+#root .shop-screen .shop-dialog-image-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgb(32 56 91 / 12%);
+}
+#root .shop-screen .shop-product-dialog .shop-dialog-image {
+  height: 360px;
+  background: #fff;
+}
+#root .shop-screen .shop-dialog-image-trigger > span {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #dce5f1;
+  border-radius: 999px;
+  color: #21477f;
+  background: #f5f8fd;
+}
+#root .shop-screen .shop-detail-information {
+  justify-content: center;
+  gap: 15px;
+  padding: 34px;
+}
+#root .shop-screen .shop-detail-information > h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.08;
+}
+#root .shop-screen .shop-detail-variant {
+  margin: -6px 0 2px;
+  color: #5f718a;
+  font-size: .9rem;
+}
+#root .shop-screen .shop-catalog-status {
+  border-radius: 15px;
+  background: #f4f7fc;
+}
+#root .shop-screen .shop-detail-description {
+  margin-top: 3px;
+}
+
+@media (max-width: 767px) {
+  #root .shop-screen .shop-product-dialog {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 22px;
+  }
+  #root .shop-screen .shop-detail-topbar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    height: 58px;
+    padding-inline: 16px;
+  }
+  #root .shop-screen .shop-product-detail-layout {
+    display: block;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #root .shop-screen .shop-detail-gallery {
+    gap: 12px;
+    padding: 12px;
+  }
+  #root .shop-screen .shop-dialog-image-trigger {
+    min-height: 0;
+    height: clamp(350px, 55dvh, 520px);
+    padding: 12px;
+    border-radius: 18px;
+  }
+  #root .shop-screen .shop-product-dialog .shop-dialog-image {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+  #root .shop-screen .shop-dialog-image-trigger > span {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    min-height: 38px;
+    padding-inline: 12px;
+    box-shadow: 0 5px 16px rgb(20 40 70 / 10%);
+  }
+  #root .shop-screen .shop-gallery-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 72px));
+    gap: 9px;
+  }
+  #root .shop-screen .shop-gallery-thumbnails button {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+  }
+  #root .shop-screen .shop-detail-information {
+    gap: 12px;
+    padding: 18px 18px 24px;
+  }
+  #root .shop-screen .shop-detail-information > h2 {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+  #root .shop-screen .shop-detail-actions .button {
+    min-height: 48px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  #root .shop-screen .shop-dialog-image-trigger { height: clamp(330px, 53dvh, 440px); }
+  #root .shop-screen .shop-detail-gallery { padding: 10px; }
+  #root .shop-screen .shop-detail-information { padding-inline: 15px; }
+}
+
 /* Catalog typography and product detail refinement */
 #root .shop-screen .shop-product-variant {
   min-height: 30px;
@@ -3913,3 +4070,4 @@ html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hov
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
