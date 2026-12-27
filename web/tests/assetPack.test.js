@@ -35,7 +35,7 @@ test("the supplied 82-image core pack is optimized and demo-gallery assets stay 
   assert.equal(productFiles.length, 69);
   assert.equal(shopCampaignFiles.length, 2);
   assert.ok(shopCampaignFiles.every(path => path.endsWith(".jpeg") && statSync(path).size < 400 * 1024));
-  assert.equal(files.length, 1364);
+  assert.equal(files.length, 1365);
   assert.ok(productFiles.every(path => path.endsWith(".jpg")));
   assert.ok(productFiles.every(path => statSync(path).size < 1024 * 1024));
   assert.ok(productFiles.reduce((total, path) => total + statSync(path).size, 0) < 15 * 1024 * 1024);
