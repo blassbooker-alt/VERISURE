@@ -3124,10 +3124,10 @@ function AppContent() {
       <Route path="/partner/manage" element={<RouteAccess authReady={authReady} session={authSession} profile={socialProfile} profileError={socialProfileError} onRetryProfile={retrySocialProfile} allowedKinds={["personal", "nutricionista", "academia"]}><PartnerListingManager client={supabase} session={authSession} profile={socialProfile} notify={notify} /></RouteAccess>} />
       <Route path="/professional" element={<ProfessionalPortal client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
       <Route path="/professional/manage" element={<ProfessionalPortal client={supabase} session={authSession} profile={socialProfile} notify={notify} />} />
-      <Route path="/partner/personal/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="personal" /></Screen>} />
-      <Route path="/partner/nutritionist/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="nutricionista" /></Screen>} />
-      <Route path="/partner/nutritionist" element={<Screen className="nutritionist-discovery-screen"><NutritionistDirectory client={supabase} /></Screen>} />
-      <Route path="/partner/personal" element={<Screen className="nutritionist-discovery-screen personal-discovery-screen"><PersonalDirectory client={supabase} /></Screen>} />
+      <Route path="/partner/personal/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="personal" session={authSession} notify={notify} /></Screen>} />
+      <Route path="/partner/nutritionist/:profileId" element={<Screen className="professional-public-screen"><ProfessionalPublicProfile client={supabase} kind="nutricionista" session={authSession} notify={notify} /></Screen>} />
+      <Route path="/partner/nutritionist" element={<Screen className="nutritionist-discovery-screen"><NutritionistDirectory client={supabase} session={authSession} notify={notify} /></Screen>} />
+      <Route path="/partner/personal" element={<Screen className="nutritionist-discovery-screen personal-discovery-screen"><PersonalDirectory client={supabase} session={authSession} notify={notify} /></Screen>} />
       <Route path="/partner/:type" element={<LivePartnerScreen client={supabase} />} />
       <Route path="/hire/:role" element={<LiveHiringScreen key={location.pathname} client={supabase} session={authSession} notify={notify} />} />
       <Route path="/shop" element={<FortalShop notify={notify} />} />

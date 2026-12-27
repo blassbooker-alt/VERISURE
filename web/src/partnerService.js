@@ -1,4 +1,5 @@
 import { signMedia } from "./socialService.js";
+import { loadProfileLinks } from "./professionalService.js";
 
 const PARTNER_KINDS = new Set(["personal", "nutricionista", "academia"]);
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -59,12 +60,37 @@ export async function loadApprovedPartners(client, { kind = "" } = {}) {
 
   const { data, error } = await query;
   if (error) throw error;
+  let professionalRows = [];
+  if (!kind || ["personal", "nutricionista"].includes(kind)) {
+    const kinds = kind ? [kind] : ["personal", "nutricionista"];
+    const professionalResult = await client.from("professional_profile_public")
+      .select("profile_id,kind")
+      .in("kind", kinds);
+    if (professionalResult.error) throw professionalResult.error;
+    professionalRows = professionalResult.data || [];
+  }
+  const professionalsByProfile = new Map(professionalRows.map(row => [row.profile_id, row]));
   const listings = (data || [])
     .map(mapListing)
-    .filter(listing => listing?.verified && !listing.isPrivate && PARTNER_KINDS.has(listing.kind));
+    .filter(listing => listing?.verified && !listing.isPrivate && PARTNER_KINDS.has(listing.kind)
+      && (!["personal", "nutricionista"].includes(listing.kind) || professionalsByProfile.has(listing.profileId)));
+  const professionalIds = listings.filter(listing => ["personal", "nutricionista"].includes(listing.kind)).map(listing => listing.profileId);
+  let socialLinksByProfile = new Map();
+  if (professionalIds.length) {
+    const linksResult = await client.from("professional_profile_links")
+      .select("id,profile_id,label,url,link_type")
+      .in("profile_id", professionalIds)
+      .eq("is_public", true)
+      .in("link_type", ["social", "official"]);
+    if (linksResult.error) throw linksResult.error;
+    for (const link of linksResult.data || []) {
+      socialLinksByProfile.set(link.profile_id, [...(socialLinksByProfile.get(link.profile_id) || []), link]);
+    }
+  }
   return Promise.all(listings.map(async listing => ({
     ...listing,
     avatar: await signMedia(client, listing.avatar),
+    socialLinks: socialLinksByProfile.get(listing.profileId) || [],
   })));
 }
 
@@ -78,6 +104,16 @@ export async function loadApprovedPartnerProfile(client, profileId, { kind = "" 
   if (error) throw error;
   const listing = mapListing(data);
   if (!listing?.verified || listing.isPrivate || listing.kind !== kind) return null;
+  const professionalResult = await client.from("professional_profile_public")
+    .select("profile_id")
+    .eq("profile_id", profileId)
+    .eq("kind", kind)
+    .limit(1)
+    .maybeSingle();
+  if (professionalResult.error) throw professionalResult.error;
+  if (!professionalResult.data) return null;
+  listing.socialLinks = (await loadProfileLinks(client, profileId))
+    .filter(link => link.link_type === "social" || link.link_type === "official");
   const [avatar, cover] = await Promise.all([
     signMedia(client, listing.avatar),
     signMedia(client, listing.coverPath).catch(() => ""),

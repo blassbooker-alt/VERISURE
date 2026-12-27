@@ -8,6 +8,7 @@ import {
 import { getErrorMessage } from "./socialService.js";
 import { loadApprovedPartners } from "./partnerService.js";
 import useDialogAccessibility from "./useDialogAccessibility.js";
+import ProfessionalRelationshipActions from "./ProfessionalRelationshipActions.jsx";
 
 const DEMO_PROFILES = [
   { id: "personal-demo-01", name: "Lucas Ferreira", image: "https://raw.githubusercontent.com/blassbooker-alt/VERISURE/main/web/public/assets/fortalfy/professionals/fortalfy-professional-01.jpg", focus: "Musculação e emagrecimento", tags: ["Musculação", "Emagrecimento", "Condicionamento"], bio: "Uma apresentação profissional pode explicar como o treino é adaptado à rotina e aos objetivos de cada aluno.", method: "Avaliação inicial, definição de objetivos e progressão de exercícios acompanhada ao longo do tempo.", audience: "Pessoas que buscam orientação individual para começar ou manter uma rotina de treinos.", flow: "Conversa sobre objetivos, avaliação presencial e elaboração de uma proposta de acompanhamento." },
@@ -39,7 +40,7 @@ function DemoPersonalCard({ person, onOpen }) {
   </article>;
 }
 
-function ApprovedPersonalCard({ partner }) {
+function ApprovedPersonalCard({ partner, client, session, notify }) {
   const tags = partner.modalities?.filter(Boolean) || [];
   return <article className="nutritionist-card nutritionist-card-approved">
     <Link className="nutritionist-card-photo" to={`/partner/personal/${partner.profileId}`} aria-label={`Ver perfil de ${partner.name}`}>
@@ -52,8 +53,9 @@ function ApprovedPersonalCard({ partner }) {
       <p className="nutritionist-bio">{partner.bio || "Acesse o perfil para consultar as informações profissionais cadastradas."}</p>
       {tags.length > 0 && <div className="nutritionist-tags">{tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>}
       <p className="nutritionist-credential-note"><ShieldCheck size={14} /> Cadastro profissional aprovado pela equipe Fortalfy</p>
+      {partner.socialLinks?.length > 0 && <nav className="professional-social-links" aria-label={`Redes sociais de ${partner.name}`}>{partner.socialLinks.map(link => <a key={link.id || link.url} href={link.url} target="_blank" rel="noreferrer">{link.label || new URL(link.url).hostname.replace(/^www\./, "")}</a>)}</nav>}
     </div>
-    <div className="nutritionist-card-actions"><Link className="button subtle" to={`/partner/personal/${partner.profileId}`}>Ver perfil <ArrowRight size={15} /></Link><Link className="button primary" to={`/hire/personal?partner=${encodeURIComponent(partner.profileId)}`}><CalendarDays size={15} /> Solicitar treino</Link></div>
+    <div className="nutritionist-card-actions"><Link className="button subtle" to={`/partner/personal/${partner.profileId}`}>Ver perfil <ArrowRight size={15} /></Link><Link className="button primary" to={`/hire/personal?partner=${encodeURIComponent(partner.profileId)}`}><CalendarDays size={15} /> Solicitar treino</Link><ProfessionalRelationshipActions client={client} session={session} partner={partner} notify={notify} compact /></div>
   </article>;
 }
 
@@ -77,7 +79,7 @@ function DemoPersonalDialog({ person, onClose }) {
   </div>, document.body);
 }
 
-export default function PersonalDirectory({ client }) {
+export default function PersonalDirectory({ client, session, notify }) {
   const [partners, setPartners] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -114,7 +116,7 @@ export default function PersonalDirectory({ client }) {
   const clearFilters = () => { setSearch(""); setCity(""); setFocus(""); setMode("todos"); setSort("relevance"); };
 
   return <div className="nutritionist-directory personal-directory">
-    <section className="nutritionist-hero"><div className="nutritionist-hero-copy"><span className="eyebrow"><Dumbbell size={14} /> TREINO · PROFISSIONAIS</span><h1>Encontre seu <em>personal</em></h1><p>Conheça profissionais aprovados e encontre um acompanhamento que combine com seus objetivos.</p><div className="nutritionist-trust-points"><span><ShieldCheck size={15} /> Cadastro analisado</span><span><CalendarDays size={15} /> Solicitação pelo app</span><span><CheckCircle2 size={15} /> Perfis transparentes</span></div></div><div className="nutritionist-hero-photo" aria-hidden="true"><img src="https://raw.githubusercontent.com/blassbooker-alt/VERISURE/main/web/public/assets/fortalfy/professionals/fortalfy-professional-hero-01.jpg" alt="" /></div><div className="nutritionist-hero-aside"><span>Treino com propósito.<br />Evolua no seu ritmo.</span><Sparkles size={19} /></div></section>
+    <section className="nutritionist-hero"><div className="nutritionist-hero-copy"><span className="eyebrow"><Dumbbell size={14} /> TREINO · PROFISSIONAIS</span><h1>Encontre seu <em>personal</em></h1><p>Compare perfis aprovados, acompanhe o trabalho de cada profissional e peça um atendimento pelo app.</p><div className="nutritionist-trust-points"><span><ShieldCheck size={15} /> Registro analisado</span><span><CalendarDays size={15} /> Pedido pelo app</span><span><CheckCircle2 size={15} /> Conexão com consentimento</span></div></div><div className="nutritionist-hero-photo" aria-hidden="true"><img src="https://raw.githubusercontent.com/blassbooker-alt/VERISURE/main/web/public/assets/fortalfy/professionals/fortalfy-professional-hero-01.jpg" alt="" /></div><div className="nutritionist-hero-aside"><span>Treino com propósito.<br />Evolua no seu ritmo.</span><Sparkles size={19} /></div></section>
 
     <label className="nutritionist-search"><Search size={18} /><span className="sr-only">Buscar personal trainers</span><input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Nome, modalidade ou cidade..." /><button type="button" onClick={() => setShowFilters(value => !value)} aria-expanded={showFilters}><SlidersHorizontal size={15} /> Filtros</button></label>
     <div className="nutritionist-quick-filters" role="group" aria-label="Modalidade de atendimento">{[["todos", "Todos"], ["online", "Online"], ["presencial", "Presencial"]].map(([value, label]) => <button type="button" key={value} className={mode === value ? "active" : ""} aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}</div>
@@ -131,7 +133,7 @@ export default function PersonalDirectory({ client }) {
       <section className="nutritionist-results" aria-live="polite">
         <header className="nutritionist-results-heading"><div><span className="eyebrow">PROFISSIONAIS DA FORTALFY</span><h2>Personais para conhecer</h2><p>{loading ? "Carregando perfis aprovados…" : `${filteredPartners.length} profissionais aprovados`} · {filteredDemo.length} perfis de exemplo</p></div><label>Ordenar por<select value={sort} onChange={event => setSort(event.target.value)}><option value="relevance">Mais relevantes</option><option value="name">Nome A–Z</option></select></label></header>
         {error && <p className="nutritionist-load-error" role="alert"><CircleAlert size={16} />{error}</p>}
-        {filteredPartners.length > 0 && <><div className="nutritionist-list-heading"><h3>Perfis aprovados</h3><span>{filteredPartners.length} encontrados</span></div><div className="nutritionist-card-list">{filteredPartners.map(person => <ApprovedPersonalCard key={person.id} partner={person} />)}</div></>}
+        {filteredPartners.length > 0 && <><div className="nutritionist-list-heading"><h3>Perfis aprovados</h3><span>{filteredPartners.length} encontrados</span></div><div className="nutritionist-card-list">{filteredPartners.map(person => <ApprovedPersonalCard key={person.id} partner={person} client={client} session={session} notify={notify} />)}</div></>}
         {!loading && !error && partners.length === 0 && <div className="nutritionist-empty-approved"><ShieldCheck size={18} /><span><strong>Ainda não há personais aprovados.</strong><small>Os perfis abaixo são exemplos visuais e não oferecem atendimento.</small></span></div>}
         <div className="nutritionist-list-heading nutritionist-demo-heading"><div><h3>Perfis de exemplo</h3><p>Veja como apresentação, metodologia e áreas de atuação aparecem no app.</p></div><span>Não são profissionais cadastrados</span></div>
         {filteredDemo.length > 0 ? <div className="nutritionist-card-list">{filteredDemo.map(person => <DemoPersonalCard key={person.id} person={person} onOpen={setSelectedDemo} />)}</div> : <div className="nutritionist-no-results"><Search size={19} /><strong>Nenhum perfil combina com esses filtros</strong><button type="button" onClick={clearFilters}>Limpar busca</button></div>}
