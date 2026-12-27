@@ -1,0 +1,84 @@
+/*
+ * Fortalfy mobile UX polish
+ * Small, token-aware refinements for readable copy and reliable touch targets.
+ * Loaded after the existing product styles so it does not replace the design system.
+ */
+
+#root .mobile-app :is(
+  .more-function-copy small,
+  .hub-link-copy small,
+  .workout-category-content p,
+  .workout-destination-content p,
+  .nutrition-menu-hero-copy > p,
+  .nutrition-section-heading > div > p,
+  .nutrition-water-heading > div > p,
+  .community-hub-section-heading p
+) {
+  font-size: max(.78rem, var(--ds-text-sm, .78rem));
+  line-height: 1.55;
+}
+
+#root .mobile-app :is(
+  .home-screen,
+  .workout-screen,
+  .nutrition-screen,
+  .community-screen,
+  .community-hub-screen,
+  .more-hub-screen
+) .eyebrow {
+  font-size: max(.68rem, var(--ds-text-xs, .68rem));
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: .09em;
+}
+
+#root .mobile-app :is(.more-function-card, .hub-link-card) {
+  min-height: 64px;
+  padding-block: 11px;
+}
+
+#root .mobile-app :is(
+  .more-function-card,
+  .hub-link-card,
+  .community-hub-focus-link,
+  .workout-destination-links a,
+  .nutrition-water-actions .button
+) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#root .mobile-app .bottom-nav-item {
+  min-height: 58px;
+  font-size: max(.68rem, var(--ds-text-xs, .68rem));
+  line-height: 1.25;
+}
+
+#root .mobile-app :is(
+  .workout-category-content .button,
+  .workout-destination-links a,
+  .nutrition-water-actions .button
+) {
+  line-height: 1.35;
+}
+
+#root .mobile-app :is(
+  .more-function-card,
+  .hub-link-card,
+  .community-hub-focus-link,
+  .workout-destination-links a
+):focus-visible {
+  outline: 3px solid var(--color-focus-ring, #2767d8);
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  #root .mobile-app :is(.more-function-card, .hub-link-card) {
+    gap: 10px;
+    padding-inline: 11px;
+  }
+
+  #root .mobile-app .bottom-nav-item {
+    font-size: max(.66rem, var(--ds-text-xs, .66rem));
+  }
+}
