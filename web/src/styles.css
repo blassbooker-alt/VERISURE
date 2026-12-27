@@ -19240,3 +19240,67 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
   .professional-public-preview-pending { margin-left: 60px; }
   .professional-public-preview-notes { grid-template-columns: 1fr; }
 }
+
+/* Directory hero refresh: professional story, legible content, official app mark */
+.nutritionist-directory .nutritionist-hero.professional-directory-hero {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 44%);
+  min-height: 342px; padding: 0; overflow: hidden; align-items: stretch;
+  background: linear-gradient(120deg, #07172b 0%, #102b4e 66%, #173c6d 100%);
+  border: 1px solid #315b8e; border-radius: 24px;
+  box-shadow: 0 20px 48px rgba(8, 28, 54, .16);
+}
+.nutritionist-directory .professional-directory-hero-photo {
+  position: relative; inset: auto; z-index: 1; width: auto; height: 100%; min-height: 342px;
+  max-width: none; margin: 0; overflow: hidden; opacity: 1; mask-image: none;
+}
+.nutritionist-directory .professional-directory-hero-image {
+  display: block; width: 100%; height: 100%; min-height: 342px; object-fit: cover; object-position: center;
+}
+.nutritionist-directory .professional-directory-hero::before {
+  content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #07172b 0%, #0b2040 45%, rgba(9, 29, 55, .84) 56%, transparent 77%);
+}
+.nutritionist-directory .professional-directory-hero-copy {
+  position: relative; z-index: 4; grid-column: 1; grid-row: 1; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: 13px; padding: clamp(26px, 4vw, 52px);
+}
+.nutritionist-directory .professional-directory-hero-copy .eyebrow { color: #a9ccff !important; font-weight: 750; letter-spacing: .14em; }
+.nutritionist-directory .professional-directory-hero-copy h2 {
+  max-width: 590px; margin: 0; color: #fff; font-size: clamp(1.85rem, 3.2vw, 2.85rem); line-height: 1.08; letter-spacing: -.035em;
+}
+.nutritionist-directory .professional-directory-hero-copy > p {
+  max-width: 540px; margin: 0; color: #d8e4f3 !important; font-size: clamp(.92rem, 1.2vw, 1.05rem) !important; line-height: 1.6;
+}
+.nutritionist-directory .professional-directory-hero-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 7px; min-height: 48px;
+  padding: 0 18px; border: 1px solid rgba(180, 211, 255, .45); border-radius: 999px;
+  background: #2458cb; color: #fff !important; font-weight: 750; text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18); transition: transform .2s ease, background .2s ease;
+}
+.nutritionist-directory .professional-directory-hero-cta:hover { transform: translateY(-2px); background: #3472ed; }
+.nutritionist-directory .professional-hero-uniform-logo {
+  position: absolute; z-index: 3; display: block; width: clamp(18px, 3.4%, 27px); height: auto;
+  filter: brightness(0) saturate(100%) invert(28%) sepia(92%) saturate(1645%) hue-rotate(213deg) brightness(86%) contrast(96%);
+  opacity: 1; pointer-events: none;
+}
+.nutritionist-directory .professional-hero-logo-trainer { left: 62.5%; top: 47%; }
+.nutritionist-directory .professional-hero-logo-athlete { left: 86.2%; top: 65%; }
+.nutritionist-directory .professional-hero-logo-nutritionist { left: 70.5%; top: 59%; }
+.nutritionist-directory .professional-directory-hero-aside { display: none !important; }
+@media (max-width: 860px) {
+  .nutritionist-directory .nutritionist-hero.professional-directory-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 20px;
+  }
+  .nutritionist-directory .professional-directory-hero-copy { grid-column: 1; grid-row: 1; padding: 27px 22px 24px; }
+  .nutritionist-directory .professional-directory-hero::before {
+    background: linear-gradient(180deg, #07172b 0%, rgba(8, 26, 48, .98) 47%, rgba(8, 26, 48, .2) 100%);
+  }
+  .nutritionist-directory .professional-directory-hero-photo { grid-column: 1; grid-row: 2; width: 100%; height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .nutritionist-directory .professional-directory-hero-image { height: 100%; min-height: 0; object-position: center 42%; }
+  .nutritionist-directory .professional-directory-hero-copy h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .nutritionist-directory .professional-directory-hero-copy > p { font-size: .92rem !important; }
+  .nutritionist-directory .professional-hero-uniform-logo { width: clamp(18px, 4.3%, 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nutritionist-directory .professional-directory-hero-cta { transition: none; }
+}

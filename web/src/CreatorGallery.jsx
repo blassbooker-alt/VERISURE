@@ -15,7 +15,7 @@ const images = [
   { src: "/assets/user-submitted/food/food-pancake.jpg", alt: "Imagem enviada pelo responsável: panqueca.", title: "Ideias para o café da manhã", description: "Referência visual de refeição enviada para a Fortalfy." },
   { src: "/assets/user-submitted/food/food-acai.jpg", alt: "Imagem enviada pelo responsável: açaí.", title: "Sabores para compartilhar", description: "Referência visual de refeição enviada para a Fortalfy." },
 ];
-export default function CreatorGallery({ onApply, onLearn, images: suppliedImages, title = "Conteúdo que aproxima marcas e creators", eyebrow = "CONTEÚDO, COMUNIDADE E POSSIBILIDADES", description = "Creators podem mostrar sua rotina, seus conteúdos e suas experiências de forma autêntica, conectando comunidade, criatividade e novas possibilidades.", context = "FORTALCREATOR", disclosure = "Serviços, produtos e oportunidades dependem de critérios e disponibilidade.", galleryId = "creator-unboxing-title", className = "" }) {
+export default function CreatorGallery({ onApply, onLearn, images: suppliedImages, title = "Conteúdo que aproxima marcas e creators", eyebrow = "CONTEÚDO, COMUNIDADE E POSSIBILIDADES", description = "Creators podem mostrar sua rotina, seus conteúdos e suas experiências de forma autêntica, conectando comunidade, criatividade e novas possibilidades.", context = "FORTALCREATOR", disclosure = "Imagens ilustrativas da comunidade, dos parceiros e dos recursos Fortalfy. Serviços, produtos e oportunidades dependem de critérios e disponibilidade.", galleryId = "creator-unboxing-title", className = "" }) {
   const galleryImages = suppliedImages || images;
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -198,7 +198,7 @@ export default function CreatorGallery({ onApply, onLearn, images: suppliedImage
           <button type="button" className="creator-unboxing-secondary" onClick={onLearn}>Conhecer o programa</button>
         </div>
       </div>}
-      {onApply && onLearn && <p className="creator-unboxing-transparency">O recebimento de produtos, convites e colaborações não é automático e depende de critérios, disponibilidade e seleção da Fortalfy.</p>}
+      {onApply && onLearn && <p className="creator-unboxing-transparency">As imagens são ilustrativas e representam conceitos de campanha. O recebimento de produtos, convites e colaborações não é automático e depende de critérios, disponibilidade e seleção da Fortalfy.</p>}
     </section>
     {isLightboxOpen && createPortal(<div className="creator-unboxing-lightbox" role="presentation" onTouchStart={event => { dragRef.current = { touchX: event.touches[0]?.clientX }; }} onTouchEnd={event => { if (dragRef.current?.touchX == null) return; const delta = event.changedTouches[0]?.clientX - dragRef.current.touchX; if (Math.abs(delta) > 50) { const next = (lightboxIndex + (delta < 0 ? 1 : -1) + galleryImages.length) % galleryImages.length; navigateLightbox(next); } dragRef.current = null; }} onMouseDown={event => event.target === event.currentTarget && setLightboxIndex(null)}>
       <section className="creator-unboxing-dialog" ref={lightboxRef} role="dialog" aria-modal="true" aria-label={`Galeria de imagens ${context}`}>
