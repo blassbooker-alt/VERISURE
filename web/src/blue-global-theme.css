@@ -2493,6 +2493,276 @@ html[data-theme="blue"] #root .notification-screen .notification-center-list li 
   html[data-theme="blue"] #root .notification-screen .notification-center-icon { width: 35px; height: 35px; }
 }
 
+/* Training workspace: treat the portrait campaign as an editorial side panel. */
+html[data-theme="blue"] #root .workout-screen > .screen-heading {
+  margin-bottom: 18px;
+}
+html[data-theme="blue"] #root .workout-screen > .screen-heading h1 {
+  color: #173254 !important;
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  letter-spacing: -.04em;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero {
+  height: clamp(320px, 29vw, 410px);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr);
+  align-items: stretch;
+  color: #173254 !important;
+  background: #fff !important;
+  border: 1px solid #d4e0ef !important;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgb(20 48 83 / 7%);
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero > .workout-hero-image,
+html[data-theme="blue"] #root .workout-screen .workout-hero > .workout-image-fallback {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 1;
+  border-left: 1px solid #e2eaf4;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-shade { display: none !important; }
+html[data-theme="blue"] #root .workout-screen .workout-hero-content {
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 48px);
+  color: #173254 !important;
+  background: linear-gradient(145deg, #fff, #f8faff) !important;
+  border: 0 !important;
+  border-radius: 0;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-content > .eyebrow {
+  color: #2855c5 !important;
+  font-size: .7rem;
+  font-weight: 800;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-content h2 {
+  max-width: 16ch;
+  margin: 14px 0 8px;
+  color: #173254 !important;
+  font-size: clamp(1.9rem, 2.6vw, 2.65rem);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+html[data-theme="blue"] #root .workout-screen .workout-hero-content > p {
+  max-width: 430px;
+  color: #637893 !important;
+  font-size: .92rem;
+  line-height: 1.65;
+}
+html[data-theme="blue"] #root .workout-screen .workout-coach-link {
+  width: fit-content;
+  min-height: 54px;
+  margin-top: 22px;
+  padding: 7px 14px 7px 7px;
+  color: #26466c !important;
+  background: #f0f5fc !important;
+  border: 1px solid #d6e2f1 !important;
+  border-radius: 15px;
+}
+html[data-theme="blue"] #root .workout-screen .workout-coach-avatar {
+  width: 38px;
+  height: 38px;
+  color: #fff !important;
+  background: #2855c5 !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-coach-link strong { font-size: .78rem; }
+html[data-theme="blue"] #root .workout-screen .workout-coach-link small { color: #71849c !important; font-size: .68rem; }
+html[data-theme="blue"] #root .workout-screen .workout-coach-link > svg:last-child { color: #2855c5 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-image-disclosure {
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  padding: 5px 9px;
+  color: #fff !important;
+  background: rgb(15 35 61 / 74%) !important;
+  border: 1px solid rgb(255 255 255 / 28%);
+  font-size: .62rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-log-details {
+  margin-top: 16px;
+  color: #244264 !important;
+  background: #fff !important;
+  border: 1px solid #d7e2f0 !important;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgb(20 48 83 / 4%);
+}
+html[data-theme="blue"] #root .workout-screen .workout-log-details > summary {
+  min-height: 52px;
+  padding: 0 17px;
+  font-size: .82rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-dashboard {
+  grid-template-columns: minmax(220px, .82fr) minmax(0, 1.85fr) minmax(220px, .82fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+html[data-theme="blue"] #root .workout-screen .workout-panel {
+  padding: 18px;
+  color: #173254 !important;
+  background: #fff !important;
+  border: 1px solid #d7e2f0 !important;
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgb(20 48 83 / 6%) !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-panel :is(h2, h3, strong, summary, span) { color: #173254 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-panel :is(p, small) { color: #697f99 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-summary-panel > .eyebrow,
+html[data-theme="blue"] #root .workout-screen .workout-guidance > .eyebrow,
+html[data-theme="blue"] #root .workout-screen .workout-section-heading .eyebrow {
+  color: #54749d !important;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+html[data-theme="blue"] #root .workout-screen .workout-summary-panel h2 {
+  margin-top: 16px;
+  color: #173254 !important;
+  font-size: 2.7rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-summary-panel > p { font-size: .8rem; }
+html[data-theme="blue"] #root .workout-screen .workout-summary-foot {
+  color: #5d7593 !important;
+  border-top-color: #e5ecf5 !important;
+  font-size: .7rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-guidance h3 { font-size: 1rem; }
+html[data-theme="blue"] #root .workout-screen .workout-guidance p,
+html[data-theme="blue"] #root .workout-screen .workout-discovery-panel > p { font-size: .76rem; }
+html[data-theme="blue"] #root .workout-screen .workout-panel .button {
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: .74rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-panel-title,
+html[data-theme="blue"] #root .workout-screen .workout-panel-title h3 { color: #2855c5 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-progress-ring {
+  width: 102px;
+  height: 102px;
+  border-color: #2855c5;
+  box-shadow: 0 0 0 7px #eef3fc;
+}
+html[data-theme="blue"] #root .workout-screen .workout-progress-ring strong { color: #173254 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-history-panel,
+html[data-theme="blue"] #root .workout-screen .workout-discovery-panel { padding: 0; }
+html[data-theme="blue"] #root .workout-screen .workout-history-panel > summary,
+html[data-theme="blue"] #root .workout-screen .workout-discovery-panel > summary { min-height: 48px; padding: 0 15px; }
+html[data-theme="blue"] #root .workout-screen .workout-history-list,
+html[data-theme="blue"] #root .workout-screen .workout-discovery-panel[open] > summary { border-color: #e5ecf5 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-history-list article { border-bottom-color: #edf1f6 !important; }
+html[data-theme="blue"] #root .workout-screen .workout-section-heading h2 { color: #173254 !important; font-size: 1.3rem; }
+html[data-theme="blue"] #root .workout-screen .workout-experience-section { gap: 16px; margin-top: 34px; }
+html[data-theme="blue"] #root .workout-screen .workout-experience-heading p { color: #6a7f99 !important; font-size: .85rem; }
+html[data-theme="blue"] #root .workout-screen .workout-category-grid,
+html[data-theme="blue"] #root .workout-screen .workout-destination-grid { gap: 16px; }
+html[data-theme="blue"] #root .workout-screen .workout-category-card,
+html[data-theme="blue"] #root .workout-screen .workout-destination-card {
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid #d7e2f0 !important;
+  border-radius: 17px;
+  box-shadow: 0 9px 25px rgb(20 48 83 / 6%) !important;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+html[data-theme="blue"] #root .workout-screen .workout-category-card:hover,
+html[data-theme="blue"] #root .workout-screen .workout-destination-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(20 48 83 / 10%) !important;
+}
+html[data-theme="blue"] #root .workout-screen .workout-category-art { aspect-ratio: 1.7; }
+html[data-theme="blue"] #root .workout-screen .workout-category-content { gap: 8px 10px; padding: 15px; }
+html[data-theme="blue"] #root .workout-screen .workout-category-icon {
+  width: 34px;
+  height: 34px;
+  color: #2855c5 !important;
+  background: #eef3fc !important;
+  border-color: #dce7f8 !important;
+  border-radius: 11px;
+}
+html[data-theme="blue"] #root .workout-screen .workout-category-content h3 { color: #173254 !important; font-size: .94rem; }
+html[data-theme="blue"] #root .workout-screen .workout-category-content p {
+  min-height: 56px;
+  color: #697f99 !important;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+html[data-theme="blue"] #root .workout-screen .workout-category-content .button {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: .73rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-destination-content { gap: 9px; padding: 17px; }
+html[data-theme="blue"] #root .workout-screen .workout-destination-content h3 { color: #173254 !important; font-size: 1rem; }
+html[data-theme="blue"] #root .workout-screen .workout-destination-content p { color: #697f99 !important; font-size: .78rem; }
+html[data-theme="blue"] #root .workout-screen .workout-destination-links a {
+  color: #2855c5 !important;
+  background: #f7f9fd !important;
+  border-color: #dce5f0 !important;
+  font-size: .72rem;
+}
+html[data-theme="blue"] #root .workout-screen .workout-experience-disclosure {
+  padding: 12px 14px;
+  color: #72849a !important;
+  background: #f6f8fb !important;
+  border: 1px solid #e4ebf3;
+  border-radius: 12px;
+  font-size: .72rem;
+}
+@media (max-width: 1040px) {
+  html[data-theme="blue"] #root .workout-screen .workout-dashboard { grid-template-columns: minmax(190px, .78fr) minmax(0, 1.7fr); }
+  html[data-theme="blue"] #root .workout-screen .workout-side-rail { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  html[data-theme="blue"] #root .workout-screen .workout-hero {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 18px;
+  }
+  html[data-theme="blue"] #root .workout-screen .workout-hero > .workout-hero-image,
+  html[data-theme="blue"] #root .workout-screen .workout-hero > .workout-image-fallback {
+    grid-column: 1;
+    grid-row: 1;
+    height: clamp(230px, 42vw, 310px);
+    min-height: 0;
+    border-left: 0;
+    border-bottom: 1px solid #e2eaf4;
+    object-position: 50% 22%;
+  }
+  html[data-theme="blue"] #root .workout-screen .workout-hero-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 23px 20px;
+  }
+  html[data-theme="blue"] #root .workout-screen .workout-hero-content h2 { max-width: 17ch; font-size: clamp(1.8rem, 7vw, 2.3rem); }
+  html[data-theme="blue"] #root .workout-screen .workout-dashboard { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html[data-theme="blue"] #root .workout-screen .workout-summary-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme="blue"] #root .workout-screen .workout-plan-column { grid-row: auto; }
+  html[data-theme="blue"] #root .workout-screen .workout-side-rail { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme="blue"] #root .workout-screen .workout-safety { grid-column: 1 / -1; }
+  html[data-theme="blue"] #root .workout-screen .workout-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html[data-theme="blue"] #root .workout-screen .workout-destination-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  html[data-theme="blue"] #root .workout-screen .workout-category-content { padding: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="blue"] #root .workout-screen .workout-category-card,
+  html[data-theme="blue"] #root .workout-screen .workout-destination-card { transition: none; }
+}
+
 /* Fortal Evolução: integrate the editorial photo, summary and entry action. */
 html[data-theme="blue"] #root .progress-screen .performance-dashboard {
   position: relative;
