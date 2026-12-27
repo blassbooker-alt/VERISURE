@@ -19205,3 +19205,38 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 #root .mobile-app .pass-screen .pass-tabs button.active { color: #fff !important; }
 #root .mobile-app .pass-screen .pass-catalog-switch button.active { color: #fff !important; }
 #root .mobile-app .pass-screen .pass-demo-disclosure { color: #244a78 !important; }
+
+
+/* Cadastro profissional: prévia pública e limites de privacidade. */
+.professional-review-layout { display: grid; gap: 14px; }
+.professional-public-preview { padding: 20px; color: #102440; background: linear-gradient(145deg,#f4f8fd,#eaf1fa); border: 1px solid #cbd9eb; border-radius: 18px; }
+.professional-public-preview-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+.professional-public-preview-heading .eyebrow { display: block; margin-bottom: 5px; color: #2858bd; font-size: .64rem; font-weight: 850; letter-spacing: .14em; }
+.professional-public-preview-heading h3 { margin: 0; color: #102440; font-size: 1.15rem; }
+.professional-public-preview-heading p { margin: 5px 0 0; color: #50647f; font-size: .78rem; line-height: 1.5; }
+.professional-public-preview-private { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 7px 10px; color: #274b7c; background: #fff; border: 1px solid #d6e1ef; border-radius: 999px; font-size: .68rem; font-weight: 750; }
+.professional-public-preview-card { padding: 18px; background: #fff; border: 1px solid #d5e0ed; border-radius: 15px; box-shadow: 0 8px 22px #1024400c; }
+.professional-public-preview-identity { display: flex; align-items: center; gap: 12px; }
+.professional-public-preview-avatar { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg,#326de0,#173e9b); border-radius: 15px; font-size: .9rem; font-weight: 850; }
+.professional-public-preview-name { min-width: 0; }
+.professional-public-preview-name h4 { margin: 0; color: #112747; font-size: 1rem; overflow-wrap: anywhere; }
+.professional-public-preview-name p { margin: 4px 0 0; color: #556982; font-size: .76rem; }
+.professional-public-preview-pending { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 7px 9px; color: #35547d; background: #edf3fb; border: 1px solid #d4e0ef; border-radius: 999px; font-size: .65rem; font-weight: 750; white-space: nowrap; }
+.professional-public-preview-pending svg { color: #315fbc; }
+.professional-public-preview-description { margin: 15px 0 0; color: #334a67; font-size: .84rem; line-height: 1.65; overflow-wrap: anywhere; }
+.professional-public-preview-website { display: flex; align-items: center; gap: 7px; margin: 11px 0 0; color: #2455b6; font-size: .77rem; overflow-wrap: anywhere; }
+.professional-public-preview-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #e3eaf3; }
+.professional-public-preview-actions > span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; color: #173c84; background: #eff4fc; border: 1px solid #d4e0f1; border-radius: 10px; font-size: .7rem; font-weight: 750; }
+.professional-public-preview-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 12px; }
+.professional-public-preview-notes p { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 11px; color: #435a77; background: #fff; border: 1px solid #d9e3ef; border-radius: 11px; font-size: .7rem; line-height: 1.5; }
+.professional-public-preview-notes svg { flex: 0 0 auto; margin-top: 1px; color: #2e60bd; }
+.professional-public-preview-notes strong { color: #142e52; }
+@media (max-width: 640px) {
+  .professional-public-preview { padding: 14px; border-radius: 14px; }
+  .professional-public-preview-heading { display: grid; gap: 10px; }
+  .professional-public-preview-private { justify-self: start; }
+  .professional-public-preview-card { padding: 14px; }
+  .professional-public-preview-identity { align-items: flex-start; flex-wrap: wrap; }
+  .professional-public-preview-pending { margin-left: 60px; }
+  .professional-public-preview-notes { grid-template-columns: 1fr; }
+}
