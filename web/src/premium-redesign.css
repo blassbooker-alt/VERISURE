@@ -3765,6 +3765,81 @@ html[data-theme]:not([data-high-contrast="true"]) :is(.mobile-app, .professional
   background: #9dc3f5;
 }
 
+/* Campaign CTA: a confident, polished blue button that matches the FortalShop artwork. */
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy .button {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 6px 8px 6px 21px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #173b75 0%, #2864ce 100%) !important;
+  border: 1px solid #2d67cc !important;
+  border-radius: 999px;
+  box-shadow: 0 9px 22px rgb(27 73 145 / 25%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  font-size: .88rem;
+  font-weight: 750;
+  letter-spacing: .005em;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy .button > svg {
+  width: 34px;
+  height: 34px;
+  padding: 9px;
+  color: #173b75;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .2s ease;
+}
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy .button:hover {
+  color: #fff !important;
+  background: linear-gradient(135deg, #123366 0%, #1e55b8 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px rgb(27 73 145 / 31%), inset 0 1px 0 rgb(255 255 255 / 17%);
+  filter: saturate(1.08);
+}
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy .button:hover > svg { transform: translateX(2px); }
+#root .shop-screen .shop-campaign-hero .shop-storefront-copy .button:focus-visible {
+  outline: 3px solid #8eb9ff;
+  outline-offset: 4px;
+}
+
+/* Apply the same campaign finish to the live storefront's visible hero CTA. */
+#root .shop-screen .shop-search-panel .shop-hero-cta {
+  min-height: 50px;
+  gap: 13px;
+  padding: 6px 8px 6px 21px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #173b75 0%, #2864ce 100%) !important;
+  border: 1px solid #2d67cc !important;
+  border-radius: 999px;
+  box-shadow: 0 9px 22px rgb(27 73 145 / 25%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  font-size: .88rem;
+  font-weight: 750;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+#root .shop-screen .shop-search-panel .shop-hero-cta > svg {
+  width: 34px;
+  height: 34px;
+  padding: 9px;
+  color: #173b75;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .2s ease;
+}
+#root .shop-screen .shop-search-panel .shop-hero-cta:hover {
+  color: #fff !important;
+  background: linear-gradient(135deg, #123366 0%, #1e55b8 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px rgb(27 73 145 / 31%), inset 0 1px 0 rgb(255 255 255 / 17%);
+}
+#root .shop-screen .shop-search-panel .shop-hero-cta:hover > svg { transform: translateX(2px); }
+#root .shop-screen .shop-search-panel .shop-hero-cta:focus-visible {
+  outline: 3px solid #8eb9ff;
+  outline-offset: 4px;
+}
+
 #root .shop-screen .shop-visual-inspiration {
   display: flex;
   flex-direction: column;

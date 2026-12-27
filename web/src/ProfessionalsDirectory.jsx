@@ -140,13 +140,12 @@ export default function ProfessionalsDirectory({ client, session, configured, no
   const displayedProfessionals = useMemo(() => [...professionals].sort((first, second) => sort === "name"
     ? first.name.localeCompare(second.name, "pt-BR")
     : new Date(second.updatedAt || 0) - new Date(first.updatedAt || 0)), [professionals, sort]);
-  const counts = Object.fromEntries(KINDS.map(item => [item.id, professionals.filter(person => person.kind === item.id).length]));
   const resetFilters = () => { setSearch(""); setCity(""); setKind(""); setSort("recent"); };
 
   return <section className="professional-directory" aria-label="Pessoas da comunidade Fortalfy">
     <header className="professional-directory-heading">
-      <div><span className="eyebrow">COMUNIDADE FORTALFY</span><h2>Encontre pessoas</h2><p>Veja os perfis criados no app e conheça profissionais da comunidade.</p></div>
-      <Users size={29} aria-hidden="true" />
+      <div><span className="eyebrow"><Users size={14} /> REDE FORTALFY</span><h2>Encontre sua próxima conexão</h2><p>Descubra pessoas, profissionais e parceiros da comunidade em um só lugar.</p></div>
+      <span className="professional-directory-heading-mark" aria-hidden="true"><Users size={30} /><i /><i /><i /></span>
     </header>
 
     <label className="professional-directory-search"><Search size={17} /><span className="sr-only">Buscar perfis</span><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Pesquise por nome, usuário, perfil ou cidade..." type="search" autoComplete="off" /></label>
@@ -158,11 +157,9 @@ export default function ProfessionalsDirectory({ client, session, configured, no
 
     <div className="professional-directory-layout">
       <aside className="professional-directory-filters" aria-label="Filtros">
-        <header><h3>Filtros</h3><button type="button" onClick={resetFilters}>Limpar filtros</button></header>
-        <fieldset><legend>Tipo de perfil</legend>{KINDS.map(item => <label key={item.id}><input type="checkbox" checked={!kind || kind === item.id} onChange={() => setKind(kind === item.id ? "" : item.id)} /><span>{item.label}</span></label>)}</fieldset>
-        <label className="professional-directory-city">Cidade ou região<input value={city} onChange={event => setCity(event.target.value)} placeholder="Digite sua cidade..." /></label>
-        <label className="professional-directory-sort">Ordenar por<select value={sort} onChange={event => setSort(event.target.value)}><option value="recent">Mais recentes</option><option value="name">Nome A–Z</option></select></label>
-        <p className="professional-directory-disclosure"><BadgeCheck size={14} /> O selo aparece quando o cadastro profissional está completo e aprovado pela equipe Fortalfy.</p>
+        <header><div><span>PERSONALIZE</span><h3>Refinar busca</h3></div><button type="button" onClick={resetFilters}>Limpar</button></header>
+        <label className="professional-directory-city"><span><MapPin size={14} /> Cidade ou região</span><input value={city} onChange={event => setCity(event.target.value)} placeholder="Ex.: Fortaleza" /></label>
+        <div className="professional-directory-filter-tip"><BadgeCheck size={17} /><p>Perfis profissionais com cadastro aprovado recebem o selo de verificação Fortalfy.</p></div>
       </aside>
 
       <main className="professional-directory-results" aria-live="polite">
@@ -192,8 +189,7 @@ export default function ProfessionalsDirectory({ client, session, configured, no
           {displayedProfessionals.slice(0, 3).map(person => <Link className="professional-mini-card" key={person.applicationId} to={`/profile/${person.id}`}><span>{person.avatar ? <img src={person.avatar} alt="" loading="lazy" /> : person.name.slice(0, 1).toUpperCase()}</span><span><strong>{person.name}</strong><small>{KindLabel({ kind: person.kind })}</small></span>{person.verified && <BadgeCheck size={13} aria-label="Cadastro profissional completo e aprovado" />}</Link>)}
           {!displayedProfessionals.length && <p className="professional-rail-empty">Os perfis da comunidade aparecerão aqui.</p>}
         </section>
-        <section className="professional-category-rail"><h3>Categorias para explorar</h3><div>{KINDS.map(item => { const Icon = item.icon; return <button type="button" key={item.id} onClick={() => setKind(item.id)}><Icon size={16} /><span>{item.label}<small>{counts[item.id] || 0} carregados nesta busca</small></span></button>; })}</div></section>
-        <section className="professional-join-rail"><Sparkles size={21} /><h3>É profissional?</h3><p>Complete seu cadastro e passe pela análise da Fortalfy para receber o selo verificado.</p><Link to="/professional">Completar cadastro <ArrowRight size={14} /></Link></section>
+        <section className="professional-join-rail"><span className="professional-join-icon"><Sparkles size={19} /></span><span className="eyebrow">CRESÇA NA REDE</span><h3>É profissional?</h3><p>Apresente seu trabalho à comunidade. Complete o cadastro para solicitar a análise da Fortalfy.</p><Link to="/professional">Conhecer cadastro profissional <ArrowRight size={14} /></Link></section>
       </aside>
     </div>
   </section>;

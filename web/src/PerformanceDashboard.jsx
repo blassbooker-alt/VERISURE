@@ -90,13 +90,14 @@ export default function PerformanceDashboard({ client, session }) {
   const maxWeek = Math.max(1, ...weekBars.map(item => item.count));
   const maxMonth = Math.max(1, ...monthBars.map(item => item.count));
   return <div className="performance-dashboard">
-    <img className="performance-editorial-art" src={publicAsset("user-submitted/shop/shop-smartwatch.jpg")} alt="Imagem enviada pelo responsável de um smartwatch fitness." loading="lazy" />
+    <img className="performance-editorial-art" src={publicAsset("visual-pack/fortalfy-pack-hero-training.jpg")} alt="Atleta em uma sessão de força em um estúdio de treino." loading="lazy" />
     <section className="performance-hero"><div><span className="eyebrow">DADOS DAS SUAS SESSÕES</span><h2>A evolução começa com consistência.</h2><p>Veja seus treinos concluídos e o que foi registrado ao longo do tempo.</p></div><Link className="button lime-button" to="/workout">Abrir meus treinos <ArrowRight size={16} /></Link></section>
     {!userId && <>
-      <section className="weekly-empty"><span className="weekly-empty-icon"><Activity size={22} /></span><h2>Entre para acompanhar seu desempenho</h2><p>Histórico de sessões e cargas fica associado à sua conta.</p><Link className="button primary" to="/profile">Entrar na conta <ArrowRight size={16} /></Link></section>
-      <section className="performance-chart-card">
-        <div className="performance-chart-heading"><div><span className="eyebrow">PRÉVIA DO ACOMPANHAMENTO</span><h3>O que você poderá acompanhar</h3></div><TrendingUp size={18} /></div>
-        <p className="performance-note">Frequência semanal, duração das sessões, planejamento cumprido e evolução de cargas por exercício, conforme os treinos forem registrados no app.</p>
+      <section className="weekly-empty performance-signin-card"><span className="weekly-empty-icon"><Activity size={22} /></span><div><span className="eyebrow">SEU PROGRESSO, NO SEU RITMO</span><h2>Entre para acompanhar sua evolução</h2><p>Seus treinos concluídos, frequência e cargas ficam reunidos no seu histórico.</p></div><Link className="button primary" to="/profile">Acessar minha conta <ArrowRight size={16} /></Link></section>
+      <section className="performance-preview-grid" aria-label="Dados disponíveis no acompanhamento">
+        <article><span><CalendarDays size={18} /></span><div><strong>Frequência semanal</strong><small>Veja os dias com sessões registradas.</small></div></article>
+        <article><span><CheckCircle2 size={18} /></span><div><strong>Treinos concluídos</strong><small>Acompanhe sua consistência ao longo do mês.</small></div></article>
+        <article><span><TrendingUp size={18} /></span><div><strong>Evolução de cargas</strong><small>Compare registros de cada exercício.</small></div></article>
       </section>
     </>}
     {loading && <p className="social-inline-status" role="status"><LoaderCircle className="spin" size={17} /> Carregando seus registros de treino…</p>}

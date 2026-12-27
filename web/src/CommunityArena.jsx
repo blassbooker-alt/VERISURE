@@ -240,7 +240,7 @@ export default function CommunityArena({ client, configured, session, notify }) 
       <div className="community-arena-hero-image">
         {heroImageFailed
           ? <div className="community-arena-hero-placeholder"><Building2 size={36} aria-hidden="true" /><span>PARCERIAS E EXPERIÊNCIAS FITNESS</span></div>
-          : <img src={credibilityPackAsset("21-empty-feed-illustration.png")} alt="Ilustração Fortalfy; não representa uma academia específica." loading="lazy" onError={() => setHeroImageFailed(true)} />}
+          : <img src="/assets/community-arena/arena-hero-studio.png" alt="Atleta Fortalfy em ensaio de roupa esportiva branca." loading="lazy" onError={() => setHeroImageFailed(true)} />}
         {!heroImageFailed && <span>PARCERIAS E EXPERIÊNCIAS FITNESS</span>}
       </div>
     </header>
