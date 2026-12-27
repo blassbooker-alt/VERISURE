@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SponsoredCreative from "./SponsoredCreative.jsx";
 import { credibilityPackAsset } from "./assetPath.js";
+import ProfessionalPublicPreview from "./ProfessionalPublicPreview.jsx";
 import {
   ArrowRight, BriefcaseBusiness, CheckCircle2, CircleAlert, Dumbbell, ExternalLink, Handshake, LoaderCircle,
   Send, Store, Tags, Utensils, UserRound, Users,
@@ -864,7 +865,7 @@ export default function ProfessionalPortal({ client, session, profile, notify })
                 ? BASIC_APPLICATION_FIELD_IDS.has(field.id)
                 : !BASIC_APPLICATION_FIELD_IDS.has(field.id))
               .map(field => <ApplicationField key={field.id} field={field} value={form[field.id]} disabled={["under_review", "approved", "suspended"].includes(selectedApplication?.status)} onChange={(id, value) => setForm(current => ({ ...current, [id]: value }))} />)}</div>
-            : step === 3 && <div className="professional-review-preview"><h3>Revise antes de enviar</h3><dl>{fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{form[field.id] || "Não informado"}</dd></div>)}</dl><p>Os dados identificáveis e credenciais ficam privados para análise. Apenas nome, apresentação, cidade e site poderão ser publicados depois da aprovação.</p></div>}
+            : step === 3 && <div className="professional-review-layout"><ProfessionalPublicPreview category={category} values={form} /><div className="professional-review-preview"><h3>Confira também os dados do cadastro</h3><dl>{fields.map(field => <div key={field.id}><dt>{field.label}</dt><dd>{form[field.id] || "Não informado"}</dd></div>)}</dl><p>Esta prévia não publica o perfil. Nome, apresentação, cidade e site podem ser exibidos após a aprovação. Documentos, credenciais e dados pessoais ficam privados para análise.</p></div></div>}
           {step === 2 && <section className="professional-document-upload">
             <div><strong>Verificação Fortalfy · documentos</strong><p>Arquivos privados, acessíveis apenas ao titular e à equipe autorizada. PDF, JPG ou PNG, até 10 MB.</p></div>
             <label>Tipo de documento<select value={documentKind} onChange={event => setDocumentKind(event.target.value)}><option value="professional_credential">Credencial profissional</option><option value="business_identity">Identificação empresarial</option><option value="other">Outro documento</option></select></label>
