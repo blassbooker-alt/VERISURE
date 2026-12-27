@@ -4263,3 +4263,25 @@ html[data-theme="blue"] #root .shop-screen .shop-search-panel .shop-hero-cta:hov
       linear-gradient(150deg, #102744 0%, #0b1b32 70%, #081629 100%);
   }
 }
+
+/* FortalShop product panel uses the supplied Fortalfy wallpaper */
+#root .shop-screen .shop-detail-information {
+  background-color: #07172d;
+  background-image:
+    linear-gradient(115deg, rgb(4 17 36 / 74%) 0%, rgb(6 24 49 / 80%) 54%, rgb(5 18 37 / 88%) 100%),
+    url("/fortalfy-product-wallpaper.jpeg");
+  background-size: cover;
+  background-position: 62% center;
+  background-repeat: no-repeat;
+}
+#root .shop-screen .shop-detail-topbar {
+  background: #07172d;
+}
+@media (max-width: 767px) {
+  #root .shop-screen .shop-detail-information {
+    background-image:
+      linear-gradient(145deg, rgb(4 17 36 / 73%) 0%, rgb(6 24 49 / 81%) 60%, rgb(5 18 37 / 89%) 100%),
+      url("/fortalfy-product-wallpaper.jpeg");
+    background-position: center;
+  }
+}
